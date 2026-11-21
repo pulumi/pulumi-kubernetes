@@ -7,6 +7,11 @@
 
 - [#4729](https://github.com/pulumi/pulumi-kubernetes/issues/4729) Raise the Node SDK's `glob` dependency to `^14.0.2`, which resolves CVE-2026-118773.
 
+### Fixed
+
+- [#1860](https://github.com/pulumi/pulumi-kubernetes/issues/1860) Fix `.metadata` being undefined on a Node.js `apiextensions.CustomResource` when no `metadata` input was provided.
+
+
 ## 4.35.0 (November 24, 2026)
 
 ### Fixed
