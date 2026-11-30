@@ -3,6 +3,10 @@
 
 ## Unreleased
 
+### Changed
+
+- [#4729](https://github.com/pulumi/pulumi-kubernetes/issues/4729) Raise the Node SDK's `glob` dependency to `^14.0.2`, which resolves CVE-2026-118773.
+
 ## 4.35.0 (November 24, 2026)
 
 ### Fixed

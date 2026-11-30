@@ -718,7 +718,7 @@ additional information about using Server-Side Apply to manage Kubernetes resour
 
 	nodeDeps := map[string]string{
 		"shell-quote": "^1.6.1",
-		"glob":        "^12.0.0",
+		"glob":        "^14.0.2",
 	}
 	if gen.pulumiKubernetesDependency != "" {
 		nodeDeps["@pulumi/kubernetes"] = gen.pulumiKubernetesDependency
