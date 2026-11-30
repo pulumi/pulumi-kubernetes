@@ -60,8 +60,14 @@ import (
 	provideryamlv2 "github.com/pulumi/pulumi-kubernetes/provider/v4/pkg/provider/yaml/v2"
 )
 
-// Default timeout for awaited install and uninstall operations
-const defaultTimeoutSeconds = 300
+const (
+	// Default timeout for awaited install and uninstall operations.
+	defaultTimeoutSeconds = 300
+
+	// A GitHub release asset URL redirects to a short-lived signed URL. Repeating the original request
+	// obtains a fresh redirect when the asset host rejects an expired signature.
+	githubReleaseAssetDownloadAttempts = 3
+)
 
 // errReleaseNotFound is the error when a Helm release is not found
 var errReleaseNotFound = errors.New("release not found")
@@ -1661,7 +1667,10 @@ func locateChart(cpo *action.ChartPathOptions, registryClient *registry.Client, 
 		return "", err
 	}
 
-	filename, _, err := dl.DownloadTo(name, version, settings.RepositoryCache)
+	filename, err := downloadChartWithGitHubReleaseAssetRetry(func() (string, error) {
+		filename, _, err := dl.DownloadTo(name, version, settings.RepositoryCache)
+		return filename, err
+	})
 	if err == nil {
 		lname, err := filepath.Abs(filename)
 		if err != nil {
@@ -1678,6 +1687,26 @@ func locateChart(cpo *action.ChartPathOptions, registryClient *registry.Client, 
 	}
 
 	return filename, fmt.Errorf("failed to download %q%s", name, atVersion)
+}
+
+type chartDownload func() (string, error)
+
+func downloadChartWithGitHubReleaseAssetRetry(download chartDownload) (string, error) {
+	var filename string
+	var err error
+	for range githubReleaseAssetDownloadAttempts {
+		filename, err = download()
+		if !isExpiredGitHubReleaseAsset(err) {
+			return filename, err
+		}
+	}
+	return filename, err
+}
+
+func isExpiredGitHubReleaseAsset(err error) bool {
+	return err != nil &&
+		strings.Contains(err.Error(), "failed to fetch https://github.com/") &&
+		strings.Contains(err.Error(), " : 618")
 }
 
 func checkChartDependencies(c *helmchart.Chart, path, keyring string, settings *cli.EnvSettings,
