@@ -122,10 +122,12 @@ func normalizeSecret(uns *unstructured.Unstructured) *unstructured.Unstructured 
 		uns.GetKind(),
 	)
 
+	// Normalize the .data field first, so that .data values are normalized even when .stringData is also set.
+	uns = normalizeSecretData(uns)
+
 	stringData, found, err := unstructured.NestedStringMap(uns.Object, "stringData")
 	if err != nil || !found || len(stringData) == 0 {
-		// Normalize the .data field if .stringData is not present or empty.
-		return normalizeSecretData(uns)
+		return uns
 	}
 
 	return normalizeSecretStringData(stringData, uns)

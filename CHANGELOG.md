@@ -7,6 +7,10 @@
 
 - [#4729](https://github.com/pulumi/pulumi-kubernetes/issues/4729) Raise the Node SDK's `glob` dependency to `^14.0.2`, which resolves CVE-2026-118773.
 
+### Fixed
+
+- Normalize the `data` values of a Secret that also sets `stringData`, so that a base64 value with a trailing newline no longer causes a perpetual diff. #4733
+
 ## 4.35.0 (November 24, 2026)
 
 ### Fixed
