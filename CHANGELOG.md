@@ -11,6 +11,7 @@
 ### Fixed
 
 - [#1860](https://github.com/pulumi/pulumi-kubernetes/issues/1860) Fix `.metadata` being undefined on a Node.js `apiextensions.CustomResource` when no `metadata` input was provided.
+- [#4732](https://github.com/pulumi/pulumi-kubernetes/issues/4732) Fix preview failing for `helm.sh/v4:Chart` and the other component resources when an input such as `values` is unknown, for example when the component has a resource transform.
 
 
 ## 4.35.0 (November 24, 2026)

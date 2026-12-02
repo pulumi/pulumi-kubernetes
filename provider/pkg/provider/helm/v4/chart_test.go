@@ -131,6 +131,22 @@ var _ = gk.Describe("Construct", func() {
 				}))
 			})
 		})
+
+		gk.Context("when a map-typed input value is unknown", func() {
+			gk.BeforeEach(func() {
+				req.DryRun = true
+				inputs["values"] = resource.MakeComputed(resource.NewStringProperty(""))
+			})
+
+			gk.It("should provide a 'resources' output property", func(ctx context.Context) {
+				resp, err := pulumiprovider.Construct(ctx, req, tc.EngineConn(), k.Construct)
+				gm.Expect(err).ShouldNot(gm.HaveOccurred())
+				outputs := unmarshalProperties(gk.GinkgoTB(), resp.State)
+				gm.Expect(outputs).To(pgm.MatchProps(gs.IgnoreExtras, pgm.Props{
+					"resources": pgm.BeComputed(),
+				}))
+			})
+		})
 	})
 
 	gk.Describe("Connectivity", func() {
