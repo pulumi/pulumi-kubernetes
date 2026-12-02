@@ -6,6 +6,7 @@
 ### Changed
 
 - [#4729](https://github.com/pulumi/pulumi-kubernetes/issues/4729) Raise the Node SDK's `glob` dependency to `^14.0.2`, which resolves CVE-2026-118773.
+- [#4738](https://github.com/pulumi/pulumi-kubernetes/pull/4738) The Node.js and Python SDKs now require Pulumi SDK 3.269.0 or later. Resources in the Go, Node.js, and Python SDKs have a new static `exists` method.
 
 ### Fixed
 
