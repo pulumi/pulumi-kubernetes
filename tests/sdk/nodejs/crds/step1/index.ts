@@ -74,3 +74,16 @@ new k8s.apiextensions.CustomResource(
         spec: { foo: "such amaze", bar: "wow" }
     },
 );
+
+// Create a CustomResource without `metadata` to verify that `.metadata` is still available as an output
+// (populated with the auto-generated name).
+const autonamed = new k8s.apiextensions.CustomResource(
+    "autonamed-foobar-object",
+    {
+        apiVersion: "stable.example.com/v1",
+        kind: "FooBar",
+        spec: { foo: "such amaze", bar: "wow" }
+    },
+);
+
+export const autonamedName = autonamed.metadata.name;
