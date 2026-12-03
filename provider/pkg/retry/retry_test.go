@@ -81,7 +81,7 @@ func Test_Retrier(t *testing.T) {
 				WithBackoffFactor(2),
 			err:           notFound("Operation failed"),
 			tries:         4,
-			finalWaitTime: 16 * time.Second,
+			finalWaitTime: 8 * time.Second,
 		},
 	}
 
@@ -91,4 +91,32 @@ func Test_Retrier(t *testing.T) {
 		assert.Equal(t, test.tries, test.retrier.tries)
 		assert.Equal(t, test.finalWaitTime, test.retrier.waitTime)
 	}
+}
+
+func Test_Retrier_DoesNotSleepAfterLastTry(t *testing.T) {
+	var slept []time.Duration
+	r := mockRetrier(func(uint) error { return notFound("Operation failed") }).
+		WithMaxRetries(3).
+		WithBackoffFactor(2).
+		WithSleep(func(d time.Duration) { slept = append(slept, d) })
+
+	err := r.Do(errors.IsNotFound)
+
+	assert.Equal(t, notFound("Operation failed"), err)
+	assert.Equal(t, uint(4), r.tries)
+	// One sleep between each pair of tries, none after the last one.
+	assert.Equal(t, []time.Duration{1 * time.Second, 2 * time.Second, 4 * time.Second}, slept)
+}
+
+func Test_Retrier_DoesNotSleepWithoutRetries(t *testing.T) {
+	var slept []time.Duration
+	r := mockRetrier(func(uint) error { return notFound("Operation failed") }).
+		WithMaxRetries(0).
+		WithSleep(func(d time.Duration) { slept = append(slept, d) })
+
+	err := r.Do(errors.IsNotFound)
+
+	assert.Equal(t, notFound("Operation failed"), err)
+	assert.Equal(t, uint(1), r.tries)
+	assert.Empty(t, slept)
 }

@@ -21,6 +21,7 @@
 
 - [#1860](https://github.com/pulumi/pulumi-kubernetes/issues/1860) Fix `.metadata` being undefined on a Node.js `apiextensions.CustomResource` when no `metadata` input was provided.
 - [#4734](https://github.com/pulumi/pulumi-kubernetes/issues/4734) Fix a provider panic when diffing a Helm Release whose values contain an unchanged `null` inside an array element that changed.
+- [#4740](https://github.com/pulumi/pulumi-kubernetes/pull/4740)Stop waiting one more backoff interval (32 seconds by default) after the last failed attempt to create a resource before reporting the error
 
 ### Fixed
 
