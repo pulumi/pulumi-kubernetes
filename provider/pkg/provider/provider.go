@@ -3321,8 +3321,7 @@ type patchConverter struct {
 func (pc *patchConverter) addPatchValueToDiff(
 	path []any, v, old, newInput, oldInput any, inArray bool,
 ) error {
-	// A value that is null everywhere is unchanged. Null values are preserved in Helm release values, so this is
-	// reachable when a patch replaces a whole array whose elements contain an unchanged null.
+	// A value that is null in the patch, the old state, and both inputs has not changed.
 	if v == nil && old == nil && oldInput == nil && newInput == nil {
 		return nil
 	}
