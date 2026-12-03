@@ -27,11 +27,10 @@ import javax.annotation.Nullable;
  * additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
  * ReplicaSet ensures that a specified number of pod replicas are running at any given time.
  * 
- * @deprecated
- * apps/v1beta2/ReplicaSet is deprecated by apps/v1/ReplicaSet and not supported by Kubernetes v1.16+ clusters.
+ * @deprecated apps/v1beta2/ReplicaSet is deprecated by apps/v1/ReplicaSet and not supported by Kubernetes v1.16+ clusters.
  * 
  */
-@Deprecated /* apps/v1beta2/ReplicaSet is deprecated by apps/v1/ReplicaSet and not supported by Kubernetes v1.16+ clusters. */
+@Deprecated
 @ResourceType(type="kubernetes:apps/v1beta2:ReplicaSetPatch")
 public class ReplicaSetPatch extends com.pulumi.resources.CustomResource {
     /**

@@ -43,11 +43,10 @@ import javax.annotation.Nullable;
  * time out and mark the resource update as Failed. You can override the default timeout value
  * by setting the &#39;customTimeouts&#39; option on the resource.
  * 
- * @deprecated
- * apps/v1beta2/StatefulSet is deprecated by apps/v1/StatefulSet and not supported by Kubernetes v1.16+ clusters.
+ * @deprecated apps/v1beta2/StatefulSet is deprecated by apps/v1/StatefulSet and not supported by Kubernetes v1.16+ clusters.
  * 
  */
-@Deprecated /* apps/v1beta2/StatefulSet is deprecated by apps/v1/StatefulSet and not supported by Kubernetes v1.16+ clusters. */
+@Deprecated
 @ResourceType(type="kubernetes:apps/v1beta2:StatefulSetPatch")
 public class StatefulSetPatch extends com.pulumi.resources.CustomResource {
     /**

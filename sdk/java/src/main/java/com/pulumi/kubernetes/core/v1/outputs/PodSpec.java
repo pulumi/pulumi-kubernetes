@@ -235,7 +235,7 @@ public final class PodSpec {
      */
     private @Nullable String serviceAccountName;
     /**
-     * @return If true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
+     * @return If true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE&#92;&#92;SYSTEM&#92;&#92;CurrentControlSet&#92;&#92;Services&#92;&#92;Tcpip&#92;&#92;Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
      * 
      */
     private @Nullable Boolean setHostnameAsFQDN;
@@ -549,7 +549,7 @@ public final class PodSpec {
         return Optional.ofNullable(this.serviceAccountName);
     }
     /**
-     * @return If true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
+     * @return If true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE&#92;&#92;SYSTEM&#92;&#92;CurrentControlSet&#92;&#92;Services&#92;&#92;Tcpip&#92;&#92;Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
      * 
      */
     public Optional<Boolean> setHostnameAsFQDN() {
