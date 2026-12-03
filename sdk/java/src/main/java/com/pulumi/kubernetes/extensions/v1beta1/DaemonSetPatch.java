@@ -27,11 +27,10 @@ import javax.annotation.Nullable;
  * additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
  * DaemonSet represents the configuration of a daemon set.
  * 
- * @deprecated
- * extensions/v1beta1/DaemonSet is deprecated by apps/v1/DaemonSet and not supported by Kubernetes v1.16+ clusters.
+ * @deprecated extensions/v1beta1/DaemonSet is deprecated by apps/v1/DaemonSet and not supported by Kubernetes v1.16+ clusters.
  * 
  */
-@Deprecated /* extensions/v1beta1/DaemonSet is deprecated by apps/v1/DaemonSet and not supported by Kubernetes v1.16+ clusters. */
+@Deprecated
 @ResourceType(type="kubernetes:extensions/v1beta1:DaemonSetPatch")
 public class DaemonSetPatch extends com.pulumi.resources.CustomResource {
     /**

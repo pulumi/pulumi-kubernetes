@@ -21,11 +21,10 @@ import javax.annotation.Nullable;
 /**
  * ReplicaSet ensures that a specified number of pod replicas are running at any given time.
  * 
- * @deprecated
- * extensions/v1beta1/ReplicaSet is deprecated by apps/v1/ReplicaSet and not supported by Kubernetes v1.16+ clusters.
+ * @deprecated extensions/v1beta1/ReplicaSet is deprecated by apps/v1/ReplicaSet and not supported by Kubernetes v1.16+ clusters.
  * 
  */
-@Deprecated /* extensions/v1beta1/ReplicaSet is deprecated by apps/v1/ReplicaSet and not supported by Kubernetes v1.16+ clusters. */
+@Deprecated
 @ResourceType(type="kubernetes:extensions/v1beta1:ReplicaSet")
 public class ReplicaSet extends com.pulumi.resources.CustomResource {
     /**
