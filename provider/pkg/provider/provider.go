@@ -3321,9 +3321,10 @@ type patchConverter struct {
 func (pc *patchConverter) addPatchValueToDiff(
 	path []any, v, old, newInput, oldInput any, inArray bool,
 ) error {
-	contract.Assertf(v != nil || old != nil || oldInput != nil || newInput != nil,
-		"path: %+v  |  v: %+v  | old: %+v  |  oldInput: %+v  |  newInput: %+v",
-		path, v, old, oldInput, newInput)
+	// A value that is null in the patch, the old state, and both inputs has not changed.
+	if v == nil && old == nil && oldInput == nil && newInput == nil {
+		return nil
+	}
 
 	// If there is no new input, then the only possible diff here is a delete. All other diffs must be diffs between
 	// old and new properties that are populated by the server. If there is also no old input, then there is no diff
