@@ -3,6 +3,14 @@
 
 ## Unreleased
 
+### Added
+
+### Fixed
+
+### Changed
+
+## 4.35.1 (December 3, 2026)
+
 ### Changed
 
 - [#4729](https://github.com/pulumi/pulumi-kubernetes/issues/4729) Raise the Node SDK's `glob` dependency to `^14.0.2`, which resolves CVE-2026-118773.
@@ -13,7 +21,6 @@
 
 - [#1860](https://github.com/pulumi/pulumi-kubernetes/issues/1860) Fix `.metadata` being undefined on a Node.js `apiextensions.CustomResource` when no `metadata` input was provided.
 - [#4734](https://github.com/pulumi/pulumi-kubernetes/issues/4734) Fix a provider panic when diffing a Helm Release whose values contain an unchanged `null` inside an array element that changed.
-
 
 ## 4.35.0 (November 24, 2026)
 
