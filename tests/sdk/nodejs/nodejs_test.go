@@ -405,15 +405,16 @@ func TestCRDs(t *testing.T) {
 		ExpectRefreshChanges: true,
 		ExtraRuntimeValidation: func(t *testing.T, stackInfo integration.RuntimeValidationStackInfo) {
 			assert.NotNil(t, stackInfo.Deployment)
-			assert.Equal(t, 5, len(stackInfo.Deployment.Resources))
+			assert.Equal(t, 6, len(stackInfo.Deployment.Resources))
 
 			tests.SortResourcesByURN(stackInfo)
 
 			crd := stackInfo.Deployment.Resources[0]
 			namespace := stackInfo.Deployment.Resources[1]
-			ct1 := stackInfo.Deployment.Resources[2]
-			provRes := stackInfo.Deployment.Resources[3]
-			stackRes := stackInfo.Deployment.Resources[4]
+			autonamed := stackInfo.Deployment.Resources[2]
+			ct1 := stackInfo.Deployment.Resources[3]
+			provRes := stackInfo.Deployment.Resources[4]
+			stackRes := stackInfo.Deployment.Resources[5]
 			outputs := stackInfo.Outputs
 
 			assert.Equal(t, resource.RootStackType, stackRes.URN.Type())
@@ -427,6 +428,13 @@ func TestCRDs(t *testing.T) {
 
 			assert.Equal(t, "foobar", crd.URN.Name())
 			assert.Equal(t, "my-new-foobar-object", ct1.URN.Name())
+			assert.Equal(t, "autonamed-foobar-object", autonamed.URN.Name())
+
+			// Assert that `.metadata` is available on a CustomResource created without a `metadata` input.
+			autonamedName, ok := outputs["autonamedName"].(string)
+			assert.True(t, ok, "autonamedName should be a string")
+			assert.True(t, strings.HasPrefix(autonamedName, "autonamed-foobar-object-"),
+				"autonamedName should be auto-generated, got %q", autonamedName)
 
 			// Assert that we can reference the x_kubernetes_preserve_unknown_fields field as we should correctly
 			// normalize the live object.

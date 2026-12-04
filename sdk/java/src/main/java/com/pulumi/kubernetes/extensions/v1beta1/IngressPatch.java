@@ -41,11 +41,10 @@ import javax.annotation.Nullable;
  * time out and mark the resource update as Failed. You can override the default timeout value
  * by setting the &#39;customTimeouts&#39; option on the resource.
  * 
- * @deprecated
- * extensions/v1beta1/Ingress is deprecated by networking.k8s.io/v1/Ingress and not supported by Kubernetes v1.22+ clusters.
+ * @deprecated extensions/v1beta1/Ingress is deprecated by networking.k8s.io/v1/Ingress and not supported by Kubernetes v1.22+ clusters.
  * 
  */
-@Deprecated /* extensions/v1beta1/Ingress is deprecated by networking.k8s.io/v1/Ingress and not supported by Kubernetes v1.22+ clusters. */
+@Deprecated
 @ResourceType(type="kubernetes:extensions/v1beta1:IngressPatch")
 public class IngressPatch extends com.pulumi.resources.CustomResource {
     /**

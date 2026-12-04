@@ -344,6 +344,15 @@ func TestPatchToDiff(t *testing.T) {
 				"taskSpec.steps[0].name": U,
 			},
 		},
+		{
+			name:  "Unchanged nil field in a changed array element should not panic (#4734).",
+			group: "example.com", version: "v1", kind: "Example",
+			old: object{"hosts": list{object{"apiBaseUrl": nil, "enabledFeatures": list{}}}},
+			new: object{"hosts": list{object{"apiBaseUrl": nil, "enabledFeatures": list{"workspaces"}}}},
+			expected: expected{
+				"hosts[0].enabledFeatures[0]": A,
+			},
+		},
 	}
 
 	for _, tt := range tests {
