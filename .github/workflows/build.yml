@@ -411,6 +411,7 @@ jobs:
     runs-on: pulumi-ubuntu-8core
     needs: test
     name: publish
+    if: github.ref_name == github.event.repository.default_branch
     permissions:
       contents: read
       id-token: write # For ESC secrets.
