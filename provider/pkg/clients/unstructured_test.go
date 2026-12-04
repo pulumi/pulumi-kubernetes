@@ -309,6 +309,36 @@ var (
 			},
 		},
 	}
+
+	secretStringDataAndNewLineDataUnstructured = &unstructured.Unstructured{
+		Object: map[string]any{
+			"apiVersion": "v1",
+			"kind":       "Secret",
+			"metadata": map[string]any{
+				"name": "foo",
+			},
+			"data": map[string]any{
+				"foo": "dGhpcyBpcyBhIHRlc3Qgc3RyaW5n\n",
+			},
+			"stringData": map[string]any{
+				"bar": "baz",
+			},
+		},
+	}
+
+	secretStringDataAndNewLineDataNormalizedUnstructured = &unstructured.Unstructured{
+		Object: map[string]any{
+			"apiVersion": "v1",
+			"kind":       "Secret",
+			"metadata": map[string]any{
+				"name": "foo",
+			},
+			"data": map[string]any{
+				"foo": "dGhpcyBpcyBhIHRlc3Qgc3RyaW5n",
+				"bar": "YmF6",
+			},
+		},
+	}
 )
 
 func TestFromUnstructured(t *testing.T) {
@@ -358,6 +388,12 @@ func TestNormalize(t *testing.T) {
 			"Secret with data containing trailing new line",
 			args{uns: secretNewLineUnstructured},
 			secretNewLineNormalizedUnstructured,
+			false,
+		},
+		{
+			"Secret with stringData and data containing trailing new line",
+			args{uns: secretStringDataAndNewLineDataUnstructured},
+			secretStringDataAndNewLineDataNormalizedUnstructured,
 			false,
 		},
 	}
