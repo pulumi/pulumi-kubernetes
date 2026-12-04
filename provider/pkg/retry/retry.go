@@ -71,7 +71,8 @@ func (r *retrier) Do(allowedErrFuncs ...func(error) bool) error {
 				break
 			}
 		}
-		if !shouldRetry {
+		// Don't sleep after the last try, since there is nothing left to wait for.
+		if !shouldRetry || r.tries > r.maxRetries {
 			break
 		}
 		r.sleep(r.waitTime)
