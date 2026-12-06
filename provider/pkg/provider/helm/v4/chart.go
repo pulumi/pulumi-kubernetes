@@ -340,9 +340,9 @@ func (r *ChartProvider) Construct(
 	return pulumiprovider.NewConstructResult(comp)
 }
 
-// resourceMapKey returns the key for obj in the resourceMap output. The format matches the keys used by
-// getResource in the v3 Chart SDKs, so lookups written for v3 carry over: "<apiVersion>/<kind>::<name>",
-// with "<namespace>/" before the name for namespaced objects.
+// resourceMapKey returns the key for obj in the resourceMap output: "<apiVersion>/<kind>::<name>", with
+// "<namespace>/" before the name for namespaced objects. This matches the keys of the v3 Chart's resources
+// output in the Node.js and Go SDKs, so users moving from v3 can keep using the keys they know.
 func resourceMapKey(obj *unstructured.Unstructured) string {
 	id := obj.GetName()
 	if ns := obj.GetNamespace(); ns != "" {

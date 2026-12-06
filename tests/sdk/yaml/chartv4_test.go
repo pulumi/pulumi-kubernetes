@@ -6,6 +6,7 @@ import (
 	"github.com/pulumi/providertest/pulumitest"
 	"github.com/pulumi/providertest/pulumitest/opttest"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optup"
+	"github.com/stretchr/testify/assert"
 )
 
 // TestChartV4 deploys a complex stack using chart/v4 package.
@@ -16,6 +17,8 @@ func TestChartv4(t *testing.T) {
 		test.Destroy(t)
 	})
 	test.Preview(t)
-	test.Up(t)
+	up := test.Up(t)
+	assert.Regexp(t, `^\d+\.\d+\.\d+\.\d+$`, up.Outputs["webhookClusterIP"].Value,
+		"resourceMap should resolve the webhook Service to a live resource with a cluster IP")
 	test.Up(t, optup.ExpectNoChanges())
 }

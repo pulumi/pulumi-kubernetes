@@ -452,7 +452,7 @@ class Chart(pulumi.ComponentResource):
         The `resources` output lists every resource the Chart created.
         To use one of them, such as a Service whose cluster IP you pass to another resource, look it up in the `resourceMap` output.
 
-        The keys of `resourceMap` use the same format as `getResource` in the v3 Chart:
+        The keys of `resourceMap` use the same format as the keys of the v3 Chart's `resources` output in Node.js and Go:
 
         | Resource Scope   | Format                                    |
         | :--------------- | :---------------------------------------- |
@@ -465,7 +465,7 @@ class Chart(pulumi.ComponentResource):
         If Pulumi can't determine whether a kind is namespaced, for example a custom resource whose CRD isn't installed when the cluster is unreachable, the key has no namespace.
 
         The values in `resourceMap` are untyped.
-        Cast a value to its resource type, such as `Service`, to read its properties.
+        In TypeScript, Python, Go, C#, and Java, cast a value to its resource type, such as `Service`, to read its properties.
 
         ## Example Usage
         ### Local Chart Directory
@@ -696,7 +696,7 @@ class Chart(pulumi.ComponentResource):
         The `resources` output lists every resource the Chart created.
         To use one of them, such as a Service whose cluster IP you pass to another resource, look it up in the `resourceMap` output.
 
-        The keys of `resourceMap` use the same format as `getResource` in the v3 Chart:
+        The keys of `resourceMap` use the same format as the keys of the v3 Chart's `resources` output in Node.js and Go:
 
         | Resource Scope   | Format                                    |
         | :--------------- | :---------------------------------------- |
@@ -709,7 +709,7 @@ class Chart(pulumi.ComponentResource):
         If Pulumi can't determine whether a kind is namespaced, for example a custom resource whose CRD isn't installed when the cluster is unreachable, the key has no namespace.
 
         The values in `resourceMap` are untyped.
-        Cast a value to its resource type, such as `Service`, to read its properties.
+        In TypeScript, Python, Go, C#, and Java, cast a value to its resource type, such as `Service`, to read its properties.
 
         ## Example Usage
         ### Local Chart Directory
