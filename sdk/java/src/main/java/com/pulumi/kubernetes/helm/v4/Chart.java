@@ -10,7 +10,9 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.kubernetes.Utilities;
 import com.pulumi.kubernetes.helm.v4.ChartArgs;
 import java.lang.Object;
+import java.lang.String;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -105,6 +107,26 @@ import javax.annotation.Nullable;
  * | cluster-scoped   | `&lt;group&gt;/&lt;kind&gt;/&lt;name&gt;`                        |
  * 
  * For resources in the “core” group, the empty string is used instead (for example: `/namespaces/test/Pod/pod-a`).
+ * 
+ * ### Chart Resources
+ * 
+ * The `resources` output lists every resource the Chart created.
+ * To use one of them, such as a Service whose cluster IP you pass to another resource, look it up in the `resourceMap` output.
+ * 
+ * The keys of `resourceMap` use the same format as `getResource` in the v3 Chart:
+ * 
+ * | Resource Scope   | Format                                    |
+ * | :--------------- | :---------------------------------------- |
+ * | namespace-scoped | `&lt;apiVersion&gt;/&lt;kind&gt;::&lt;namespace&gt;/&lt;name&gt;` |
+ * | cluster-scoped   | `&lt;apiVersion&gt;/&lt;kind&gt;::&lt;name&gt;`             |
+ * 
+ * For example: `v1/Service::monitoring/prometheus-server` or `rbac.authorization.k8s.io/v1/ClusterRole::prometheus-server`.
+ * 
+ * The namespace is the one the resource is deployed to, including the default namespace the Chart applies.
+ * If Pulumi can&#39;t determine whether a kind is namespaced, for example a custom resource whose CRD isn&#39;t installed when the cluster is unreachable, the key has no namespace.
+ * 
+ * The values in `resourceMap` are untyped.
+ * Cast a value to its resource type, such as `Service`, to read its properties.
  * 
  * ## Example Usage
  * ### Local Chart Directory
@@ -238,10 +260,70 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * ### Look Up a Chart Resource
+ * 
+ * This example deploys Prometheus and reads the cluster IP and in-cluster DNS name of the `prometheus-server` Service the Chart creates.
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.kubernetes.core.v1.Namespace;
+ * import com.pulumi.kubernetes.core.v1.NamespaceArgs;
+ * import com.pulumi.kubernetes.core.v1.Service;
+ * import com.pulumi.kubernetes.helm.v4.Chart;
+ * import com.pulumi.kubernetes.helm.v4.ChartArgs;
+ * import com.pulumi.kubernetes.helm.v4.inputs.RepositoryOptsArgs;
+ * import com.pulumi.kubernetes.meta.v1.inputs.ObjectMetaArgs;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(ctx -> {
+ *             var ns = new Namespace("monitoring", NamespaceArgs.builder()
+ *                     .metadata(ObjectMetaArgs.builder()
+ *                             .name("monitoring")
+ *                             .build())
+ *                     .build());
+ *             var prometheus = new Chart("prometheus", ChartArgs.builder()
+ *                     .namespace(ns.metadata().applyValue(m -> m.name().get()))
+ *                     .chart("prometheus")
+ *                     .repositoryOpts(RepositoryOptsArgs.builder()
+ *                             .repo("https://prometheus-community.github.io/helm-charts")
+ *                             .build())
+ *                     .build());
+ * 
+ *             var server = prometheus.resourceMap()
+ *                     .applyValue(m -> (Service) m.get("v1/Service::monitoring/prometheus-server"));
+ *             var metadata = server.apply(Service::metadata);
+ * 
+ *             ctx.export("clusterIP", server.apply(Service::spec).applyValue(spec -> spec.clusterIP().orElse(null)));
+ *             ctx.export("dnsName", Output.format("%s.%s.svc.cluster.local",
+ *                     metadata.applyValue(m -> m.name().get()),
+ *                     metadata.applyValue(m -> m.namespace().get())));
+ *         });
+ *     }
+ * }
+ * }
+ * </pre>
  * 
  */
 @ResourceType(type="kubernetes:helm.sh/v4:Chart")
 public class Chart extends com.pulumi.resources.ComponentResource {
+    /**
+     * Resources created by the Chart, keyed by `&lt;apiVersion&gt;/&lt;kind&gt;::&lt;namespace&gt;/&lt;name&gt;` for namespaced resources and `&lt;apiVersion&gt;/&lt;kind&gt;::&lt;name&gt;` for cluster-scoped resources, for example `v1/Service::monitoring/prometheus-server`.
+     * 
+     */
+    @Export(name="resourceMap", refs={Map.class,String.class,Object.class}, tree="[0,1,2]")
+    private Output<Map<String,Object>> resourceMap;
+
+    /**
+     * @return Resources created by the Chart, keyed by `&lt;apiVersion&gt;/&lt;kind&gt;::&lt;namespace&gt;/&lt;name&gt;` for namespaced resources and `&lt;apiVersion&gt;/&lt;kind&gt;::&lt;name&gt;` for cluster-scoped resources, for example `v1/Service::monitoring/prometheus-server`.
+     * 
+     */
+    public Output<Map<String,Object>> resourceMap() {
+        return this.resourceMap;
+    }
     /**
      * Resources created by the Chart.
      * 

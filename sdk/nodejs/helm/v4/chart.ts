@@ -99,6 +99,26 @@ import * as utilities from "../../utilities";
  *
  * For resources in the “core” group, the empty string is used instead (for example: `/namespaces/test/Pod/pod-a`).
  *
+ * ### Chart Resources
+ *
+ * The `resources` output lists every resource the Chart created.
+ * To use one of them, such as a Service whose cluster IP you pass to another resource, look it up in the `resourceMap` output.
+ *
+ * The keys of `resourceMap` use the same format as `getResource` in the v3 Chart:
+ *
+ * | Resource Scope   | Format                                    |
+ * | :--------------- | :---------------------------------------- |
+ * | namespace-scoped | `<apiVersion>/<kind>::<namespace>/<name>` |
+ * | cluster-scoped   | `<apiVersion>/<kind>::<name>`             |
+ *
+ * For example: `v1/Service::monitoring/prometheus-server` or `rbac.authorization.k8s.io/v1/ClusterRole::prometheus-server`.
+ *
+ * The namespace is the one the resource is deployed to, including the default namespace the Chart applies.
+ * If Pulumi can't determine whether a kind is namespaced, for example a custom resource whose CRD isn't installed when the cluster is unreachable, the key has no namespace.
+ *
+ * The values in `resourceMap` are untyped.
+ * Cast a value to its resource type, such as `Service`, to read its properties.
+ *
  * ## Example Usage
  * ### Local Chart Directory
  *
@@ -170,6 +190,31 @@ import * as utilities from "../../utilities";
  *     }
  * });
  * ```
+ * ### Look Up a Chart Resource
+ *
+ * This example deploys Prometheus and reads the cluster IP and in-cluster DNS name of the `prometheus-server` Service the Chart creates.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as k8s from "@pulumi/kubernetes";
+ *
+ * const ns = new k8s.core.v1.Namespace("monitoring", {
+ *     metadata: { name: "monitoring" },
+ * });
+ * const prometheus = new k8s.helm.v4.Chart("prometheus", {
+ *     namespace: ns.metadata.name,
+ *     chart: "prometheus",
+ *     repositoryOpts: {
+ *         repo: "https://prometheus-community.github.io/helm-charts",
+ *     },
+ * });
+ *
+ * const server = prometheus.resourceMap.apply(
+ *     m => m["v1/Service::monitoring/prometheus-server"] as k8s.core.v1.Service);
+ *
+ * export const clusterIP = server.spec.clusterIP;
+ * export const dnsName = pulumi.interpolate`${server.metadata.name}.${server.metadata.namespace}.svc.cluster.local`;
+ * ```
  */
 export class Chart extends pulumi.ComponentResource {
     /** @internal */
@@ -186,6 +231,10 @@ export class Chart extends pulumi.ComponentResource {
         return obj['__pulumiType'] === Chart.__pulumiType;
     }
 
+    /**
+     * Resources created by the Chart, keyed by `<apiVersion>/<kind>::<namespace>/<name>` for namespaced resources and `<apiVersion>/<kind>::<name>` for cluster-scoped resources, for example `v1/Service::monitoring/prometheus-server`.
+     */
+    declare public /*out*/ readonly resourceMap: pulumi.Output<{[key: string]: any}>;
     /**
      * Resources created by the Chart.
      */
@@ -224,8 +273,10 @@ export class Chart extends pulumi.ComponentResource {
             resourceInputs["values"] = args?.values;
             resourceInputs["verify"] = args?.verify;
             resourceInputs["version"] = args?.version;
+            resourceInputs["resourceMap"] = undefined /*out*/;
             resourceInputs["resources"] = undefined /*out*/;
         } else {
+            resourceInputs["resourceMap"] = undefined /*out*/;
             resourceInputs["resources"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);

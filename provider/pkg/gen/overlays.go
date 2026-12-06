@@ -157,8 +157,20 @@ var helmV4ChartResource = pschema.ResourceSpec{
 				},
 				Description: "Resources created by the Chart.",
 			},
+			"resourceMap": {
+				TypeSpec: pschema.TypeSpec{
+					Type: "object",
+					AdditionalProperties: &pschema.TypeSpec{
+						Ref: "pulumi.json#/Any",
+					},
+				},
+				Description: "Resources created by the Chart, keyed by `<apiVersion>/<kind>::<namespace>/<name>` " +
+					"for namespaced resources and `<apiVersion>/<kind>::<name>` for cluster-scoped resources, " +
+					"for example `v1/Service::monitoring/prometheus-server`.",
+			},
 		},
-		Type: "object",
+		Type:     "object",
+		Required: []string{"resourceMap"},
 	},
 	InputProperties: map[string]pschema.PropertySpec{
 		"name": {

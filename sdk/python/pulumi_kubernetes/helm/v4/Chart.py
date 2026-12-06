@@ -447,6 +447,26 @@ class Chart(pulumi.ComponentResource):
 
         For resources in the “core” group, the empty string is used instead (for example: `/namespaces/test/Pod/pod-a`).
 
+        ### Chart Resources
+
+        The `resources` output lists every resource the Chart created.
+        To use one of them, such as a Service whose cluster IP you pass to another resource, look it up in the `resourceMap` output.
+
+        The keys of `resourceMap` use the same format as `getResource` in the v3 Chart:
+
+        | Resource Scope   | Format                                    |
+        | :--------------- | :---------------------------------------- |
+        | namespace-scoped | `<apiVersion>/<kind>::<namespace>/<name>` |
+        | cluster-scoped   | `<apiVersion>/<kind>::<name>`             |
+
+        For example: `v1/Service::monitoring/prometheus-server` or `rbac.authorization.k8s.io/v1/ClusterRole::prometheus-server`.
+
+        The namespace is the one the resource is deployed to, including the default namespace the Chart applies.
+        If Pulumi can't determine whether a kind is namespaced, for example a custom resource whose CRD isn't installed when the cluster is unreachable, the key has no namespace.
+
+        The values in `resourceMap` are untyped.
+        Cast a value to its resource type, such as `Service`, to read its properties.
+
         ## Example Usage
         ### Local Chart Directory
         ```python
@@ -521,6 +541,33 @@ class Chart(pulumi.ComponentResource):
                 repo="https://charts.bitnami.com/bitnami",
             )
         )
+        ```
+        ### Look Up a Chart Resource
+
+        This example deploys Prometheus and reads the cluster IP and in-cluster DNS name of the `prometheus-server` Service the Chart creates.
+        ```python
+        from typing import cast
+
+        import pulumi
+        from pulumi_kubernetes.core.v1 import Namespace, Service
+        from pulumi_kubernetes.helm.v4 import Chart, RepositoryOptsArgs
+        from pulumi_kubernetes.meta.v1 import ObjectMetaArgs
+
+        ns = Namespace("monitoring", metadata=ObjectMetaArgs(name="monitoring"))
+        prometheus = Chart("prometheus",
+            namespace=ns.metadata.name,
+            chart="prometheus",
+            repository_opts=RepositoryOptsArgs(
+                repo="https://prometheus-community.github.io/helm-charts",
+            ),
+        )
+
+        server = cast(pulumi.Output[Service],
+            prometheus.resource_map.apply(lambda m: m["v1/Service::monitoring/prometheus-server"]))
+
+        pulumi.export("clusterIP", server.spec.cluster_ip)
+        pulumi.export("dnsName", pulumi.Output.concat(
+            server.metadata.name, ".", server.metadata.namespace, ".svc.cluster.local"))
         ```
 
 
@@ -644,6 +691,26 @@ class Chart(pulumi.ComponentResource):
 
         For resources in the “core” group, the empty string is used instead (for example: `/namespaces/test/Pod/pod-a`).
 
+        ### Chart Resources
+
+        The `resources` output lists every resource the Chart created.
+        To use one of them, such as a Service whose cluster IP you pass to another resource, look it up in the `resourceMap` output.
+
+        The keys of `resourceMap` use the same format as `getResource` in the v3 Chart:
+
+        | Resource Scope   | Format                                    |
+        | :--------------- | :---------------------------------------- |
+        | namespace-scoped | `<apiVersion>/<kind>::<namespace>/<name>` |
+        | cluster-scoped   | `<apiVersion>/<kind>::<name>`             |
+
+        For example: `v1/Service::monitoring/prometheus-server` or `rbac.authorization.k8s.io/v1/ClusterRole::prometheus-server`.
+
+        The namespace is the one the resource is deployed to, including the default namespace the Chart applies.
+        If Pulumi can't determine whether a kind is namespaced, for example a custom resource whose CRD isn't installed when the cluster is unreachable, the key has no namespace.
+
+        The values in `resourceMap` are untyped.
+        Cast a value to its resource type, such as `Service`, to read its properties.
+
         ## Example Usage
         ### Local Chart Directory
         ```python
@@ -719,6 +786,33 @@ class Chart(pulumi.ComponentResource):
             )
         )
         ```
+        ### Look Up a Chart Resource
+
+        This example deploys Prometheus and reads the cluster IP and in-cluster DNS name of the `prometheus-server` Service the Chart creates.
+        ```python
+        from typing import cast
+
+        import pulumi
+        from pulumi_kubernetes.core.v1 import Namespace, Service
+        from pulumi_kubernetes.helm.v4 import Chart, RepositoryOptsArgs
+        from pulumi_kubernetes.meta.v1 import ObjectMetaArgs
+
+        ns = Namespace("monitoring", metadata=ObjectMetaArgs(name="monitoring"))
+        prometheus = Chart("prometheus",
+            namespace=ns.metadata.name,
+            chart="prometheus",
+            repository_opts=RepositoryOptsArgs(
+                repo="https://prometheus-community.github.io/helm-charts",
+            ),
+        )
+
+        server = cast(pulumi.Output[Service],
+            prometheus.resource_map.apply(lambda m: m["v1/Service::monitoring/prometheus-server"]))
+
+        pulumi.export("clusterIP", server.spec.cluster_ip)
+        pulumi.export("dnsName", pulumi.Output.concat(
+            server.metadata.name, ".", server.metadata.namespace, ".svc.cluster.local"))
+        ```
 
 
         :param str resource_name: The name of the resource.
@@ -787,6 +881,7 @@ class Chart(pulumi.ComponentResource):
             __props__.__dict__["values"] = values
             __props__.__dict__["verify"] = verify
             __props__.__dict__["version"] = version
+            __props__.__dict__["resource_map"] = None
             __props__.__dict__["resources"] = None
         super(Chart, __self__).__init__(
             'kubernetes:helm.sh/v4:Chart',
@@ -794,6 +889,14 @@ class Chart(pulumi.ComponentResource):
             __props__,
             opts,
             remote=True)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceMap")
+    def resource_map(self) -> pulumi.Output[Mapping[str, Any]]:
+        """
+        Resources created by the Chart, keyed by `<apiVersion>/<kind>::<namespace>/<name>` for namespaced resources and `<apiVersion>/<kind>::<name>` for cluster-scoped resources, for example `v1/Service::monitoring/prometheus-server`.
+        """
+        return pulumi.get(self, "resource_map")
 
     @_builtins.property
     @pulumi.getter
