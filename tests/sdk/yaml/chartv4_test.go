@@ -3,10 +3,11 @@ package test
 import (
 	"testing"
 
+	"github.com/stretchr/testify/assert"
+
 	"github.com/pulumi/providertest/pulumitest"
 	"github.com/pulumi/providertest/pulumitest/opttest"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optup"
-	"github.com/stretchr/testify/assert"
 )
 
 // TestChartV4 deploys a complex stack using chart/v4 package.
