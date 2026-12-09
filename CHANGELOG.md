@@ -9,6 +9,14 @@
 
 ### Changed
 
+## 4.35.1 (December 9, 2026)
+
+### Fixed
+
+- [#4740](https://github.com/pulumi/pulumi-kubernetes/pull/4740) Stop waiting one more backoff interval (32 seconds by default) after the last failed attempt to create a resource before reporting the error.
+- [#4733](https://github.com/pulumi/pulumi-kubernetes/pull/4733) Normalize the `data` values of a Secret that also sets `stringData`, so that a base64 value with a trailing newline no longer causes a perpetual diff.
+- [#4749](https://github.com/pulumi/pulumi-kubernetes/pull/4749) Retry a Helm Release chart download from a GitHub release when the signed asset redirect fails with HTTP status `618 jwt:expired`.
+
 ## 4.35.1 (December 3, 2026)
 
 ### Changed
@@ -21,11 +29,6 @@
 
 - [#1860](https://github.com/pulumi/pulumi-kubernetes/issues/1860) Fix `.metadata` being undefined on a Node.js `apiextensions.CustomResource` when no `metadata` input was provided.
 - [#4734](https://github.com/pulumi/pulumi-kubernetes/issues/4734) Fix a provider panic when diffing a Helm Release whose values contain an unchanged `null` inside an array element that changed.
-- [#4740](https://github.com/pulumi/pulumi-kubernetes/pull/4740)Stop waiting one more backoff interval (32 seconds by default) after the last failed attempt to create a resource before reporting the error
-
-### Fixed
-
-- Normalize the `data` values of a Secret that also sets `stringData`, so that a base64 value with a trailing newline no longer causes a perpetual diff. #4733
 
 ## 4.35.0 (November 24, 2026)
 
@@ -38,6 +41,7 @@
 
 ### Added
 
+- [#4659](https://github.com/pulumi/pulumi-kubernetes/pull/4659) Add the latest occurrence time in UTC and the count to Kubernetes Warning Event diagnostics.
 - [#4665](https://github.com/pulumi/pulumi-kubernetes/pull/4665) `helm.v4.Chart` now accepts a `skipSchemaValidation` input, equivalent to `helm template --skip-schema-validation`, to disable validation of values against the chart's `values.schema.json`.
 
 ### Changed
@@ -54,7 +58,6 @@
 
 ### Added
 
-- [#4659](https://github.com/pulumi/pulumi-kubernetes/pull/4659) Add the latest occurrence time in UTC and the count to Kubernetes Warning Event diagnostics.
 - [#4616](https://github.com/pulumi/pulumi-kubernetes/pull/4616) `helm.v4.Chart` now accepts a `kubeVersion` input, equivalent to `helm template --kube-version`, to override the Kubernetes version used for `Capabilities.KubeVersion`. If the value is not specified, ``Capabilities.KubeVersion` will revert to the previous behavior of taking the connected cluster's version, or Helm's default of `v1.20.0` if no cluster is reachable.
 
 ### Changed
