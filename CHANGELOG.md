@@ -9,6 +9,8 @@
 
 ### Changed
 
+- Test entry for a CHANGELOG-only pull request. Do not merge.
+
 ## 4.35.1 (December 9, 2026)
 
 ### Fixed
