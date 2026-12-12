@@ -5,6 +5,8 @@
 
 ### Added
 
+- [#3251](https://github.com/pulumi/pulumi-kubernetes/issues/3251) `helm.v4.Chart` has a new `resourceMap` output for looking up a resource the chart created, such as `resourceMap["v1/Service::monitoring/prometheus-server"]`. Keys use the same format as the v3 `Chart`'s `resources` output.
+
 ### Fixed
 
 ### Changed

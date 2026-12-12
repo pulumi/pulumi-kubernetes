@@ -3,6 +3,8 @@ package test
 import (
 	"testing"
 
+	"github.com/stretchr/testify/assert"
+
 	"github.com/pulumi/providertest/pulumitest"
 	"github.com/pulumi/providertest/pulumitest/opttest"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optup"
@@ -16,6 +18,8 @@ func TestChartv4(t *testing.T) {
 		test.Destroy(t)
 	})
 	test.Preview(t)
-	test.Up(t)
+	up := test.Up(t)
+	assert.Regexp(t, `^\d+\.\d+\.\d+\.\d+$`, up.Outputs["webhookClusterIP"].Value,
+		"resourceMap should resolve the webhook Service to a live resource with a cluster IP")
 	test.Up(t, optup.ExpectNoChanges())
 }

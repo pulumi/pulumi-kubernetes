@@ -4,12 +4,17 @@ description: |
   Installs cert-manager using Helm Chart v4 resource.
   Features used:
   - Chart resource
+  - Looking up a chart resource with resourceMap
 variables: {}
 outputs:
   resources: ${install.resources}
+  webhookClusterIP: ${install.resourceMap["v1/Service::chartv4/install-cert-manager-webhook"].spec.clusterIP}
 resources:
   ns:
     type: kubernetes:core/v1:Namespace
+    properties:
+      metadata:
+        name: chartv4
   install:
     type: kubernetes:helm.sh/v4:Chart
     properties:

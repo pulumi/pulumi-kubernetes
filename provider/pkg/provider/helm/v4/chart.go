@@ -142,7 +142,8 @@ func unwrapChartArgs(ctx context.Context, args *ChartArgs) (*chartArgs, internal
 
 type ChartState struct {
 	pulumi.ResourceState
-	Resources pulumi.ArrayOutput `pulumi:"resources"`
+	Resources   pulumi.ArrayOutput `pulumi:"resources"`
+	ResourceMap pulumi.MapOutput   `pulumi:"resourceMap"`
 }
 
 var _ providerresource.ResourceProvider = &ChartProvider{}
@@ -311,6 +312,7 @@ func (r *ChartProvider) Construct(
 	provideryamlv2.WarnUnresolvedNamespaceScope(ctx, unresolvedScope)
 
 	// Register the objects as Pulumi resources.
+	resourceMap := pulumi.Map{}
 	registerOpts := provideryamlv2.RegisterOptions{
 		Objects:         objs,
 		ResourcePrefix:  *chartArgs.ResourcePrefix,
@@ -324,14 +326,29 @@ func (r *ChartProvider) Construct(
 		) (*unstructured.Unstructured, []pulumi.ResourceOption) {
 			return preregister(ctx, comp, obj, resourceOpts)
 		},
+		PostRegisterF: func(obj *unstructured.Unstructured, res pulumi.Resource) {
+			resourceMap[resourceMapKey(obj)] = pulumi.NewResourceOutput(res)
+		},
 	}
 	resources, err := provideryamlv2.Register(ctx, registerOpts)
 	if err != nil {
 		return nil, err
 	}
 	comp.Resources = resources
+	comp.ResourceMap = resourceMap.ToMapOutputWithContext(ctx.Context())
 
 	return pulumiprovider.NewConstructResult(comp)
+}
+
+// resourceMapKey returns the key for obj in the resourceMap output: "<apiVersion>/<kind>::<name>", with
+// "<namespace>/" before the name for namespaced objects. This matches the keys of the v3 Chart's resources
+// output in the Node.js and Go SDKs, so users moving from v3 can keep using the keys they know.
+func resourceMapKey(obj *unstructured.Unstructured) string {
+	id := obj.GetName()
+	if ns := obj.GetNamespace(); ns != "" {
+		id = ns + "/" + id
+	}
+	return fmt.Sprintf("%s/%s::%s", obj.GetAPIVersion(), obj.GetKind(), id)
 }
 
 func preregister(ctx *pulumi.Context, comp *ChartState, obj *unstructured.Unstructured,

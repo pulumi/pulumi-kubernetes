@@ -89,6 +89,26 @@ It consists of the group, kind, name, and optionally the namespace, delimited by
 
 For resources in the “core” group, the empty string is used instead (for example: `/namespaces/test/Pod/pod-a`).
 
+### Chart Resources
+
+The `resources` output lists every resource the Chart created.
+To use one of them, such as a Service whose cluster IP you pass to another resource, look it up in the `resourceMap` output.
+
+The keys of `resourceMap` use the same format as the keys of the v3 Chart's `resources` output in Node.js and Go:
+
+| Resource Scope   | Format                                    |
+| :--------------- | :---------------------------------------- |
+| namespace-scoped | `<apiVersion>/<kind>::<namespace>/<name>` |
+| cluster-scoped   | `<apiVersion>/<kind>::<name>`             |
+
+For example: `v1/Service::monitoring/prometheus-server` or `rbac.authorization.k8s.io/v1/ClusterRole::prometheus-server`.
+
+The namespace is the one the resource is deployed to, including the default namespace the Chart applies.
+If Pulumi can't determine whether a kind is namespaced, for example a custom resource whose CRD isn't installed when the cluster is unreachable, the key has no namespace.
+
+The values in `resourceMap` are untyped.
+In TypeScript, Python, Go, C#, and Java, cast a value to its resource type, such as `Service`, to read its properties.
+
 {{% examples %}}
 ## Example Usage
 {{% example %}}
@@ -653,6 +673,193 @@ resources:
       chart: nginx
       repositoryOpts:
         repo: https://charts.bitnami.com/bitnami
+```
+{{% /example %}}
+{{% example %}}
+### Look Up a Chart Resource
+
+This example deploys Prometheus and reads the cluster IP and in-cluster DNS name of the `prometheus-server` Service the Chart creates.
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as k8s from "@pulumi/kubernetes";
+
+const ns = new k8s.core.v1.Namespace("monitoring", {
+    metadata: { name: "monitoring" },
+});
+const prometheus = new k8s.helm.v4.Chart("prometheus", {
+    namespace: ns.metadata.name,
+    chart: "prometheus",
+    repositoryOpts: {
+        repo: "https://prometheus-community.github.io/helm-charts",
+    },
+});
+
+const server = prometheus.resourceMap.apply(
+    m => m["v1/Service::monitoring/prometheus-server"] as k8s.core.v1.Service);
+
+export const clusterIP = server.spec.clusterIP;
+export const dnsName = pulumi.interpolate`${server.metadata.name}.${server.metadata.namespace}.svc.cluster.local`;
+```
+```python
+from typing import cast
+
+import pulumi
+from pulumi_kubernetes.core.v1 import Namespace, Service
+from pulumi_kubernetes.helm.v4 import Chart, RepositoryOptsArgs
+from pulumi_kubernetes.meta.v1 import ObjectMetaArgs
+
+ns = Namespace("monitoring", metadata=ObjectMetaArgs(name="monitoring"))
+prometheus = Chart("prometheus",
+    namespace=ns.metadata.name,
+    chart="prometheus",
+    repository_opts=RepositoryOptsArgs(
+        repo="https://prometheus-community.github.io/helm-charts",
+    ),
+)
+
+server = cast(pulumi.Output[Service],
+    prometheus.resource_map.apply(lambda m: m["v1/Service::monitoring/prometheus-server"]))
+
+pulumi.export("clusterIP", server.spec.cluster_ip)
+pulumi.export("dnsName", pulumi.Output.concat(
+    server.metadata.name, ".", server.metadata.namespace, ".svc.cluster.local"))
+```
+```go
+package main
+
+import (
+	corev1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/core/v1"
+	helmv4 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/helm/v4"
+	metav1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/meta/v1"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		ns, err := corev1.NewNamespace(ctx, "monitoring", &corev1.NamespaceArgs{
+			Metadata: &metav1.ObjectMetaArgs{Name: pulumi.String("monitoring")},
+		})
+		if err != nil {
+			return err
+		}
+		prometheus, err := helmv4.NewChart(ctx, "prometheus", &helmv4.ChartArgs{
+			Namespace: ns.Metadata.Name(),
+			Chart:     pulumi.String("prometheus"),
+			RepositoryOpts: &helmv4.RepositoryOptsArgs{
+				Repo: pulumi.String("https://prometheus-community.github.io/helm-charts"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+
+		server := prometheus.ResourceMap.ApplyT(func(m map[string]any) *corev1.Service {
+			return m["v1/Service::monitoring/prometheus-server"].(*corev1.Service)
+		}).(corev1.ServiceOutput)
+
+		ctx.Export("clusterIP", server.Spec().ClusterIP())
+		ctx.Export("dnsName", pulumi.Sprintf("%s.%s.svc.cluster.local",
+			server.Metadata().Name().Elem(), server.Metadata().Namespace().Elem()))
+		return nil
+	})
+}
+```
+```csharp
+using System.Collections.Generic;
+using Pulumi;
+using Pulumi.Kubernetes.Core.V1;
+using Pulumi.Kubernetes.Types.Inputs.Helm.V4;
+using Pulumi.Kubernetes.Types.Inputs.Meta.V1;
+
+return await Deployment.RunAsync(() =>
+{
+    var ns = new Namespace("monitoring", new Pulumi.Kubernetes.Types.Inputs.Core.V1.NamespaceArgs
+    {
+        Metadata = new ObjectMetaArgs { Name = "monitoring" },
+    });
+    var prometheus = new Pulumi.Kubernetes.Helm.V4.Chart("prometheus", new ChartArgs
+    {
+        Namespace = ns.Metadata.Apply(m => m.Name),
+        Chart = "prometheus",
+        RepositoryOpts = new RepositoryOptsArgs
+        {
+            Repo = "https://prometheus-community.github.io/helm-charts",
+        },
+    });
+
+    var server = prometheus.ResourceMap.Apply(m => (Service)m["v1/Service::monitoring/prometheus-server"]);
+    var metadata = server.Apply(s => s.Metadata);
+
+    return new Dictionary<string, object?>
+    {
+        ["clusterIP"] = server.Apply(s => s.Spec).Apply(spec => spec.ClusterIP),
+        ["dnsName"] = Output.Format($"{metadata.Apply(m => m.Name)}.{metadata.Apply(m => m.Namespace)}.svc.cluster.local"),
+    };
+});
+```
+```java
+package generated_program;
+
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.kubernetes.core.v1.Namespace;
+import com.pulumi.kubernetes.core.v1.NamespaceArgs;
+import com.pulumi.kubernetes.core.v1.Service;
+import com.pulumi.kubernetes.helm.v4.Chart;
+import com.pulumi.kubernetes.helm.v4.ChartArgs;
+import com.pulumi.kubernetes.helm.v4.inputs.RepositoryOptsArgs;
+import com.pulumi.kubernetes.meta.v1.inputs.ObjectMetaArgs;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(ctx -> {
+            var ns = new Namespace("monitoring", NamespaceArgs.builder()
+                    .metadata(ObjectMetaArgs.builder()
+                            .name("monitoring")
+                            .build())
+                    .build());
+            var prometheus = new Chart("prometheus", ChartArgs.builder()
+                    .namespace(ns.metadata().applyValue(m -> m.name().get()))
+                    .chart("prometheus")
+                    .repositoryOpts(RepositoryOptsArgs.builder()
+                            .repo("https://prometheus-community.github.io/helm-charts")
+                            .build())
+                    .build());
+
+            var server = prometheus.resourceMap()
+                    .applyValue(m -> (Service) m.get("v1/Service::monitoring/prometheus-server"));
+            var metadata = server.apply(Service::metadata);
+
+            ctx.export("clusterIP", server.apply(Service::spec).applyValue(spec -> spec.clusterIP().orElse(null)));
+            ctx.export("dnsName", Output.format("%s.%s.svc.cluster.local",
+                    metadata.applyValue(m -> m.name().get()),
+                    metadata.applyValue(m -> m.namespace().get())));
+        });
+    }
+}
+```
+```yaml
+name: example
+runtime: yaml
+resources:
+  ns:
+    type: kubernetes:core/v1:Namespace
+    properties:
+      metadata:
+        name: monitoring
+  prometheus:
+    type: kubernetes:helm.sh/v4:Chart
+    properties:
+      namespace: ${ns.metadata.name}
+      chart: prometheus
+      repositoryOpts:
+        repo: https://prometheus-community.github.io/helm-charts
+variables:
+  server: ${prometheus.resourceMap["v1/Service::monitoring/prometheus-server"]}
+outputs:
+  clusterIP: ${server.spec.clusterIP}
+  dnsName: ${server.metadata.name}.${server.metadata.namespace}.svc.cluster.local
 ```
 {{% /example %}}
 {{% /examples %}}
