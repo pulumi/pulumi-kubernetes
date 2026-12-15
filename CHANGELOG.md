@@ -7,6 +7,8 @@
 
 ### Fixed
 
+- [#3376](https://github.com/pulumi/pulumi-kubernetes/issues/3376) Fix `ignoreChanges` not ignoring a change to a key that contains a hyphen.
+
 ### Changed
 
 ## 4.35.1 (December 9, 2026)
