@@ -30,8 +30,8 @@ env:
   TF_APPEND_USER_AGENT: pulumi
   PR_COMMIT_SHA: ${{ github.event.client_payload.pull_request.head.sha }}
 jobs:
-  changelog_only:
-    name: changelog_only
+  docs_only:
+    name: docs_only
     runs-on: ubuntu-latest
     permissions:
       pull-requests: read
@@ -43,10 +43,19 @@ jobs:
       if: github.event_name == 'pull_request'
       uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
       with:
+        # Every pattern is a negation, so a file counts as code only when it matches none of them.
+        # README.md always counts: the SDK packages ship it and CI checks its Configuration section.
+        # docs/ counts when CI regenerates it from the bridge (registryDocs).
+        predicate-quantifier: every
         filters: |
           code:
             - '!CHANGELOG.md'
-    - name: Pass Sentinel for a CHANGELOG-only change
+            - '!CONTRIBUTING.md'
+            - '!CODE-OF-CONDUCT.md'
+            - '!AGENTS.md'
+            - '!CLAUDE.md'
+            - '!docs/**'
+    - name: Pass Sentinel for a documentation-only change
       if: steps.filter.outputs.code == 'false' &&
         github.event.pull_request.head.repo.full_name == github.repository
       uses: guibranco/github-status-action-v2@77639353504055053524efa7a3719aaf0b731ce9 # v1.2.4
@@ -54,7 +63,7 @@ jobs:
         authToken: ${{ secrets.GITHUB_TOKEN }}
         context: Sentinel
         state: success
-        description: Only CHANGELOG.md changed
+        description: Only documentation changed
         sha: ${{ github.event.pull_request.head.sha }}
   comment-notification:
     if: github.event_name == 'repository_dispatch'
@@ -80,7 +89,7 @@ jobs:
         issue-number: ${{ github.event.client_payload.github.payload.issue.number }}
         body: "Please view the PR build: ${{ steps.vars.outputs.run-url }}"
   prerequisites:
-    needs: changelog_only
+    needs: docs_only
     runs-on: ubuntu-latest
     name: prerequisites
     permissions:
@@ -285,7 +294,7 @@ jobs:
         status: ${{ job.status }}
       env:
         SLACK_WEBHOOK_URL: ${{ steps.esc-secrets.outputs.SLACK_WEBHOOK_URL }}
-    if: needs.changelog_only.outputs.only == 'false' &&
+    if: needs.docs_only.outputs.only == 'false' &&
       (github.event_name == 'repository_dispatch' ||
       github.event.pull_request.head.repo.full_name == github.repository)
   build_sdks:
@@ -633,8 +642,8 @@ jobs:
     - prerequisites
     - lint
   lint:
-    needs: changelog_only
-    if: needs.changelog_only.outputs.only == 'false' &&
+    needs: docs_only
+    if: needs.docs_only.outputs.only == 'false' &&
       (github.event_name == 'repository_dispatch' ||
       github.event.pull_request.head.repo.full_name == github.repository)
     name: lint
