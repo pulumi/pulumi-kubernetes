@@ -81,3 +81,111 @@ func TestDiff_UnchangedPatchResourceReportsNoChanges(t *testing.T) {
 	assert.Equal(t, pulumirpc.DiffResponse_DIFF_NONE, resp.GetChanges(),
 		"detailed diff: %v", resp.GetDetailedDiff())
 }
+
+func TestDiff_IgnoreChangesCoversKeysWithHyphens(t *testing.T) {
+	job := func(labels, requests map[string]any) map[string]any {
+		return map[string]any{
+			"apiVersion": "batch/v1",
+			"kind":       "Job",
+			"metadata":   map[string]any{"name": "job", "namespace": "default"},
+			"spec": map[string]any{"template": map[string]any{
+				"metadata": map[string]any{"labels": labels},
+				"spec": map[string]any{
+					"restartPolicy": "Never",
+					"containers": []any{map[string]any{
+						"name":      "main",
+						"image":     "busybox",
+						"resources": map[string]any{"requests": requests},
+					}},
+				},
+			}},
+		}
+	}
+	labels := map[string]any{"app": "job"}
+	requests := map[string]any{"cpu": "10m"}
+	withKey := func(m map[string]any, k, v string) map[string]any {
+		out := map[string]any{k: v}
+		for key, value := range m {
+			out[key] = value
+		}
+		return out
+	}
+
+	tests := []struct {
+		name          string
+		liveLabels    map[string]any
+		liveRequests  map[string]any
+		ignoreChanges []string
+		wantChanges   pulumirpc.DiffResponse_DiffChanges
+		wantReplaces  []string
+	}{
+		{
+			name:          "hyphenated label under an ignored path",
+			liveLabels:    withKey(labels, "controller-uid", "6b7e3ae4"),
+			liveRequests:  requests,
+			ignoreChanges: []string{"spec"},
+			wantChanges:   pulumirpc.DiffResponse_DIFF_NONE,
+		},
+		{
+			name:          "hyphenated resource name under an ignored path",
+			liveLabels:    labels,
+			liveRequests:  withKey(requests, "ephemeral-storage", "1Gi"),
+			ignoreChanges: []string{"spec"},
+			wantChanges:   pulumirpc.DiffResponse_DIFF_NONE,
+		},
+		{
+			name:          "hyphenated key as the ignored path",
+			liveLabels:    labels,
+			liveRequests:  withKey(requests, "ephemeral-storage", "1Gi"),
+			ignoreChanges: []string{"spec.template.spec.containers[0].resources.requests.ephemeral-storage"},
+			wantChanges:   pulumirpc.DiffResponse_DIFF_NONE,
+		},
+		{
+			name:          "simple key under an ignored path",
+			liveLabels:    labels,
+			liveRequests:  withKey(requests, "memory", "64Mi"),
+			ignoreChanges: []string{"spec"},
+			wantChanges:   pulumirpc.DiffResponse_DIFF_NONE,
+		},
+		{
+			name:          "hyphenated label outside the ignored paths",
+			liveLabels:    withKey(labels, "controller-uid", "6b7e3ae4"),
+			liveRequests:  requests,
+			ignoreChanges: []string{"spec.template.spec"},
+			wantChanges:   pulumirpc.DiffResponse_DIFF_SOME,
+			wantReplaces:  []string{"spec.template.metadata.labels.controller-uid"},
+		},
+	}
+
+	marshal := func(t *testing.T, obj map[string]any) *structpb.Struct {
+		pm, err := plugin.MarshalProperties(resource.NewPropertyMapFromMap(obj),
+			plugin.MarshalOptions{KeepUnknowns: true, SkipNulls: false, KeepSecrets: true})
+		require.NoError(t, err)
+		return pm
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			declared := job(labels, requests)
+			// With ignoreChanges, Update records the live value of an ignored path as an old input.
+			observed := job(tt.liveLabels, tt.liveRequests)
+			observed["__inputs"] = job(tt.liveLabels, tt.liveRequests)
+
+			k, err := makeKubeProvider(nil, "kubernetes", "v0.0.0", []byte("{}"), []byte("{}"), []byte("{}"))
+			require.NoError(t, err)
+			cs, _, _, _ := fakeclients.NewSimpleDynamicClient()
+			k.clientSet = cs
+
+			resp, err := k.Diff(context.Background(), &pulumirpc.DiffRequest{
+				Urn:           "urn:pulumi:test::test::kubernetes:batch/v1:Job::job",
+				Id:            "default/job",
+				Olds:          marshal(t, observed),
+				News:          marshal(t, declared),
+				IgnoreChanges: tt.ignoreChanges,
+			})
+			require.NoError(t, err)
+			assert.Equal(t, tt.wantChanges, resp.GetChanges(), "detailed diff: %v", resp.GetDetailedDiff())
+			assert.ElementsMatch(t, tt.wantReplaces, resp.GetReplaces())
+		})
+	}
+}
