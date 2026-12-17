@@ -103,6 +103,26 @@ import (
 //
 // For resources in the “core” group, the empty string is used instead (for example: `/namespaces/test/Pod/pod-a`).
 //
+// ### Chart Resources
+//
+// The `resources` output lists every resource the Chart created.
+// To use one of them, such as a Service whose cluster IP you pass to another resource, look it up in the `resourceMap` output.
+//
+// The keys of `resourceMap` use the same format as the keys of the v3 Chart's `resources` output in Node.js and Go:
+//
+// | Resource Scope   | Format                                    |
+// | :--------------- | :---------------------------------------- |
+// | namespace-scoped | `<apiVersion>/<kind>::<namespace>/<name>` |
+// | cluster-scoped   | `<apiVersion>/<kind>::<name>`             |
+//
+// For example: `v1/Service::monitoring/prometheus-server` or `rbac.authorization.k8s.io/v1/ClusterRole::prometheus-server`.
+//
+// The namespace is the one the resource is deployed to, including the default namespace the Chart applies.
+// If Pulumi can't determine whether a kind is namespaced, for example a custom resource whose CRD isn't installed when the cluster is unreachable, the key has no namespace.
+//
+// The values in `resourceMap` are untyped.
+// In TypeScript, Python, Go, C#, and Java, cast a value to its resource type, such as `Service`, to read its properties.
+//
 // ## Example Usage
 // ### Local Chart Directory
 // ```go
@@ -252,9 +272,57 @@ import (
 //	}
 //
 // ```
+// ### Look Up a Chart Resource
+//
+// This example deploys Prometheus and reads the cluster IP and in-cluster DNS name of the `prometheus-server` Service the Chart creates.
+// ```go
+// package main
+//
+// import (
+//
+//	corev1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/core/v1"
+//	helmv4 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/helm/v4"
+//	metav1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/meta/v1"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			ns, err := corev1.NewNamespace(ctx, "monitoring", &corev1.NamespaceArgs{
+//				Metadata: &metav1.ObjectMetaArgs{Name: pulumi.String("monitoring")},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			prometheus, err := helmv4.NewChart(ctx, "prometheus", &helmv4.ChartArgs{
+//				Namespace: ns.Metadata.Name(),
+//				Chart:     pulumi.String("prometheus"),
+//				RepositoryOpts: &helmv4.RepositoryOptsArgs{
+//					Repo: pulumi.String("https://prometheus-community.github.io/helm-charts"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//
+//			server := prometheus.ResourceMap.ApplyT(func(m map[string]any) *corev1.Service {
+//				return m["v1/Service::monitoring/prometheus-server"].(*corev1.Service)
+//			}).(corev1.ServiceOutput)
+//
+//			ctx.Export("clusterIP", server.Spec().ClusterIP())
+//			ctx.Export("dnsName", pulumi.Sprintf("%s.%s.svc.cluster.local",
+//				server.Metadata().Name().Elem(), server.Metadata().Namespace().Elem()))
+//			return nil
+//		})
+//	}
+//
+// ```
 type Chart struct {
 	pulumi.ResourceState
 
+	// Resources created by the Chart, keyed by `<apiVersion>/<kind>::<namespace>/<name>` for namespaced resources and `<apiVersion>/<kind>::<name>` for cluster-scoped resources, for example `v1/Service::monitoring/prometheus-server`.
+	ResourceMap pulumi.MapOutput `pulumi:"resourceMap"`
 	// Resources created by the Chart.
 	Resources pulumi.ArrayOutput `pulumi:"resources"`
 }
@@ -446,6 +514,11 @@ func (o ChartOutput) ToChartOutput() ChartOutput {
 
 func (o ChartOutput) ToChartOutputWithContext(ctx context.Context) ChartOutput {
 	return o
+}
+
+// Resources created by the Chart, keyed by `<apiVersion>/<kind>::<namespace>/<name>` for namespaced resources and `<apiVersion>/<kind>::<name>` for cluster-scoped resources, for example `v1/Service::monitoring/prometheus-server`.
+func (o ChartOutput) ResourceMap() pulumi.MapOutput {
+	return o.ApplyT(func(v *Chart) pulumi.MapOutput { return v.ResourceMap }).(pulumi.MapOutput)
 }
 
 // Resources created by the Chart.

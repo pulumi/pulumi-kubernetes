@@ -262,12 +262,16 @@ func expand(objs []unstructured.Unstructured) ([]unstructured.Unstructured, erro
 type PreRegisterFunc func(ctx *pulumi.Context, apiVersion, kind, resourceName string, obj *unstructured.Unstructured,
 	resourceOpts []pulumi.ResourceOption) (*unstructured.Unstructured, []pulumi.ResourceOption)
 
+// PostRegisterFunc is called with each object and the resource registered for it.
+type PostRegisterFunc func(obj *unstructured.Unstructured, res pulumi.Resource)
+
 type RegisterOptions struct {
 	Objects         []unstructured.Unstructured
 	ResourcePrefix  string
 	SkipAwait       bool
 	ResourceOptions []pulumi.ResourceOption
 	PreRegisterF    PreRegisterFunc
+	PostRegisterF   PostRegisterFunc
 }
 
 // Register registers the given Kubernetes objects as resources with the Pulumi engine.
@@ -320,6 +324,9 @@ func Register(ctx *pulumi.Context, opts RegisterOptions) (pulumi.ArrayOutput, er
 				return pulumi.ArrayOutput{}, err
 			}
 			resources = append(resources, pulumi.NewResourceOutput(r))
+			if opts.PostRegisterF != nil {
+				opts.PostRegisterF(obj, r)
+			}
 			objToResource[cliutilsobject.UnstructuredToObjMetadata(obj)] = r
 		}
 	}

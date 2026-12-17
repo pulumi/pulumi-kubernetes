@@ -130,6 +130,15 @@ var _ = gk.Describe("Construct", func() {
 					"resources": pgm.BeComputed(),
 				}))
 			})
+
+			gk.It("should provide a 'resourceMap' output property", func(ctx context.Context) {
+				resp, err := pulumiprovider.Construct(ctx, req, tc.EngineConn(), k.Construct)
+				gm.Expect(err).ShouldNot(gm.HaveOccurred())
+				outputs := unmarshalProperties(gk.GinkgoTB(), resp.State)
+				gm.Expect(outputs).To(pgm.MatchProps(gs.IgnoreExtras, pgm.Props{
+					"resourceMap": pgm.BeComputed(),
+				}))
+			})
 		})
 	})
 
@@ -315,6 +324,30 @@ var _ = gk.Describe("Construct", func() {
 								"test:default/test-reference",
 							),
 						)),
+					}))
+				})
+
+				gk.It("should key resourceMap by apiVersion, kind, namespace, and name", func(ctx context.Context) {
+					resp, err := pulumiprovider.Construct(ctx, req, tc.EngineConn(), k.Construct)
+					gm.Expect(err).ShouldNot(gm.HaveOccurred())
+					outputs := unmarshalProperties(gk.GinkgoTB(), resp.State)
+					gm.Expect(outputs).To(pgm.MatchProps(gs.IgnoreExtras, pgm.Props{
+						"resourceMap": pgm.MatchObject(gs.IgnoreExtras, pgm.Props{
+							"apiextensions.k8s.io/v1/CustomResourceDefinition::crontabs.stable.example.com": pgm.MatchResourceReferenceValue(
+								"urn:pulumi:stack::project::kubernetes:helm/v4:Chart$"+
+									"kubernetes:apiextensions.k8s.io/v1:CustomResourceDefinition::test:crontabs.stable.example.com",
+								"test:crontabs.stable.example.com",
+							),
+							"v1/ServiceAccount::default/test-reference": pgm.MatchResourceReferenceValue(
+								"urn:pulumi:stack::project::kubernetes:helm/v4:Chart$kubernetes:core/v1:ServiceAccount::"+
+									"test:default/test-reference",
+								"test:default/test-reference",
+							),
+							"v1/Service::default/test-reference": pgm.MatchResourceReferenceValue(
+								"urn:pulumi:stack::project::kubernetes:helm/v4:Chart$kubernetes:core/v1:Service::test:default/test-reference",
+								"test:default/test-reference",
+							),
+						}),
 					}))
 				})
 			})

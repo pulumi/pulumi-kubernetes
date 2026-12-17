@@ -101,6 +101,26 @@ namespace Pulumi.Kubernetes.Helm.V4
     /// 
     /// For resources in the “core” group, the empty string is used instead (for example: `/namespaces/test/Pod/pod-a`).
     /// 
+    /// ### Chart Resources
+    /// 
+    /// The `resources` output lists every resource the Chart created.
+    /// To use one of them, such as a Service whose cluster IP you pass to another resource, look it up in the `resourceMap` output.
+    /// 
+    /// The keys of `resourceMap` use the same format as the keys of the v3 Chart's `resources` output in Node.js and Go:
+    /// 
+    /// | Resource Scope   | Format                                    |
+    /// | :--------------- | :---------------------------------------- |
+    /// | namespace-scoped | `&lt;apiVersion&gt;/&lt;kind&gt;::&lt;namespace&gt;/&lt;name&gt;` |
+    /// | cluster-scoped   | `&lt;apiVersion&gt;/&lt;kind&gt;::&lt;name&gt;`             |
+    /// 
+    /// For example: `v1/Service::monitoring/prometheus-server` or `rbac.authorization.k8s.io/v1/ClusterRole::prometheus-server`.
+    /// 
+    /// The namespace is the one the resource is deployed to, including the default namespace the Chart applies.
+    /// If Pulumi can't determine whether a kind is namespaced, for example a custom resource whose CRD isn't installed when the cluster is unreachable, the key has no namespace.
+    /// 
+    /// The values in `resourceMap` are untyped.
+    /// In TypeScript, Python, Go, C#, and Java, cast a value to its resource type, such as `Service`, to read its properties.
+    /// 
     /// ## Example Usage
     /// ### Local Chart Directory
     /// ```csharp
@@ -213,10 +233,52 @@ namespace Pulumi.Kubernetes.Helm.V4
     ///     return new Dictionary&lt;string, object?&gt;{};
     /// });
     /// ```
+    /// ### Look Up a Chart Resource
+    /// 
+    /// This example deploys Prometheus and reads the cluster IP and in-cluster DNS name of the `prometheus-server` Service the Chart creates.
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using Pulumi;
+    /// using Pulumi.Kubernetes.Core.V1;
+    /// using Pulumi.Kubernetes.Types.Inputs.Helm.V4;
+    /// using Pulumi.Kubernetes.Types.Inputs.Meta.V1;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt;
+    /// {
+    ///     var ns = new Namespace("monitoring", new Pulumi.Kubernetes.Types.Inputs.Core.V1.NamespaceArgs
+    ///     {
+    ///         Metadata = new ObjectMetaArgs { Name = "monitoring" },
+    ///     });
+    ///     var prometheus = new Pulumi.Kubernetes.Helm.V4.Chart("prometheus", new ChartArgs
+    ///     {
+    ///         Namespace = ns.Metadata.Apply(m =&gt; m.Name),
+    ///         Chart = "prometheus",
+    ///         RepositoryOpts = new RepositoryOptsArgs
+    ///         {
+    ///             Repo = "https://prometheus-community.github.io/helm-charts",
+    ///         },
+    ///     });
+    /// 
+    ///     var server = prometheus.ResourceMap.Apply(m =&gt; (Service)m["v1/Service::monitoring/prometheus-server"]);
+    ///     var metadata = server.Apply(s =&gt; s.Metadata);
+    /// 
+    ///     return new Dictionary&lt;string, object?&gt;
+    ///     {
+    ///         ["clusterIP"] = server.Apply(s =&gt; s.Spec).Apply(spec =&gt; spec.ClusterIP),
+    ///         ["dnsName"] = Output.Format($"{metadata.Apply(m =&gt; m.Name)}.{metadata.Apply(m =&gt; m.Namespace)}.svc.cluster.local"),
+    ///     };
+    /// });
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:helm.sh/v4:Chart")]
     public partial class Chart : global::Pulumi.ComponentResource
     {
+        /// <summary>
+        /// Resources created by the Chart, keyed by `&lt;apiVersion&gt;/&lt;kind&gt;::&lt;namespace&gt;/&lt;name&gt;` for namespaced resources and `&lt;apiVersion&gt;/&lt;kind&gt;::&lt;name&gt;` for cluster-scoped resources, for example `v1/Service::monitoring/prometheus-server`.
+        /// </summary>
+        [Output("resourceMap")]
+        public Output<ImmutableDictionary<string, object>> ResourceMap { get; private set; } = null!;
+
         /// <summary>
         /// Resources created by the Chart.
         /// </summary>
