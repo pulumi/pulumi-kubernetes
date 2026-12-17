@@ -15,50 +15,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class LifecycleHandlerPatch {
     /**
-     * @return Exec specifies a command to execute in the container.
+     * @return exec specifies a command to execute in the container.
      * 
      */
     private @Nullable ExecActionPatch exec;
     /**
-     * @return HTTPGet specifies an HTTP GET request to perform.
+     * @return httpGet specifies an HTTP GET request to perform.
      * 
      */
     private @Nullable HTTPGetActionPatch httpGet;
     /**
-     * @return Sleep represents a duration that the container should sleep.
+     * @return sleep represents a duration that the container should sleep.
      * 
      */
     private @Nullable SleepActionPatch sleep;
     /**
-     * @return Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified.
+     * @return tcpSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified. Deprecated.
      * 
      */
     private @Nullable TCPSocketActionPatch tcpSocket;
 
     private LifecycleHandlerPatch() {}
     /**
-     * @return Exec specifies a command to execute in the container.
+     * @return exec specifies a command to execute in the container.
      * 
      */
     public Optional<ExecActionPatch> exec() {
         return Optional.ofNullable(this.exec);
     }
     /**
-     * @return HTTPGet specifies an HTTP GET request to perform.
+     * @return httpGet specifies an HTTP GET request to perform.
      * 
      */
     public Optional<HTTPGetActionPatch> httpGet() {
         return Optional.ofNullable(this.httpGet);
     }
     /**
-     * @return Sleep represents a duration that the container should sleep.
+     * @return sleep represents a duration that the container should sleep.
      * 
      */
     public Optional<SleepActionPatch> sleep() {
         return Optional.ofNullable(this.sleep);
     }
     /**
-     * @return Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified.
+     * @return tcpSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified. Deprecated.
      * 
      */
     public Optional<TCPSocketActionPatch> tcpSocket() {

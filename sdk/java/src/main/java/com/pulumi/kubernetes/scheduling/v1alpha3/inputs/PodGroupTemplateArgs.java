@@ -57,14 +57,14 @@ public final class PodGroupTemplateArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
      * 
      */
     @Import(name="preemptionPolicy")
     private @Nullable Output<String> preemptionPolicy;
 
     /**
-     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
      * 
      */
     public Optional<Output<String>> preemptionPolicy() {
@@ -228,7 +228,7 @@ public final class PodGroupTemplateArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param preemptionPolicy preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+         * @param preemptionPolicy preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class PodGroupTemplateArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param preemptionPolicy preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+         * @param preemptionPolicy preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
          * 
          * @return builder
          * 

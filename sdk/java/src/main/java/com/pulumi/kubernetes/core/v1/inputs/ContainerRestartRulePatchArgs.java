@@ -21,14 +21,14 @@ public final class ContainerRestartRulePatchArgs extends com.pulumi.resources.Re
     public static final ContainerRestartRulePatchArgs Empty = new ContainerRestartRulePatchArgs();
 
     /**
-     * Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
+     * action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
      * 
      */
     @Import(name="action")
     private @Nullable Output<String> action;
 
     /**
-     * @return Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
+     * @return action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
      * 
      */
     public Optional<Output<String>> action() {
@@ -36,14 +36,14 @@ public final class ContainerRestartRulePatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Represents the exit codes to check on container exits.
+     * exitCodes represents the exit codes to check on container exits.
      * 
      */
     @Import(name="exitCodes")
     private @Nullable Output<ContainerRestartRuleOnExitCodesPatchArgs> exitCodes;
 
     /**
-     * @return Represents the exit codes to check on container exits.
+     * @return exitCodes represents the exit codes to check on container exits.
      * 
      */
     public Optional<Output<ContainerRestartRuleOnExitCodesPatchArgs>> exitCodes() {
@@ -76,7 +76,7 @@ public final class ContainerRestartRulePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param action Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
+         * @param action action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class ContainerRestartRulePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param action Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
+         * @param action action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class ContainerRestartRulePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param exitCodes Represents the exit codes to check on container exits.
+         * @param exitCodes exitCodes represents the exit codes to check on container exits.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class ContainerRestartRulePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param exitCodes Represents the exit codes to check on container exits.
+         * @param exitCodes exitCodes represents the exit codes to check on container exits.
          * 
          * @return builder
          * 

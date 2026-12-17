@@ -4,6 +4,7 @@
 package com.pulumi.kubernetes.storagemigration.v1beta1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.meta.v1.outputs.ObjectMeta;
 import com.pulumi.kubernetes.storagemigration.v1beta1.outputs.StorageVersionMigrationSpec;
 import com.pulumi.kubernetes.storagemigration.v1beta1.outputs.StorageVersionMigrationStatus;
@@ -25,17 +26,17 @@ public final class StorageVersionMigration {
      */
     private @Nullable String kind;
     /**
-     * @return Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     private @Nullable ObjectMeta metadata;
     /**
-     * @return Specification of the migration.
+     * @return spec is the specification of the migration.
      * 
      */
-    private @Nullable StorageVersionMigrationSpec spec;
+    private StorageVersionMigrationSpec spec;
     /**
-     * @return Status of the migration.
+     * @return status is the status of the migration.
      * 
      */
     private @Nullable StorageVersionMigrationStatus status;
@@ -56,21 +57,21 @@ public final class StorageVersionMigration {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }
     /**
-     * @return Specification of the migration.
+     * @return spec is the specification of the migration.
      * 
      */
-    public Optional<StorageVersionMigrationSpec> spec() {
-        return Optional.ofNullable(this.spec);
+    public StorageVersionMigrationSpec spec() {
+        return this.spec;
     }
     /**
-     * @return Status of the migration.
+     * @return status is the status of the migration.
      * 
      */
     public Optional<StorageVersionMigrationStatus> status() {
@@ -89,7 +90,7 @@ public final class StorageVersionMigration {
         private @Nullable String apiVersion;
         private @Nullable String kind;
         private @Nullable ObjectMeta metadata;
-        private @Nullable StorageVersionMigrationSpec spec;
+        private StorageVersionMigrationSpec spec;
         private @Nullable StorageVersionMigrationStatus status;
         public Builder() {}
         public Builder(StorageVersionMigration defaults) {
@@ -120,8 +121,10 @@ public final class StorageVersionMigration {
             return this;
         }
         @CustomType.Setter
-        public Builder spec(@Nullable StorageVersionMigrationSpec spec) {
-
+        public Builder spec(StorageVersionMigrationSpec spec) {
+            if (spec == null) {
+              throw new MissingRequiredPropertyException("StorageVersionMigration", "spec");
+            }
             this.spec = spec;
             return this;
         }

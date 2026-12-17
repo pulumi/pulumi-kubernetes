@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class NodeAddress {
     /**
-     * @return The node address.
+     * @return address is the node address.
      * 
      */
     private String address;
     /**
-     * @return Node address type, one of Hostname, ExternalIP or InternalIP.
+     * @return type is the node address type, one of Hostname, ExternalIP or InternalIP.
      * 
      */
     private String type;
 
     private NodeAddress() {}
     /**
-     * @return The node address.
+     * @return address is the node address.
      * 
      */
     public String address() {
         return this.address;
     }
     /**
-     * @return Node address type, one of Hostname, ExternalIP or InternalIP.
+     * @return type is the node address type, one of Hostname, ExternalIP or InternalIP.
      * 
      */
     public String type() {

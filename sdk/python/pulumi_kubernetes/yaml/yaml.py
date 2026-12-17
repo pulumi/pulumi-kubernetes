@@ -2426,6 +2426,18 @@ def _parse_yaml_object(
         return [identifier.apply(
             lambda x: (f"scheduling.k8s.io/v1alpha3/WorkloadList:{x}",
                        WorkloadList(f"{x}", opts, **obj)))]
+    if gvk == "scheduling.k8s.io/v1beta1/CompositePodGroup":
+        # Import locally to avoid name collisions.
+        from pulumi_kubernetes.scheduling.v1beta1 import CompositePodGroup
+        return [identifier.apply(
+            lambda x: (f"scheduling.k8s.io/v1beta1/CompositePodGroup:{x}",
+                       CompositePodGroup(f"{x}", opts, **obj)))]
+    if gvk == "scheduling.k8s.io/v1beta1/CompositePodGroupList":
+        # Import locally to avoid name collisions.
+        from pulumi_kubernetes.scheduling.v1beta1 import CompositePodGroupList
+        return [identifier.apply(
+            lambda x: (f"scheduling.k8s.io/v1beta1/CompositePodGroupList:{x}",
+                       CompositePodGroupList(f"{x}", opts, **obj)))]
     if gvk == "scheduling.k8s.io/v1beta1/PodGroup":
         # Import locally to avoid name collisions.
         from pulumi_kubernetes.scheduling.v1beta1 import PodGroup

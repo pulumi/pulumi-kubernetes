@@ -20,14 +20,14 @@ public final class NodeFeaturesArgs extends com.pulumi.resources.ResourceArgs {
     public static final NodeFeaturesArgs Empty = new NodeFeaturesArgs();
 
     /**
-     * SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
+     * supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
      * 
      */
     @Import(name="supplementalGroupsPolicy")
     private @Nullable Output<Boolean> supplementalGroupsPolicy;
 
     /**
-     * @return SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
+     * @return supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
      * 
      */
     public Optional<Output<Boolean>> supplementalGroupsPolicy() {
@@ -59,7 +59,7 @@ public final class NodeFeaturesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param supplementalGroupsPolicy SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
+         * @param supplementalGroupsPolicy supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class NodeFeaturesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param supplementalGroupsPolicy SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
+         * @param supplementalGroupsPolicy supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
          * 
          * @return builder
          * 

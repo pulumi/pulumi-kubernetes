@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Core.V1
     /// Conflicts will result in an error by default, but can be forced using the "pulumi.com/patchForce" annotation. See the
     /// [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
     /// additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
-    /// Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+    /// Binding assigns a pod to a node.
     /// </summary>
     [KubernetesResourceType("kubernetes:core/v1:BindingPatch")]
     public partial class BindingPatch : KubernetesResource
@@ -34,13 +34,13 @@ namespace Pulumi.Kubernetes.Core.V1
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMetaPatch> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// The target object that you want to bind to the standard object.
+        /// target is the node that you want to bind the pod to.
         /// </summary>
         [Output("target")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Core.V1.ObjectReferencePatch> Target { get; private set; } = null!;
@@ -118,13 +118,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaPatchArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// The target object that you want to bind to the standard object.
+        /// target is the node that you want to bind the pod to.
         /// </summary>
         [Input("target")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ObjectReferencePatchArgs>? Target { get; set; }

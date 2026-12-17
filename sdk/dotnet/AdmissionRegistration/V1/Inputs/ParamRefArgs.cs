@@ -44,8 +44,8 @@ namespace Pulumi.Kubernetes.Types.Inputs.AdmissionRegistration.V1
         /// 
         /// Required
         /// </summary>
-        [Input("parameterNotFoundAction")]
-        public Input<string>? ParameterNotFoundAction { get; set; }
+        [Input("parameterNotFoundAction", required: true)]
+        public Input<string> ParameterNotFoundAction { get; set; } = null!;
 
         /// <summary>
         /// selector can be used to match multiple param objects based on their labels. Supply selector: {} to match all resources of the ParamKind.

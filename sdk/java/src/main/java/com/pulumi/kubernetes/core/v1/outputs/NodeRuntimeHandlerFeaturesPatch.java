@@ -12,26 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeRuntimeHandlerFeaturesPatch {
     /**
-     * @return RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
+     * @return cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.
+     * 
+     */
+    private @Nullable Boolean cgroupNamespaces;
+    /**
+     * @return recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
      * 
      */
     private @Nullable Boolean recursiveReadOnlyMounts;
     /**
-     * @return UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+     * @return userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
      * 
      */
     private @Nullable Boolean userNamespaces;
 
     private NodeRuntimeHandlerFeaturesPatch() {}
     /**
-     * @return RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
+     * @return cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.
+     * 
+     */
+    public Optional<Boolean> cgroupNamespaces() {
+        return Optional.ofNullable(this.cgroupNamespaces);
+    }
+    /**
+     * @return recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
      * 
      */
     public Optional<Boolean> recursiveReadOnlyMounts() {
         return Optional.ofNullable(this.recursiveReadOnlyMounts);
     }
     /**
-     * @return UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+     * @return userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
      * 
      */
     public Optional<Boolean> userNamespaces() {
@@ -47,15 +59,23 @@ public final class NodeRuntimeHandlerFeaturesPatch {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean cgroupNamespaces;
         private @Nullable Boolean recursiveReadOnlyMounts;
         private @Nullable Boolean userNamespaces;
         public Builder() {}
         public Builder(NodeRuntimeHandlerFeaturesPatch defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.cgroupNamespaces = defaults.cgroupNamespaces;
     	      this.recursiveReadOnlyMounts = defaults.recursiveReadOnlyMounts;
     	      this.userNamespaces = defaults.userNamespaces;
         }
 
+        @CustomType.Setter
+        public Builder cgroupNamespaces(@Nullable Boolean cgroupNamespaces) {
+
+            this.cgroupNamespaces = cgroupNamespaces;
+            return this;
+        }
         @CustomType.Setter
         public Builder recursiveReadOnlyMounts(@Nullable Boolean recursiveReadOnlyMounts) {
 
@@ -70,6 +90,7 @@ public final class NodeRuntimeHandlerFeaturesPatch {
         }
         public NodeRuntimeHandlerFeaturesPatch build() {
             final var _resultValue = new NodeRuntimeHandlerFeaturesPatch();
+            _resultValue.cgroupNamespaces = cgroupNamespaces;
             _resultValue.recursiveReadOnlyMounts = recursiveReadOnlyMounts;
             _resultValue.userNamespaces = userNamespaces;
             return _resultValue;

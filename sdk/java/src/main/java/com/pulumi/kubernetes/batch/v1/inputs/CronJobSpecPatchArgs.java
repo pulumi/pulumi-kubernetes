@@ -23,7 +23,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
     public static final CronJobSpecPatchArgs Empty = new CronJobSpecPatchArgs();
 
     /**
-     * Specifies how to treat concurrent executions of a Job. Valid values are:
+     * concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
      * 
      * - &#34;Allow&#34; (default): allows CronJobs to run concurrently; - &#34;Forbid&#34;: forbids concurrent runs, skipping next run if previous run hasn&#39;t finished yet; - &#34;Replace&#34;: cancels currently running job and replaces it with a new one
      * 
@@ -32,7 +32,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> concurrencyPolicy;
 
     /**
-     * @return Specifies how to treat concurrent executions of a Job. Valid values are:
+     * @return concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
      * 
      * - &#34;Allow&#34; (default): allows CronJobs to run concurrently; - &#34;Forbid&#34;: forbids concurrent runs, skipping next run if previous run hasn&#39;t finished yet; - &#34;Replace&#34;: cancels currently running job and replaces it with a new one
      * 
@@ -42,14 +42,14 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+     * failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
      * 
      */
     @Import(name="failedJobsHistoryLimit")
     private @Nullable Output<Integer> failedJobsHistoryLimit;
 
     /**
-     * @return The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+     * @return failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
      * 
      */
     public Optional<Output<Integer>> failedJobsHistoryLimit() {
@@ -57,14 +57,14 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies the job that will be created when executing a CronJob.
+     * jobTemplate specifies the job that will be created when executing a CronJob.
      * 
      */
     @Import(name="jobTemplate")
     private @Nullable Output<JobTemplateSpecPatchArgs> jobTemplate;
 
     /**
-     * @return Specifies the job that will be created when executing a CronJob.
+     * @return jobTemplate specifies the job that will be created when executing a CronJob.
      * 
      */
     public Optional<Output<JobTemplateSpecPatchArgs>> jobTemplate() {
@@ -72,14 +72,14 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+     * schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
      * 
      */
     @Import(name="schedule")
     private @Nullable Output<String> schedule;
 
     /**
-     * @return The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+     * @return schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
      * 
      */
     public Optional<Output<String>> schedule() {
@@ -87,14 +87,14 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+     * startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
      * 
      */
     @Import(name="startingDeadlineSeconds")
     private @Nullable Output<Integer> startingDeadlineSeconds;
 
     /**
-     * @return Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+     * @return startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
      * 
      */
     public Optional<Output<Integer>> startingDeadlineSeconds() {
@@ -102,14 +102,14 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+     * successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
      * 
      */
     @Import(name="successfulJobsHistoryLimit")
     private @Nullable Output<Integer> successfulJobsHistoryLimit;
 
     /**
-     * @return The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+     * @return successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
      * 
      */
     public Optional<Output<Integer>> successfulJobsHistoryLimit() {
@@ -117,14 +117,14 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+     * suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
      * 
      */
     @Import(name="suspend")
     private @Nullable Output<Boolean> suspend;
 
     /**
-     * @return This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+     * @return suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> suspend() {
@@ -132,14 +132,14 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+     * timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
      * 
      */
     @Import(name="timeZone")
     private @Nullable Output<String> timeZone;
 
     /**
-     * @return The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+     * @return timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
      * 
      */
     public Optional<Output<String>> timeZone() {
@@ -178,7 +178,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param concurrencyPolicy Specifies how to treat concurrent executions of a Job. Valid values are:
+         * @param concurrencyPolicy concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
          * 
          * - &#34;Allow&#34; (default): allows CronJobs to run concurrently; - &#34;Forbid&#34;: forbids concurrent runs, skipping next run if previous run hasn&#39;t finished yet; - &#34;Replace&#34;: cancels currently running job and replaces it with a new one
          * 
@@ -191,7 +191,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param concurrencyPolicy Specifies how to treat concurrent executions of a Job. Valid values are:
+         * @param concurrencyPolicy concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
          * 
          * - &#34;Allow&#34; (default): allows CronJobs to run concurrently; - &#34;Forbid&#34;: forbids concurrent runs, skipping next run if previous run hasn&#39;t finished yet; - &#34;Replace&#34;: cancels currently running job and replaces it with a new one
          * 
@@ -203,7 +203,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param failedJobsHistoryLimit The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+         * @param failedJobsHistoryLimit failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param failedJobsHistoryLimit The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+         * @param failedJobsHistoryLimit failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param jobTemplate Specifies the job that will be created when executing a CronJob.
+         * @param jobTemplate jobTemplate specifies the job that will be created when executing a CronJob.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param jobTemplate Specifies the job that will be created when executing a CronJob.
+         * @param jobTemplate jobTemplate specifies the job that will be created when executing a CronJob.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param schedule The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+         * @param schedule schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param schedule The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+         * @param schedule schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
          * 
          * @return builder
          * 
@@ -266,7 +266,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param startingDeadlineSeconds Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+         * @param startingDeadlineSeconds startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param startingDeadlineSeconds Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+         * @param startingDeadlineSeconds startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param successfulJobsHistoryLimit The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+         * @param successfulJobsHistoryLimit successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param successfulJobsHistoryLimit The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+         * @param successfulJobsHistoryLimit successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
          * 
          * @return builder
          * 
@@ -308,7 +308,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param suspend This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+         * @param suspend suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
          * 
          * @return builder
          * 
@@ -319,7 +319,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param suspend This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+         * @param suspend suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param timeZone The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+         * @param timeZone timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class CronJobSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param timeZone The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+         * @param timeZone timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
          * 
          * @return builder
          * 

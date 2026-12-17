@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EventSeriesPatch {
     /**
-     * @return Number of occurrences in this series up to the last heartbeat time
+     * @return count is the number of occurrences in this series up to the last heartbeat time
      * 
      */
     private @Nullable Integer count;
     /**
-     * @return Time of the last occurrence observed
+     * @return lastObservedTime is the time of the last occurrence observed
      * 
      */
     private @Nullable String lastObservedTime;
@@ -30,14 +30,14 @@ public final class EventSeriesPatch {
 
     private EventSeriesPatch() {}
     /**
-     * @return Number of occurrences in this series up to the last heartbeat time
+     * @return count is the number of occurrences in this series up to the last heartbeat time
      * 
      */
     public Optional<Integer> count() {
         return Optional.ofNullable(this.count);
     }
     /**
-     * @return Time of the last occurrence observed
+     * @return lastObservedTime is the time of the last occurrence observed
      * 
      */
     public Optional<String> lastObservedTime() {

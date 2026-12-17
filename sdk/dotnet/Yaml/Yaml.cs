@@ -1028,6 +1028,12 @@ namespace Pulumi.Kubernetes.Yaml
                 case var t when t == typeof(Scheduling.V1Alpha3.WorkloadList):
                     groupVersionKind = "scheduling.k8s.io/v1alpha3/WorkloadList";
                     break;
+                case var t when t == typeof(Scheduling.V1Beta1.CompositePodGroup):
+                    groupVersionKind = "scheduling.k8s.io/v1beta1/CompositePodGroup";
+                    break;
+                case var t when t == typeof(Scheduling.V1Beta1.CompositePodGroupList):
+                    groupVersionKind = "scheduling.k8s.io/v1beta1/CompositePodGroupList";
+                    break;
                 case var t when t == typeof(Scheduling.V1Beta1.PodGroup):
                     groupVersionKind = "scheduling.k8s.io/v1beta1/PodGroup";
                     break;
@@ -1586,6 +1592,7 @@ namespace Pulumi.Kubernetes.Yaml
                 || gvk == "scheduling.k8s.io/v1alpha3/CompositePodGroupList"
                 || gvk == "scheduling.k8s.io/v1alpha3/PodGroupList"
                 || gvk == "scheduling.k8s.io/v1alpha3/WorkloadList"
+                || gvk == "scheduling.k8s.io/v1beta1/CompositePodGroupList"
                 || gvk == "scheduling.k8s.io/v1beta1/PodGroupList"
                 || gvk == "scheduling.k8s.io/v1beta1/PriorityClassList"
                 || gvk == "scheduling.k8s.io/v1beta1/WorkloadList"
@@ -2623,6 +2630,12 @@ namespace Pulumi.Kubernetes.Yaml
                         {
                             id.Apply(id => ($"scheduling.k8s.io/v1alpha3/Workload::{id}",
                                 new Scheduling.V1Alpha3.Workload(id, obj!, opts) as KubernetesResource))
+                        };
+                    case "scheduling.k8s.io/v1beta1/CompositePodGroup":
+                        return new[]
+                        {
+                            id.Apply(id => ($"scheduling.k8s.io/v1beta1/CompositePodGroup::{id}",
+                                new Scheduling.V1Beta1.CompositePodGroup(id, obj!, opts) as KubernetesResource))
                         };
                     case "scheduling.k8s.io/v1beta1/PodGroup":
                         return new[]

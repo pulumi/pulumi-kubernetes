@@ -17,15 +17,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ContainerStatePatch
     {
         /// <summary>
-        /// Details about a running container
+        /// running is details about a running container
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ContainerStateRunningPatch Running;
         /// <summary>
-        /// Details about a terminated container
+        /// terminated is details about a terminated container
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ContainerStateTerminatedPatch Terminated;
         /// <summary>
-        /// Details about a waiting container
+        /// waiting is details about a waiting container
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ContainerStateWaitingPatch Waiting;
 

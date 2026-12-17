@@ -21,9 +21,13 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly string LocalhostProfile;
         /// <summary>
+        /// oci specifies a seccomp profile stored as an artifact in an OCI registry. The container runtime merges the profile with a base profile, so the effective profile permits an operation only if both permit it. Must be set if type is "OCI". Must NOT be set for any other type. This is an alpha field and requires enabling the SecurityProfileOCI feature gate.
+        /// </summary>
+        public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.SecurityProfileOCI Oci;
+        /// <summary>
         /// type indicates which kind of seccomp profile will be applied. Valid options are:
         /// 
-        /// Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.
+        /// Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.
         /// </summary>
         public readonly string Type;
 
@@ -31,9 +35,12 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         private SeccompProfile(
             string localhostProfile,
 
+            Pulumi.Kubernetes.Types.Outputs.Core.V1.SecurityProfileOCI oci,
+
             string type)
         {
             LocalhostProfile = localhostProfile;
+            Oci = oci;
             Type = type;
         }
     }

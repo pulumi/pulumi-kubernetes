@@ -31,8 +31,8 @@ class BindingPatchArgs:
 
         :param pulumi.Input[Literal['v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['Binding']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['ObjectReferencePatchArgs'] target: The target object that you want to bind to the standard object.
+        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['ObjectReferencePatchArgs'] target: target is the node that you want to bind the pod to.
         """
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'v1')
@@ -71,7 +71,7 @@ class BindingPatchArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaPatchArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -83,7 +83,7 @@ class BindingPatchArgs:
     @pulumi.getter
     def target(self) -> pulumi.Input[Optional['ObjectReferencePatchArgs']]:
         """
-        The target object that you want to bind to the standard object.
+        target is the node that you want to bind the pod to.
         """
         return pulumi.get(self, "target")
 
@@ -110,14 +110,14 @@ class BindingPatch(pulumi.CustomResource):
         Conflicts will result in an error by default, but can be forced using the "pulumi.com/patchForce" annotation. See the
         [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
         additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
-        Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+        Binding assigns a pod to a node.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['Binding']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input[Union['ObjectReferencePatchArgs', 'ObjectReferencePatchArgsDict', 'outputs.ObjectReferencePatch']] target: The target object that you want to bind to the standard object.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input[Union['ObjectReferencePatchArgs', 'ObjectReferencePatchArgsDict', 'outputs.ObjectReferencePatch']] target: target is the node that you want to bind the pod to.
         """
         ...
     @overload
@@ -132,7 +132,7 @@ class BindingPatch(pulumi.CustomResource):
         Conflicts will result in an error by default, but can be forced using the "pulumi.com/patchForce" annotation. See the
         [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
         additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
-        Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+        Binding assigns a pod to a node.
 
         :param str resource_name: The name of the resource.
         :param BindingPatchArgs args: The arguments to use to populate this resource's properties.
@@ -220,7 +220,7 @@ class BindingPatch(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Optional['_meta.v1.outputs.ObjectMetaPatch']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -228,7 +228,7 @@ class BindingPatch(pulumi.CustomResource):
     @pulumi.getter
     def target(self) -> pulumi.Output[Optional['outputs.ObjectReferencePatch']]:
         """
-        The target object that you want to bind to the standard object.
+        target is the node that you want to bind the pod to.
         """
         return pulumi.get(self, "target")
 

@@ -21,14 +21,14 @@ public final class DaemonSetUpdateStrategyPatchArgs extends com.pulumi.resources
     public static final DaemonSetUpdateStrategyPatchArgs Empty = new DaemonSetUpdateStrategyPatchArgs();
 
     /**
-     * Rolling update config params. Present only if type = &#34;RollingUpdate&#34;.
+     * rollingUpdate config params. Present only if type = &#34;RollingUpdate&#34;.
      * 
      */
     @Import(name="rollingUpdate")
     private @Nullable Output<RollingUpdateDaemonSetPatchArgs> rollingUpdate;
 
     /**
-     * @return Rolling update config params. Present only if type = &#34;RollingUpdate&#34;.
+     * @return rollingUpdate config params. Present only if type = &#34;RollingUpdate&#34;.
      * 
      */
     public Optional<Output<RollingUpdateDaemonSetPatchArgs>> rollingUpdate() {
@@ -36,14 +36,14 @@ public final class DaemonSetUpdateStrategyPatchArgs extends com.pulumi.resources
     }
 
     /**
-     * Type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
+     * type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
+     * @return type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
      * 
      */
     public Optional<Output<String>> type() {
@@ -76,7 +76,7 @@ public final class DaemonSetUpdateStrategyPatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param rollingUpdate Rolling update config params. Present only if type = &#34;RollingUpdate&#34;.
+         * @param rollingUpdate rollingUpdate config params. Present only if type = &#34;RollingUpdate&#34;.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class DaemonSetUpdateStrategyPatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param rollingUpdate Rolling update config params. Present only if type = &#34;RollingUpdate&#34;.
+         * @param rollingUpdate rollingUpdate config params. Present only if type = &#34;RollingUpdate&#34;.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class DaemonSetUpdateStrategyPatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param type Type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
+         * @param type type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class DaemonSetUpdateStrategyPatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param type Type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
+         * @param type type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
          * 
          * @return builder
          * 

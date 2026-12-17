@@ -17,35 +17,41 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
     public sealed class DeploymentSpecPatch
     {
         /// <summary>
-        /// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        /// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
         /// </summary>
         public readonly int MinReadySeconds;
         /// <summary>
-        /// Indicates that the deployment is paused.
+        /// paused indicates that the deployment is paused.
         /// </summary>
         public readonly bool Paused;
         /// <summary>
-        /// The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+        /// progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
         /// </summary>
         public readonly int ProgressDeadlineSeconds;
         /// <summary>
-        /// Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+        /// replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
         /// </summary>
         public readonly int Replicas;
         /// <summary>
-        /// The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+        /// revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
         /// </summary>
         public readonly int RevisionHistoryLimit;
         /// <summary>
-        /// Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+        /// scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+        /// 
+        /// - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+        /// </summary>
+        public readonly Pulumi.Kubernetes.Types.Outputs.Apps.V1.DeploymentSchedulingConfigurationPatch Scheduling;
+        /// <summary>
+        /// selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.LabelSelectorPatch Selector;
         /// <summary>
-        /// The deployment strategy to use to replace existing pods with new ones.
+        /// strategy to use to replace existing Deployment pods with new ones.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Apps.V1.DeploymentStrategyPatch Strategy;
         /// <summary>
-        /// Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+        /// template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.PodTemplateSpecPatch Template;
 
@@ -61,6 +67,8 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
 
             int revisionHistoryLimit,
 
+            Pulumi.Kubernetes.Types.Outputs.Apps.V1.DeploymentSchedulingConfigurationPatch scheduling,
+
             Pulumi.Kubernetes.Types.Outputs.Meta.V1.LabelSelectorPatch selector,
 
             Pulumi.Kubernetes.Types.Outputs.Apps.V1.DeploymentStrategyPatch strategy,
@@ -72,6 +80,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
             ProgressDeadlineSeconds = progressDeadlineSeconds;
             Replicas = replicas;
             RevisionHistoryLimit = revisionHistoryLimit;
+            Scheduling = scheduling;
             Selector = selector;
             Strategy = strategy;
             Template = template;

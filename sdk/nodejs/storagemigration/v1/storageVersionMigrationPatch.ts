@@ -62,15 +62,15 @@ export class StorageVersionMigrationPatch extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"StorageVersionMigration">;
     /**
-     * Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMetaPatch>;
     /**
-     * Specification of the migration.
+     * spec is the specification of the migration.
      */
     declare public readonly spec: pulumi.Output<outputs.storagemigration.v1.StorageVersionMigrationSpecPatch>;
     /**
-     * Status of the migration.
+     * status is the status of the migration.
      */
     declare public /*out*/ readonly status: pulumi.Output<outputs.storagemigration.v1.StorageVersionMigrationStatusPatch>;
 
@@ -117,11 +117,11 @@ export interface StorageVersionMigrationPatchArgs {
      */
     kind?: pulumi.Input<"StorageVersionMigration" | undefined>;
     /**
-     * Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMetaPatch | undefined>;
     /**
-     * Specification of the migration.
+     * spec is the specification of the migration.
      */
     spec?: pulumi.Input<inputs.storagemigration.v1.StorageVersionMigrationSpecPatch | undefined>;
 }

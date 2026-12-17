@@ -22,7 +22,7 @@ public final class Condition {
      * @return message is a human readable message indicating details about the transition. This may be an empty string.
      * 
      */
-    private String message;
+    private @Nullable String message;
     /**
      * @return observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.
      * 
@@ -56,8 +56,8 @@ public final class Condition {
      * @return message is a human readable message indicating details about the transition. This may be an empty string.
      * 
      */
-    public String message() {
-        return this.message;
+    public Optional<String> message() {
+        return Optional.ofNullable(this.message);
     }
     /**
      * @return observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.
@@ -98,7 +98,7 @@ public final class Condition {
     @CustomType.Builder
     public static final class Builder {
         private String lastTransitionTime;
-        private String message;
+        private @Nullable String message;
         private @Nullable Integer observedGeneration;
         private String reason;
         private String status;
@@ -123,10 +123,8 @@ public final class Condition {
             return this;
         }
         @CustomType.Setter
-        public Builder message(String message) {
-            if (message == null) {
-              throw new MissingRequiredPropertyException("Condition", "message");
-            }
+        public Builder message(@Nullable String message) {
+
             this.message = message;
             return this;
         }

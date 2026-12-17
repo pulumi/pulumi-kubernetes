@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceTaintRuleSpecPatch {
     /**
-     * @return DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+     * @return deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
      * 
      */
     private @Nullable DeviceTaintSelectorPatch deviceSelector;
     /**
-     * @return The taint that gets applied to matching devices.
+     * @return taint is the taint that gets applied to matching devices.
      * 
      */
     private @Nullable DeviceTaintPatch taint;
 
     private DeviceTaintRuleSpecPatch() {}
     /**
-     * @return DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+     * @return deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
      * 
      */
     public Optional<DeviceTaintSelectorPatch> deviceSelector() {
         return Optional.ofNullable(this.deviceSelector);
     }
     /**
-     * @return The taint that gets applied to matching devices.
+     * @return taint is the taint that gets applied to matching devices.
      * 
      */
     public Optional<DeviceTaintPatch> taint() {

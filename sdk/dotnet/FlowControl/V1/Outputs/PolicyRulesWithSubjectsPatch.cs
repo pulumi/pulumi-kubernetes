@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.FlowControl.V1
     public sealed class PolicyRulesWithSubjectsPatch
     {
         /// <summary>
-        /// `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+        /// nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.FlowControl.V1.NonResourcePolicyRulePatch> NonResourceRules;
         /// <summary>
-        /// `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+        /// resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.FlowControl.V1.ResourcePolicyRulePatch> ResourceRules;
         /// <summary>

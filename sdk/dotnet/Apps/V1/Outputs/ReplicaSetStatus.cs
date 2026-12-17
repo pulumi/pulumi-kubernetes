@@ -17,31 +17,31 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
     public sealed class ReplicaSetStatus
     {
         /// <summary>
-        /// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+        /// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
         /// </summary>
         public readonly int AvailableReplicas;
         /// <summary>
-        /// Represents the latest available observations of a replica set's current state.
+        /// conditions lists the latest available observations of a ReplicaSet's current state.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Apps.V1.ReplicaSetCondition> Conditions;
         /// <summary>
-        /// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+        /// fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
         /// </summary>
         public readonly int FullyLabeledReplicas;
         /// <summary>
-        /// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+        /// observedGeneration reflects the generation of the most recently observed ReplicaSet.
         /// </summary>
         public readonly int ObservedGeneration;
         /// <summary>
-        /// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+        /// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
         /// </summary>
         public readonly int ReadyReplicas;
         /// <summary>
-        /// Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+        /// replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
         /// </summary>
         public readonly int Replicas;
         /// <summary>
-        /// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+        /// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
         /// 
         /// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
         /// </summary>

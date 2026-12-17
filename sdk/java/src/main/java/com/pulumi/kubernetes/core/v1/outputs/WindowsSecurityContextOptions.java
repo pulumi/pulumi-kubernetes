@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class WindowsSecurityContextOptions {
     /**
-     * @return GMSACredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
+     * @return gmsaCredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
      * 
      */
     private @Nullable String gmsaCredentialSpec;
     /**
-     * @return GMSACredentialSpecName is the name of the GMSA credential spec to use.
+     * @return gmsaCredentialSpecName is the name of the GMSA credential spec to use.
      * 
      */
     private @Nullable String gmsaCredentialSpecName;
     /**
-     * @return HostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
+     * @return hostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
      * 
      */
     private @Nullable Boolean hostProcess;
     /**
-     * @return The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+     * @return runAsUserName is the UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
      * 
      */
     private @Nullable String runAsUserName;
 
     private WindowsSecurityContextOptions() {}
     /**
-     * @return GMSACredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
+     * @return gmsaCredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
      * 
      */
     public Optional<String> gmsaCredentialSpec() {
         return Optional.ofNullable(this.gmsaCredentialSpec);
     }
     /**
-     * @return GMSACredentialSpecName is the name of the GMSA credential spec to use.
+     * @return gmsaCredentialSpecName is the name of the GMSA credential spec to use.
      * 
      */
     public Optional<String> gmsaCredentialSpecName() {
         return Optional.ofNullable(this.gmsaCredentialSpecName);
     }
     /**
-     * @return HostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
+     * @return hostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
      * 
      */
     public Optional<Boolean> hostProcess() {
         return Optional.ofNullable(this.hostProcess);
     }
     /**
-     * @return The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+     * @return runAsUserName is the UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
      * 
      */
     public Optional<String> runAsUserName() {

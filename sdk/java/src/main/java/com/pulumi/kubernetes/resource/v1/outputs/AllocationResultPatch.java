@@ -14,42 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AllocationResultPatch {
     /**
-     * @return AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+     * @return allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
      * 
      */
     private @Nullable String allocationTimestamp;
     /**
-     * @return Devices is the result of allocating devices.
+     * @return devices is the result of allocating devices.
      * 
      */
     private @Nullable DeviceAllocationResultPatch devices;
     /**
-     * @return NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+     * @return nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
      * 
      */
     private @Nullable NodeSelectorPatch nodeSelector;
 
     private AllocationResultPatch() {}
     /**
-     * @return AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+     * @return allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
      * 
      */
     public Optional<String> allocationTimestamp() {
         return Optional.ofNullable(this.allocationTimestamp);
     }
     /**
-     * @return Devices is the result of allocating devices.
+     * @return devices is the result of allocating devices.
      * 
      */
     public Optional<DeviceAllocationResultPatch> devices() {
         return Optional.ofNullable(this.devices);
     }
     /**
-     * @return NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+     * @return nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
      * 
      */
     public Optional<NodeSelectorPatch> nodeSelector() {

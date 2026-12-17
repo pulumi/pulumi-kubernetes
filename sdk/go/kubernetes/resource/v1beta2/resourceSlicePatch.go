@@ -27,8 +27,6 @@ import (
 // When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
 //
 // For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceSlicePatch struct {
 	pulumi.CustomResourceState
 
@@ -36,9 +34,9 @@ type ResourceSlicePatch struct {
 	ApiVersion pulumi.StringPtrOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrOutput `pulumi:"metadata"`
-	// Contains the information published by the driver.
+	// spec contains the information published by the driver.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec ResourceSliceSpecPatchPtrOutput `pulumi:"spec"`
@@ -111,9 +109,9 @@ type resourceSlicePatchArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Contains the information published by the driver.
+	// spec contains the information published by the driver.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec *ResourceSliceSpecPatch `pulumi:"spec"`
@@ -125,9 +123,9 @@ type ResourceSlicePatchArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput
-	// Contains the information published by the driver.
+	// spec contains the information published by the driver.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec ResourceSliceSpecPatchPtrInput
@@ -230,12 +228,12 @@ func (o ResourceSlicePatchOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ResourceSlicePatch) pulumi.StringPtrOutput { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourceSlicePatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *ResourceSlicePatch) metav1.ObjectMetaPatchPtrOutput { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Contains the information published by the driver.
+// spec contains the information published by the driver.
 //
 // Changing the spec automatically increments the metadata.generation number.
 func (o ResourceSlicePatchOutput) Spec() ResourceSliceSpecPatchPtrOutput {

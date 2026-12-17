@@ -24,7 +24,7 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
     public static final PodFailurePolicyRuleArgs Empty = new PodFailurePolicyRuleArgs();
 
     /**
-     * Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+     * action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
      * 
      * - FailJob: indicates that the pod&#39;s job is marked as Failed and all
      *   running pods are terminated.
@@ -41,7 +41,7 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
     private Output<String> action;
 
     /**
-     * @return Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+     * @return action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
      * 
      * - FailJob: indicates that the pod&#39;s job is marked as Failed and all
      *   running pods are terminated.
@@ -59,14 +59,29 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Represents the requirement on the container exit codes.
+     * name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+     * 
+     */
+    @Import(name="name")
+    private @Nullable Output<String> name;
+
+    /**
+     * @return name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+     * 
+     */
+    public Optional<Output<String>> name() {
+        return Optional.ofNullable(this.name);
+    }
+
+    /**
+     * onExitCodes represents the requirement on the container exit codes.
      * 
      */
     @Import(name="onExitCodes")
     private @Nullable Output<PodFailurePolicyOnExitCodesRequirementArgs> onExitCodes;
 
     /**
-     * @return Represents the requirement on the container exit codes.
+     * @return onExitCodes represents the requirement on the container exit codes.
      * 
      */
     public Optional<Output<PodFailurePolicyOnExitCodesRequirementArgs>> onExitCodes() {
@@ -74,14 +89,14 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+     * onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
      * 
      */
     @Import(name="onPodConditions")
     private @Nullable Output<List<PodFailurePolicyOnPodConditionsPatternArgs>> onPodConditions;
 
     /**
-     * @return Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+     * @return onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
      * 
      */
     public Optional<Output<List<PodFailurePolicyOnPodConditionsPatternArgs>>> onPodConditions() {
@@ -92,6 +107,7 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
 
     private PodFailurePolicyRuleArgs(PodFailurePolicyRuleArgs $) {
         this.action = $.action;
+        this.name = $.name;
         this.onExitCodes = $.onExitCodes;
         this.onPodConditions = $.onPodConditions;
     }
@@ -115,7 +131,7 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param action Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+         * @param action action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
          * 
          * - FailJob: indicates that the pod&#39;s job is marked as Failed and all
          *   running pods are terminated.
@@ -136,7 +152,7 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param action Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+         * @param action action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
          * 
          * - FailJob: indicates that the pod&#39;s job is marked as Failed and all
          *   running pods are terminated.
@@ -156,7 +172,28 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param onExitCodes Represents the requirement on the container exit codes.
+         * @param name name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder name(@Nullable Output<String> name) {
+            $.name = name;
+            return this;
+        }
+
+        /**
+         * @param name name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder name(String name) {
+            return name(Output.of(name));
+        }
+
+        /**
+         * @param onExitCodes onExitCodes represents the requirement on the container exit codes.
          * 
          * @return builder
          * 
@@ -167,7 +204,7 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param onExitCodes Represents the requirement on the container exit codes.
+         * @param onExitCodes onExitCodes represents the requirement on the container exit codes.
          * 
          * @return builder
          * 
@@ -177,7 +214,7 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param onPodConditions Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+         * @param onPodConditions onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
          * 
          * @return builder
          * 
@@ -188,7 +225,7 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param onPodConditions Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+         * @param onPodConditions onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
          * 
          * @return builder
          * 
@@ -198,7 +235,7 @@ public final class PodFailurePolicyRuleArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param onPodConditions Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+         * @param onPodConditions onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
          * 
          * @return builder
          * 

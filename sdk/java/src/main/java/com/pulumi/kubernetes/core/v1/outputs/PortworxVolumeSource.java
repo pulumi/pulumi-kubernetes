@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PortworxVolumeSource {
     /**
-     * @return fSType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. &#34;ext4&#34;, &#34;xfs&#34;. Implicitly inferred to be &#34;ext4&#34; if unspecified.
+     * @return fsType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. &#34;ext4&#34;, &#34;xfs&#34;. Implicitly inferred to be &#34;ext4&#34; if unspecified.
      * 
      */
     private @Nullable String fsType;
@@ -31,7 +31,7 @@ public final class PortworxVolumeSource {
 
     private PortworxVolumeSource() {}
     /**
-     * @return fSType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. &#34;ext4&#34;, &#34;xfs&#34;. Implicitly inferred to be &#34;ext4&#34; if unspecified.
+     * @return fsType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. &#34;ext4&#34;, &#34;xfs&#34;. Implicitly inferred to be &#34;ext4&#34; if unspecified.
      * 
      */
     public Optional<String> fsType() {

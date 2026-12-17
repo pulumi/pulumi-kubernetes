@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
     public sealed class DeviceClassConfigurationPatch
     {
         /// <summary>
-        /// Opaque provides driver-specific configuration parameters.
+        /// opaque provides driver-specific configuration parameters.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.OpaqueDeviceConfigurationPatch Opaque;
 

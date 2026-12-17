@@ -4,6 +4,7 @@
 package com.pulumi.kubernetes.networking.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.meta.v1.outputs.ObjectMeta;
 import com.pulumi.kubernetes.networking.v1.outputs.IngressClassSpec;
 import java.lang.String;
@@ -32,7 +33,7 @@ public final class IngressClass {
      * @return spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
      * 
      */
-    private @Nullable IngressClassSpec spec;
+    private IngressClassSpec spec;
 
     private IngressClass() {}
     /**
@@ -60,8 +61,8 @@ public final class IngressClass {
      * @return spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
      * 
      */
-    public Optional<IngressClassSpec> spec() {
-        return Optional.ofNullable(this.spec);
+    public IngressClassSpec spec() {
+        return this.spec;
     }
 
     public static Builder builder() {
@@ -76,7 +77,7 @@ public final class IngressClass {
         private @Nullable String apiVersion;
         private @Nullable String kind;
         private @Nullable ObjectMeta metadata;
-        private @Nullable IngressClassSpec spec;
+        private IngressClassSpec spec;
         public Builder() {}
         public Builder(IngressClass defaults) {
     	      Objects.requireNonNull(defaults);
@@ -105,8 +106,10 @@ public final class IngressClass {
             return this;
         }
         @CustomType.Setter
-        public Builder spec(@Nullable IngressClassSpec spec) {
-
+        public Builder spec(IngressClassSpec spec) {
+            if (spec == null) {
+              throw new MissingRequiredPropertyException("IngressClass", "spec");
+            }
             this.spec = spec;
             return this;
         }

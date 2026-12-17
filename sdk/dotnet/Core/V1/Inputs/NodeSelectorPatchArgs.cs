@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSelectorTermPatchArgs>? _nodeSelectorTerms;
 
         /// <summary>
-        /// Required. A list of node selector terms. The terms are ORed.
+        /// nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSelectorTermPatchArgs> NodeSelectorTerms
         {

@@ -23,14 +23,14 @@ public final class ContainerImageArgs extends com.pulumi.resources.ResourceArgs 
     public static final ContainerImageArgs Empty = new ContainerImageArgs();
 
     /**
-     * Names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
+     * names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
      * 
      */
     @Import(name="names", required=true)
     private Output<List<String>> names;
 
     /**
-     * @return Names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
+     * @return names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
      * 
      */
     public Output<List<String>> names() {
@@ -38,14 +38,14 @@ public final class ContainerImageArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The size of the image in bytes.
+     * sizeBytes is the size of the image in bytes.
      * 
      */
     @Import(name="sizeBytes")
     private @Nullable Output<Integer> sizeBytes;
 
     /**
-     * @return The size of the image in bytes.
+     * @return sizeBytes is the size of the image in bytes.
      * 
      */
     public Optional<Output<Integer>> sizeBytes() {
@@ -78,7 +78,7 @@ public final class ContainerImageArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param names Names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
+         * @param names names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
          * 
          * @return builder
          * 
@@ -89,7 +89,7 @@ public final class ContainerImageArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param names Names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
+         * @param names names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class ContainerImageArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param names Names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
+         * @param names names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class ContainerImageArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param sizeBytes The size of the image in bytes.
+         * @param sizeBytes sizeBytes is the size of the image in bytes.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class ContainerImageArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param sizeBytes The size of the image in bytes.
+         * @param sizeBytes sizeBytes is the size of the image in bytes.
          * 
          * @return builder
          * 

@@ -17,27 +17,27 @@ namespace Pulumi.Kubernetes.Types.Outputs.Batch.V1
     public sealed class JobCondition
     {
         /// <summary>
-        /// Last time the condition was checked.
+        /// lastProbeTime is the last time the condition was checked.
         /// </summary>
         public readonly string LastProbeTime;
         /// <summary>
-        /// Last time the condition transit from one status to another.
+        /// lastTransitionTime is the last time the condition transit from one status to another.
         /// </summary>
         public readonly string LastTransitionTime;
         /// <summary>
-        /// Human readable message indicating details about last transition.
+        /// message is human readable message indicating details about last transition.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// (brief) reason for the condition's last transition.
+        /// reason is the brief reason for the condition's last transition.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// Status of the condition, one of True, False, Unknown.
+        /// status is the status of the condition, one of True, False, Unknown.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Type of job condition, Complete or Failed.
+        /// type is the type of job condition, Complete or Failed.
         /// </summary>
         public readonly string Type;
 

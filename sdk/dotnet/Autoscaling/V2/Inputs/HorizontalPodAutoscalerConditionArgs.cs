@@ -40,7 +40,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Autoscaling.V2
         public Input<string>? Reason { get; set; }
 
         /// <summary>
-        /// status is the status of the condition (True, False, Unknown)
+        /// status is the status of the condition, should be one of True, False, Unknown
         /// </summary>
         [Input("status", required: true)]
         public Input<string> Status { get; set; } = null!;

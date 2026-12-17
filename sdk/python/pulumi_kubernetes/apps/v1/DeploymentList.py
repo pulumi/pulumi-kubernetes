@@ -16,6 +16,7 @@ from ... import _utilities
 from . import outputs
 from ... import core as _core
 from ... import meta as _meta
+from ... import scheduling as _scheduling
 from ._inputs import *
 
 __all__ = ['DeploymentListArgs', 'DeploymentList']
@@ -30,10 +31,10 @@ class DeploymentListArgs:
         """
         The set of arguments for constructing a DeploymentList resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['DeploymentArgs']]] items: Items is the list of Deployments.
+        :param pulumi.Input[Sequence[pulumi.Input['DeploymentArgs']]] items: items is the list of Deployments.
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['DeploymentList']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ListMetaArgs'] metadata: Standard list metadata.
+        :param pulumi.Input['_meta.v1.ListMetaArgs'] metadata: metadata is the standard list metadata.
         """
         pulumi.set(__self__, "items", items)
         if api_version is not None:
@@ -47,7 +48,7 @@ class DeploymentListArgs:
     @pulumi.getter
     def items(self) -> pulumi.Input[Sequence[pulumi.Input['DeploymentArgs']]]:
         """
-        Items is the list of Deployments.
+        items is the list of Deployments.
         """
         return pulumi.get(self, "items")
 
@@ -83,7 +84,7 @@ class DeploymentListArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ListMetaArgs']]:
         """
-        Standard list metadata.
+        metadata is the standard list metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -109,9 +110,9 @@ class DeploymentList(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DeploymentArgs', 'DeploymentArgsDict', 'outputs.Deployment']]]] items: Items is the list of Deployments.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DeploymentArgs', 'DeploymentArgsDict', 'outputs.Deployment']]]] items: items is the list of Deployments.
         :param pulumi.Input[Literal['DeploymentList']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ListMetaArgs', '_meta.v1.ListMetaArgsDict', '_meta.v1.outputs.ListMeta']] metadata: Standard list metadata.
+        :param pulumi.Input[Union['_meta.v1.ListMetaArgs', '_meta.v1.ListMetaArgsDict', '_meta.v1.outputs.ListMeta']] metadata: metadata is the standard list metadata.
         """
         ...
     @overload
@@ -202,7 +203,7 @@ class DeploymentList(pulumi.CustomResource):
     @pulumi.getter
     def items(self) -> pulumi.Output[Sequence['outputs.Deployment']]:
         """
-        Items is the list of Deployments.
+        items is the list of Deployments.
         """
         return pulumi.get(self, "items")
 
@@ -218,7 +219,7 @@ class DeploymentList(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output['_meta.v1.outputs.ListMeta']:
         """
-        Standard list metadata.
+        metadata is the standard list metadata.
         """
         return pulumi.get(self, "metadata")
 

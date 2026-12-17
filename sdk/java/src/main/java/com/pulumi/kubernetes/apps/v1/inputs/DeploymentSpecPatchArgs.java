@@ -5,6 +5,7 @@ package com.pulumi.kubernetes.apps.v1.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.kubernetes.apps.v1.inputs.DeploymentSchedulingConfigurationPatchArgs;
 import com.pulumi.kubernetes.apps.v1.inputs.DeploymentStrategyPatchArgs;
 import com.pulumi.kubernetes.core.v1.inputs.PodTemplateSpecPatchArgs;
 import com.pulumi.kubernetes.meta.v1.inputs.LabelSelectorPatchArgs;
@@ -24,14 +25,14 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
     public static final DeploymentSpecPatchArgs Empty = new DeploymentSpecPatchArgs();
 
     /**
-     * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
      * 
      */
     @Import(name="minReadySeconds")
     private @Nullable Output<Integer> minReadySeconds;
 
     /**
-     * @return Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * @return minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
      * 
      */
     public Optional<Output<Integer>> minReadySeconds() {
@@ -39,14 +40,14 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Indicates that the deployment is paused.
+     * paused indicates that the deployment is paused.
      * 
      */
     @Import(name="paused")
     private @Nullable Output<Boolean> paused;
 
     /**
-     * @return Indicates that the deployment is paused.
+     * @return paused indicates that the deployment is paused.
      * 
      */
     public Optional<Output<Boolean>> paused() {
@@ -54,14 +55,14 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+     * progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
      * 
      */
     @Import(name="progressDeadlineSeconds")
     private @Nullable Output<Integer> progressDeadlineSeconds;
 
     /**
-     * @return The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+     * @return progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
      * 
      */
     public Optional<Output<Integer>> progressDeadlineSeconds() {
@@ -69,14 +70,14 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+     * replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
      * 
      */
     @Import(name="replicas")
     private @Nullable Output<Integer> replicas;
 
     /**
-     * @return Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+     * @return replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
      * 
      */
     public Optional<Output<Integer>> replicas() {
@@ -84,14 +85,14 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+     * revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
      * 
      */
     @Import(name="revisionHistoryLimit")
     private @Nullable Output<Integer> revisionHistoryLimit;
 
     /**
-     * @return The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+     * @return revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
      * 
      */
     public Optional<Output<Integer>> revisionHistoryLimit() {
@@ -99,14 +100,33 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
+     * scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+     * 
+     * - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+     * 
+     */
+    @Import(name="scheduling")
+    private @Nullable Output<DeploymentSchedulingConfigurationPatchArgs> scheduling;
+
+    /**
+     * @return scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+     * 
+     * - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+     * 
+     */
+    public Optional<Output<DeploymentSchedulingConfigurationPatchArgs>> scheduling() {
+        return Optional.ofNullable(this.scheduling);
+    }
+
+    /**
+     * selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
      * 
      */
     @Import(name="selector")
     private @Nullable Output<LabelSelectorPatchArgs> selector;
 
     /**
-     * @return Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
+     * @return selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
      * 
      */
     public Optional<Output<LabelSelectorPatchArgs>> selector() {
@@ -114,14 +134,14 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The deployment strategy to use to replace existing pods with new ones.
+     * strategy to use to replace existing Deployment pods with new ones.
      * 
      */
     @Import(name="strategy")
     private @Nullable Output<DeploymentStrategyPatchArgs> strategy;
 
     /**
-     * @return The deployment strategy to use to replace existing pods with new ones.
+     * @return strategy to use to replace existing Deployment pods with new ones.
      * 
      */
     public Optional<Output<DeploymentStrategyPatchArgs>> strategy() {
@@ -129,14 +149,14 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
+     * template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
      * 
      */
     @Import(name="template")
     private @Nullable Output<PodTemplateSpecPatchArgs> template;
 
     /**
-     * @return Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
+     * @return template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
      * 
      */
     public Optional<Output<PodTemplateSpecPatchArgs>> template() {
@@ -151,6 +171,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         this.progressDeadlineSeconds = $.progressDeadlineSeconds;
         this.replicas = $.replicas;
         this.revisionHistoryLimit = $.revisionHistoryLimit;
+        this.scheduling = $.scheduling;
         this.selector = $.selector;
         this.strategy = $.strategy;
         this.template = $.template;
@@ -175,7 +196,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param minReadySeconds Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+         * @param minReadySeconds minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
          * 
          * @return builder
          * 
@@ -186,7 +207,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param minReadySeconds Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+         * @param minReadySeconds minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
          * 
          * @return builder
          * 
@@ -196,7 +217,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param paused Indicates that the deployment is paused.
+         * @param paused paused indicates that the deployment is paused.
          * 
          * @return builder
          * 
@@ -207,7 +228,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param paused Indicates that the deployment is paused.
+         * @param paused paused indicates that the deployment is paused.
          * 
          * @return builder
          * 
@@ -217,7 +238,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param progressDeadlineSeconds The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+         * @param progressDeadlineSeconds progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
          * 
          * @return builder
          * 
@@ -228,7 +249,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param progressDeadlineSeconds The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+         * @param progressDeadlineSeconds progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
          * 
          * @return builder
          * 
@@ -238,7 +259,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param replicas Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+         * @param replicas replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
          * 
          * @return builder
          * 
@@ -249,7 +270,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param replicas Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+         * @param replicas replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
          * 
          * @return builder
          * 
@@ -259,7 +280,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param revisionHistoryLimit The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+         * @param revisionHistoryLimit revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
          * 
          * @return builder
          * 
@@ -270,7 +291,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param revisionHistoryLimit The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+         * @param revisionHistoryLimit revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
          * 
          * @return builder
          * 
@@ -280,7 +301,32 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param selector Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
+         * @param scheduling scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+         * 
+         * - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder scheduling(@Nullable Output<DeploymentSchedulingConfigurationPatchArgs> scheduling) {
+            $.scheduling = scheduling;
+            return this;
+        }
+
+        /**
+         * @param scheduling scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+         * 
+         * - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder scheduling(DeploymentSchedulingConfigurationPatchArgs scheduling) {
+            return scheduling(Output.of(scheduling));
+        }
+
+        /**
+         * @param selector selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
          * 
          * @return builder
          * 
@@ -291,7 +337,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param selector Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
+         * @param selector selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
          * 
          * @return builder
          * 
@@ -301,7 +347,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param strategy The deployment strategy to use to replace existing pods with new ones.
+         * @param strategy strategy to use to replace existing Deployment pods with new ones.
          * 
          * @return builder
          * 
@@ -312,7 +358,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param strategy The deployment strategy to use to replace existing pods with new ones.
+         * @param strategy strategy to use to replace existing Deployment pods with new ones.
          * 
          * @return builder
          * 
@@ -322,7 +368,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param template Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
+         * @param template template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
          * 
          * @return builder
          * 
@@ -333,7 +379,7 @@ public final class DeploymentSpecPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param template Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
+         * @param template template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
          * 
          * @return builder
          * 

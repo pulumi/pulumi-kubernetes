@@ -185,8 +185,8 @@ namespace Pulumi.Kubernetes.Types.Inputs.Events.V1
         /// <summary>
         /// action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
         /// </summary>
-        [Input("action")]
-        public Input<string>? Action { get; set; }
+        [Input("action", required: true)]
+        public Input<string> Action { get; set; } = null!;
 
         /// <summary>
         /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -245,8 +245,8 @@ namespace Pulumi.Kubernetes.Types.Inputs.Events.V1
         /// <summary>
         /// reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
         /// </summary>
-        [Input("reason")]
-        public Input<string>? Reason { get; set; }
+        [Input("reason", required: true)]
+        public Input<string> Reason { get; set; } = null!;
 
         /// <summary>
         /// regarding contains the object this Event is about. In most cases it's an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object.
@@ -263,14 +263,14 @@ namespace Pulumi.Kubernetes.Types.Inputs.Events.V1
         /// <summary>
         /// reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
         /// </summary>
-        [Input("reportingController")]
-        public Input<string>? ReportingController { get; set; }
+        [Input("reportingController", required: true)]
+        public Input<string> ReportingController { get; set; } = null!;
 
         /// <summary>
         /// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
         /// </summary>
-        [Input("reportingInstance")]
-        public Input<string>? ReportingInstance { get; set; }
+        [Input("reportingInstance", required: true)]
+        public Input<string> ReportingInstance { get; set; } = null!;
 
         /// <summary>
         /// series is data about the Event series this event represents or nil if it's a singleton Event.
@@ -281,8 +281,8 @@ namespace Pulumi.Kubernetes.Types.Inputs.Events.V1
         /// <summary>
         /// type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
         /// </summary>
-        [Input("type")]
-        public Input<string>? Type { get; set; }
+        [Input("type", required: true)]
+        public Input<string> Type { get; set; } = null!;
 
         public EventArgs()
         {

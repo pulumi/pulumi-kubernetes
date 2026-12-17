@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceDerivedAttributePatch {
     /**
-     * @return Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+     * @return expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
      * 
      * The expression&#39;s input is an object named &#34;device&#34;, which carries the same properties as in a CELDeviceSelector.
      * 
@@ -25,7 +25,7 @@ public final class DeviceDerivedAttributePatch {
      */
     private @Nullable String expression;
     /**
-     * @return Name is the identifier for this derived attribute, used in constraints.
+     * @return name is the identifier for this derived attribute, used in constraints.
      * 
      * It must be a DNS subdomain followed by a slash (&#34;/&#34;) followed by a C identifier (e.g. &#34;example.com/numaNode&#34; or &#34;derived/numaNode&#34;).
      * 
@@ -38,7 +38,7 @@ public final class DeviceDerivedAttributePatch {
 
     private DeviceDerivedAttributePatch() {}
     /**
-     * @return Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+     * @return expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
      * 
      * The expression&#39;s input is an object named &#34;device&#34;, which carries the same properties as in a CELDeviceSelector.
      * 
@@ -53,7 +53,7 @@ public final class DeviceDerivedAttributePatch {
         return Optional.ofNullable(this.expression);
     }
     /**
-     * @return Name is the identifier for this derived attribute, used in constraints.
+     * @return name is the identifier for this derived attribute, used in constraints.
      * 
      * It must be a DNS subdomain followed by a slash (&#34;/&#34;) followed by a C identifier (e.g. &#34;example.com/numaNode&#34; or &#34;derived/numaNode&#34;).
      * 

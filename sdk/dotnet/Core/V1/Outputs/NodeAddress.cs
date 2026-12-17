@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class NodeAddress
     {
         /// <summary>
-        /// The node address.
+        /// address is the node address.
         /// </summary>
         public readonly string Address;
         /// <summary>
-        /// Node address type, one of Hostname, ExternalIP or InternalIP.
+        /// type is the node address type, one of Hostname, ExternalIP or InternalIP.
         /// </summary>
         public readonly string Type;
 

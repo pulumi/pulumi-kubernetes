@@ -22,14 +22,14 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
     public static final ResourcePolicyRulePatchArgs Empty = new ResourcePolicyRulePatchArgs();
 
     /**
-     * `apiGroups` is a list of matching API groups and may not be empty. &#34;*&#34; matches all API groups and, if present, must be the only entry. Required.
+     * apiGroups is a list of matching API groups and may not be empty. &#34;*&#34; matches all API groups and, if present, must be the only entry. Required.
      * 
      */
     @Import(name="apiGroups")
     private @Nullable Output<List<String>> apiGroups;
 
     /**
-     * @return `apiGroups` is a list of matching API groups and may not be empty. &#34;*&#34; matches all API groups and, if present, must be the only entry. Required.
+     * @return apiGroups is a list of matching API groups and may not be empty. &#34;*&#34; matches all API groups and, if present, must be the only entry. Required.
      * 
      */
     public Optional<Output<List<String>>> apiGroups() {
@@ -37,14 +37,14 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+     * clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
      * 
      */
     @Import(name="clusterScope")
     private @Nullable Output<Boolean> clusterScope;
 
     /**
-     * @return `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+     * @return clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
      * 
      */
     public Optional<Output<Boolean>> clusterScope() {
@@ -52,14 +52,14 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains &#34;*&#34;.  Note that &#34;*&#34; matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+     * namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains &#34;*&#34;.  Note that &#34;*&#34; matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
      * 
      */
     @Import(name="namespaces")
     private @Nullable Output<List<String>> namespaces;
 
     /**
-     * @return `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains &#34;*&#34;.  Note that &#34;*&#34; matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+     * @return namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains &#34;*&#34;.  Note that &#34;*&#34; matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
      * 
      */
     public Optional<Output<List<String>>> namespaces() {
@@ -67,14 +67,14 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ &#34;services&#34;, &#34;nodes/status&#34; ].  This list may not be empty. &#34;*&#34; matches all resources and, if present, must be the only entry. Required.
+     * resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ &#34;services&#34;, &#34;nodes/status&#34; ].  This list may not be empty. &#34;*&#34; matches all resources and, if present, must be the only entry. Required.
      * 
      */
     @Import(name="resources")
     private @Nullable Output<List<String>> resources;
 
     /**
-     * @return `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ &#34;services&#34;, &#34;nodes/status&#34; ].  This list may not be empty. &#34;*&#34; matches all resources and, if present, must be the only entry. Required.
+     * @return resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ &#34;services&#34;, &#34;nodes/status&#34; ].  This list may not be empty. &#34;*&#34; matches all resources and, if present, must be the only entry. Required.
      * 
      */
     public Optional<Output<List<String>>> resources() {
@@ -82,14 +82,14 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs and, if present, must be the only entry. Required.
+     * verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs and, if present, must be the only entry. Required.
      * 
      */
     @Import(name="verbs")
     private @Nullable Output<List<String>> verbs;
 
     /**
-     * @return `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs and, if present, must be the only entry. Required.
+     * @return verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs and, if present, must be the only entry. Required.
      * 
      */
     public Optional<Output<List<String>>> verbs() {
@@ -125,7 +125,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param apiGroups `apiGroups` is a list of matching API groups and may not be empty. &#34;*&#34; matches all API groups and, if present, must be the only entry. Required.
+         * @param apiGroups apiGroups is a list of matching API groups and may not be empty. &#34;*&#34; matches all API groups and, if present, must be the only entry. Required.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param apiGroups `apiGroups` is a list of matching API groups and may not be empty. &#34;*&#34; matches all API groups and, if present, must be the only entry. Required.
+         * @param apiGroups apiGroups is a list of matching API groups and may not be empty. &#34;*&#34; matches all API groups and, if present, must be the only entry. Required.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param apiGroups `apiGroups` is a list of matching API groups and may not be empty. &#34;*&#34; matches all API groups and, if present, must be the only entry. Required.
+         * @param apiGroups apiGroups is a list of matching API groups and may not be empty. &#34;*&#34; matches all API groups and, if present, must be the only entry. Required.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param clusterScope `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+         * @param clusterScope clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param clusterScope `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+         * @param clusterScope clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param namespaces `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains &#34;*&#34;.  Note that &#34;*&#34; matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+         * @param namespaces namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains &#34;*&#34;.  Note that &#34;*&#34; matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param namespaces `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains &#34;*&#34;.  Note that &#34;*&#34; matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+         * @param namespaces namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains &#34;*&#34;.  Note that &#34;*&#34; matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param namespaces `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains &#34;*&#34;.  Note that &#34;*&#34; matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+         * @param namespaces namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains &#34;*&#34;.  Note that &#34;*&#34; matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resources `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ &#34;services&#34;, &#34;nodes/status&#34; ].  This list may not be empty. &#34;*&#34; matches all resources and, if present, must be the only entry. Required.
+         * @param resources resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ &#34;services&#34;, &#34;nodes/status&#34; ].  This list may not be empty. &#34;*&#34; matches all resources and, if present, must be the only entry. Required.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resources `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ &#34;services&#34;, &#34;nodes/status&#34; ].  This list may not be empty. &#34;*&#34; matches all resources and, if present, must be the only entry. Required.
+         * @param resources resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ &#34;services&#34;, &#34;nodes/status&#34; ].  This list may not be empty. &#34;*&#34; matches all resources and, if present, must be the only entry. Required.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resources `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ &#34;services&#34;, &#34;nodes/status&#34; ].  This list may not be empty. &#34;*&#34; matches all resources and, if present, must be the only entry. Required.
+         * @param resources resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ &#34;services&#34;, &#34;nodes/status&#34; ].  This list may not be empty. &#34;*&#34; matches all resources and, if present, must be the only entry. Required.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param verbs `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs and, if present, must be the only entry. Required.
+         * @param verbs verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs and, if present, must be the only entry. Required.
          * 
          * @return builder
          * 
@@ -250,7 +250,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param verbs `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs and, if present, must be the only entry. Required.
+         * @param verbs verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs and, if present, must be the only entry. Required.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class ResourcePolicyRulePatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param verbs `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs and, if present, must be the only entry. Required.
+         * @param verbs verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs and, if present, must be the only entry. Required.
          * 
          * @return builder
          * 

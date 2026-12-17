@@ -17,13 +17,13 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
     public sealed class DeviceAllocationResult
     {
         /// <summary>
-        /// This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+        /// config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
         /// 
         /// This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.DeviceAllocationConfiguration> Config;
         /// <summary>
-        /// Results lists all allocated devices.
+        /// results lists all allocated devices.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.DeviceRequestAllocationResult> Results;
 

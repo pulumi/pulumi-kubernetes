@@ -899,7 +899,7 @@ type Condition struct {
 	// lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
 	LastTransitionTime string `pulumi:"lastTransitionTime"`
 	// message is a human readable message indicating details about the transition. This may be an empty string.
-	Message string `pulumi:"message"`
+	Message *string `pulumi:"message"`
 	// observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.
 	ObservedGeneration *int `pulumi:"observedGeneration"`
 	// reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.
@@ -926,7 +926,7 @@ type ConditionArgs struct {
 	// lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
 	LastTransitionTime pulumi.StringInput `pulumi:"lastTransitionTime"`
 	// message is a human readable message indicating details about the transition. This may be an empty string.
-	Message pulumi.StringInput `pulumi:"message"`
+	Message pulumi.StringPtrInput `pulumi:"message"`
 	// observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.
 	ObservedGeneration pulumi.IntPtrInput `pulumi:"observedGeneration"`
 	// reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.
@@ -995,8 +995,8 @@ func (o ConditionOutput) LastTransitionTime() pulumi.StringOutput {
 }
 
 // message is a human readable message indicating details about the transition. This may be an empty string.
-func (o ConditionOutput) Message() pulumi.StringOutput {
-	return o.ApplyT(func(v Condition) string { return v.Message }).(pulumi.StringOutput)
+func (o ConditionOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Condition) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
 // observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.
@@ -2117,47 +2117,6 @@ func (i GroupResourceArgs) ToGroupResourceOutputWithContext(ctx context.Context)
 	return pulumi.ToOutputWithContext(ctx, i).(GroupResourceOutput)
 }
 
-func (i GroupResourceArgs) ToGroupResourcePtrOutput() GroupResourcePtrOutput {
-	return i.ToGroupResourcePtrOutputWithContext(context.Background())
-}
-
-func (i GroupResourceArgs) ToGroupResourcePtrOutputWithContext(ctx context.Context) GroupResourcePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GroupResourceOutput).ToGroupResourcePtrOutputWithContext(ctx)
-}
-
-// GroupResourcePtrInput is an input type that accepts GroupResourceArgs, GroupResourcePtr and GroupResourcePtrOutput values.
-// You can construct a concrete instance of `GroupResourcePtrInput` via:
-//
-//	        GroupResourceArgs{...}
-//
-//	or:
-//
-//	        nil
-type GroupResourcePtrInput interface {
-	pulumi.Input
-
-	ToGroupResourcePtrOutput() GroupResourcePtrOutput
-	ToGroupResourcePtrOutputWithContext(context.Context) GroupResourcePtrOutput
-}
-
-type groupResourcePtrType GroupResourceArgs
-
-func GroupResourcePtr(v *GroupResourceArgs) GroupResourcePtrInput {
-	return (*groupResourcePtrType)(v)
-}
-
-func (*groupResourcePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GroupResource)(nil)).Elem()
-}
-
-func (i *groupResourcePtrType) ToGroupResourcePtrOutput() GroupResourcePtrOutput {
-	return i.ToGroupResourcePtrOutputWithContext(context.Background())
-}
-
-func (i *groupResourcePtrType) ToGroupResourcePtrOutputWithContext(ctx context.Context) GroupResourcePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GroupResourcePtrOutput)
-}
-
 // GroupResource specifies a Group and a Resource, but does not force a version.  This is useful for identifying concepts during lookup stages without having partially valid types
 type GroupResourceOutput struct{ *pulumi.OutputState }
 
@@ -2173,64 +2132,12 @@ func (o GroupResourceOutput) ToGroupResourceOutputWithContext(ctx context.Contex
 	return o
 }
 
-func (o GroupResourceOutput) ToGroupResourcePtrOutput() GroupResourcePtrOutput {
-	return o.ToGroupResourcePtrOutputWithContext(context.Background())
-}
-
-func (o GroupResourceOutput) ToGroupResourcePtrOutputWithContext(ctx context.Context) GroupResourcePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GroupResource) *GroupResource {
-		return &v
-	}).(GroupResourcePtrOutput)
-}
-
 func (o GroupResourceOutput) Group() pulumi.StringOutput {
 	return o.ApplyT(func(v GroupResource) string { return v.Group }).(pulumi.StringOutput)
 }
 
 func (o GroupResourceOutput) Resource() pulumi.StringOutput {
 	return o.ApplyT(func(v GroupResource) string { return v.Resource }).(pulumi.StringOutput)
-}
-
-type GroupResourcePtrOutput struct{ *pulumi.OutputState }
-
-func (GroupResourcePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GroupResource)(nil)).Elem()
-}
-
-func (o GroupResourcePtrOutput) ToGroupResourcePtrOutput() GroupResourcePtrOutput {
-	return o
-}
-
-func (o GroupResourcePtrOutput) ToGroupResourcePtrOutputWithContext(ctx context.Context) GroupResourcePtrOutput {
-	return o
-}
-
-func (o GroupResourcePtrOutput) Elem() GroupResourceOutput {
-	return o.ApplyT(func(v *GroupResource) GroupResource {
-		if v != nil {
-			return *v
-		}
-		var ret GroupResource
-		return ret
-	}).(GroupResourceOutput)
-}
-
-func (o GroupResourcePtrOutput) Group() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GroupResource) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Group
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o GroupResourcePtrOutput) Resource() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GroupResource) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Resource
-	}).(pulumi.StringPtrOutput)
 }
 
 // GroupResource specifies a Group and a Resource, but does not force a version.  This is useful for identifying concepts during lookup stages without having partially valid types
@@ -3448,7 +3355,7 @@ type ListMeta struct {
 	SelfLink *string `pulumi:"selfLink"`
 	// shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 	//
-	// This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+	// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
 	ShardInfo *ShardInfo `pulumi:"shardInfo"`
 }
 
@@ -3475,7 +3382,7 @@ type ListMetaArgs struct {
 	SelfLink pulumi.StringPtrInput `pulumi:"selfLink"`
 	// shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 	//
-	// This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+	// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
 	ShardInfo ShardInfoPtrInput `pulumi:"shardInfo"`
 }
 
@@ -3579,7 +3486,7 @@ func (o ListMetaOutput) SelfLink() pulumi.StringPtrOutput {
 
 // shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 //
-// This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
 func (o ListMetaOutput) ShardInfo() ShardInfoPtrOutput {
 	return o.ApplyT(func(v ListMeta) *ShardInfo { return v.ShardInfo }).(ShardInfoPtrOutput)
 }
@@ -3650,7 +3557,7 @@ func (o ListMetaPtrOutput) SelfLink() pulumi.StringPtrOutput {
 
 // shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 //
-// This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
 func (o ListMetaPtrOutput) ShardInfo() ShardInfoPtrOutput {
 	return o.ApplyT(func(v *ListMeta) *ShardInfo {
 		if v == nil {
@@ -3672,7 +3579,7 @@ type ListMetaPatch struct {
 	SelfLink *string `pulumi:"selfLink"`
 	// shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 	//
-	// This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+	// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
 	ShardInfo *ShardInfoPatch `pulumi:"shardInfo"`
 }
 
@@ -3699,7 +3606,7 @@ type ListMetaPatchArgs struct {
 	SelfLink pulumi.StringPtrInput `pulumi:"selfLink"`
 	// shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 	//
-	// This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+	// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
 	ShardInfo ShardInfoPatchPtrInput `pulumi:"shardInfo"`
 }
 
@@ -3803,7 +3710,7 @@ func (o ListMetaPatchOutput) SelfLink() pulumi.StringPtrOutput {
 
 // shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 //
-// This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
 func (o ListMetaPatchOutput) ShardInfo() ShardInfoPatchPtrOutput {
 	return o.ApplyT(func(v ListMetaPatch) *ShardInfoPatch { return v.ShardInfo }).(ShardInfoPatchPtrOutput)
 }
@@ -3874,7 +3781,7 @@ func (o ListMetaPatchPtrOutput) SelfLink() pulumi.StringPtrOutput {
 
 // shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 //
-// This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
 func (o ListMetaPatchPtrOutput) ShardInfo() ShardInfoPatchPtrOutput {
 	return o.ApplyT(func(v *ListMetaPatch) *ShardInfoPatch {
 		if v == nil {
@@ -7676,7 +7583,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FieldsV1Input)(nil)).Elem(), FieldsV1Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FieldsV1PatchInput)(nil)).Elem(), FieldsV1PatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupResourceInput)(nil)).Elem(), GroupResourceArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GroupResourcePtrInput)(nil)).Elem(), GroupResourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupResourcePatchInput)(nil)).Elem(), GroupResourcePatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupResourcePatchPtrInput)(nil)).Elem(), GroupResourcePatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupVersionForDiscoveryInput)(nil)).Elem(), GroupVersionForDiscoveryArgs{})
@@ -7766,7 +7672,6 @@ func init() {
 	pulumi.RegisterOutputType(FieldsV1Output{})
 	pulumi.RegisterOutputType(FieldsV1PatchOutput{})
 	pulumi.RegisterOutputType(GroupResourceOutput{})
-	pulumi.RegisterOutputType(GroupResourcePtrOutput{})
 	pulumi.RegisterOutputType(GroupResourcePatchOutput{})
 	pulumi.RegisterOutputType(GroupResourcePatchPtrOutput{})
 	pulumi.RegisterOutputType(GroupVersionForDiscoveryOutput{})

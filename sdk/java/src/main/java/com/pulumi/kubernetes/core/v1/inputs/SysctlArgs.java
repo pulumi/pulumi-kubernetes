@@ -19,14 +19,14 @@ public final class SysctlArgs extends com.pulumi.resources.ResourceArgs {
     public static final SysctlArgs Empty = new SysctlArgs();
 
     /**
-     * Name of a property to set
+     * name of a property to set
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name of a property to set
+     * @return name of a property to set
      * 
      */
     public Output<String> name() {
@@ -34,14 +34,14 @@ public final class SysctlArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Value of a property to set
+     * value of a property to set
      * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
-     * @return Value of a property to set
+     * @return value of a property to set
      * 
      */
     public Output<String> value() {
@@ -74,7 +74,7 @@ public final class SysctlArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name of a property to set
+         * @param name name of a property to set
          * 
          * @return builder
          * 
@@ -85,7 +85,7 @@ public final class SysctlArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name of a property to set
+         * @param name name of a property to set
          * 
          * @return builder
          * 
@@ -95,7 +95,7 @@ public final class SysctlArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value Value of a property to set
+         * @param value value of a property to set
          * 
          * @return builder
          * 
@@ -106,7 +106,7 @@ public final class SysctlArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value Value of a property to set
+         * @param value value of a property to set
          * 
          * @return builder
          * 

@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class SysctlPatch
     {
         /// <summary>
-        /// Name of a property to set
+        /// name of a property to set
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Value of a property to set
+        /// value of a property to set
         /// </summary>
         public readonly string Value;
 

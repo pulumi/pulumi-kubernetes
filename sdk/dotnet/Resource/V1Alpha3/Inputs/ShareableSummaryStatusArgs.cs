@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3.ShareableCapacityStatusArgs>? _capacity;
 
         /// <summary>
-        /// Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+        /// capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3.ShareableCapacityStatusArgs> Capacity
         {
@@ -28,13 +28,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3
         }
 
         /// <summary>
-        /// FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+        /// fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
         /// </summary>
         [Input("fullyAvailableDevices", required: true)]
         public Input<int> FullyAvailableDevices { get; set; } = null!;
 
         /// <summary>
-        /// PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+        /// partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
         /// </summary>
         [Input("partiallyAvailableDevices", required: true)]
         public Input<int> PartiallyAvailableDevices { get; set; } = null!;

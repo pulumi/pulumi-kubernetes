@@ -29,14 +29,14 @@ class DeviceClassInitArgs:
         """
         The set of arguments for constructing a DeviceClass resource.
 
-        :param pulumi.Input['DeviceClassSpecArgs'] spec: Spec defines what can be allocated and how to configure it.
+        :param pulumi.Input['DeviceClassSpecArgs'] spec: spec defines what can be allocated and how to configure it.
                
                This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
                
                Changing the spec automatically increments the metadata.generation number.
         :param pulumi.Input[Literal['resource.k8s.io/v1beta2']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['DeviceClass']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object metadata
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata.
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -50,7 +50,7 @@ class DeviceClassInitArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['DeviceClassSpecArgs']:
         """
-        Spec defines what can be allocated and how to configure it.
+        spec defines what can be allocated and how to configure it.
 
         This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 
@@ -90,7 +90,7 @@ class DeviceClassInitArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -113,14 +113,12 @@ class DeviceClass(pulumi.CustomResource):
         """
         DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
 
-        This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
-
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['resource.k8s.io/v1beta2']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['DeviceClass']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaArgs', '_meta.v1.ObjectMetaArgsDict', '_meta.v1.outputs.ObjectMeta']] metadata: Standard object metadata
-        :param pulumi.Input[Union['DeviceClassSpecArgs', 'DeviceClassSpecArgsDict', 'outputs.DeviceClassSpec']] spec: Spec defines what can be allocated and how to configure it.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaArgs', '_meta.v1.ObjectMetaArgsDict', '_meta.v1.outputs.ObjectMeta']] metadata: metadata is the standard object metadata.
+        :param pulumi.Input[Union['DeviceClassSpecArgs', 'DeviceClassSpecArgsDict', 'outputs.DeviceClassSpec']] spec: spec defines what can be allocated and how to configure it.
                
                This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
                
@@ -134,8 +132,6 @@ class DeviceClass(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-
-        This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 
         :param str resource_name: The name of the resource.
         :param DeviceClassInitArgs args: The arguments to use to populate this resource's properties.
@@ -227,7 +223,7 @@ class DeviceClass(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output['_meta.v1.outputs.ObjectMeta']:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -235,7 +231,7 @@ class DeviceClass(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output['outputs.DeviceClassSpec']:
         """
-        Spec defines what can be allocated and how to configure it.
+        spec defines what can be allocated and how to configure it.
 
         This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 

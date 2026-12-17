@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class PodExtendedResourceClaimStatus {
     /**
-     * @return RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+     * @return requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
      * 
      */
     private List<ContainerExtendedResourceRequest> requestMappings;
     /**
-     * @return ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * @return resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      * 
      */
     private String resourceClaimName;
 
     private PodExtendedResourceClaimStatus() {}
     /**
-     * @return RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+     * @return requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
      * 
      */
     public List<ContainerExtendedResourceRequest> requestMappings() {
         return this.requestMappings;
     }
     /**
-     * @return ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * @return resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      * 
      */
     public String resourceClaimName() {

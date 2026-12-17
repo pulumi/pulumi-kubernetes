@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.StorageMigration.V1
     public class StorageVersionMigrationSpecPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+        /// resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
         /// </summary>
         [Input("resource")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.GroupResourcePatchArgs>? Resource { get; set; }

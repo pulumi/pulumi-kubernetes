@@ -16,19 +16,19 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ContainerStateArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Details about a running container
+        /// running is details about a running container
         /// </summary>
         [Input("running")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ContainerStateRunningArgs>? Running { get; set; }
 
         /// <summary>
-        /// Details about a terminated container
+        /// terminated is details about a terminated container
         /// </summary>
         [Input("terminated")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ContainerStateTerminatedArgs>? Terminated { get; set; }
 
         /// <summary>
-        /// Details about a waiting container
+        /// waiting is details about a waiting container
         /// </summary>
         [Input("waiting")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ContainerStateWaitingArgs>? Waiting { get; set; }

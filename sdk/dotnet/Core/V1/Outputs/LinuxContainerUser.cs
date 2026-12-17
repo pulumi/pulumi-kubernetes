@@ -17,15 +17,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class LinuxContainerUser
     {
         /// <summary>
-        /// GID is the primary gid initially attached to the first process in the container
+        /// gid is the primary gid initially attached to the first process in the container
         /// </summary>
         public readonly int Gid;
         /// <summary>
-        /// SupplementalGroups are the supplemental groups initially attached to the first process in the container
+        /// supplementalGroups are the supplemental groups initially attached to the first process in the container
         /// </summary>
         public readonly ImmutableArray<int> SupplementalGroups;
         /// <summary>
-        /// UID is the primary uid initially attached to the first process in the container
+        /// uid is the primary uid initially attached to the first process in the container
         /// </summary>
         public readonly int Uid;
 

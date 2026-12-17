@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeConfigSourcePatch {
     /**
-     * @return ConfigMap is a reference to a Node&#39;s ConfigMap
+     * @return configMap is a reference to a Node&#39;s ConfigMap
      * 
      */
     private @Nullable ConfigMapNodeConfigSourcePatch configMap;
 
     private NodeConfigSourcePatch() {}
     /**
-     * @return ConfigMap is a reference to a Node&#39;s ConfigMap
+     * @return configMap is a reference to a Node&#39;s ConfigMap
      * 
      */
     public Optional<ConfigMapNodeConfigSourcePatch> configMap() {

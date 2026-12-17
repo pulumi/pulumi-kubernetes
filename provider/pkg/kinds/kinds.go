@@ -575,6 +575,7 @@ var ListQualifiedTypes = codegen.NewStringSet(
 	"kubernetes:scheduling.k8s.io/v1alpha3:CompositePodGroupList",
 	"kubernetes:scheduling.k8s.io/v1alpha3:PodGroupList",
 	"kubernetes:scheduling.k8s.io/v1alpha3:WorkloadList",
+	"kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroupList",
 	"kubernetes:scheduling.k8s.io/v1beta1:PodGroupList",
 	"kubernetes:scheduling.k8s.io/v1beta1:PriorityClassList",
 	"kubernetes:scheduling.k8s.io/v1beta1:WorkloadList",

@@ -24,7 +24,7 @@ public final class CounterSetPatchArgs extends com.pulumi.resources.ResourceArgs
     public static final CounterSetPatchArgs Empty = new CounterSetPatchArgs();
 
     /**
-     * Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+     * counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
      * 
      * The maximum number of counters is 32.
      * 
@@ -33,7 +33,7 @@ public final class CounterSetPatchArgs extends com.pulumi.resources.ResourceArgs
     private @Nullable Output<Map<String,CounterArgs>> counters;
 
     /**
-     * @return Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+     * @return counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
      * 
      * The maximum number of counters is 32.
      * 
@@ -43,14 +43,14 @@ public final class CounterSetPatchArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Name defines the name of the counter set. It must be a DNS label.
+     * name defines the name of the counter set. It must be a DNS label.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name defines the name of the counter set. It must be a DNS label.
+     * @return name defines the name of the counter set. It must be a DNS label.
      * 
      */
     public Optional<Output<String>> name() {
@@ -83,7 +83,7 @@ public final class CounterSetPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param counters Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+         * @param counters counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
          * 
          * The maximum number of counters is 32.
          * 
@@ -96,7 +96,7 @@ public final class CounterSetPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param counters Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+         * @param counters counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
          * 
          * The maximum number of counters is 32.
          * 
@@ -108,7 +108,7 @@ public final class CounterSetPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param name Name defines the name of the counter set. It must be a DNS label.
+         * @param name name defines the name of the counter set. It must be a DNS label.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class CounterSetPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param name Name defines the name of the counter set. It must be a DNS label.
+         * @param name name defines the name of the counter set. It must be a DNS label.
          * 
          * @return builder
          * 

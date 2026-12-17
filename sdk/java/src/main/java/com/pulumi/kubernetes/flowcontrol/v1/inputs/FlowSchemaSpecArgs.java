@@ -25,14 +25,14 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
     public static final FlowSchemaSpecArgs Empty = new FlowSchemaSpecArgs();
 
     /**
-     * `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+     * distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
      * 
      */
     @Import(name="distinguisherMethod")
     private @Nullable Output<FlowDistinguisherMethodArgs> distinguisherMethod;
 
     /**
-     * @return `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+     * @return distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
      * 
      */
     public Optional<Output<FlowDistinguisherMethodArgs>> distinguisherMethod() {
@@ -40,14 +40,14 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+     * matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
      * 
      */
     @Import(name="matchingPrecedence")
     private @Nullable Output<Integer> matchingPrecedence;
 
     /**
-     * @return `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+     * @return matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
      * 
      */
     public Optional<Output<Integer>> matchingPrecedence() {
@@ -55,14 +55,14 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+     * priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
      * 
      */
     @Import(name="priorityLevelConfiguration", required=true)
     private Output<PriorityLevelConfigurationReferenceArgs> priorityLevelConfiguration;
 
     /**
-     * @return `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+     * @return priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
      * 
      */
     public Output<PriorityLevelConfigurationReferenceArgs> priorityLevelConfiguration() {
@@ -70,14 +70,14 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+     * rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
      * 
      */
     @Import(name="rules")
     private @Nullable Output<List<PolicyRulesWithSubjectsArgs>> rules;
 
     /**
-     * @return `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+     * @return rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
      * 
      */
     public Optional<Output<List<PolicyRulesWithSubjectsArgs>>> rules() {
@@ -112,7 +112,7 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param distinguisherMethod `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+         * @param distinguisherMethod distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
          * 
          * @return builder
          * 
@@ -123,7 +123,7 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param distinguisherMethod `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+         * @param distinguisherMethod distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
          * 
          * @return builder
          * 
@@ -133,7 +133,7 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param matchingPrecedence `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+         * @param matchingPrecedence matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
          * 
          * @return builder
          * 
@@ -144,7 +144,7 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param matchingPrecedence `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+         * @param matchingPrecedence matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
          * 
          * @return builder
          * 
@@ -154,7 +154,7 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param priorityLevelConfiguration `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+         * @param priorityLevelConfiguration priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param priorityLevelConfiguration `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+         * @param priorityLevelConfiguration priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param rules `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+         * @param rules rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param rules `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+         * @param rules rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class FlowSchemaSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param rules `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+         * @param rules rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
          * 
          * @return builder
          * 

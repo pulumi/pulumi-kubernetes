@@ -22,14 +22,14 @@ public final class DownwardAPIVolumeSourcePatchArgs extends com.pulumi.resources
     public static final DownwardAPIVolumeSourcePatchArgs Empty = new DownwardAPIVolumeSourcePatchArgs();
 
     /**
-     * Optional: mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
+     * defaultMode is mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
      * 
      */
     @Import(name="defaultMode")
     private @Nullable Output<Integer> defaultMode;
 
     /**
-     * @return Optional: mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
+     * @return defaultMode is mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
      * 
      */
     public Optional<Output<Integer>> defaultMode() {
@@ -37,14 +37,14 @@ public final class DownwardAPIVolumeSourcePatchArgs extends com.pulumi.resources
     }
 
     /**
-     * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     @Import(name="defaultUser")
     private @Nullable Output<Integer> defaultUser;
 
     /**
-     * @return defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * @return defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     public Optional<Output<Integer>> defaultUser() {
@@ -52,14 +52,14 @@ public final class DownwardAPIVolumeSourcePatchArgs extends com.pulumi.resources
     }
 
     /**
-     * Items is a list of downward API volume file
+     * items is a list of downward API volume file
      * 
      */
     @Import(name="items")
     private @Nullable Output<List<DownwardAPIVolumeFilePatchArgs>> items;
 
     /**
-     * @return Items is a list of downward API volume file
+     * @return items is a list of downward API volume file
      * 
      */
     public Optional<Output<List<DownwardAPIVolumeFilePatchArgs>>> items() {
@@ -93,7 +93,7 @@ public final class DownwardAPIVolumeSourcePatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param defaultMode Optional: mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
+         * @param defaultMode defaultMode is mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class DownwardAPIVolumeSourcePatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param defaultMode Optional: mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
+         * @param defaultMode defaultMode is mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class DownwardAPIVolumeSourcePatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param defaultUser defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+         * @param defaultUser defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class DownwardAPIVolumeSourcePatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param defaultUser defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+         * @param defaultUser defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class DownwardAPIVolumeSourcePatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param items Items is a list of downward API volume file
+         * @param items items is a list of downward API volume file
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class DownwardAPIVolumeSourcePatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param items Items is a list of downward API volume file
+         * @param items items is a list of downward API volume file
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class DownwardAPIVolumeSourcePatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param items Items is a list of downward API volume file
+         * @param items items is a list of downward API volume file
          * 
          * @return builder
          * 

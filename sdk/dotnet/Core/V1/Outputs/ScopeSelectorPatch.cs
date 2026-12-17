@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ScopeSelectorPatch
     {
         /// <summary>
-        /// A list of scope selector requirements by scope of the resources.
+        /// matchExpressions is a list of scope selector requirements by scope of the resources.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.ScopedResourceSelectorRequirementPatch> MatchExpressions;
 

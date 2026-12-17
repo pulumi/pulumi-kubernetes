@@ -385,13 +385,11 @@ func (o AllocatedDeviceStatusPatchArrayOutput) Index(i pulumi.IntInput) Allocate
 
 // AllocationResult contains attributes of an allocated resource.
 type AllocationResult struct {
-	// AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+	// allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
 	AllocationTimestamp *string `pulumi:"allocationTimestamp"`
-	// Devices is the result of allocating devices.
+	// devices is the result of allocating devices.
 	Devices *DeviceAllocationResult `pulumi:"devices"`
-	// NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+	// nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
 	NodeSelector *corev1.NodeSelector `pulumi:"nodeSelector"`
 }
 
@@ -408,13 +406,11 @@ type AllocationResultInput interface {
 
 // AllocationResult contains attributes of an allocated resource.
 type AllocationResultArgs struct {
-	// AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+	// allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
 	AllocationTimestamp pulumi.StringPtrInput `pulumi:"allocationTimestamp"`
-	// Devices is the result of allocating devices.
+	// devices is the result of allocating devices.
 	Devices DeviceAllocationResultPtrInput `pulumi:"devices"`
-	// NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+	// nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
 	NodeSelector corev1.NodeSelectorPtrInput `pulumi:"nodeSelector"`
 }
 
@@ -496,19 +492,17 @@ func (o AllocationResultOutput) ToAllocationResultPtrOutputWithContext(ctx conte
 	}).(AllocationResultPtrOutput)
 }
 
-// AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+// allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
 func (o AllocationResultOutput) AllocationTimestamp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AllocationResult) *string { return v.AllocationTimestamp }).(pulumi.StringPtrOutput)
 }
 
-// Devices is the result of allocating devices.
+// devices is the result of allocating devices.
 func (o AllocationResultOutput) Devices() DeviceAllocationResultPtrOutput {
 	return o.ApplyT(func(v AllocationResult) *DeviceAllocationResult { return v.Devices }).(DeviceAllocationResultPtrOutput)
 }
 
-// NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+// nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
 func (o AllocationResultOutput) NodeSelector() corev1.NodeSelectorPtrOutput {
 	return o.ApplyT(func(v AllocationResult) *corev1.NodeSelector { return v.NodeSelector }).(corev1.NodeSelectorPtrOutput)
 }
@@ -537,9 +531,7 @@ func (o AllocationResultPtrOutput) Elem() AllocationResultOutput {
 	}).(AllocationResultOutput)
 }
 
-// AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+// allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
 func (o AllocationResultPtrOutput) AllocationTimestamp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AllocationResult) *string {
 		if v == nil {
@@ -549,7 +541,7 @@ func (o AllocationResultPtrOutput) AllocationTimestamp() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Devices is the result of allocating devices.
+// devices is the result of allocating devices.
 func (o AllocationResultPtrOutput) Devices() DeviceAllocationResultPtrOutput {
 	return o.ApplyT(func(v *AllocationResult) *DeviceAllocationResult {
 		if v == nil {
@@ -559,7 +551,7 @@ func (o AllocationResultPtrOutput) Devices() DeviceAllocationResultPtrOutput {
 	}).(DeviceAllocationResultPtrOutput)
 }
 
-// NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+// nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
 func (o AllocationResultPtrOutput) NodeSelector() corev1.NodeSelectorPtrOutput {
 	return o.ApplyT(func(v *AllocationResult) *corev1.NodeSelector {
 		if v == nil {
@@ -571,13 +563,11 @@ func (o AllocationResultPtrOutput) NodeSelector() corev1.NodeSelectorPtrOutput {
 
 // AllocationResult contains attributes of an allocated resource.
 type AllocationResultPatch struct {
-	// AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+	// allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
 	AllocationTimestamp *string `pulumi:"allocationTimestamp"`
-	// Devices is the result of allocating devices.
+	// devices is the result of allocating devices.
 	Devices *DeviceAllocationResultPatch `pulumi:"devices"`
-	// NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+	// nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
 	NodeSelector *corev1.NodeSelectorPatch `pulumi:"nodeSelector"`
 }
 
@@ -594,13 +584,11 @@ type AllocationResultPatchInput interface {
 
 // AllocationResult contains attributes of an allocated resource.
 type AllocationResultPatchArgs struct {
-	// AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+	// allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
 	AllocationTimestamp pulumi.StringPtrInput `pulumi:"allocationTimestamp"`
-	// Devices is the result of allocating devices.
+	// devices is the result of allocating devices.
 	Devices DeviceAllocationResultPatchPtrInput `pulumi:"devices"`
-	// NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+	// nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
 	NodeSelector corev1.NodeSelectorPatchPtrInput `pulumi:"nodeSelector"`
 }
 
@@ -682,19 +670,17 @@ func (o AllocationResultPatchOutput) ToAllocationResultPatchPtrOutputWithContext
 	}).(AllocationResultPatchPtrOutput)
 }
 
-// AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+// allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
 func (o AllocationResultPatchOutput) AllocationTimestamp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AllocationResultPatch) *string { return v.AllocationTimestamp }).(pulumi.StringPtrOutput)
 }
 
-// Devices is the result of allocating devices.
+// devices is the result of allocating devices.
 func (o AllocationResultPatchOutput) Devices() DeviceAllocationResultPatchPtrOutput {
 	return o.ApplyT(func(v AllocationResultPatch) *DeviceAllocationResultPatch { return v.Devices }).(DeviceAllocationResultPatchPtrOutput)
 }
 
-// NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+// nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
 func (o AllocationResultPatchOutput) NodeSelector() corev1.NodeSelectorPatchPtrOutput {
 	return o.ApplyT(func(v AllocationResultPatch) *corev1.NodeSelectorPatch { return v.NodeSelector }).(corev1.NodeSelectorPatchPtrOutput)
 }
@@ -723,9 +709,7 @@ func (o AllocationResultPatchPtrOutput) Elem() AllocationResultPatchOutput {
 	}).(AllocationResultPatchOutput)
 }
 
-// AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+// allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
 func (o AllocationResultPatchPtrOutput) AllocationTimestamp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AllocationResultPatch) *string {
 		if v == nil {
@@ -735,7 +719,7 @@ func (o AllocationResultPatchPtrOutput) AllocationTimestamp() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Devices is the result of allocating devices.
+// devices is the result of allocating devices.
 func (o AllocationResultPatchPtrOutput) Devices() DeviceAllocationResultPatchPtrOutput {
 	return o.ApplyT(func(v *AllocationResultPatch) *DeviceAllocationResultPatch {
 		if v == nil {
@@ -745,7 +729,7 @@ func (o AllocationResultPatchPtrOutput) Devices() DeviceAllocationResultPatchPtr
 	}).(DeviceAllocationResultPatchPtrOutput)
 }
 
-// NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+// nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
 func (o AllocationResultPatchPtrOutput) NodeSelector() corev1.NodeSelectorPatchPtrOutput {
 	return o.ApplyT(func(v *AllocationResultPatch) *corev1.NodeSelectorPatch {
 		if v == nil {
@@ -757,7 +741,7 @@ func (o AllocationResultPatchPtrOutput) NodeSelector() corev1.NodeSelectorPatchP
 
 // CELDeviceSelector contains a CEL expression for selecting a device.
 type CELDeviceSelector struct {
-	// Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+	// expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
 	//
 	// The expression's input is an object named "device", which carries the following properties:
 	//  - driver (string): the name of the driver which defines this device.
@@ -815,7 +799,7 @@ type CELDeviceSelectorInput interface {
 
 // CELDeviceSelector contains a CEL expression for selecting a device.
 type CELDeviceSelectorArgs struct {
-	// Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+	// expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
 	//
 	// The expression's input is an object named "device", which carries the following properties:
 	//  - driver (string): the name of the driver which defines this device.
@@ -938,7 +922,7 @@ func (o CELDeviceSelectorOutput) ToCELDeviceSelectorPtrOutputWithContext(ctx con
 	}).(CELDeviceSelectorPtrOutput)
 }
 
-// Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+// expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
 //
 // The expression's input is an object named "device", which carries the following properties:
 //   - driver (string): the name of the driver which defines this device.
@@ -1009,7 +993,7 @@ func (o CELDeviceSelectorPtrOutput) Elem() CELDeviceSelectorOutput {
 	}).(CELDeviceSelectorOutput)
 }
 
-// Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+// expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
 //
 // The expression's input is an object named "device", which carries the following properties:
 //   - driver (string): the name of the driver which defines this device.
@@ -1063,7 +1047,7 @@ func (o CELDeviceSelectorPtrOutput) Expression() pulumi.StringPtrOutput {
 
 // CELDeviceSelector contains a CEL expression for selecting a device.
 type CELDeviceSelectorPatch struct {
-	// Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+	// expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
 	//
 	// The expression's input is an object named "device", which carries the following properties:
 	//  - driver (string): the name of the driver which defines this device.
@@ -1121,7 +1105,7 @@ type CELDeviceSelectorPatchInput interface {
 
 // CELDeviceSelector contains a CEL expression for selecting a device.
 type CELDeviceSelectorPatchArgs struct {
-	// Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+	// expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
 	//
 	// The expression's input is an object named "device", which carries the following properties:
 	//  - driver (string): the name of the driver which defines this device.
@@ -1244,7 +1228,7 @@ func (o CELDeviceSelectorPatchOutput) ToCELDeviceSelectorPatchPtrOutputWithConte
 	}).(CELDeviceSelectorPatchPtrOutput)
 }
 
-// Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+// expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
 //
 // The expression's input is an object named "device", which carries the following properties:
 //   - driver (string): the name of the driver which defines this device.
@@ -1315,7 +1299,7 @@ func (o CELDeviceSelectorPatchPtrOutput) Elem() CELDeviceSelectorPatchOutput {
 	}).(CELDeviceSelectorPatchOutput)
 }
 
-// Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+// expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
 //
 // The expression's input is an object named "device", which carries the following properties:
 //   - driver (string): the name of the driver which defines this device.
@@ -1367,13 +1351,15 @@ func (o CELDeviceSelectorPatchPtrOutput) Expression() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// CapacityRequestPolicy defines how requests consume device capacity.
+// CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+//
+// It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
 //
 // Must not set more than one ValidRequestValues.
 type CapacityRequestPolicy struct {
-	// Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+	// default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
 	Default *string `pulumi:"default"`
-	// ValidRange defines an acceptable quantity value range in consuming requests.
+	// validRange defines an acceptable quantity value range in consuming requests.
 	//
 	// If this field is set, Default must be defined and it must fall within the defined ValidRange.
 	//
@@ -1381,7 +1367,7 @@ type CapacityRequestPolicy struct {
 	//
 	// If the request doesn't contain this capacity entry, Default value is used.
 	ValidRange *CapacityRequestPolicyRange `pulumi:"validRange"`
-	// ValidValues defines a set of acceptable quantity values in consuming requests.
+	// validValues defines a set of acceptable quantity values in consuming requests.
 	//
 	// Must not contain more than 10 entries. Must be sorted in ascending order.
 	//
@@ -1404,13 +1390,15 @@ type CapacityRequestPolicyInput interface {
 	ToCapacityRequestPolicyOutputWithContext(context.Context) CapacityRequestPolicyOutput
 }
 
-// CapacityRequestPolicy defines how requests consume device capacity.
+// CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+//
+// It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
 //
 // Must not set more than one ValidRequestValues.
 type CapacityRequestPolicyArgs struct {
-	// Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+	// default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
 	Default pulumi.StringPtrInput `pulumi:"default"`
-	// ValidRange defines an acceptable quantity value range in consuming requests.
+	// validRange defines an acceptable quantity value range in consuming requests.
 	//
 	// If this field is set, Default must be defined and it must fall within the defined ValidRange.
 	//
@@ -1418,7 +1406,7 @@ type CapacityRequestPolicyArgs struct {
 	//
 	// If the request doesn't contain this capacity entry, Default value is used.
 	ValidRange CapacityRequestPolicyRangePtrInput `pulumi:"validRange"`
-	// ValidValues defines a set of acceptable quantity values in consuming requests.
+	// validValues defines a set of acceptable quantity values in consuming requests.
 	//
 	// Must not contain more than 10 entries. Must be sorted in ascending order.
 	//
@@ -1483,7 +1471,9 @@ func (i *capacityRequestPolicyPtrType) ToCapacityRequestPolicyPtrOutputWithConte
 	return pulumi.ToOutputWithContext(ctx, i).(CapacityRequestPolicyPtrOutput)
 }
 
-// CapacityRequestPolicy defines how requests consume device capacity.
+// CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+//
+// It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
 //
 // Must not set more than one ValidRequestValues.
 type CapacityRequestPolicyOutput struct{ *pulumi.OutputState }
@@ -1510,12 +1500,12 @@ func (o CapacityRequestPolicyOutput) ToCapacityRequestPolicyPtrOutputWithContext
 	}).(CapacityRequestPolicyPtrOutput)
 }
 
-// Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+// default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
 func (o CapacityRequestPolicyOutput) Default() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CapacityRequestPolicy) *string { return v.Default }).(pulumi.StringPtrOutput)
 }
 
-// ValidRange defines an acceptable quantity value range in consuming requests.
+// validRange defines an acceptable quantity value range in consuming requests.
 //
 // If this field is set, Default must be defined and it must fall within the defined ValidRange.
 //
@@ -1526,7 +1516,7 @@ func (o CapacityRequestPolicyOutput) ValidRange() CapacityRequestPolicyRangePtrO
 	return o.ApplyT(func(v CapacityRequestPolicy) *CapacityRequestPolicyRange { return v.ValidRange }).(CapacityRequestPolicyRangePtrOutput)
 }
 
-// ValidValues defines a set of acceptable quantity values in consuming requests.
+// validValues defines a set of acceptable quantity values in consuming requests.
 //
 // Must not contain more than 10 entries. Must be sorted in ascending order.
 //
@@ -1563,7 +1553,7 @@ func (o CapacityRequestPolicyPtrOutput) Elem() CapacityRequestPolicyOutput {
 	}).(CapacityRequestPolicyOutput)
 }
 
-// Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+// default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
 func (o CapacityRequestPolicyPtrOutput) Default() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CapacityRequestPolicy) *string {
 		if v == nil {
@@ -1573,7 +1563,7 @@ func (o CapacityRequestPolicyPtrOutput) Default() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// ValidRange defines an acceptable quantity value range in consuming requests.
+// validRange defines an acceptable quantity value range in consuming requests.
 //
 // If this field is set, Default must be defined and it must fall within the defined ValidRange.
 //
@@ -1589,7 +1579,7 @@ func (o CapacityRequestPolicyPtrOutput) ValidRange() CapacityRequestPolicyRangeP
 	}).(CapacityRequestPolicyRangePtrOutput)
 }
 
-// ValidValues defines a set of acceptable quantity values in consuming requests.
+// validValues defines a set of acceptable quantity values in consuming requests.
 //
 // Must not contain more than 10 entries. Must be sorted in ascending order.
 //
@@ -1607,13 +1597,15 @@ func (o CapacityRequestPolicyPtrOutput) ValidValues() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// CapacityRequestPolicy defines how requests consume device capacity.
+// CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+//
+// It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
 //
 // Must not set more than one ValidRequestValues.
 type CapacityRequestPolicyPatch struct {
-	// Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+	// default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
 	Default *string `pulumi:"default"`
-	// ValidRange defines an acceptable quantity value range in consuming requests.
+	// validRange defines an acceptable quantity value range in consuming requests.
 	//
 	// If this field is set, Default must be defined and it must fall within the defined ValidRange.
 	//
@@ -1621,7 +1613,7 @@ type CapacityRequestPolicyPatch struct {
 	//
 	// If the request doesn't contain this capacity entry, Default value is used.
 	ValidRange *CapacityRequestPolicyRangePatch `pulumi:"validRange"`
-	// ValidValues defines a set of acceptable quantity values in consuming requests.
+	// validValues defines a set of acceptable quantity values in consuming requests.
 	//
 	// Must not contain more than 10 entries. Must be sorted in ascending order.
 	//
@@ -1644,13 +1636,15 @@ type CapacityRequestPolicyPatchInput interface {
 	ToCapacityRequestPolicyPatchOutputWithContext(context.Context) CapacityRequestPolicyPatchOutput
 }
 
-// CapacityRequestPolicy defines how requests consume device capacity.
+// CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+//
+// It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
 //
 // Must not set more than one ValidRequestValues.
 type CapacityRequestPolicyPatchArgs struct {
-	// Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+	// default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
 	Default pulumi.StringPtrInput `pulumi:"default"`
-	// ValidRange defines an acceptable quantity value range in consuming requests.
+	// validRange defines an acceptable quantity value range in consuming requests.
 	//
 	// If this field is set, Default must be defined and it must fall within the defined ValidRange.
 	//
@@ -1658,7 +1652,7 @@ type CapacityRequestPolicyPatchArgs struct {
 	//
 	// If the request doesn't contain this capacity entry, Default value is used.
 	ValidRange CapacityRequestPolicyRangePatchPtrInput `pulumi:"validRange"`
-	// ValidValues defines a set of acceptable quantity values in consuming requests.
+	// validValues defines a set of acceptable quantity values in consuming requests.
 	//
 	// Must not contain more than 10 entries. Must be sorted in ascending order.
 	//
@@ -1723,7 +1717,9 @@ func (i *capacityRequestPolicyPatchPtrType) ToCapacityRequestPolicyPatchPtrOutpu
 	return pulumi.ToOutputWithContext(ctx, i).(CapacityRequestPolicyPatchPtrOutput)
 }
 
-// CapacityRequestPolicy defines how requests consume device capacity.
+// CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+//
+// It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
 //
 // Must not set more than one ValidRequestValues.
 type CapacityRequestPolicyPatchOutput struct{ *pulumi.OutputState }
@@ -1750,12 +1746,12 @@ func (o CapacityRequestPolicyPatchOutput) ToCapacityRequestPolicyPatchPtrOutputW
 	}).(CapacityRequestPolicyPatchPtrOutput)
 }
 
-// Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+// default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
 func (o CapacityRequestPolicyPatchOutput) Default() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CapacityRequestPolicyPatch) *string { return v.Default }).(pulumi.StringPtrOutput)
 }
 
-// ValidRange defines an acceptable quantity value range in consuming requests.
+// validRange defines an acceptable quantity value range in consuming requests.
 //
 // If this field is set, Default must be defined and it must fall within the defined ValidRange.
 //
@@ -1766,7 +1762,7 @@ func (o CapacityRequestPolicyPatchOutput) ValidRange() CapacityRequestPolicyRang
 	return o.ApplyT(func(v CapacityRequestPolicyPatch) *CapacityRequestPolicyRangePatch { return v.ValidRange }).(CapacityRequestPolicyRangePatchPtrOutput)
 }
 
-// ValidValues defines a set of acceptable quantity values in consuming requests.
+// validValues defines a set of acceptable quantity values in consuming requests.
 //
 // Must not contain more than 10 entries. Must be sorted in ascending order.
 //
@@ -1803,7 +1799,7 @@ func (o CapacityRequestPolicyPatchPtrOutput) Elem() CapacityRequestPolicyPatchOu
 	}).(CapacityRequestPolicyPatchOutput)
 }
 
-// Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+// default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
 func (o CapacityRequestPolicyPatchPtrOutput) Default() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CapacityRequestPolicyPatch) *string {
 		if v == nil {
@@ -1813,7 +1809,7 @@ func (o CapacityRequestPolicyPatchPtrOutput) Default() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// ValidRange defines an acceptable quantity value range in consuming requests.
+// validRange defines an acceptable quantity value range in consuming requests.
 //
 // If this field is set, Default must be defined and it must fall within the defined ValidRange.
 //
@@ -1829,7 +1825,7 @@ func (o CapacityRequestPolicyPatchPtrOutput) ValidRange() CapacityRequestPolicyR
 	}).(CapacityRequestPolicyRangePatchPtrOutput)
 }
 
-// ValidValues defines a set of acceptable quantity values in consuming requests.
+// validValues defines a set of acceptable quantity values in consuming requests.
 //
 // Must not contain more than 10 entries. Must be sorted in ascending order.
 //
@@ -1858,15 +1854,15 @@ func (o CapacityRequestPolicyPatchPtrOutput) ValidValues() pulumi.StringArrayOut
 //   - If the requested or rounded amount exceeds Max (if set), the request does not satisfy the policy,
 //     and the device cannot be allocated.
 type CapacityRequestPolicyRange struct {
-	// Max defines the upper limit for capacity that can be requested.
+	// max defines the upper limit for capacity that can be requested.
 	//
 	// Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
 	Max *string `pulumi:"max"`
-	// Min specifies the minimum capacity allowed for a consumption request.
+	// min specifies the minimum capacity allowed for a consumption request.
 	//
 	// Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
 	Min string `pulumi:"min"`
-	// Step defines the step size between valid capacity amounts within the range.
+	// step defines the step size between valid capacity amounts within the range.
 	//
 	// Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
 	Step *string `pulumi:"step"`
@@ -1894,15 +1890,15 @@ type CapacityRequestPolicyRangeInput interface {
 //   - If the requested or rounded amount exceeds Max (if set), the request does not satisfy the policy,
 //     and the device cannot be allocated.
 type CapacityRequestPolicyRangeArgs struct {
-	// Max defines the upper limit for capacity that can be requested.
+	// max defines the upper limit for capacity that can be requested.
 	//
 	// Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
 	Max pulumi.StringPtrInput `pulumi:"max"`
-	// Min specifies the minimum capacity allowed for a consumption request.
+	// min specifies the minimum capacity allowed for a consumption request.
 	//
 	// Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
 	Min pulumi.StringInput `pulumi:"min"`
-	// Step defines the step size between valid capacity amounts within the range.
+	// step defines the step size between valid capacity amounts within the range.
 	//
 	// Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
 	Step pulumi.StringPtrInput `pulumi:"step"`
@@ -1995,21 +1991,21 @@ func (o CapacityRequestPolicyRangeOutput) ToCapacityRequestPolicyRangePtrOutputW
 	}).(CapacityRequestPolicyRangePtrOutput)
 }
 
-// Max defines the upper limit for capacity that can be requested.
+// max defines the upper limit for capacity that can be requested.
 //
 // Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
 func (o CapacityRequestPolicyRangeOutput) Max() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CapacityRequestPolicyRange) *string { return v.Max }).(pulumi.StringPtrOutput)
 }
 
-// Min specifies the minimum capacity allowed for a consumption request.
+// min specifies the minimum capacity allowed for a consumption request.
 //
 // Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
 func (o CapacityRequestPolicyRangeOutput) Min() pulumi.StringOutput {
 	return o.ApplyT(func(v CapacityRequestPolicyRange) string { return v.Min }).(pulumi.StringOutput)
 }
 
-// Step defines the step size between valid capacity amounts within the range.
+// step defines the step size between valid capacity amounts within the range.
 //
 // Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
 func (o CapacityRequestPolicyRangeOutput) Step() pulumi.StringPtrOutput {
@@ -2040,7 +2036,7 @@ func (o CapacityRequestPolicyRangePtrOutput) Elem() CapacityRequestPolicyRangeOu
 	}).(CapacityRequestPolicyRangeOutput)
 }
 
-// Max defines the upper limit for capacity that can be requested.
+// max defines the upper limit for capacity that can be requested.
 //
 // Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
 func (o CapacityRequestPolicyRangePtrOutput) Max() pulumi.StringPtrOutput {
@@ -2052,7 +2048,7 @@ func (o CapacityRequestPolicyRangePtrOutput) Max() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Min specifies the minimum capacity allowed for a consumption request.
+// min specifies the minimum capacity allowed for a consumption request.
 //
 // Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
 func (o CapacityRequestPolicyRangePtrOutput) Min() pulumi.StringPtrOutput {
@@ -2064,7 +2060,7 @@ func (o CapacityRequestPolicyRangePtrOutput) Min() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Step defines the step size between valid capacity amounts within the range.
+// step defines the step size between valid capacity amounts within the range.
 //
 // Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
 func (o CapacityRequestPolicyRangePtrOutput) Step() pulumi.StringPtrOutput {
@@ -2087,15 +2083,15 @@ func (o CapacityRequestPolicyRangePtrOutput) Step() pulumi.StringPtrOutput {
 //   - If the requested or rounded amount exceeds Max (if set), the request does not satisfy the policy,
 //     and the device cannot be allocated.
 type CapacityRequestPolicyRangePatch struct {
-	// Max defines the upper limit for capacity that can be requested.
+	// max defines the upper limit for capacity that can be requested.
 	//
 	// Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
 	Max *string `pulumi:"max"`
-	// Min specifies the minimum capacity allowed for a consumption request.
+	// min specifies the minimum capacity allowed for a consumption request.
 	//
 	// Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
 	Min *string `pulumi:"min"`
-	// Step defines the step size between valid capacity amounts within the range.
+	// step defines the step size between valid capacity amounts within the range.
 	//
 	// Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
 	Step *string `pulumi:"step"`
@@ -2123,15 +2119,15 @@ type CapacityRequestPolicyRangePatchInput interface {
 //   - If the requested or rounded amount exceeds Max (if set), the request does not satisfy the policy,
 //     and the device cannot be allocated.
 type CapacityRequestPolicyRangePatchArgs struct {
-	// Max defines the upper limit for capacity that can be requested.
+	// max defines the upper limit for capacity that can be requested.
 	//
 	// Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
 	Max pulumi.StringPtrInput `pulumi:"max"`
-	// Min specifies the minimum capacity allowed for a consumption request.
+	// min specifies the minimum capacity allowed for a consumption request.
 	//
 	// Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
 	Min pulumi.StringPtrInput `pulumi:"min"`
-	// Step defines the step size between valid capacity amounts within the range.
+	// step defines the step size between valid capacity amounts within the range.
 	//
 	// Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
 	Step pulumi.StringPtrInput `pulumi:"step"`
@@ -2224,21 +2220,21 @@ func (o CapacityRequestPolicyRangePatchOutput) ToCapacityRequestPolicyRangePatch
 	}).(CapacityRequestPolicyRangePatchPtrOutput)
 }
 
-// Max defines the upper limit for capacity that can be requested.
+// max defines the upper limit for capacity that can be requested.
 //
 // Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
 func (o CapacityRequestPolicyRangePatchOutput) Max() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CapacityRequestPolicyRangePatch) *string { return v.Max }).(pulumi.StringPtrOutput)
 }
 
-// Min specifies the minimum capacity allowed for a consumption request.
+// min specifies the minimum capacity allowed for a consumption request.
 //
 // Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
 func (o CapacityRequestPolicyRangePatchOutput) Min() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CapacityRequestPolicyRangePatch) *string { return v.Min }).(pulumi.StringPtrOutput)
 }
 
-// Step defines the step size between valid capacity amounts within the range.
+// step defines the step size between valid capacity amounts within the range.
 //
 // Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
 func (o CapacityRequestPolicyRangePatchOutput) Step() pulumi.StringPtrOutput {
@@ -2269,7 +2265,7 @@ func (o CapacityRequestPolicyRangePatchPtrOutput) Elem() CapacityRequestPolicyRa
 	}).(CapacityRequestPolicyRangePatchOutput)
 }
 
-// Max defines the upper limit for capacity that can be requested.
+// max defines the upper limit for capacity that can be requested.
 //
 // Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
 func (o CapacityRequestPolicyRangePatchPtrOutput) Max() pulumi.StringPtrOutput {
@@ -2281,7 +2277,7 @@ func (o CapacityRequestPolicyRangePatchPtrOutput) Max() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Min specifies the minimum capacity allowed for a consumption request.
+// min specifies the minimum capacity allowed for a consumption request.
 //
 // Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
 func (o CapacityRequestPolicyRangePatchPtrOutput) Min() pulumi.StringPtrOutput {
@@ -2293,7 +2289,7 @@ func (o CapacityRequestPolicyRangePatchPtrOutput) Min() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Step defines the step size between valid capacity amounts within the range.
+// step defines the step size between valid capacity amounts within the range.
 //
 // Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
 func (o CapacityRequestPolicyRangePatchPtrOutput) Step() pulumi.StringPtrOutput {
@@ -2307,9 +2303,13 @@ func (o CapacityRequestPolicyRangePatchPtrOutput) Step() pulumi.StringPtrOutput 
 
 // CapacityRequirements defines the capacity requirements for a specific device request.
 type CapacityRequirements struct {
-	// Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+	// requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
 	//
-	// This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+	// For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+	//
+	// With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+	//
+	// The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
 	//
 	// When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
 	//
@@ -2318,6 +2318,8 @@ type CapacityRequirements struct {
 	// - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
 	//
 	// If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+	//
+	// Requests may have at most 32 entries. The values must not be negative.
 	Requests map[string]string `pulumi:"requests"`
 }
 
@@ -2334,9 +2336,13 @@ type CapacityRequirementsInput interface {
 
 // CapacityRequirements defines the capacity requirements for a specific device request.
 type CapacityRequirementsArgs struct {
-	// Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+	// requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
 	//
-	// This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+	// For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+	//
+	// With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+	//
+	// The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
 	//
 	// When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
 	//
@@ -2345,6 +2351,8 @@ type CapacityRequirementsArgs struct {
 	// - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
 	//
 	// If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+	//
+	// Requests may have at most 32 entries. The values must not be negative.
 	Requests pulumi.StringMapInput `pulumi:"requests"`
 }
 
@@ -2426,9 +2434,13 @@ func (o CapacityRequirementsOutput) ToCapacityRequirementsPtrOutputWithContext(c
 	}).(CapacityRequirementsPtrOutput)
 }
 
-// Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+// requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
 //
-// This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+// For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+//
+// With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+//
+// The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
 //
 // When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
 //
@@ -2439,6 +2451,8 @@ func (o CapacityRequirementsOutput) ToCapacityRequirementsPtrOutputWithContext(c
 // - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
 //
 // If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+//
+// Requests may have at most 32 entries. The values must not be negative.
 func (o CapacityRequirementsOutput) Requests() pulumi.StringMapOutput {
 	return o.ApplyT(func(v CapacityRequirements) map[string]string { return v.Requests }).(pulumi.StringMapOutput)
 }
@@ -2467,9 +2481,13 @@ func (o CapacityRequirementsPtrOutput) Elem() CapacityRequirementsOutput {
 	}).(CapacityRequirementsOutput)
 }
 
-// Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+// requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
 //
-// This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+// For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+//
+// With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+//
+// The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
 //
 // When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
 //
@@ -2480,6 +2498,8 @@ func (o CapacityRequirementsPtrOutput) Elem() CapacityRequirementsOutput {
 // - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
 //
 // If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+//
+// Requests may have at most 32 entries. The values must not be negative.
 func (o CapacityRequirementsPtrOutput) Requests() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *CapacityRequirements) map[string]string {
 		if v == nil {
@@ -2491,9 +2511,13 @@ func (o CapacityRequirementsPtrOutput) Requests() pulumi.StringMapOutput {
 
 // CapacityRequirements defines the capacity requirements for a specific device request.
 type CapacityRequirementsPatch struct {
-	// Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+	// requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
 	//
-	// This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+	// For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+	//
+	// With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+	//
+	// The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
 	//
 	// When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
 	//
@@ -2502,6 +2526,8 @@ type CapacityRequirementsPatch struct {
 	// - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
 	//
 	// If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+	//
+	// Requests may have at most 32 entries. The values must not be negative.
 	Requests map[string]string `pulumi:"requests"`
 }
 
@@ -2518,9 +2544,13 @@ type CapacityRequirementsPatchInput interface {
 
 // CapacityRequirements defines the capacity requirements for a specific device request.
 type CapacityRequirementsPatchArgs struct {
-	// Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+	// requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
 	//
-	// This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+	// For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+	//
+	// With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+	//
+	// The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
 	//
 	// When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
 	//
@@ -2529,6 +2559,8 @@ type CapacityRequirementsPatchArgs struct {
 	// - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
 	//
 	// If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+	//
+	// Requests may have at most 32 entries. The values must not be negative.
 	Requests pulumi.StringMapInput `pulumi:"requests"`
 }
 
@@ -2610,9 +2642,13 @@ func (o CapacityRequirementsPatchOutput) ToCapacityRequirementsPatchPtrOutputWit
 	}).(CapacityRequirementsPatchPtrOutput)
 }
 
-// Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+// requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
 //
-// This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+// For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+//
+// With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+//
+// The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
 //
 // When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
 //
@@ -2623,6 +2659,8 @@ func (o CapacityRequirementsPatchOutput) ToCapacityRequirementsPatchPtrOutputWit
 // - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
 //
 // If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+//
+// Requests may have at most 32 entries. The values must not be negative.
 func (o CapacityRequirementsPatchOutput) Requests() pulumi.StringMapOutput {
 	return o.ApplyT(func(v CapacityRequirementsPatch) map[string]string { return v.Requests }).(pulumi.StringMapOutput)
 }
@@ -2651,9 +2689,13 @@ func (o CapacityRequirementsPatchPtrOutput) Elem() CapacityRequirementsPatchOutp
 	}).(CapacityRequirementsPatchOutput)
 }
 
-// Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+// requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
 //
-// This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+// For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+//
+// With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+//
+// The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
 //
 // When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
 //
@@ -2664,6 +2706,8 @@ func (o CapacityRequirementsPatchPtrOutput) Elem() CapacityRequirementsPatchOutp
 // - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
 //
 // If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+//
+// Requests may have at most 32 entries. The values must not be negative.
 func (o CapacityRequirementsPatchPtrOutput) Requests() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *CapacityRequirementsPatch) map[string]string {
 		if v == nil {
@@ -2673,9 +2717,15 @@ func (o CapacityRequirementsPatchPtrOutput) Requests() pulumi.StringMapOutput {
 	}).(pulumi.StringMapOutput)
 }
 
-// Counter describes a quantity associated with a device.
+// Counter describes a quantity that is available in a counter set.
 type Counter struct {
-	// Value defines how much of a certain device counter is available.
+	// consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+	//
+	// If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+	//
+	// Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
+	ConsumptionPolicy *CapacityRequestPolicy `pulumi:"consumptionPolicy"`
+	// value defines how much of a certain device counter is available.
 	Value string `pulumi:"value"`
 }
 
@@ -2690,9 +2740,15 @@ type CounterInput interface {
 	ToCounterOutputWithContext(context.Context) CounterOutput
 }
 
-// Counter describes a quantity associated with a device.
+// Counter describes a quantity that is available in a counter set.
 type CounterArgs struct {
-	// Value defines how much of a certain device counter is available.
+	// consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+	//
+	// If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+	//
+	// Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
+	ConsumptionPolicy CapacityRequestPolicyPtrInput `pulumi:"consumptionPolicy"`
+	// value defines how much of a certain device counter is available.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -2733,7 +2789,7 @@ func (i CounterMap) ToCounterMapOutputWithContext(ctx context.Context) CounterMa
 	return pulumi.ToOutputWithContext(ctx, i).(CounterMapOutput)
 }
 
-// Counter describes a quantity associated with a device.
+// Counter describes a quantity that is available in a counter set.
 type CounterOutput struct{ *pulumi.OutputState }
 
 func (CounterOutput) ElementType() reflect.Type {
@@ -2748,7 +2804,16 @@ func (o CounterOutput) ToCounterOutputWithContext(ctx context.Context) CounterOu
 	return o
 }
 
-// Value defines how much of a certain device counter is available.
+// consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+//
+// If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+//
+// Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
+func (o CounterOutput) ConsumptionPolicy() CapacityRequestPolicyPtrOutput {
+	return o.ApplyT(func(v Counter) *CapacityRequestPolicy { return v.ConsumptionPolicy }).(CapacityRequestPolicyPtrOutput)
+}
+
+// value defines how much of a certain device counter is available.
 func (o CounterOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v Counter) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -2773,9 +2838,15 @@ func (o CounterMapOutput) MapIndex(k pulumi.StringInput) CounterOutput {
 	}).(CounterOutput)
 }
 
-// Counter describes a quantity associated with a device.
+// Counter describes a quantity that is available in a counter set.
 type CounterPatch struct {
-	// Value defines how much of a certain device counter is available.
+	// consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+	//
+	// If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+	//
+	// Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
+	ConsumptionPolicy *CapacityRequestPolicyPatch `pulumi:"consumptionPolicy"`
+	// value defines how much of a certain device counter is available.
 	Value *string `pulumi:"value"`
 }
 
@@ -2790,9 +2861,15 @@ type CounterPatchInput interface {
 	ToCounterPatchOutputWithContext(context.Context) CounterPatchOutput
 }
 
-// Counter describes a quantity associated with a device.
+// Counter describes a quantity that is available in a counter set.
 type CounterPatchArgs struct {
-	// Value defines how much of a certain device counter is available.
+	// consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+	//
+	// If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+	//
+	// Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
+	ConsumptionPolicy CapacityRequestPolicyPatchPtrInput `pulumi:"consumptionPolicy"`
+	// value defines how much of a certain device counter is available.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -2808,7 +2885,7 @@ func (i CounterPatchArgs) ToCounterPatchOutputWithContext(ctx context.Context) C
 	return pulumi.ToOutputWithContext(ctx, i).(CounterPatchOutput)
 }
 
-// Counter describes a quantity associated with a device.
+// Counter describes a quantity that is available in a counter set.
 type CounterPatchOutput struct{ *pulumi.OutputState }
 
 func (CounterPatchOutput) ElementType() reflect.Type {
@@ -2823,20 +2900,226 @@ func (o CounterPatchOutput) ToCounterPatchOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Value defines how much of a certain device counter is available.
+// consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+//
+// If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+//
+// Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
+func (o CounterPatchOutput) ConsumptionPolicy() CapacityRequestPolicyPatchPtrOutput {
+	return o.ApplyT(func(v CounterPatch) *CapacityRequestPolicyPatch { return v.ConsumptionPolicy }).(CapacityRequestPolicyPatchPtrOutput)
+}
+
+// value defines how much of a certain device counter is available.
 func (o CounterPatchOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CounterPatch) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+// CounterRequirement describes how much of a counter a device consumes.
+type CounterRequirement struct {
+	// value defines the statically consumed amount.
+	//
+	// Exactly one of value or valueFrom must be specified.
+	Value *string `pulumi:"value"`
+	// valueFrom looks up the requested capacity value in a ResourceClaim via the capacity name. That value is then consumed from the counter instead of using a static value defined by the driver.
+	//
+	// Exactly one of value or valueFrom must be specified.
+	ValueFrom *CounterValueFrom `pulumi:"valueFrom"`
+}
+
+// CounterRequirementInput is an input type that accepts CounterRequirementArgs and CounterRequirementOutput values.
+// You can construct a concrete instance of `CounterRequirementInput` via:
+//
+//	CounterRequirementArgs{...}
+type CounterRequirementInput interface {
+	pulumi.Input
+
+	ToCounterRequirementOutput() CounterRequirementOutput
+	ToCounterRequirementOutputWithContext(context.Context) CounterRequirementOutput
+}
+
+// CounterRequirement describes how much of a counter a device consumes.
+type CounterRequirementArgs struct {
+	// value defines the statically consumed amount.
+	//
+	// Exactly one of value or valueFrom must be specified.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+	// valueFrom looks up the requested capacity value in a ResourceClaim via the capacity name. That value is then consumed from the counter instead of using a static value defined by the driver.
+	//
+	// Exactly one of value or valueFrom must be specified.
+	ValueFrom CounterValueFromPtrInput `pulumi:"valueFrom"`
+}
+
+func (CounterRequirementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterRequirement)(nil)).Elem()
+}
+
+func (i CounterRequirementArgs) ToCounterRequirementOutput() CounterRequirementOutput {
+	return i.ToCounterRequirementOutputWithContext(context.Background())
+}
+
+func (i CounterRequirementArgs) ToCounterRequirementOutputWithContext(ctx context.Context) CounterRequirementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterRequirementOutput)
+}
+
+// CounterRequirementMapInput is an input type that accepts CounterRequirementMap and CounterRequirementMapOutput values.
+// You can construct a concrete instance of `CounterRequirementMapInput` via:
+//
+//	CounterRequirementMap{ "key": CounterRequirementArgs{...} }
+type CounterRequirementMapInput interface {
+	pulumi.Input
+
+	ToCounterRequirementMapOutput() CounterRequirementMapOutput
+	ToCounterRequirementMapOutputWithContext(context.Context) CounterRequirementMapOutput
+}
+
+type CounterRequirementMap map[string]CounterRequirementInput
+
+func (CounterRequirementMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]CounterRequirement)(nil)).Elem()
+}
+
+func (i CounterRequirementMap) ToCounterRequirementMapOutput() CounterRequirementMapOutput {
+	return i.ToCounterRequirementMapOutputWithContext(context.Background())
+}
+
+func (i CounterRequirementMap) ToCounterRequirementMapOutputWithContext(ctx context.Context) CounterRequirementMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterRequirementMapOutput)
+}
+
+// CounterRequirement describes how much of a counter a device consumes.
+type CounterRequirementOutput struct{ *pulumi.OutputState }
+
+func (CounterRequirementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterRequirement)(nil)).Elem()
+}
+
+func (o CounterRequirementOutput) ToCounterRequirementOutput() CounterRequirementOutput {
+	return o
+}
+
+func (o CounterRequirementOutput) ToCounterRequirementOutputWithContext(ctx context.Context) CounterRequirementOutput {
+	return o
+}
+
+// value defines the statically consumed amount.
+//
+// Exactly one of value or valueFrom must be specified.
+func (o CounterRequirementOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CounterRequirement) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+// valueFrom looks up the requested capacity value in a ResourceClaim via the capacity name. That value is then consumed from the counter instead of using a static value defined by the driver.
+//
+// Exactly one of value or valueFrom must be specified.
+func (o CounterRequirementOutput) ValueFrom() CounterValueFromPtrOutput {
+	return o.ApplyT(func(v CounterRequirement) *CounterValueFrom { return v.ValueFrom }).(CounterValueFromPtrOutput)
+}
+
+type CounterRequirementMapOutput struct{ *pulumi.OutputState }
+
+func (CounterRequirementMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]CounterRequirement)(nil)).Elem()
+}
+
+func (o CounterRequirementMapOutput) ToCounterRequirementMapOutput() CounterRequirementMapOutput {
+	return o
+}
+
+func (o CounterRequirementMapOutput) ToCounterRequirementMapOutputWithContext(ctx context.Context) CounterRequirementMapOutput {
+	return o
+}
+
+func (o CounterRequirementMapOutput) MapIndex(k pulumi.StringInput) CounterRequirementOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) CounterRequirement {
+		return vs[0].(map[string]CounterRequirement)[vs[1].(string)]
+	}).(CounterRequirementOutput)
+}
+
+// CounterRequirement describes how much of a counter a device consumes.
+type CounterRequirementPatch struct {
+	// value defines the statically consumed amount.
+	//
+	// Exactly one of value or valueFrom must be specified.
+	Value *string `pulumi:"value"`
+	// valueFrom looks up the requested capacity value in a ResourceClaim via the capacity name. That value is then consumed from the counter instead of using a static value defined by the driver.
+	//
+	// Exactly one of value or valueFrom must be specified.
+	ValueFrom *CounterValueFromPatch `pulumi:"valueFrom"`
+}
+
+// CounterRequirementPatchInput is an input type that accepts CounterRequirementPatchArgs and CounterRequirementPatchOutput values.
+// You can construct a concrete instance of `CounterRequirementPatchInput` via:
+//
+//	CounterRequirementPatchArgs{...}
+type CounterRequirementPatchInput interface {
+	pulumi.Input
+
+	ToCounterRequirementPatchOutput() CounterRequirementPatchOutput
+	ToCounterRequirementPatchOutputWithContext(context.Context) CounterRequirementPatchOutput
+}
+
+// CounterRequirement describes how much of a counter a device consumes.
+type CounterRequirementPatchArgs struct {
+	// value defines the statically consumed amount.
+	//
+	// Exactly one of value or valueFrom must be specified.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+	// valueFrom looks up the requested capacity value in a ResourceClaim via the capacity name. That value is then consumed from the counter instead of using a static value defined by the driver.
+	//
+	// Exactly one of value or valueFrom must be specified.
+	ValueFrom CounterValueFromPatchPtrInput `pulumi:"valueFrom"`
+}
+
+func (CounterRequirementPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterRequirementPatch)(nil)).Elem()
+}
+
+func (i CounterRequirementPatchArgs) ToCounterRequirementPatchOutput() CounterRequirementPatchOutput {
+	return i.ToCounterRequirementPatchOutputWithContext(context.Background())
+}
+
+func (i CounterRequirementPatchArgs) ToCounterRequirementPatchOutputWithContext(ctx context.Context) CounterRequirementPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterRequirementPatchOutput)
+}
+
+// CounterRequirement describes how much of a counter a device consumes.
+type CounterRequirementPatchOutput struct{ *pulumi.OutputState }
+
+func (CounterRequirementPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterRequirementPatch)(nil)).Elem()
+}
+
+func (o CounterRequirementPatchOutput) ToCounterRequirementPatchOutput() CounterRequirementPatchOutput {
+	return o
+}
+
+func (o CounterRequirementPatchOutput) ToCounterRequirementPatchOutputWithContext(ctx context.Context) CounterRequirementPatchOutput {
+	return o
+}
+
+// value defines the statically consumed amount.
+//
+// Exactly one of value or valueFrom must be specified.
+func (o CounterRequirementPatchOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CounterRequirementPatch) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+// valueFrom looks up the requested capacity value in a ResourceClaim via the capacity name. That value is then consumed from the counter instead of using a static value defined by the driver.
+//
+// Exactly one of value or valueFrom must be specified.
+func (o CounterRequirementPatchOutput) ValueFrom() CounterValueFromPatchPtrOutput {
+	return o.ApplyT(func(v CounterRequirementPatch) *CounterValueFromPatch { return v.ValueFrom }).(CounterValueFromPatchPtrOutput)
 }
 
 // CounterSet defines a named set of counters that are available to be used by devices defined in the ResourcePool.
 //
 // The counters are not allocatable by themselves, but can be referenced by devices. When a device is allocated, the portion of counters it uses will no longer be available for use by other devices.
 type CounterSet struct {
-	// Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+	// counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
 	//
 	// The maximum number of counters is 32.
 	Counters map[string]Counter `pulumi:"counters"`
-	// Name defines the name of the counter set. It must be a DNS label.
+	// name defines the name of the counter set. It must be a DNS label.
 	Name string `pulumi:"name"`
 }
 
@@ -2855,11 +3138,11 @@ type CounterSetInput interface {
 //
 // The counters are not allocatable by themselves, but can be referenced by devices. When a device is allocated, the portion of counters it uses will no longer be available for use by other devices.
 type CounterSetArgs struct {
-	// Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+	// counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
 	//
 	// The maximum number of counters is 32.
 	Counters CounterMapInput `pulumi:"counters"`
-	// Name defines the name of the counter set. It must be a DNS label.
+	// name defines the name of the counter set. It must be a DNS label.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -2917,14 +3200,14 @@ func (o CounterSetOutput) ToCounterSetOutputWithContext(ctx context.Context) Cou
 	return o
 }
 
-// Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+// counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
 //
 // The maximum number of counters is 32.
 func (o CounterSetOutput) Counters() CounterMapOutput {
 	return o.ApplyT(func(v CounterSet) map[string]Counter { return v.Counters }).(CounterMapOutput)
 }
 
-// Name defines the name of the counter set. It must be a DNS label.
+// name defines the name of the counter set. It must be a DNS label.
 func (o CounterSetOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v CounterSet) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -2949,15 +3232,245 @@ func (o CounterSetArrayOutput) Index(i pulumi.IntInput) CounterSetOutput {
 	}).(CounterSetOutput)
 }
 
+// CounterSetConsumption records one allocation's resolved valueFrom consumption from one counter set. The containing DeviceRequestAllocationResult identifies the allocated device and its pool.
+//
+// For example, two allocations sharing a device may consume 2Gi and 3Gi from a "memory" counter. Each result records only its own amount; together they consume 5Gi. Releasing the first allocation leaves 3Gi charged. If the device also consumes one fixed "slots" counter, that charge is accounted for separately from current ResourceSlices. With unchanged slice definitions, the fixed charge remains until the last non-admin allocation is released.
+type CounterSetConsumption struct {
+	// counterSet identifies a counter set in the pool named by the containing allocation result.
+	CounterSet string `pulumi:"counterSet"`
+	// counters records this allocation's resolved quantity for each counter in the set. The map contains at most 32 counters; each quantity must be non-negative.
+	Counters map[string]string `pulumi:"counters"`
+}
+
+// CounterSetConsumptionInput is an input type that accepts CounterSetConsumptionArgs and CounterSetConsumptionOutput values.
+// You can construct a concrete instance of `CounterSetConsumptionInput` via:
+//
+//	CounterSetConsumptionArgs{...}
+type CounterSetConsumptionInput interface {
+	pulumi.Input
+
+	ToCounterSetConsumptionOutput() CounterSetConsumptionOutput
+	ToCounterSetConsumptionOutputWithContext(context.Context) CounterSetConsumptionOutput
+}
+
+// CounterSetConsumption records one allocation's resolved valueFrom consumption from one counter set. The containing DeviceRequestAllocationResult identifies the allocated device and its pool.
+//
+// For example, two allocations sharing a device may consume 2Gi and 3Gi from a "memory" counter. Each result records only its own amount; together they consume 5Gi. Releasing the first allocation leaves 3Gi charged. If the device also consumes one fixed "slots" counter, that charge is accounted for separately from current ResourceSlices. With unchanged slice definitions, the fixed charge remains until the last non-admin allocation is released.
+type CounterSetConsumptionArgs struct {
+	// counterSet identifies a counter set in the pool named by the containing allocation result.
+	CounterSet pulumi.StringInput `pulumi:"counterSet"`
+	// counters records this allocation's resolved quantity for each counter in the set. The map contains at most 32 counters; each quantity must be non-negative.
+	Counters pulumi.StringMapInput `pulumi:"counters"`
+}
+
+func (CounterSetConsumptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterSetConsumption)(nil)).Elem()
+}
+
+func (i CounterSetConsumptionArgs) ToCounterSetConsumptionOutput() CounterSetConsumptionOutput {
+	return i.ToCounterSetConsumptionOutputWithContext(context.Background())
+}
+
+func (i CounterSetConsumptionArgs) ToCounterSetConsumptionOutputWithContext(ctx context.Context) CounterSetConsumptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterSetConsumptionOutput)
+}
+
+// CounterSetConsumptionArrayInput is an input type that accepts CounterSetConsumptionArray and CounterSetConsumptionArrayOutput values.
+// You can construct a concrete instance of `CounterSetConsumptionArrayInput` via:
+//
+//	CounterSetConsumptionArray{ CounterSetConsumptionArgs{...} }
+type CounterSetConsumptionArrayInput interface {
+	pulumi.Input
+
+	ToCounterSetConsumptionArrayOutput() CounterSetConsumptionArrayOutput
+	ToCounterSetConsumptionArrayOutputWithContext(context.Context) CounterSetConsumptionArrayOutput
+}
+
+type CounterSetConsumptionArray []CounterSetConsumptionInput
+
+func (CounterSetConsumptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CounterSetConsumption)(nil)).Elem()
+}
+
+func (i CounterSetConsumptionArray) ToCounterSetConsumptionArrayOutput() CounterSetConsumptionArrayOutput {
+	return i.ToCounterSetConsumptionArrayOutputWithContext(context.Background())
+}
+
+func (i CounterSetConsumptionArray) ToCounterSetConsumptionArrayOutputWithContext(ctx context.Context) CounterSetConsumptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterSetConsumptionArrayOutput)
+}
+
+// CounterSetConsumption records one allocation's resolved valueFrom consumption from one counter set. The containing DeviceRequestAllocationResult identifies the allocated device and its pool.
+//
+// For example, two allocations sharing a device may consume 2Gi and 3Gi from a "memory" counter. Each result records only its own amount; together they consume 5Gi. Releasing the first allocation leaves 3Gi charged. If the device also consumes one fixed "slots" counter, that charge is accounted for separately from current ResourceSlices. With unchanged slice definitions, the fixed charge remains until the last non-admin allocation is released.
+type CounterSetConsumptionOutput struct{ *pulumi.OutputState }
+
+func (CounterSetConsumptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterSetConsumption)(nil)).Elem()
+}
+
+func (o CounterSetConsumptionOutput) ToCounterSetConsumptionOutput() CounterSetConsumptionOutput {
+	return o
+}
+
+func (o CounterSetConsumptionOutput) ToCounterSetConsumptionOutputWithContext(ctx context.Context) CounterSetConsumptionOutput {
+	return o
+}
+
+// counterSet identifies a counter set in the pool named by the containing allocation result.
+func (o CounterSetConsumptionOutput) CounterSet() pulumi.StringOutput {
+	return o.ApplyT(func(v CounterSetConsumption) string { return v.CounterSet }).(pulumi.StringOutput)
+}
+
+// counters records this allocation's resolved quantity for each counter in the set. The map contains at most 32 counters; each quantity must be non-negative.
+func (o CounterSetConsumptionOutput) Counters() pulumi.StringMapOutput {
+	return o.ApplyT(func(v CounterSetConsumption) map[string]string { return v.Counters }).(pulumi.StringMapOutput)
+}
+
+type CounterSetConsumptionArrayOutput struct{ *pulumi.OutputState }
+
+func (CounterSetConsumptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CounterSetConsumption)(nil)).Elem()
+}
+
+func (o CounterSetConsumptionArrayOutput) ToCounterSetConsumptionArrayOutput() CounterSetConsumptionArrayOutput {
+	return o
+}
+
+func (o CounterSetConsumptionArrayOutput) ToCounterSetConsumptionArrayOutputWithContext(ctx context.Context) CounterSetConsumptionArrayOutput {
+	return o
+}
+
+func (o CounterSetConsumptionArrayOutput) Index(i pulumi.IntInput) CounterSetConsumptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CounterSetConsumption {
+		return vs[0].([]CounterSetConsumption)[vs[1].(int)]
+	}).(CounterSetConsumptionOutput)
+}
+
+// CounterSetConsumption records one allocation's resolved valueFrom consumption from one counter set. The containing DeviceRequestAllocationResult identifies the allocated device and its pool.
+//
+// For example, two allocations sharing a device may consume 2Gi and 3Gi from a "memory" counter. Each result records only its own amount; together they consume 5Gi. Releasing the first allocation leaves 3Gi charged. If the device also consumes one fixed "slots" counter, that charge is accounted for separately from current ResourceSlices. With unchanged slice definitions, the fixed charge remains until the last non-admin allocation is released.
+type CounterSetConsumptionPatch struct {
+	// counterSet identifies a counter set in the pool named by the containing allocation result.
+	CounterSet *string `pulumi:"counterSet"`
+	// counters records this allocation's resolved quantity for each counter in the set. The map contains at most 32 counters; each quantity must be non-negative.
+	Counters map[string]string `pulumi:"counters"`
+}
+
+// CounterSetConsumptionPatchInput is an input type that accepts CounterSetConsumptionPatchArgs and CounterSetConsumptionPatchOutput values.
+// You can construct a concrete instance of `CounterSetConsumptionPatchInput` via:
+//
+//	CounterSetConsumptionPatchArgs{...}
+type CounterSetConsumptionPatchInput interface {
+	pulumi.Input
+
+	ToCounterSetConsumptionPatchOutput() CounterSetConsumptionPatchOutput
+	ToCounterSetConsumptionPatchOutputWithContext(context.Context) CounterSetConsumptionPatchOutput
+}
+
+// CounterSetConsumption records one allocation's resolved valueFrom consumption from one counter set. The containing DeviceRequestAllocationResult identifies the allocated device and its pool.
+//
+// For example, two allocations sharing a device may consume 2Gi and 3Gi from a "memory" counter. Each result records only its own amount; together they consume 5Gi. Releasing the first allocation leaves 3Gi charged. If the device also consumes one fixed "slots" counter, that charge is accounted for separately from current ResourceSlices. With unchanged slice definitions, the fixed charge remains until the last non-admin allocation is released.
+type CounterSetConsumptionPatchArgs struct {
+	// counterSet identifies a counter set in the pool named by the containing allocation result.
+	CounterSet pulumi.StringPtrInput `pulumi:"counterSet"`
+	// counters records this allocation's resolved quantity for each counter in the set. The map contains at most 32 counters; each quantity must be non-negative.
+	Counters pulumi.StringMapInput `pulumi:"counters"`
+}
+
+func (CounterSetConsumptionPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterSetConsumptionPatch)(nil)).Elem()
+}
+
+func (i CounterSetConsumptionPatchArgs) ToCounterSetConsumptionPatchOutput() CounterSetConsumptionPatchOutput {
+	return i.ToCounterSetConsumptionPatchOutputWithContext(context.Background())
+}
+
+func (i CounterSetConsumptionPatchArgs) ToCounterSetConsumptionPatchOutputWithContext(ctx context.Context) CounterSetConsumptionPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterSetConsumptionPatchOutput)
+}
+
+// CounterSetConsumptionPatchArrayInput is an input type that accepts CounterSetConsumptionPatchArray and CounterSetConsumptionPatchArrayOutput values.
+// You can construct a concrete instance of `CounterSetConsumptionPatchArrayInput` via:
+//
+//	CounterSetConsumptionPatchArray{ CounterSetConsumptionPatchArgs{...} }
+type CounterSetConsumptionPatchArrayInput interface {
+	pulumi.Input
+
+	ToCounterSetConsumptionPatchArrayOutput() CounterSetConsumptionPatchArrayOutput
+	ToCounterSetConsumptionPatchArrayOutputWithContext(context.Context) CounterSetConsumptionPatchArrayOutput
+}
+
+type CounterSetConsumptionPatchArray []CounterSetConsumptionPatchInput
+
+func (CounterSetConsumptionPatchArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CounterSetConsumptionPatch)(nil)).Elem()
+}
+
+func (i CounterSetConsumptionPatchArray) ToCounterSetConsumptionPatchArrayOutput() CounterSetConsumptionPatchArrayOutput {
+	return i.ToCounterSetConsumptionPatchArrayOutputWithContext(context.Background())
+}
+
+func (i CounterSetConsumptionPatchArray) ToCounterSetConsumptionPatchArrayOutputWithContext(ctx context.Context) CounterSetConsumptionPatchArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterSetConsumptionPatchArrayOutput)
+}
+
+// CounterSetConsumption records one allocation's resolved valueFrom consumption from one counter set. The containing DeviceRequestAllocationResult identifies the allocated device and its pool.
+//
+// For example, two allocations sharing a device may consume 2Gi and 3Gi from a "memory" counter. Each result records only its own amount; together they consume 5Gi. Releasing the first allocation leaves 3Gi charged. If the device also consumes one fixed "slots" counter, that charge is accounted for separately from current ResourceSlices. With unchanged slice definitions, the fixed charge remains until the last non-admin allocation is released.
+type CounterSetConsumptionPatchOutput struct{ *pulumi.OutputState }
+
+func (CounterSetConsumptionPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterSetConsumptionPatch)(nil)).Elem()
+}
+
+func (o CounterSetConsumptionPatchOutput) ToCounterSetConsumptionPatchOutput() CounterSetConsumptionPatchOutput {
+	return o
+}
+
+func (o CounterSetConsumptionPatchOutput) ToCounterSetConsumptionPatchOutputWithContext(ctx context.Context) CounterSetConsumptionPatchOutput {
+	return o
+}
+
+// counterSet identifies a counter set in the pool named by the containing allocation result.
+func (o CounterSetConsumptionPatchOutput) CounterSet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CounterSetConsumptionPatch) *string { return v.CounterSet }).(pulumi.StringPtrOutput)
+}
+
+// counters records this allocation's resolved quantity for each counter in the set. The map contains at most 32 counters; each quantity must be non-negative.
+func (o CounterSetConsumptionPatchOutput) Counters() pulumi.StringMapOutput {
+	return o.ApplyT(func(v CounterSetConsumptionPatch) map[string]string { return v.Counters }).(pulumi.StringMapOutput)
+}
+
+type CounterSetConsumptionPatchArrayOutput struct{ *pulumi.OutputState }
+
+func (CounterSetConsumptionPatchArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CounterSetConsumptionPatch)(nil)).Elem()
+}
+
+func (o CounterSetConsumptionPatchArrayOutput) ToCounterSetConsumptionPatchArrayOutput() CounterSetConsumptionPatchArrayOutput {
+	return o
+}
+
+func (o CounterSetConsumptionPatchArrayOutput) ToCounterSetConsumptionPatchArrayOutputWithContext(ctx context.Context) CounterSetConsumptionPatchArrayOutput {
+	return o
+}
+
+func (o CounterSetConsumptionPatchArrayOutput) Index(i pulumi.IntInput) CounterSetConsumptionPatchOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CounterSetConsumptionPatch {
+		return vs[0].([]CounterSetConsumptionPatch)[vs[1].(int)]
+	}).(CounterSetConsumptionPatchOutput)
+}
+
 // CounterSet defines a named set of counters that are available to be used by devices defined in the ResourcePool.
 //
 // The counters are not allocatable by themselves, but can be referenced by devices. When a device is allocated, the portion of counters it uses will no longer be available for use by other devices.
 type CounterSetPatch struct {
-	// Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+	// counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
 	//
 	// The maximum number of counters is 32.
 	Counters map[string]Counter `pulumi:"counters"`
-	// Name defines the name of the counter set. It must be a DNS label.
+	// name defines the name of the counter set. It must be a DNS label.
 	Name *string `pulumi:"name"`
 }
 
@@ -2976,11 +3489,11 @@ type CounterSetPatchInput interface {
 //
 // The counters are not allocatable by themselves, but can be referenced by devices. When a device is allocated, the portion of counters it uses will no longer be available for use by other devices.
 type CounterSetPatchArgs struct {
-	// Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+	// counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
 	//
 	// The maximum number of counters is 32.
 	Counters CounterMapInput `pulumi:"counters"`
-	// Name defines the name of the counter set. It must be a DNS label.
+	// name defines the name of the counter set. It must be a DNS label.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
 
@@ -3038,14 +3551,14 @@ func (o CounterSetPatchOutput) ToCounterSetPatchOutputWithContext(ctx context.Co
 	return o
 }
 
-// Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+// counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
 //
 // The maximum number of counters is 32.
 func (o CounterSetPatchOutput) Counters() CounterMapOutput {
 	return o.ApplyT(func(v CounterSetPatch) map[string]Counter { return v.Counters }).(CounterMapOutput)
 }
 
-// Name defines the name of the counter set. It must be a DNS label.
+// name defines the name of the counter set. It must be a DNS label.
 func (o CounterSetPatchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CounterSetPatch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -3070,67 +3583,357 @@ func (o CounterSetPatchArrayOutput) Index(i pulumi.IntInput) CounterSetPatchOutp
 	}).(CounterSetPatchOutput)
 }
 
+// CounterValueFrom looks up the requested capacity value in a ResourceClaim via the capacity name.
+type CounterValueFrom struct {
+	// capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+	//
+	// If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+	CapacityName string `pulumi:"capacityName"`
+}
+
+// CounterValueFromInput is an input type that accepts CounterValueFromArgs and CounterValueFromOutput values.
+// You can construct a concrete instance of `CounterValueFromInput` via:
+//
+//	CounterValueFromArgs{...}
+type CounterValueFromInput interface {
+	pulumi.Input
+
+	ToCounterValueFromOutput() CounterValueFromOutput
+	ToCounterValueFromOutputWithContext(context.Context) CounterValueFromOutput
+}
+
+// CounterValueFrom looks up the requested capacity value in a ResourceClaim via the capacity name.
+type CounterValueFromArgs struct {
+	// capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+	//
+	// If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+	CapacityName pulumi.StringInput `pulumi:"capacityName"`
+}
+
+func (CounterValueFromArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterValueFrom)(nil)).Elem()
+}
+
+func (i CounterValueFromArgs) ToCounterValueFromOutput() CounterValueFromOutput {
+	return i.ToCounterValueFromOutputWithContext(context.Background())
+}
+
+func (i CounterValueFromArgs) ToCounterValueFromOutputWithContext(ctx context.Context) CounterValueFromOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterValueFromOutput)
+}
+
+func (i CounterValueFromArgs) ToCounterValueFromPtrOutput() CounterValueFromPtrOutput {
+	return i.ToCounterValueFromPtrOutputWithContext(context.Background())
+}
+
+func (i CounterValueFromArgs) ToCounterValueFromPtrOutputWithContext(ctx context.Context) CounterValueFromPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterValueFromOutput).ToCounterValueFromPtrOutputWithContext(ctx)
+}
+
+// CounterValueFromPtrInput is an input type that accepts CounterValueFromArgs, CounterValueFromPtr and CounterValueFromPtrOutput values.
+// You can construct a concrete instance of `CounterValueFromPtrInput` via:
+//
+//	        CounterValueFromArgs{...}
+//
+//	or:
+//
+//	        nil
+type CounterValueFromPtrInput interface {
+	pulumi.Input
+
+	ToCounterValueFromPtrOutput() CounterValueFromPtrOutput
+	ToCounterValueFromPtrOutputWithContext(context.Context) CounterValueFromPtrOutput
+}
+
+type counterValueFromPtrType CounterValueFromArgs
+
+func CounterValueFromPtr(v *CounterValueFromArgs) CounterValueFromPtrInput {
+	return (*counterValueFromPtrType)(v)
+}
+
+func (*counterValueFromPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CounterValueFrom)(nil)).Elem()
+}
+
+func (i *counterValueFromPtrType) ToCounterValueFromPtrOutput() CounterValueFromPtrOutput {
+	return i.ToCounterValueFromPtrOutputWithContext(context.Background())
+}
+
+func (i *counterValueFromPtrType) ToCounterValueFromPtrOutputWithContext(ctx context.Context) CounterValueFromPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterValueFromPtrOutput)
+}
+
+// CounterValueFrom looks up the requested capacity value in a ResourceClaim via the capacity name.
+type CounterValueFromOutput struct{ *pulumi.OutputState }
+
+func (CounterValueFromOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterValueFrom)(nil)).Elem()
+}
+
+func (o CounterValueFromOutput) ToCounterValueFromOutput() CounterValueFromOutput {
+	return o
+}
+
+func (o CounterValueFromOutput) ToCounterValueFromOutputWithContext(ctx context.Context) CounterValueFromOutput {
+	return o
+}
+
+func (o CounterValueFromOutput) ToCounterValueFromPtrOutput() CounterValueFromPtrOutput {
+	return o.ToCounterValueFromPtrOutputWithContext(context.Background())
+}
+
+func (o CounterValueFromOutput) ToCounterValueFromPtrOutputWithContext(ctx context.Context) CounterValueFromPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CounterValueFrom) *CounterValueFrom {
+		return &v
+	}).(CounterValueFromPtrOutput)
+}
+
+// capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+//
+// If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+func (o CounterValueFromOutput) CapacityName() pulumi.StringOutput {
+	return o.ApplyT(func(v CounterValueFrom) string { return v.CapacityName }).(pulumi.StringOutput)
+}
+
+type CounterValueFromPtrOutput struct{ *pulumi.OutputState }
+
+func (CounterValueFromPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CounterValueFrom)(nil)).Elem()
+}
+
+func (o CounterValueFromPtrOutput) ToCounterValueFromPtrOutput() CounterValueFromPtrOutput {
+	return o
+}
+
+func (o CounterValueFromPtrOutput) ToCounterValueFromPtrOutputWithContext(ctx context.Context) CounterValueFromPtrOutput {
+	return o
+}
+
+func (o CounterValueFromPtrOutput) Elem() CounterValueFromOutput {
+	return o.ApplyT(func(v *CounterValueFrom) CounterValueFrom {
+		if v != nil {
+			return *v
+		}
+		var ret CounterValueFrom
+		return ret
+	}).(CounterValueFromOutput)
+}
+
+// capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+//
+// If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+func (o CounterValueFromPtrOutput) CapacityName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CounterValueFrom) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.CapacityName
+	}).(pulumi.StringPtrOutput)
+}
+
+// CounterValueFrom looks up the requested capacity value in a ResourceClaim via the capacity name.
+type CounterValueFromPatch struct {
+	// capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+	//
+	// If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+	CapacityName *string `pulumi:"capacityName"`
+}
+
+// CounterValueFromPatchInput is an input type that accepts CounterValueFromPatchArgs and CounterValueFromPatchOutput values.
+// You can construct a concrete instance of `CounterValueFromPatchInput` via:
+//
+//	CounterValueFromPatchArgs{...}
+type CounterValueFromPatchInput interface {
+	pulumi.Input
+
+	ToCounterValueFromPatchOutput() CounterValueFromPatchOutput
+	ToCounterValueFromPatchOutputWithContext(context.Context) CounterValueFromPatchOutput
+}
+
+// CounterValueFrom looks up the requested capacity value in a ResourceClaim via the capacity name.
+type CounterValueFromPatchArgs struct {
+	// capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+	//
+	// If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+	CapacityName pulumi.StringPtrInput `pulumi:"capacityName"`
+}
+
+func (CounterValueFromPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterValueFromPatch)(nil)).Elem()
+}
+
+func (i CounterValueFromPatchArgs) ToCounterValueFromPatchOutput() CounterValueFromPatchOutput {
+	return i.ToCounterValueFromPatchOutputWithContext(context.Background())
+}
+
+func (i CounterValueFromPatchArgs) ToCounterValueFromPatchOutputWithContext(ctx context.Context) CounterValueFromPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterValueFromPatchOutput)
+}
+
+func (i CounterValueFromPatchArgs) ToCounterValueFromPatchPtrOutput() CounterValueFromPatchPtrOutput {
+	return i.ToCounterValueFromPatchPtrOutputWithContext(context.Background())
+}
+
+func (i CounterValueFromPatchArgs) ToCounterValueFromPatchPtrOutputWithContext(ctx context.Context) CounterValueFromPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterValueFromPatchOutput).ToCounterValueFromPatchPtrOutputWithContext(ctx)
+}
+
+// CounterValueFromPatchPtrInput is an input type that accepts CounterValueFromPatchArgs, CounterValueFromPatchPtr and CounterValueFromPatchPtrOutput values.
+// You can construct a concrete instance of `CounterValueFromPatchPtrInput` via:
+//
+//	        CounterValueFromPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type CounterValueFromPatchPtrInput interface {
+	pulumi.Input
+
+	ToCounterValueFromPatchPtrOutput() CounterValueFromPatchPtrOutput
+	ToCounterValueFromPatchPtrOutputWithContext(context.Context) CounterValueFromPatchPtrOutput
+}
+
+type counterValueFromPatchPtrType CounterValueFromPatchArgs
+
+func CounterValueFromPatchPtr(v *CounterValueFromPatchArgs) CounterValueFromPatchPtrInput {
+	return (*counterValueFromPatchPtrType)(v)
+}
+
+func (*counterValueFromPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CounterValueFromPatch)(nil)).Elem()
+}
+
+func (i *counterValueFromPatchPtrType) ToCounterValueFromPatchPtrOutput() CounterValueFromPatchPtrOutput {
+	return i.ToCounterValueFromPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *counterValueFromPatchPtrType) ToCounterValueFromPatchPtrOutputWithContext(ctx context.Context) CounterValueFromPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CounterValueFromPatchPtrOutput)
+}
+
+// CounterValueFrom looks up the requested capacity value in a ResourceClaim via the capacity name.
+type CounterValueFromPatchOutput struct{ *pulumi.OutputState }
+
+func (CounterValueFromPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CounterValueFromPatch)(nil)).Elem()
+}
+
+func (o CounterValueFromPatchOutput) ToCounterValueFromPatchOutput() CounterValueFromPatchOutput {
+	return o
+}
+
+func (o CounterValueFromPatchOutput) ToCounterValueFromPatchOutputWithContext(ctx context.Context) CounterValueFromPatchOutput {
+	return o
+}
+
+func (o CounterValueFromPatchOutput) ToCounterValueFromPatchPtrOutput() CounterValueFromPatchPtrOutput {
+	return o.ToCounterValueFromPatchPtrOutputWithContext(context.Background())
+}
+
+func (o CounterValueFromPatchOutput) ToCounterValueFromPatchPtrOutputWithContext(ctx context.Context) CounterValueFromPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CounterValueFromPatch) *CounterValueFromPatch {
+		return &v
+	}).(CounterValueFromPatchPtrOutput)
+}
+
+// capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+//
+// If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+func (o CounterValueFromPatchOutput) CapacityName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CounterValueFromPatch) *string { return v.CapacityName }).(pulumi.StringPtrOutput)
+}
+
+type CounterValueFromPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (CounterValueFromPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CounterValueFromPatch)(nil)).Elem()
+}
+
+func (o CounterValueFromPatchPtrOutput) ToCounterValueFromPatchPtrOutput() CounterValueFromPatchPtrOutput {
+	return o
+}
+
+func (o CounterValueFromPatchPtrOutput) ToCounterValueFromPatchPtrOutputWithContext(ctx context.Context) CounterValueFromPatchPtrOutput {
+	return o
+}
+
+func (o CounterValueFromPatchPtrOutput) Elem() CounterValueFromPatchOutput {
+	return o.ApplyT(func(v *CounterValueFromPatch) CounterValueFromPatch {
+		if v != nil {
+			return *v
+		}
+		var ret CounterValueFromPatch
+		return ret
+	}).(CounterValueFromPatchOutput)
+}
+
+// capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+//
+// If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+func (o CounterValueFromPatchPtrOutput) CapacityName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CounterValueFromPatch) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CapacityName
+	}).(pulumi.StringPtrOutput)
+}
+
 // Device represents one individual hardware instance that can be selected based on its attributes. Besides the name, exactly one field must be set.
 type Device struct {
-	// AllNodes indicates that all nodes have access to the device.
+	// allNodes indicates that all nodes have access to the device.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	AllNodes *bool `pulumi:"allNodes"`
-	// AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+	// allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
 	//
 	// If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
 	AllowMultipleAllocations *bool `pulumi:"allowMultipleAllocations"`
-	// Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+	// attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
 	//
 	// The maximum number of attributes and capacities combined is 32.
 	Attributes map[string]DeviceAttribute `pulumi:"attributes"`
-	// BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+	// bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
 	//
 	// The maximum number of binding conditions is 4.
 	//
 	// The conditions must be a valid condition type string.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 	BindingConditions []string `pulumi:"bindingConditions"`
-	// BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+	// bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
 	//
 	// The maximum number of binding failure conditions is 4.
 	//
 	// The conditions must be a valid condition type string.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 	BindingFailureConditions []string `pulumi:"bindingFailureConditions"`
-	// BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
 	BindsToNode *bool `pulumi:"bindsToNode"`
-	// Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+	// capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
 	//
 	// The maximum number of attributes and capacities combined is 32.
 	Capacity map[string]DeviceCapacity `pulumi:"capacity"`
-	// ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+	// consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
 	//
 	// There can only be a single entry per counterSet.
 	//
 	// The maximum number of device counter consumptions per device is 2.
 	ConsumesCounters []DeviceCounterConsumption `pulumi:"consumesCounters"`
-	// Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+	// name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
 	Name string `pulumi:"name"`
 	// NodeAllocatableResourceMappings defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
 	NodeAllocatableResourceMappings map[string]NodeAllocatableResourceMapping `pulumi:"nodeAllocatableResourceMappings"`
-	// NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+	// nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
 	NodeAllocatableResources map[string]NodeAllocatableResource `pulumi:"nodeAllocatableResources"`
-	// NodeName identifies the node where the device is available.
+	// nodeName identifies the node where the device is available.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	NodeName *string `pulumi:"nodeName"`
-	// NodeSelector defines the nodes where the device is available.
+	// nodeSelector defines the nodes where the device is available.
 	//
 	// Must use exactly one term.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	NodeSelector *corev1.NodeSelector `pulumi:"nodeSelector"`
-	// If specified, these are the driver-defined taints.
+	// taints if specified, these are the driver-defined taints.
 	//
 	// The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
 	//
@@ -3151,65 +3954,59 @@ type DeviceInput interface {
 
 // Device represents one individual hardware instance that can be selected based on its attributes. Besides the name, exactly one field must be set.
 type DeviceArgs struct {
-	// AllNodes indicates that all nodes have access to the device.
+	// allNodes indicates that all nodes have access to the device.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	AllNodes pulumi.BoolPtrInput `pulumi:"allNodes"`
-	// AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+	// allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
 	//
 	// If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
 	AllowMultipleAllocations pulumi.BoolPtrInput `pulumi:"allowMultipleAllocations"`
-	// Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+	// attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
 	//
 	// The maximum number of attributes and capacities combined is 32.
 	Attributes DeviceAttributeMapInput `pulumi:"attributes"`
-	// BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+	// bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
 	//
 	// The maximum number of binding conditions is 4.
 	//
 	// The conditions must be a valid condition type string.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 	BindingConditions pulumi.StringArrayInput `pulumi:"bindingConditions"`
-	// BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+	// bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
 	//
 	// The maximum number of binding failure conditions is 4.
 	//
 	// The conditions must be a valid condition type string.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 	BindingFailureConditions pulumi.StringArrayInput `pulumi:"bindingFailureConditions"`
-	// BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
 	BindsToNode pulumi.BoolPtrInput `pulumi:"bindsToNode"`
-	// Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+	// capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
 	//
 	// The maximum number of attributes and capacities combined is 32.
 	Capacity DeviceCapacityMapInput `pulumi:"capacity"`
-	// ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+	// consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
 	//
 	// There can only be a single entry per counterSet.
 	//
 	// The maximum number of device counter consumptions per device is 2.
 	ConsumesCounters DeviceCounterConsumptionArrayInput `pulumi:"consumesCounters"`
-	// Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+	// name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
 	Name pulumi.StringInput `pulumi:"name"`
 	// NodeAllocatableResourceMappings defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
 	NodeAllocatableResourceMappings NodeAllocatableResourceMappingMapInput `pulumi:"nodeAllocatableResourceMappings"`
-	// NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+	// nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
 	NodeAllocatableResources NodeAllocatableResourceMapInput `pulumi:"nodeAllocatableResources"`
-	// NodeName identifies the node where the device is available.
+	// nodeName identifies the node where the device is available.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	NodeName pulumi.StringPtrInput `pulumi:"nodeName"`
-	// NodeSelector defines the nodes where the device is available.
+	// nodeSelector defines the nodes where the device is available.
 	//
 	// Must use exactly one term.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	NodeSelector corev1.NodeSelectorPtrInput `pulumi:"nodeSelector"`
-	// If specified, these are the driver-defined taints.
+	// taints if specified, these are the driver-defined taints.
 	//
 	// The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
 	//
@@ -3269,64 +4066,58 @@ func (o DeviceOutput) ToDeviceOutputWithContext(ctx context.Context) DeviceOutpu
 	return o
 }
 
-// AllNodes indicates that all nodes have access to the device.
+// allNodes indicates that all nodes have access to the device.
 //
 // Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 func (o DeviceOutput) AllNodes() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v Device) *bool { return v.AllNodes }).(pulumi.BoolPtrOutput)
 }
 
-// AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+// allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
 //
 // If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
 func (o DeviceOutput) AllowMultipleAllocations() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v Device) *bool { return v.AllowMultipleAllocations }).(pulumi.BoolPtrOutput)
 }
 
-// Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+// attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
 //
 // The maximum number of attributes and capacities combined is 32.
 func (o DeviceOutput) Attributes() DeviceAttributeMapOutput {
 	return o.ApplyT(func(v Device) map[string]DeviceAttribute { return v.Attributes }).(DeviceAttributeMapOutput)
 }
 
-// BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+// bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
 //
 // The maximum number of binding conditions is 4.
 //
 // The conditions must be a valid condition type string.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 func (o DeviceOutput) BindingConditions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Device) []string { return v.BindingConditions }).(pulumi.StringArrayOutput)
 }
 
-// BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+// bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
 //
 // The maximum number of binding failure conditions is 4.
 //
 // The conditions must be a valid condition type string.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 func (o DeviceOutput) BindingFailureConditions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v Device) []string { return v.BindingFailureConditions }).(pulumi.StringArrayOutput)
 }
 
-// BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+// bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
 func (o DeviceOutput) BindsToNode() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v Device) *bool { return v.BindsToNode }).(pulumi.BoolPtrOutput)
 }
 
-// Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+// capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
 //
 // The maximum number of attributes and capacities combined is 32.
 func (o DeviceOutput) Capacity() DeviceCapacityMapOutput {
 	return o.ApplyT(func(v Device) map[string]DeviceCapacity { return v.Capacity }).(DeviceCapacityMapOutput)
 }
 
-// ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+// consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
 //
 // There can only be a single entry per counterSet.
 //
@@ -3335,7 +4126,7 @@ func (o DeviceOutput) ConsumesCounters() DeviceCounterConsumptionArrayOutput {
 	return o.ApplyT(func(v Device) []DeviceCounterConsumption { return v.ConsumesCounters }).(DeviceCounterConsumptionArrayOutput)
 }
 
-// Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+// name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
 func (o DeviceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v Device) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -3345,19 +4136,19 @@ func (o DeviceOutput) NodeAllocatableResourceMappings() NodeAllocatableResourceM
 	return o.ApplyT(func(v Device) map[string]NodeAllocatableResourceMapping { return v.NodeAllocatableResourceMappings }).(NodeAllocatableResourceMappingMapOutput)
 }
 
-// NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+// nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
 func (o DeviceOutput) NodeAllocatableResources() NodeAllocatableResourceMapOutput {
 	return o.ApplyT(func(v Device) map[string]NodeAllocatableResource { return v.NodeAllocatableResources }).(NodeAllocatableResourceMapOutput)
 }
 
-// NodeName identifies the node where the device is available.
+// nodeName identifies the node where the device is available.
 //
 // Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 func (o DeviceOutput) NodeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Device) *string { return v.NodeName }).(pulumi.StringPtrOutput)
 }
 
-// NodeSelector defines the nodes where the device is available.
+// nodeSelector defines the nodes where the device is available.
 //
 // Must use exactly one term.
 //
@@ -3366,7 +4157,7 @@ func (o DeviceOutput) NodeSelector() corev1.NodeSelectorPtrOutput {
 	return o.ApplyT(func(v Device) *corev1.NodeSelector { return v.NodeSelector }).(corev1.NodeSelectorPtrOutput)
 }
 
-// If specified, these are the driver-defined taints.
+// taints if specified, these are the driver-defined taints.
 //
 // The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
 //
@@ -3397,13 +4188,13 @@ func (o DeviceArrayOutput) Index(i pulumi.IntInput) DeviceOutput {
 
 // DeviceAllocationConfiguration gets embedded in an AllocationResult.
 type DeviceAllocationConfiguration struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque *OpaqueDeviceConfiguration `pulumi:"opaque"`
-	// Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+	// requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 	Requests []string `pulumi:"requests"`
-	// Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+	// source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
 	Source string `pulumi:"source"`
 }
 
@@ -3420,13 +4211,13 @@ type DeviceAllocationConfigurationInput interface {
 
 // DeviceAllocationConfiguration gets embedded in an AllocationResult.
 type DeviceAllocationConfigurationArgs struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque OpaqueDeviceConfigurationPtrInput `pulumi:"opaque"`
-	// Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+	// requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 	Requests pulumi.StringArrayInput `pulumi:"requests"`
-	// Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+	// source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
 	Source pulumi.StringInput `pulumi:"source"`
 }
 
@@ -3482,19 +4273,19 @@ func (o DeviceAllocationConfigurationOutput) ToDeviceAllocationConfigurationOutp
 	return o
 }
 
-// Opaque provides driver-specific configuration parameters.
+// opaque provides driver-specific configuration parameters.
 func (o DeviceAllocationConfigurationOutput) Opaque() OpaqueDeviceConfigurationPtrOutput {
 	return o.ApplyT(func(v DeviceAllocationConfiguration) *OpaqueDeviceConfiguration { return v.Opaque }).(OpaqueDeviceConfigurationPtrOutput)
 }
 
-// Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+// requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
 //
 // References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 func (o DeviceAllocationConfigurationOutput) Requests() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceAllocationConfiguration) []string { return v.Requests }).(pulumi.StringArrayOutput)
 }
 
-// Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+// source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
 func (o DeviceAllocationConfigurationOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceAllocationConfiguration) string { return v.Source }).(pulumi.StringOutput)
 }
@@ -3521,13 +4312,13 @@ func (o DeviceAllocationConfigurationArrayOutput) Index(i pulumi.IntInput) Devic
 
 // DeviceAllocationConfiguration gets embedded in an AllocationResult.
 type DeviceAllocationConfigurationPatch struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque *OpaqueDeviceConfigurationPatch `pulumi:"opaque"`
-	// Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+	// requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 	Requests []string `pulumi:"requests"`
-	// Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+	// source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
 	Source *string `pulumi:"source"`
 }
 
@@ -3544,13 +4335,13 @@ type DeviceAllocationConfigurationPatchInput interface {
 
 // DeviceAllocationConfiguration gets embedded in an AllocationResult.
 type DeviceAllocationConfigurationPatchArgs struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque OpaqueDeviceConfigurationPatchPtrInput `pulumi:"opaque"`
-	// Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+	// requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 	Requests pulumi.StringArrayInput `pulumi:"requests"`
-	// Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+	// source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
 	Source pulumi.StringPtrInput `pulumi:"source"`
 }
 
@@ -3606,19 +4397,19 @@ func (o DeviceAllocationConfigurationPatchOutput) ToDeviceAllocationConfiguratio
 	return o
 }
 
-// Opaque provides driver-specific configuration parameters.
+// opaque provides driver-specific configuration parameters.
 func (o DeviceAllocationConfigurationPatchOutput) Opaque() OpaqueDeviceConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v DeviceAllocationConfigurationPatch) *OpaqueDeviceConfigurationPatch { return v.Opaque }).(OpaqueDeviceConfigurationPatchPtrOutput)
 }
 
-// Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+// requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
 //
 // References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 func (o DeviceAllocationConfigurationPatchOutput) Requests() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceAllocationConfigurationPatch) []string { return v.Requests }).(pulumi.StringArrayOutput)
 }
 
-// Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+// source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
 func (o DeviceAllocationConfigurationPatchOutput) Source() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceAllocationConfigurationPatch) *string { return v.Source }).(pulumi.StringPtrOutput)
 }
@@ -3645,11 +4436,11 @@ func (o DeviceAllocationConfigurationPatchArrayOutput) Index(i pulumi.IntInput) 
 
 // DeviceAllocationResult is the result of allocating devices.
 type DeviceAllocationResult struct {
-	// This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+	// config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
 	//
 	// This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
 	Config []DeviceAllocationConfiguration `pulumi:"config"`
-	// Results lists all allocated devices.
+	// results lists all allocated devices.
 	Results []DeviceRequestAllocationResult `pulumi:"results"`
 }
 
@@ -3666,11 +4457,11 @@ type DeviceAllocationResultInput interface {
 
 // DeviceAllocationResult is the result of allocating devices.
 type DeviceAllocationResultArgs struct {
-	// This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+	// config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
 	//
 	// This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
 	Config DeviceAllocationConfigurationArrayInput `pulumi:"config"`
-	// Results lists all allocated devices.
+	// results lists all allocated devices.
 	Results DeviceRequestAllocationResultArrayInput `pulumi:"results"`
 }
 
@@ -3752,14 +4543,14 @@ func (o DeviceAllocationResultOutput) ToDeviceAllocationResultPtrOutputWithConte
 	}).(DeviceAllocationResultPtrOutput)
 }
 
-// This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+// config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
 //
 // This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
 func (o DeviceAllocationResultOutput) Config() DeviceAllocationConfigurationArrayOutput {
 	return o.ApplyT(func(v DeviceAllocationResult) []DeviceAllocationConfiguration { return v.Config }).(DeviceAllocationConfigurationArrayOutput)
 }
 
-// Results lists all allocated devices.
+// results lists all allocated devices.
 func (o DeviceAllocationResultOutput) Results() DeviceRequestAllocationResultArrayOutput {
 	return o.ApplyT(func(v DeviceAllocationResult) []DeviceRequestAllocationResult { return v.Results }).(DeviceRequestAllocationResultArrayOutput)
 }
@@ -3788,7 +4579,7 @@ func (o DeviceAllocationResultPtrOutput) Elem() DeviceAllocationResultOutput {
 	}).(DeviceAllocationResultOutput)
 }
 
-// This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+// config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
 //
 // This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
 func (o DeviceAllocationResultPtrOutput) Config() DeviceAllocationConfigurationArrayOutput {
@@ -3800,7 +4591,7 @@ func (o DeviceAllocationResultPtrOutput) Config() DeviceAllocationConfigurationA
 	}).(DeviceAllocationConfigurationArrayOutput)
 }
 
-// Results lists all allocated devices.
+// results lists all allocated devices.
 func (o DeviceAllocationResultPtrOutput) Results() DeviceRequestAllocationResultArrayOutput {
 	return o.ApplyT(func(v *DeviceAllocationResult) []DeviceRequestAllocationResult {
 		if v == nil {
@@ -3812,11 +4603,11 @@ func (o DeviceAllocationResultPtrOutput) Results() DeviceRequestAllocationResult
 
 // DeviceAllocationResult is the result of allocating devices.
 type DeviceAllocationResultPatch struct {
-	// This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+	// config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
 	//
 	// This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
 	Config []DeviceAllocationConfigurationPatch `pulumi:"config"`
-	// Results lists all allocated devices.
+	// results lists all allocated devices.
 	Results []DeviceRequestAllocationResultPatch `pulumi:"results"`
 }
 
@@ -3833,11 +4624,11 @@ type DeviceAllocationResultPatchInput interface {
 
 // DeviceAllocationResult is the result of allocating devices.
 type DeviceAllocationResultPatchArgs struct {
-	// This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+	// config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
 	//
 	// This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
 	Config DeviceAllocationConfigurationPatchArrayInput `pulumi:"config"`
-	// Results lists all allocated devices.
+	// results lists all allocated devices.
 	Results DeviceRequestAllocationResultPatchArrayInput `pulumi:"results"`
 }
 
@@ -3919,14 +4710,14 @@ func (o DeviceAllocationResultPatchOutput) ToDeviceAllocationResultPatchPtrOutpu
 	}).(DeviceAllocationResultPatchPtrOutput)
 }
 
-// This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+// config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
 //
 // This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
 func (o DeviceAllocationResultPatchOutput) Config() DeviceAllocationConfigurationPatchArrayOutput {
 	return o.ApplyT(func(v DeviceAllocationResultPatch) []DeviceAllocationConfigurationPatch { return v.Config }).(DeviceAllocationConfigurationPatchArrayOutput)
 }
 
-// Results lists all allocated devices.
+// results lists all allocated devices.
 func (o DeviceAllocationResultPatchOutput) Results() DeviceRequestAllocationResultPatchArrayOutput {
 	return o.ApplyT(func(v DeviceAllocationResultPatch) []DeviceRequestAllocationResultPatch { return v.Results }).(DeviceRequestAllocationResultPatchArrayOutput)
 }
@@ -3955,7 +4746,7 @@ func (o DeviceAllocationResultPatchPtrOutput) Elem() DeviceAllocationResultPatch
 	}).(DeviceAllocationResultPatchOutput)
 }
 
-// This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+// config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
 //
 // This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
 func (o DeviceAllocationResultPatchPtrOutput) Config() DeviceAllocationConfigurationPatchArrayOutput {
@@ -3967,7 +4758,7 @@ func (o DeviceAllocationResultPatchPtrOutput) Config() DeviceAllocationConfigura
 	}).(DeviceAllocationConfigurationPatchArrayOutput)
 }
 
-// Results lists all allocated devices.
+// results lists all allocated devices.
 func (o DeviceAllocationResultPatchPtrOutput) Results() DeviceRequestAllocationResultPatchArrayOutput {
 	return o.ApplyT(func(v *DeviceAllocationResultPatch) []DeviceRequestAllocationResultPatch {
 		if v == nil {
@@ -3979,27 +4770,29 @@ func (o DeviceAllocationResultPatchPtrOutput) Results() DeviceRequestAllocationR
 
 // DeviceAttribute must have exactly one field set.
 type DeviceAttribute struct {
-	// BoolValue is a true/false value.
+	// bool is a true/false value.
 	Bool *bool `pulumi:"bool"`
-	// BoolValues is a non-empty list of true/false values.
+	// bools is a non-empty list of true/false values.
+	//
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Bools []bool `pulumi:"bools"`
-	// IntValue is a number.
+	// int is a number.
 	Int *int `pulumi:"int"`
-	// IntValues is a non-empty list of numbers.
+	// ints is a non-empty list of numbers.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Ints []int `pulumi:"ints"`
-	// StringValue is a string. Must not be longer than 64 characters.
+	// string is a string. Must not be longer than 64 characters.
 	String *string `pulumi:"string"`
-	// StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+	// strings is a non-empty list of strings. Each string must not be longer than 64 characters.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Strings []string `pulumi:"strings"`
-	// VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+	// version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
 	Version *string `pulumi:"version"`
-	// VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+	// versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Versions []string `pulumi:"versions"`
 }
 
@@ -4016,27 +4809,29 @@ type DeviceAttributeInput interface {
 
 // DeviceAttribute must have exactly one field set.
 type DeviceAttributeArgs struct {
-	// BoolValue is a true/false value.
+	// bool is a true/false value.
 	Bool pulumi.BoolPtrInput `pulumi:"bool"`
-	// BoolValues is a non-empty list of true/false values.
+	// bools is a non-empty list of true/false values.
+	//
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Bools pulumi.BoolArrayInput `pulumi:"bools"`
-	// IntValue is a number.
+	// int is a number.
 	Int pulumi.IntPtrInput `pulumi:"int"`
-	// IntValues is a non-empty list of numbers.
+	// ints is a non-empty list of numbers.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Ints pulumi.IntArrayInput `pulumi:"ints"`
-	// StringValue is a string. Must not be longer than 64 characters.
+	// string is a string. Must not be longer than 64 characters.
 	String pulumi.StringPtrInput `pulumi:"string"`
-	// StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+	// strings is a non-empty list of strings. Each string must not be longer than 64 characters.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Strings pulumi.StringArrayInput `pulumi:"strings"`
-	// VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+	// version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
 	Version pulumi.StringPtrInput `pulumi:"version"`
-	// VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+	// versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Versions pulumi.StringArrayInput `pulumi:"versions"`
 }
 
@@ -4092,48 +4887,50 @@ func (o DeviceAttributeOutput) ToDeviceAttributeOutputWithContext(ctx context.Co
 	return o
 }
 
-// BoolValue is a true/false value.
+// bool is a true/false value.
 func (o DeviceAttributeOutput) Bool() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DeviceAttribute) *bool { return v.Bool }).(pulumi.BoolPtrOutput)
 }
 
-// BoolValues is a non-empty list of true/false values.
+// bools is a non-empty list of true/false values.
+//
+// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 func (o DeviceAttributeOutput) Bools() pulumi.BoolArrayOutput {
 	return o.ApplyT(func(v DeviceAttribute) []bool { return v.Bools }).(pulumi.BoolArrayOutput)
 }
 
-// IntValue is a number.
+// int is a number.
 func (o DeviceAttributeOutput) Int() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeviceAttribute) *int { return v.Int }).(pulumi.IntPtrOutput)
 }
 
-// IntValues is a non-empty list of numbers.
+// ints is a non-empty list of numbers.
 //
-// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 func (o DeviceAttributeOutput) Ints() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v DeviceAttribute) []int { return v.Ints }).(pulumi.IntArrayOutput)
 }
 
-// StringValue is a string. Must not be longer than 64 characters.
+// string is a string. Must not be longer than 64 characters.
 func (o DeviceAttributeOutput) String() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceAttribute) *string { return v.String }).(pulumi.StringPtrOutput)
 }
 
-// StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+// strings is a non-empty list of strings. Each string must not be longer than 64 characters.
 //
-// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 func (o DeviceAttributeOutput) Strings() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceAttribute) []string { return v.Strings }).(pulumi.StringArrayOutput)
 }
 
-// VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+// version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
 func (o DeviceAttributeOutput) Version() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceAttribute) *string { return v.Version }).(pulumi.StringPtrOutput)
 }
 
-// VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+// versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
 //
-// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 func (o DeviceAttributeOutput) Versions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceAttribute) []string { return v.Versions }).(pulumi.StringArrayOutput)
 }
@@ -4160,27 +4957,29 @@ func (o DeviceAttributeMapOutput) MapIndex(k pulumi.StringInput) DeviceAttribute
 
 // DeviceAttribute must have exactly one field set.
 type DeviceAttributePatch struct {
-	// BoolValue is a true/false value.
+	// bool is a true/false value.
 	Bool *bool `pulumi:"bool"`
-	// BoolValues is a non-empty list of true/false values.
+	// bools is a non-empty list of true/false values.
+	//
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Bools []bool `pulumi:"bools"`
-	// IntValue is a number.
+	// int is a number.
 	Int *int `pulumi:"int"`
-	// IntValues is a non-empty list of numbers.
+	// ints is a non-empty list of numbers.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Ints []int `pulumi:"ints"`
-	// StringValue is a string. Must not be longer than 64 characters.
+	// string is a string. Must not be longer than 64 characters.
 	String *string `pulumi:"string"`
-	// StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+	// strings is a non-empty list of strings. Each string must not be longer than 64 characters.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Strings []string `pulumi:"strings"`
-	// VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+	// version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
 	Version *string `pulumi:"version"`
-	// VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+	// versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Versions []string `pulumi:"versions"`
 }
 
@@ -4197,27 +4996,29 @@ type DeviceAttributePatchInput interface {
 
 // DeviceAttribute must have exactly one field set.
 type DeviceAttributePatchArgs struct {
-	// BoolValue is a true/false value.
+	// bool is a true/false value.
 	Bool pulumi.BoolPtrInput `pulumi:"bool"`
-	// BoolValues is a non-empty list of true/false values.
+	// bools is a non-empty list of true/false values.
+	//
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Bools pulumi.BoolArrayInput `pulumi:"bools"`
-	// IntValue is a number.
+	// int is a number.
 	Int pulumi.IntPtrInput `pulumi:"int"`
-	// IntValues is a non-empty list of numbers.
+	// ints is a non-empty list of numbers.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Ints pulumi.IntArrayInput `pulumi:"ints"`
-	// StringValue is a string. Must not be longer than 64 characters.
+	// string is a string. Must not be longer than 64 characters.
 	String pulumi.StringPtrInput `pulumi:"string"`
-	// StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+	// strings is a non-empty list of strings. Each string must not be longer than 64 characters.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Strings pulumi.StringArrayInput `pulumi:"strings"`
-	// VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+	// version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
 	Version pulumi.StringPtrInput `pulumi:"version"`
-	// VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+	// versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
 	//
-	// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+	// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 	Versions pulumi.StringArrayInput `pulumi:"versions"`
 }
 
@@ -4248,61 +5049,63 @@ func (o DeviceAttributePatchOutput) ToDeviceAttributePatchOutputWithContext(ctx 
 	return o
 }
 
-// BoolValue is a true/false value.
+// bool is a true/false value.
 func (o DeviceAttributePatchOutput) Bool() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DeviceAttributePatch) *bool { return v.Bool }).(pulumi.BoolPtrOutput)
 }
 
-// BoolValues is a non-empty list of true/false values.
+// bools is a non-empty list of true/false values.
+//
+// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 func (o DeviceAttributePatchOutput) Bools() pulumi.BoolArrayOutput {
 	return o.ApplyT(func(v DeviceAttributePatch) []bool { return v.Bools }).(pulumi.BoolArrayOutput)
 }
 
-// IntValue is a number.
+// int is a number.
 func (o DeviceAttributePatchOutput) Int() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeviceAttributePatch) *int { return v.Int }).(pulumi.IntPtrOutput)
 }
 
-// IntValues is a non-empty list of numbers.
+// ints is a non-empty list of numbers.
 //
-// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 func (o DeviceAttributePatchOutput) Ints() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v DeviceAttributePatch) []int { return v.Ints }).(pulumi.IntArrayOutput)
 }
 
-// StringValue is a string. Must not be longer than 64 characters.
+// string is a string. Must not be longer than 64 characters.
 func (o DeviceAttributePatchOutput) String() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceAttributePatch) *string { return v.String }).(pulumi.StringPtrOutput)
 }
 
-// StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+// strings is a non-empty list of strings. Each string must not be longer than 64 characters.
 //
-// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 func (o DeviceAttributePatchOutput) Strings() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceAttributePatch) []string { return v.Strings }).(pulumi.StringArrayOutput)
 }
 
-// VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+// version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
 func (o DeviceAttributePatchOutput) Version() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceAttributePatch) *string { return v.Version }).(pulumi.StringPtrOutput)
 }
 
-// VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+// versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
 //
-// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
 func (o DeviceAttributePatchOutput) Versions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceAttributePatch) []string { return v.Versions }).(pulumi.StringArrayOutput)
 }
 
 // DeviceCapacity describes a quantity associated with a device.
 type DeviceCapacity struct {
-	// RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+	// requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
 	//
 	// The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
 	//
 	// If unset, capacity requests are unconstrained: requests can consume any amount of capacity, as long as the total consumed across all allocations does not exceed the device's defined capacity. If request is also unset, default is the full capacity value.
 	RequestPolicy *CapacityRequestPolicy `pulumi:"requestPolicy"`
-	// Value defines how much of a certain capacity that device has.
+	// value defines how much of a certain capacity that device has.
 	//
 	// This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
 	Value string `pulumi:"value"`
@@ -4321,13 +5124,13 @@ type DeviceCapacityInput interface {
 
 // DeviceCapacity describes a quantity associated with a device.
 type DeviceCapacityArgs struct {
-	// RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+	// requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
 	//
 	// The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
 	//
 	// If unset, capacity requests are unconstrained: requests can consume any amount of capacity, as long as the total consumed across all allocations does not exceed the device's defined capacity. If request is also unset, default is the full capacity value.
 	RequestPolicy CapacityRequestPolicyPtrInput `pulumi:"requestPolicy"`
-	// Value defines how much of a certain capacity that device has.
+	// value defines how much of a certain capacity that device has.
 	//
 	// This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
 	Value pulumi.StringInput `pulumi:"value"`
@@ -4385,7 +5188,7 @@ func (o DeviceCapacityOutput) ToDeviceCapacityOutputWithContext(ctx context.Cont
 	return o
 }
 
-// RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+// requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
 //
 // The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
 //
@@ -4394,7 +5197,7 @@ func (o DeviceCapacityOutput) RequestPolicy() CapacityRequestPolicyPtrOutput {
 	return o.ApplyT(func(v DeviceCapacity) *CapacityRequestPolicy { return v.RequestPolicy }).(CapacityRequestPolicyPtrOutput)
 }
 
-// Value defines how much of a certain capacity that device has.
+// value defines how much of a certain capacity that device has.
 //
 // This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
 func (o DeviceCapacityOutput) Value() pulumi.StringOutput {
@@ -4423,13 +5226,13 @@ func (o DeviceCapacityMapOutput) MapIndex(k pulumi.StringInput) DeviceCapacityOu
 
 // DeviceCapacity describes a quantity associated with a device.
 type DeviceCapacityPatch struct {
-	// RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+	// requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
 	//
 	// The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
 	//
 	// If unset, capacity requests are unconstrained: requests can consume any amount of capacity, as long as the total consumed across all allocations does not exceed the device's defined capacity. If request is also unset, default is the full capacity value.
 	RequestPolicy *CapacityRequestPolicyPatch `pulumi:"requestPolicy"`
-	// Value defines how much of a certain capacity that device has.
+	// value defines how much of a certain capacity that device has.
 	//
 	// This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
 	Value *string `pulumi:"value"`
@@ -4448,13 +5251,13 @@ type DeviceCapacityPatchInput interface {
 
 // DeviceCapacity describes a quantity associated with a device.
 type DeviceCapacityPatchArgs struct {
-	// RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+	// requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
 	//
 	// The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
 	//
 	// If unset, capacity requests are unconstrained: requests can consume any amount of capacity, as long as the total consumed across all allocations does not exceed the device's defined capacity. If request is also unset, default is the full capacity value.
 	RequestPolicy CapacityRequestPolicyPatchPtrInput `pulumi:"requestPolicy"`
-	// Value defines how much of a certain capacity that device has.
+	// value defines how much of a certain capacity that device has.
 	//
 	// This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
 	Value pulumi.StringPtrInput `pulumi:"value"`
@@ -4487,7 +5290,7 @@ func (o DeviceCapacityPatchOutput) ToDeviceCapacityPatchOutputWithContext(ctx co
 	return o
 }
 
-// RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+// requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
 //
 // The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
 //
@@ -4496,7 +5299,7 @@ func (o DeviceCapacityPatchOutput) RequestPolicy() CapacityRequestPolicyPatchPtr
 	return o.ApplyT(func(v DeviceCapacityPatch) *CapacityRequestPolicyPatch { return v.RequestPolicy }).(CapacityRequestPolicyPatchPtrOutput)
 }
 
-// Value defines how much of a certain capacity that device has.
+// value defines how much of a certain capacity that device has.
 //
 // This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
 func (o DeviceCapacityPatchOutput) Value() pulumi.StringPtrOutput {
@@ -4505,11 +5308,11 @@ func (o DeviceCapacityPatchOutput) Value() pulumi.StringPtrOutput {
 
 // DeviceClaim defines how to request devices with a ResourceClaim.
 type DeviceClaim struct {
-	// This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+	// config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
 	Config []DeviceClaimConfiguration `pulumi:"config"`
-	// These constraints must be satisfied by the set of devices that get allocated for the claim.
+	// constraints must be satisfied by the set of devices that get allocated for the claim.
 	Constraints []DeviceConstraint `pulumi:"constraints"`
-	// Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+	// requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
 	Requests []DeviceRequest `pulumi:"requests"`
 }
 
@@ -4526,11 +5329,11 @@ type DeviceClaimInput interface {
 
 // DeviceClaim defines how to request devices with a ResourceClaim.
 type DeviceClaimArgs struct {
-	// This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+	// config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
 	Config DeviceClaimConfigurationArrayInput `pulumi:"config"`
-	// These constraints must be satisfied by the set of devices that get allocated for the claim.
+	// constraints must be satisfied by the set of devices that get allocated for the claim.
 	Constraints DeviceConstraintArrayInput `pulumi:"constraints"`
-	// Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+	// requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
 	Requests DeviceRequestArrayInput `pulumi:"requests"`
 }
 
@@ -4612,17 +5415,17 @@ func (o DeviceClaimOutput) ToDeviceClaimPtrOutputWithContext(ctx context.Context
 	}).(DeviceClaimPtrOutput)
 }
 
-// This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+// config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
 func (o DeviceClaimOutput) Config() DeviceClaimConfigurationArrayOutput {
 	return o.ApplyT(func(v DeviceClaim) []DeviceClaimConfiguration { return v.Config }).(DeviceClaimConfigurationArrayOutput)
 }
 
-// These constraints must be satisfied by the set of devices that get allocated for the claim.
+// constraints must be satisfied by the set of devices that get allocated for the claim.
 func (o DeviceClaimOutput) Constraints() DeviceConstraintArrayOutput {
 	return o.ApplyT(func(v DeviceClaim) []DeviceConstraint { return v.Constraints }).(DeviceConstraintArrayOutput)
 }
 
-// Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+// requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
 func (o DeviceClaimOutput) Requests() DeviceRequestArrayOutput {
 	return o.ApplyT(func(v DeviceClaim) []DeviceRequest { return v.Requests }).(DeviceRequestArrayOutput)
 }
@@ -4651,7 +5454,7 @@ func (o DeviceClaimPtrOutput) Elem() DeviceClaimOutput {
 	}).(DeviceClaimOutput)
 }
 
-// This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+// config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
 func (o DeviceClaimPtrOutput) Config() DeviceClaimConfigurationArrayOutput {
 	return o.ApplyT(func(v *DeviceClaim) []DeviceClaimConfiguration {
 		if v == nil {
@@ -4661,7 +5464,7 @@ func (o DeviceClaimPtrOutput) Config() DeviceClaimConfigurationArrayOutput {
 	}).(DeviceClaimConfigurationArrayOutput)
 }
 
-// These constraints must be satisfied by the set of devices that get allocated for the claim.
+// constraints must be satisfied by the set of devices that get allocated for the claim.
 func (o DeviceClaimPtrOutput) Constraints() DeviceConstraintArrayOutput {
 	return o.ApplyT(func(v *DeviceClaim) []DeviceConstraint {
 		if v == nil {
@@ -4671,7 +5474,7 @@ func (o DeviceClaimPtrOutput) Constraints() DeviceConstraintArrayOutput {
 	}).(DeviceConstraintArrayOutput)
 }
 
-// Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+// requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
 func (o DeviceClaimPtrOutput) Requests() DeviceRequestArrayOutput {
 	return o.ApplyT(func(v *DeviceClaim) []DeviceRequest {
 		if v == nil {
@@ -4683,9 +5486,9 @@ func (o DeviceClaimPtrOutput) Requests() DeviceRequestArrayOutput {
 
 // DeviceClaimConfiguration is used for configuration parameters in DeviceClaim.
 type DeviceClaimConfiguration struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque *OpaqueDeviceConfiguration `pulumi:"opaque"`
-	// Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+	// requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 	Requests []string `pulumi:"requests"`
@@ -4704,9 +5507,9 @@ type DeviceClaimConfigurationInput interface {
 
 // DeviceClaimConfiguration is used for configuration parameters in DeviceClaim.
 type DeviceClaimConfigurationArgs struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque OpaqueDeviceConfigurationPtrInput `pulumi:"opaque"`
-	// Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+	// requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 	Requests pulumi.StringArrayInput `pulumi:"requests"`
@@ -4764,12 +5567,12 @@ func (o DeviceClaimConfigurationOutput) ToDeviceClaimConfigurationOutputWithCont
 	return o
 }
 
-// Opaque provides driver-specific configuration parameters.
+// opaque provides driver-specific configuration parameters.
 func (o DeviceClaimConfigurationOutput) Opaque() OpaqueDeviceConfigurationPtrOutput {
 	return o.ApplyT(func(v DeviceClaimConfiguration) *OpaqueDeviceConfiguration { return v.Opaque }).(OpaqueDeviceConfigurationPtrOutput)
 }
 
-// Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+// requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
 //
 // References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 func (o DeviceClaimConfigurationOutput) Requests() pulumi.StringArrayOutput {
@@ -4798,9 +5601,9 @@ func (o DeviceClaimConfigurationArrayOutput) Index(i pulumi.IntInput) DeviceClai
 
 // DeviceClaimConfiguration is used for configuration parameters in DeviceClaim.
 type DeviceClaimConfigurationPatch struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque *OpaqueDeviceConfigurationPatch `pulumi:"opaque"`
-	// Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+	// requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 	Requests []string `pulumi:"requests"`
@@ -4819,9 +5622,9 @@ type DeviceClaimConfigurationPatchInput interface {
 
 // DeviceClaimConfiguration is used for configuration parameters in DeviceClaim.
 type DeviceClaimConfigurationPatchArgs struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque OpaqueDeviceConfigurationPatchPtrInput `pulumi:"opaque"`
-	// Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+	// requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 	Requests pulumi.StringArrayInput `pulumi:"requests"`
@@ -4879,12 +5682,12 @@ func (o DeviceClaimConfigurationPatchOutput) ToDeviceClaimConfigurationPatchOutp
 	return o
 }
 
-// Opaque provides driver-specific configuration parameters.
+// opaque provides driver-specific configuration parameters.
 func (o DeviceClaimConfigurationPatchOutput) Opaque() OpaqueDeviceConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v DeviceClaimConfigurationPatch) *OpaqueDeviceConfigurationPatch { return v.Opaque }).(OpaqueDeviceConfigurationPatchPtrOutput)
 }
 
-// Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+// requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
 //
 // References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
 func (o DeviceClaimConfigurationPatchOutput) Requests() pulumi.StringArrayOutput {
@@ -4913,11 +5716,11 @@ func (o DeviceClaimConfigurationPatchArrayOutput) Index(i pulumi.IntInput) Devic
 
 // DeviceClaim defines how to request devices with a ResourceClaim.
 type DeviceClaimPatch struct {
-	// This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+	// config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
 	Config []DeviceClaimConfigurationPatch `pulumi:"config"`
-	// These constraints must be satisfied by the set of devices that get allocated for the claim.
+	// constraints must be satisfied by the set of devices that get allocated for the claim.
 	Constraints []DeviceConstraintPatch `pulumi:"constraints"`
-	// Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+	// requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
 	Requests []DeviceRequestPatch `pulumi:"requests"`
 }
 
@@ -4934,11 +5737,11 @@ type DeviceClaimPatchInput interface {
 
 // DeviceClaim defines how to request devices with a ResourceClaim.
 type DeviceClaimPatchArgs struct {
-	// This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+	// config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
 	Config DeviceClaimConfigurationPatchArrayInput `pulumi:"config"`
-	// These constraints must be satisfied by the set of devices that get allocated for the claim.
+	// constraints must be satisfied by the set of devices that get allocated for the claim.
 	Constraints DeviceConstraintPatchArrayInput `pulumi:"constraints"`
-	// Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+	// requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
 	Requests DeviceRequestPatchArrayInput `pulumi:"requests"`
 }
 
@@ -5020,17 +5823,17 @@ func (o DeviceClaimPatchOutput) ToDeviceClaimPatchPtrOutputWithContext(ctx conte
 	}).(DeviceClaimPatchPtrOutput)
 }
 
-// This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+// config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
 func (o DeviceClaimPatchOutput) Config() DeviceClaimConfigurationPatchArrayOutput {
 	return o.ApplyT(func(v DeviceClaimPatch) []DeviceClaimConfigurationPatch { return v.Config }).(DeviceClaimConfigurationPatchArrayOutput)
 }
 
-// These constraints must be satisfied by the set of devices that get allocated for the claim.
+// constraints must be satisfied by the set of devices that get allocated for the claim.
 func (o DeviceClaimPatchOutput) Constraints() DeviceConstraintPatchArrayOutput {
 	return o.ApplyT(func(v DeviceClaimPatch) []DeviceConstraintPatch { return v.Constraints }).(DeviceConstraintPatchArrayOutput)
 }
 
-// Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+// requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
 func (o DeviceClaimPatchOutput) Requests() DeviceRequestPatchArrayOutput {
 	return o.ApplyT(func(v DeviceClaimPatch) []DeviceRequestPatch { return v.Requests }).(DeviceRequestPatchArrayOutput)
 }
@@ -5059,7 +5862,7 @@ func (o DeviceClaimPatchPtrOutput) Elem() DeviceClaimPatchOutput {
 	}).(DeviceClaimPatchOutput)
 }
 
-// This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+// config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
 func (o DeviceClaimPatchPtrOutput) Config() DeviceClaimConfigurationPatchArrayOutput {
 	return o.ApplyT(func(v *DeviceClaimPatch) []DeviceClaimConfigurationPatch {
 		if v == nil {
@@ -5069,7 +5872,7 @@ func (o DeviceClaimPatchPtrOutput) Config() DeviceClaimConfigurationPatchArrayOu
 	}).(DeviceClaimConfigurationPatchArrayOutput)
 }
 
-// These constraints must be satisfied by the set of devices that get allocated for the claim.
+// constraints must be satisfied by the set of devices that get allocated for the claim.
 func (o DeviceClaimPatchPtrOutput) Constraints() DeviceConstraintPatchArrayOutput {
 	return o.ApplyT(func(v *DeviceClaimPatch) []DeviceConstraintPatch {
 		if v == nil {
@@ -5079,7 +5882,7 @@ func (o DeviceClaimPatchPtrOutput) Constraints() DeviceConstraintPatchArrayOutpu
 	}).(DeviceConstraintPatchArrayOutput)
 }
 
-// Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+// requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
 func (o DeviceClaimPatchPtrOutput) Requests() DeviceRequestPatchArrayOutput {
 	return o.ApplyT(func(v *DeviceClaimPatch) []DeviceRequestPatch {
 		if v == nil {
@@ -5090,16 +5893,14 @@ func (o DeviceClaimPatchPtrOutput) Requests() DeviceRequestPatchArrayOutput {
 }
 
 // DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type DeviceClassType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Spec defines what can be allocated and how to configure it.
+	// spec defines what can be allocated and how to configure it.
 	//
 	// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 	//
@@ -5119,16 +5920,14 @@ type DeviceClassTypeInput interface {
 }
 
 // DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type DeviceClassTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Spec defines what can be allocated and how to configure it.
+	// spec defines what can be allocated and how to configure it.
 	//
 	// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 	//
@@ -5174,8 +5973,6 @@ func (i DeviceClassTypeArray) ToDeviceClassTypeArrayOutputWithContext(ctx contex
 }
 
 // DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type DeviceClassTypeOutput struct{ *pulumi.OutputState }
 
 func (DeviceClassTypeOutput) ElementType() reflect.Type {
@@ -5200,12 +5997,12 @@ func (o DeviceClassTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceClassType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o DeviceClassTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v DeviceClassType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Spec defines what can be allocated and how to configure it.
+// spec defines what can be allocated and how to configure it.
 //
 // This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 //
@@ -5236,7 +6033,7 @@ func (o DeviceClassTypeArrayOutput) Index(i pulumi.IntInput) DeviceClassTypeOutp
 
 // DeviceClassConfiguration is used in DeviceClass.
 type DeviceClassConfiguration struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque *OpaqueDeviceConfiguration `pulumi:"opaque"`
 }
 
@@ -5253,7 +6050,7 @@ type DeviceClassConfigurationInput interface {
 
 // DeviceClassConfiguration is used in DeviceClass.
 type DeviceClassConfigurationArgs struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque OpaqueDeviceConfigurationPtrInput `pulumi:"opaque"`
 }
 
@@ -5309,7 +6106,7 @@ func (o DeviceClassConfigurationOutput) ToDeviceClassConfigurationOutputWithCont
 	return o
 }
 
-// Opaque provides driver-specific configuration parameters.
+// opaque provides driver-specific configuration parameters.
 func (o DeviceClassConfigurationOutput) Opaque() OpaqueDeviceConfigurationPtrOutput {
 	return o.ApplyT(func(v DeviceClassConfiguration) *OpaqueDeviceConfiguration { return v.Opaque }).(OpaqueDeviceConfigurationPtrOutput)
 }
@@ -5336,7 +6133,7 @@ func (o DeviceClassConfigurationArrayOutput) Index(i pulumi.IntInput) DeviceClas
 
 // DeviceClassConfiguration is used in DeviceClass.
 type DeviceClassConfigurationPatch struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque *OpaqueDeviceConfigurationPatch `pulumi:"opaque"`
 }
 
@@ -5353,7 +6150,7 @@ type DeviceClassConfigurationPatchInput interface {
 
 // DeviceClassConfiguration is used in DeviceClass.
 type DeviceClassConfigurationPatchArgs struct {
-	// Opaque provides driver-specific configuration parameters.
+	// opaque provides driver-specific configuration parameters.
 	Opaque OpaqueDeviceConfigurationPatchPtrInput `pulumi:"opaque"`
 }
 
@@ -5409,7 +6206,7 @@ func (o DeviceClassConfigurationPatchOutput) ToDeviceClassConfigurationPatchOutp
 	return o
 }
 
-// Opaque provides driver-specific configuration parameters.
+// opaque provides driver-specific configuration parameters.
 func (o DeviceClassConfigurationPatchOutput) Opaque() OpaqueDeviceConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v DeviceClassConfigurationPatch) *OpaqueDeviceConfigurationPatch { return v.Opaque }).(OpaqueDeviceConfigurationPatchPtrOutput)
 }
@@ -5517,16 +6314,14 @@ func (o DeviceClassListTypeOutput) Metadata() metav1.ListMetaPtrOutput {
 }
 
 // DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type DeviceClassPatchType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec defines what can be allocated and how to configure it.
+	// spec defines what can be allocated and how to configure it.
 	//
 	// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 	//
@@ -5546,16 +6341,14 @@ type DeviceClassPatchTypeInput interface {
 }
 
 // DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type DeviceClassPatchTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Spec defines what can be allocated and how to configure it.
+	// spec defines what can be allocated and how to configure it.
 	//
 	// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 	//
@@ -5576,8 +6369,6 @@ func (i DeviceClassPatchTypeArgs) ToDeviceClassPatchTypeOutputWithContext(ctx co
 }
 
 // DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type DeviceClassPatchTypeOutput struct{ *pulumi.OutputState }
 
 func (DeviceClassPatchTypeOutput) ElementType() reflect.Type {
@@ -5602,12 +6393,12 @@ func (o DeviceClassPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceClassPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o DeviceClassPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v DeviceClassPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec defines what can be allocated and how to configure it.
+// spec defines what can be allocated and how to configure it.
 //
 // This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 //
@@ -5618,13 +6409,17 @@ func (o DeviceClassPatchTypeOutput) Spec() DeviceClassSpecPatchPtrOutput {
 
 // DeviceClassSpec is used in a [DeviceClass] to define what can be allocated and how to configure it.
 type DeviceClassSpec struct {
-	// Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+	// config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
 	//
 	// They are passed to the driver, but are not considered while allocating the claim.
 	Config []DeviceClassConfiguration `pulumi:"config"`
-	// ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+	// extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
 	ExtendedResourceName *string `pulumi:"extendedResourceName"`
-	// Each selector must be satisfied by a device which is claimed via this class.
+	// extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+	//
+	// This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+	ExtendedResourceRequest *ExtendedResourceRequest `pulumi:"extendedResourceRequest"`
+	// selectors must be satisfied by a device which is claimed via this class.
 	Selectors []DeviceSelector `pulumi:"selectors"`
 }
 
@@ -5641,13 +6436,17 @@ type DeviceClassSpecInput interface {
 
 // DeviceClassSpec is used in a [DeviceClass] to define what can be allocated and how to configure it.
 type DeviceClassSpecArgs struct {
-	// Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+	// config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
 	//
 	// They are passed to the driver, but are not considered while allocating the claim.
 	Config DeviceClassConfigurationArrayInput `pulumi:"config"`
-	// ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+	// extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
 	ExtendedResourceName pulumi.StringPtrInput `pulumi:"extendedResourceName"`
-	// Each selector must be satisfied by a device which is claimed via this class.
+	// extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+	//
+	// This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+	ExtendedResourceRequest ExtendedResourceRequestPtrInput `pulumi:"extendedResourceRequest"`
+	// selectors must be satisfied by a device which is claimed via this class.
 	Selectors DeviceSelectorArrayInput `pulumi:"selectors"`
 }
 
@@ -5678,32 +6477,43 @@ func (o DeviceClassSpecOutput) ToDeviceClassSpecOutputWithContext(ctx context.Co
 	return o
 }
 
-// Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+// config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
 //
 // They are passed to the driver, but are not considered while allocating the claim.
 func (o DeviceClassSpecOutput) Config() DeviceClassConfigurationArrayOutput {
 	return o.ApplyT(func(v DeviceClassSpec) []DeviceClassConfiguration { return v.Config }).(DeviceClassConfigurationArrayOutput)
 }
 
-// ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+// extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
 func (o DeviceClassSpecOutput) ExtendedResourceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceClassSpec) *string { return v.ExtendedResourceName }).(pulumi.StringPtrOutput)
 }
 
-// Each selector must be satisfied by a device which is claimed via this class.
+// extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+//
+// This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+func (o DeviceClassSpecOutput) ExtendedResourceRequest() ExtendedResourceRequestPtrOutput {
+	return o.ApplyT(func(v DeviceClassSpec) *ExtendedResourceRequest { return v.ExtendedResourceRequest }).(ExtendedResourceRequestPtrOutput)
+}
+
+// selectors must be satisfied by a device which is claimed via this class.
 func (o DeviceClassSpecOutput) Selectors() DeviceSelectorArrayOutput {
 	return o.ApplyT(func(v DeviceClassSpec) []DeviceSelector { return v.Selectors }).(DeviceSelectorArrayOutput)
 }
 
 // DeviceClassSpec is used in a [DeviceClass] to define what can be allocated and how to configure it.
 type DeviceClassSpecPatch struct {
-	// Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+	// config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
 	//
 	// They are passed to the driver, but are not considered while allocating the claim.
 	Config []DeviceClassConfigurationPatch `pulumi:"config"`
-	// ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+	// extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
 	ExtendedResourceName *string `pulumi:"extendedResourceName"`
-	// Each selector must be satisfied by a device which is claimed via this class.
+	// extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+	//
+	// This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+	ExtendedResourceRequest *ExtendedResourceRequestPatch `pulumi:"extendedResourceRequest"`
+	// selectors must be satisfied by a device which is claimed via this class.
 	Selectors []DeviceSelectorPatch `pulumi:"selectors"`
 }
 
@@ -5720,13 +6530,17 @@ type DeviceClassSpecPatchInput interface {
 
 // DeviceClassSpec is used in a [DeviceClass] to define what can be allocated and how to configure it.
 type DeviceClassSpecPatchArgs struct {
-	// Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+	// config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
 	//
 	// They are passed to the driver, but are not considered while allocating the claim.
 	Config DeviceClassConfigurationPatchArrayInput `pulumi:"config"`
-	// ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+	// extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
 	ExtendedResourceName pulumi.StringPtrInput `pulumi:"extendedResourceName"`
-	// Each selector must be satisfied by a device which is claimed via this class.
+	// extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+	//
+	// This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+	ExtendedResourceRequest ExtendedResourceRequestPatchPtrInput `pulumi:"extendedResourceRequest"`
+	// selectors must be satisfied by a device which is claimed via this class.
 	Selectors DeviceSelectorPatchArrayInput `pulumi:"selectors"`
 }
 
@@ -5808,19 +6622,26 @@ func (o DeviceClassSpecPatchOutput) ToDeviceClassSpecPatchPtrOutputWithContext(c
 	}).(DeviceClassSpecPatchPtrOutput)
 }
 
-// Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+// config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
 //
 // They are passed to the driver, but are not considered while allocating the claim.
 func (o DeviceClassSpecPatchOutput) Config() DeviceClassConfigurationPatchArrayOutput {
 	return o.ApplyT(func(v DeviceClassSpecPatch) []DeviceClassConfigurationPatch { return v.Config }).(DeviceClassConfigurationPatchArrayOutput)
 }
 
-// ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+// extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
 func (o DeviceClassSpecPatchOutput) ExtendedResourceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceClassSpecPatch) *string { return v.ExtendedResourceName }).(pulumi.StringPtrOutput)
 }
 
-// Each selector must be satisfied by a device which is claimed via this class.
+// extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+//
+// This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+func (o DeviceClassSpecPatchOutput) ExtendedResourceRequest() ExtendedResourceRequestPatchPtrOutput {
+	return o.ApplyT(func(v DeviceClassSpecPatch) *ExtendedResourceRequestPatch { return v.ExtendedResourceRequest }).(ExtendedResourceRequestPatchPtrOutput)
+}
+
+// selectors must be satisfied by a device which is claimed via this class.
 func (o DeviceClassSpecPatchOutput) Selectors() DeviceSelectorPatchArrayOutput {
 	return o.ApplyT(func(v DeviceClassSpecPatch) []DeviceSelectorPatch { return v.Selectors }).(DeviceSelectorPatchArrayOutput)
 }
@@ -5849,7 +6670,7 @@ func (o DeviceClassSpecPatchPtrOutput) Elem() DeviceClassSpecPatchOutput {
 	}).(DeviceClassSpecPatchOutput)
 }
 
-// Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+// config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
 //
 // They are passed to the driver, but are not considered while allocating the claim.
 func (o DeviceClassSpecPatchPtrOutput) Config() DeviceClassConfigurationPatchArrayOutput {
@@ -5861,7 +6682,7 @@ func (o DeviceClassSpecPatchPtrOutput) Config() DeviceClassConfigurationPatchArr
 	}).(DeviceClassConfigurationPatchArrayOutput)
 }
 
-// ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+// extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
 func (o DeviceClassSpecPatchPtrOutput) ExtendedResourceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceClassSpecPatch) *string {
 		if v == nil {
@@ -5871,7 +6692,19 @@ func (o DeviceClassSpecPatchPtrOutput) ExtendedResourceName() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Each selector must be satisfied by a device which is claimed via this class.
+// extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+//
+// This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+func (o DeviceClassSpecPatchPtrOutput) ExtendedResourceRequest() ExtendedResourceRequestPatchPtrOutput {
+	return o.ApplyT(func(v *DeviceClassSpecPatch) *ExtendedResourceRequestPatch {
+		if v == nil {
+			return nil
+		}
+		return v.ExtendedResourceRequest
+	}).(ExtendedResourceRequestPatchPtrOutput)
+}
+
+// selectors must be satisfied by a device which is claimed via this class.
 func (o DeviceClassSpecPatchPtrOutput) Selectors() DeviceSelectorPatchArrayOutput {
 	return o.ApplyT(func(v *DeviceClassSpecPatch) []DeviceSelectorPatch {
 		if v == nil {
@@ -5883,7 +6716,7 @@ func (o DeviceClassSpecPatchPtrOutput) Selectors() DeviceSelectorPatchArrayOutpu
 
 // DeviceConstraint must have exactly one field set besides Requests.
 type DeviceConstraint struct {
-	// DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+	// distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
 	//
 	// When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
 	//
@@ -5893,7 +6726,7 @@ type DeviceConstraint struct {
 	//
 	// This is useful for scenarios where resource requests must be fulfilled by separate physical devices. For example, a container requests two network interfaces that must be allocated from two different physical NICs.
 	DistinctAttribute *string `pulumi:"distinctAttribute"`
-	// MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+	// matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
 	//
 	// For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
 	//
@@ -5901,7 +6734,7 @@ type DeviceConstraint struct {
 	//
 	// Must include the domain qualifier.
 	MatchAttribute *string `pulumi:"matchAttribute"`
-	// Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+	// requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
 	Requests []string `pulumi:"requests"`
@@ -5920,7 +6753,7 @@ type DeviceConstraintInput interface {
 
 // DeviceConstraint must have exactly one field set besides Requests.
 type DeviceConstraintArgs struct {
-	// DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+	// distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
 	//
 	// When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
 	//
@@ -5930,7 +6763,7 @@ type DeviceConstraintArgs struct {
 	//
 	// This is useful for scenarios where resource requests must be fulfilled by separate physical devices. For example, a container requests two network interfaces that must be allocated from two different physical NICs.
 	DistinctAttribute pulumi.StringPtrInput `pulumi:"distinctAttribute"`
-	// MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+	// matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
 	//
 	// For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
 	//
@@ -5938,7 +6771,7 @@ type DeviceConstraintArgs struct {
 	//
 	// Must include the domain qualifier.
 	MatchAttribute pulumi.StringPtrInput `pulumi:"matchAttribute"`
-	// Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+	// requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
 	Requests pulumi.StringArrayInput `pulumi:"requests"`
@@ -5996,7 +6829,7 @@ func (o DeviceConstraintOutput) ToDeviceConstraintOutputWithContext(ctx context.
 	return o
 }
 
-// DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+// distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
 //
 // When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
 //
@@ -6009,7 +6842,7 @@ func (o DeviceConstraintOutput) DistinctAttribute() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceConstraint) *string { return v.DistinctAttribute }).(pulumi.StringPtrOutput)
 }
 
-// MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+// matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
 //
 // For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
 //
@@ -6020,7 +6853,7 @@ func (o DeviceConstraintOutput) MatchAttribute() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceConstraint) *string { return v.MatchAttribute }).(pulumi.StringPtrOutput)
 }
 
-// Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+// requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
 //
 // References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
 func (o DeviceConstraintOutput) Requests() pulumi.StringArrayOutput {
@@ -6049,7 +6882,7 @@ func (o DeviceConstraintArrayOutput) Index(i pulumi.IntInput) DeviceConstraintOu
 
 // DeviceConstraint must have exactly one field set besides Requests.
 type DeviceConstraintPatch struct {
-	// DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+	// distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
 	//
 	// When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
 	//
@@ -6059,7 +6892,7 @@ type DeviceConstraintPatch struct {
 	//
 	// This is useful for scenarios where resource requests must be fulfilled by separate physical devices. For example, a container requests two network interfaces that must be allocated from two different physical NICs.
 	DistinctAttribute *string `pulumi:"distinctAttribute"`
-	// MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+	// matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
 	//
 	// For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
 	//
@@ -6067,7 +6900,7 @@ type DeviceConstraintPatch struct {
 	//
 	// Must include the domain qualifier.
 	MatchAttribute *string `pulumi:"matchAttribute"`
-	// Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+	// requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
 	Requests []string `pulumi:"requests"`
@@ -6086,7 +6919,7 @@ type DeviceConstraintPatchInput interface {
 
 // DeviceConstraint must have exactly one field set besides Requests.
 type DeviceConstraintPatchArgs struct {
-	// DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+	// distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
 	//
 	// When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
 	//
@@ -6096,7 +6929,7 @@ type DeviceConstraintPatchArgs struct {
 	//
 	// This is useful for scenarios where resource requests must be fulfilled by separate physical devices. For example, a container requests two network interfaces that must be allocated from two different physical NICs.
 	DistinctAttribute pulumi.StringPtrInput `pulumi:"distinctAttribute"`
-	// MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+	// matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
 	//
 	// For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
 	//
@@ -6104,7 +6937,7 @@ type DeviceConstraintPatchArgs struct {
 	//
 	// Must include the domain qualifier.
 	MatchAttribute pulumi.StringPtrInput `pulumi:"matchAttribute"`
-	// Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+	// requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
 	//
 	// References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
 	Requests pulumi.StringArrayInput `pulumi:"requests"`
@@ -6162,7 +6995,7 @@ func (o DeviceConstraintPatchOutput) ToDeviceConstraintPatchOutputWithContext(ct
 	return o
 }
 
-// DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+// distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
 //
 // When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
 //
@@ -6175,7 +7008,7 @@ func (o DeviceConstraintPatchOutput) DistinctAttribute() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v DeviceConstraintPatch) *string { return v.DistinctAttribute }).(pulumi.StringPtrOutput)
 }
 
-// MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+// matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
 //
 // For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
 //
@@ -6186,7 +7019,7 @@ func (o DeviceConstraintPatchOutput) MatchAttribute() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceConstraintPatch) *string { return v.MatchAttribute }).(pulumi.StringPtrOutput)
 }
 
-// Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+// requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
 //
 // References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
 func (o DeviceConstraintPatchOutput) Requests() pulumi.StringArrayOutput {
@@ -6215,7 +7048,7 @@ func (o DeviceConstraintPatchArrayOutput) Index(i pulumi.IntInput) DeviceConstra
 
 // DeviceCounterConsumption defines a set of counters that a device will consume from a CounterSet.
 type DeviceCounterConsumption struct {
-	// CompatibilityGroups is a list of opaque group names for this counter set consumption.
+	// compatibilityGroups is a list of opaque group names for this counter set consumption.
 	//
 	// Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
 	//
@@ -6225,12 +7058,12 @@ type DeviceCounterConsumption struct {
 	//
 	// The maximum number of groups is 2, and the names must be unique.
 	CompatibilityGroups []string `pulumi:"compatibilityGroups"`
-	// CounterSet is the name of the set from which the counters defined will be consumed.
+	// counterSet is the name of the set from which the counters defined will be consumed.
 	CounterSet string `pulumi:"counterSet"`
-	// Counters defines the counters that will be consumed by the device.
+	// counters defines the counters that will be consumed by the device.
 	//
 	// The maximum number of counters is 32.
-	Counters map[string]Counter `pulumi:"counters"`
+	Counters map[string]CounterRequirement `pulumi:"counters"`
 }
 
 // DeviceCounterConsumptionInput is an input type that accepts DeviceCounterConsumptionArgs and DeviceCounterConsumptionOutput values.
@@ -6246,7 +7079,7 @@ type DeviceCounterConsumptionInput interface {
 
 // DeviceCounterConsumption defines a set of counters that a device will consume from a CounterSet.
 type DeviceCounterConsumptionArgs struct {
-	// CompatibilityGroups is a list of opaque group names for this counter set consumption.
+	// compatibilityGroups is a list of opaque group names for this counter set consumption.
 	//
 	// Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
 	//
@@ -6256,12 +7089,12 @@ type DeviceCounterConsumptionArgs struct {
 	//
 	// The maximum number of groups is 2, and the names must be unique.
 	CompatibilityGroups pulumi.StringArrayInput `pulumi:"compatibilityGroups"`
-	// CounterSet is the name of the set from which the counters defined will be consumed.
+	// counterSet is the name of the set from which the counters defined will be consumed.
 	CounterSet pulumi.StringInput `pulumi:"counterSet"`
-	// Counters defines the counters that will be consumed by the device.
+	// counters defines the counters that will be consumed by the device.
 	//
 	// The maximum number of counters is 32.
-	Counters CounterMapInput `pulumi:"counters"`
+	Counters CounterRequirementMapInput `pulumi:"counters"`
 }
 
 func (DeviceCounterConsumptionArgs) ElementType() reflect.Type {
@@ -6316,7 +7149,7 @@ func (o DeviceCounterConsumptionOutput) ToDeviceCounterConsumptionOutputWithCont
 	return o
 }
 
-// CompatibilityGroups is a list of opaque group names for this counter set consumption.
+// compatibilityGroups is a list of opaque group names for this counter set consumption.
 //
 // Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
 //
@@ -6329,16 +7162,16 @@ func (o DeviceCounterConsumptionOutput) CompatibilityGroups() pulumi.StringArray
 	return o.ApplyT(func(v DeviceCounterConsumption) []string { return v.CompatibilityGroups }).(pulumi.StringArrayOutput)
 }
 
-// CounterSet is the name of the set from which the counters defined will be consumed.
+// counterSet is the name of the set from which the counters defined will be consumed.
 func (o DeviceCounterConsumptionOutput) CounterSet() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceCounterConsumption) string { return v.CounterSet }).(pulumi.StringOutput)
 }
 
-// Counters defines the counters that will be consumed by the device.
+// counters defines the counters that will be consumed by the device.
 //
 // The maximum number of counters is 32.
-func (o DeviceCounterConsumptionOutput) Counters() CounterMapOutput {
-	return o.ApplyT(func(v DeviceCounterConsumption) map[string]Counter { return v.Counters }).(CounterMapOutput)
+func (o DeviceCounterConsumptionOutput) Counters() CounterRequirementMapOutput {
+	return o.ApplyT(func(v DeviceCounterConsumption) map[string]CounterRequirement { return v.Counters }).(CounterRequirementMapOutput)
 }
 
 type DeviceCounterConsumptionArrayOutput struct{ *pulumi.OutputState }
@@ -6363,7 +7196,7 @@ func (o DeviceCounterConsumptionArrayOutput) Index(i pulumi.IntInput) DeviceCoun
 
 // DeviceCounterConsumption defines a set of counters that a device will consume from a CounterSet.
 type DeviceCounterConsumptionPatch struct {
-	// CompatibilityGroups is a list of opaque group names for this counter set consumption.
+	// compatibilityGroups is a list of opaque group names for this counter set consumption.
 	//
 	// Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
 	//
@@ -6373,12 +7206,12 @@ type DeviceCounterConsumptionPatch struct {
 	//
 	// The maximum number of groups is 2, and the names must be unique.
 	CompatibilityGroups []string `pulumi:"compatibilityGroups"`
-	// CounterSet is the name of the set from which the counters defined will be consumed.
+	// counterSet is the name of the set from which the counters defined will be consumed.
 	CounterSet *string `pulumi:"counterSet"`
-	// Counters defines the counters that will be consumed by the device.
+	// counters defines the counters that will be consumed by the device.
 	//
 	// The maximum number of counters is 32.
-	Counters map[string]Counter `pulumi:"counters"`
+	Counters map[string]CounterRequirement `pulumi:"counters"`
 }
 
 // DeviceCounterConsumptionPatchInput is an input type that accepts DeviceCounterConsumptionPatchArgs and DeviceCounterConsumptionPatchOutput values.
@@ -6394,7 +7227,7 @@ type DeviceCounterConsumptionPatchInput interface {
 
 // DeviceCounterConsumption defines a set of counters that a device will consume from a CounterSet.
 type DeviceCounterConsumptionPatchArgs struct {
-	// CompatibilityGroups is a list of opaque group names for this counter set consumption.
+	// compatibilityGroups is a list of opaque group names for this counter set consumption.
 	//
 	// Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
 	//
@@ -6404,12 +7237,12 @@ type DeviceCounterConsumptionPatchArgs struct {
 	//
 	// The maximum number of groups is 2, and the names must be unique.
 	CompatibilityGroups pulumi.StringArrayInput `pulumi:"compatibilityGroups"`
-	// CounterSet is the name of the set from which the counters defined will be consumed.
+	// counterSet is the name of the set from which the counters defined will be consumed.
 	CounterSet pulumi.StringPtrInput `pulumi:"counterSet"`
-	// Counters defines the counters that will be consumed by the device.
+	// counters defines the counters that will be consumed by the device.
 	//
 	// The maximum number of counters is 32.
-	Counters CounterMapInput `pulumi:"counters"`
+	Counters CounterRequirementMapInput `pulumi:"counters"`
 }
 
 func (DeviceCounterConsumptionPatchArgs) ElementType() reflect.Type {
@@ -6464,7 +7297,7 @@ func (o DeviceCounterConsumptionPatchOutput) ToDeviceCounterConsumptionPatchOutp
 	return o
 }
 
-// CompatibilityGroups is a list of opaque group names for this counter set consumption.
+// compatibilityGroups is a list of opaque group names for this counter set consumption.
 //
 // Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
 //
@@ -6477,16 +7310,16 @@ func (o DeviceCounterConsumptionPatchOutput) CompatibilityGroups() pulumi.String
 	return o.ApplyT(func(v DeviceCounterConsumptionPatch) []string { return v.CompatibilityGroups }).(pulumi.StringArrayOutput)
 }
 
-// CounterSet is the name of the set from which the counters defined will be consumed.
+// counterSet is the name of the set from which the counters defined will be consumed.
 func (o DeviceCounterConsumptionPatchOutput) CounterSet() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceCounterConsumptionPatch) *string { return v.CounterSet }).(pulumi.StringPtrOutput)
 }
 
-// Counters defines the counters that will be consumed by the device.
+// counters defines the counters that will be consumed by the device.
 //
 // The maximum number of counters is 32.
-func (o DeviceCounterConsumptionPatchOutput) Counters() CounterMapOutput {
-	return o.ApplyT(func(v DeviceCounterConsumptionPatch) map[string]Counter { return v.Counters }).(CounterMapOutput)
+func (o DeviceCounterConsumptionPatchOutput) Counters() CounterRequirementMapOutput {
+	return o.ApplyT(func(v DeviceCounterConsumptionPatch) map[string]CounterRequirement { return v.Counters }).(CounterRequirementMapOutput)
 }
 
 type DeviceCounterConsumptionPatchArrayOutput struct{ *pulumi.OutputState }
@@ -6511,7 +7344,7 @@ func (o DeviceCounterConsumptionPatchArrayOutput) Index(i pulumi.IntInput) Devic
 
 // DeviceDerivedAttribute defines a derived attribute computed via CEL.
 type DeviceDerivedAttribute struct {
-	// Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+	// expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
 	//
 	// The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
 	//
@@ -6521,7 +7354,7 @@ type DeviceDerivedAttribute struct {
 	//
 	// The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps; the combined cost of all derived attributes in a claim is capped by a shared CEL cost budget.
 	Expression string `pulumi:"expression"`
-	// Name is the identifier for this derived attribute, used in constraints.
+	// name is the identifier for this derived attribute, used in constraints.
 	//
 	// It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
 	//
@@ -6544,7 +7377,7 @@ type DeviceDerivedAttributeInput interface {
 
 // DeviceDerivedAttribute defines a derived attribute computed via CEL.
 type DeviceDerivedAttributeArgs struct {
-	// Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+	// expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
 	//
 	// The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
 	//
@@ -6554,7 +7387,7 @@ type DeviceDerivedAttributeArgs struct {
 	//
 	// The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps; the combined cost of all derived attributes in a claim is capped by a shared CEL cost budget.
 	Expression pulumi.StringInput `pulumi:"expression"`
-	// Name is the identifier for this derived attribute, used in constraints.
+	// name is the identifier for this derived attribute, used in constraints.
 	//
 	// It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
 	//
@@ -6616,7 +7449,7 @@ func (o DeviceDerivedAttributeOutput) ToDeviceDerivedAttributeOutputWithContext(
 	return o
 }
 
-// Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+// expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
 //
 // The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
 //
@@ -6629,7 +7462,7 @@ func (o DeviceDerivedAttributeOutput) Expression() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceDerivedAttribute) string { return v.Expression }).(pulumi.StringOutput)
 }
 
-// Name is the identifier for this derived attribute, used in constraints.
+// name is the identifier for this derived attribute, used in constraints.
 //
 // It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
 //
@@ -6662,7 +7495,7 @@ func (o DeviceDerivedAttributeArrayOutput) Index(i pulumi.IntInput) DeviceDerive
 
 // DeviceDerivedAttribute defines a derived attribute computed via CEL.
 type DeviceDerivedAttributePatch struct {
-	// Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+	// expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
 	//
 	// The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
 	//
@@ -6672,7 +7505,7 @@ type DeviceDerivedAttributePatch struct {
 	//
 	// The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps; the combined cost of all derived attributes in a claim is capped by a shared CEL cost budget.
 	Expression *string `pulumi:"expression"`
-	// Name is the identifier for this derived attribute, used in constraints.
+	// name is the identifier for this derived attribute, used in constraints.
 	//
 	// It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
 	//
@@ -6695,7 +7528,7 @@ type DeviceDerivedAttributePatchInput interface {
 
 // DeviceDerivedAttribute defines a derived attribute computed via CEL.
 type DeviceDerivedAttributePatchArgs struct {
-	// Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+	// expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
 	//
 	// The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
 	//
@@ -6705,7 +7538,7 @@ type DeviceDerivedAttributePatchArgs struct {
 	//
 	// The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps; the combined cost of all derived attributes in a claim is capped by a shared CEL cost budget.
 	Expression pulumi.StringPtrInput `pulumi:"expression"`
-	// Name is the identifier for this derived attribute, used in constraints.
+	// name is the identifier for this derived attribute, used in constraints.
 	//
 	// It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
 	//
@@ -6767,7 +7600,7 @@ func (o DeviceDerivedAttributePatchOutput) ToDeviceDerivedAttributePatchOutputWi
 	return o
 }
 
-// Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+// expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
 //
 // The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
 //
@@ -6780,7 +7613,7 @@ func (o DeviceDerivedAttributePatchOutput) Expression() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceDerivedAttributePatch) *string { return v.Expression }).(pulumi.StringPtrOutput)
 }
 
-// Name is the identifier for this derived attribute, used in constraints.
+// name is the identifier for this derived attribute, used in constraints.
 //
 // It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
 //
@@ -6813,65 +7646,59 @@ func (o DeviceDerivedAttributePatchArrayOutput) Index(i pulumi.IntInput) DeviceD
 
 // Device represents one individual hardware instance that can be selected based on its attributes. Besides the name, exactly one field must be set.
 type DevicePatch struct {
-	// AllNodes indicates that all nodes have access to the device.
+	// allNodes indicates that all nodes have access to the device.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	AllNodes *bool `pulumi:"allNodes"`
-	// AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+	// allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
 	//
 	// If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
 	AllowMultipleAllocations *bool `pulumi:"allowMultipleAllocations"`
-	// Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+	// attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
 	//
 	// The maximum number of attributes and capacities combined is 32.
 	Attributes map[string]DeviceAttribute `pulumi:"attributes"`
-	// BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+	// bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
 	//
 	// The maximum number of binding conditions is 4.
 	//
 	// The conditions must be a valid condition type string.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 	BindingConditions []string `pulumi:"bindingConditions"`
-	// BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+	// bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
 	//
 	// The maximum number of binding failure conditions is 4.
 	//
 	// The conditions must be a valid condition type string.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 	BindingFailureConditions []string `pulumi:"bindingFailureConditions"`
-	// BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
 	BindsToNode *bool `pulumi:"bindsToNode"`
-	// Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+	// capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
 	//
 	// The maximum number of attributes and capacities combined is 32.
 	Capacity map[string]DeviceCapacity `pulumi:"capacity"`
-	// ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+	// consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
 	//
 	// There can only be a single entry per counterSet.
 	//
 	// The maximum number of device counter consumptions per device is 2.
 	ConsumesCounters []DeviceCounterConsumptionPatch `pulumi:"consumesCounters"`
-	// Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+	// name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
 	Name *string `pulumi:"name"`
 	// NodeAllocatableResourceMappings defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
 	NodeAllocatableResourceMappings map[string]NodeAllocatableResourceMapping `pulumi:"nodeAllocatableResourceMappings"`
-	// NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+	// nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
 	NodeAllocatableResources map[string]NodeAllocatableResource `pulumi:"nodeAllocatableResources"`
-	// NodeName identifies the node where the device is available.
+	// nodeName identifies the node where the device is available.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	NodeName *string `pulumi:"nodeName"`
-	// NodeSelector defines the nodes where the device is available.
+	// nodeSelector defines the nodes where the device is available.
 	//
 	// Must use exactly one term.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	NodeSelector *corev1.NodeSelectorPatch `pulumi:"nodeSelector"`
-	// If specified, these are the driver-defined taints.
+	// taints if specified, these are the driver-defined taints.
 	//
 	// The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
 	//
@@ -6892,65 +7719,59 @@ type DevicePatchInput interface {
 
 // Device represents one individual hardware instance that can be selected based on its attributes. Besides the name, exactly one field must be set.
 type DevicePatchArgs struct {
-	// AllNodes indicates that all nodes have access to the device.
+	// allNodes indicates that all nodes have access to the device.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	AllNodes pulumi.BoolPtrInput `pulumi:"allNodes"`
-	// AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+	// allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
 	//
 	// If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
 	AllowMultipleAllocations pulumi.BoolPtrInput `pulumi:"allowMultipleAllocations"`
-	// Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+	// attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
 	//
 	// The maximum number of attributes and capacities combined is 32.
 	Attributes DeviceAttributeMapInput `pulumi:"attributes"`
-	// BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+	// bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
 	//
 	// The maximum number of binding conditions is 4.
 	//
 	// The conditions must be a valid condition type string.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 	BindingConditions pulumi.StringArrayInput `pulumi:"bindingConditions"`
-	// BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+	// bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
 	//
 	// The maximum number of binding failure conditions is 4.
 	//
 	// The conditions must be a valid condition type string.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 	BindingFailureConditions pulumi.StringArrayInput `pulumi:"bindingFailureConditions"`
-	// BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
 	BindsToNode pulumi.BoolPtrInput `pulumi:"bindsToNode"`
-	// Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+	// capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
 	//
 	// The maximum number of attributes and capacities combined is 32.
 	Capacity DeviceCapacityMapInput `pulumi:"capacity"`
-	// ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+	// consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
 	//
 	// There can only be a single entry per counterSet.
 	//
 	// The maximum number of device counter consumptions per device is 2.
 	ConsumesCounters DeviceCounterConsumptionPatchArrayInput `pulumi:"consumesCounters"`
-	// Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+	// name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// NodeAllocatableResourceMappings defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
 	NodeAllocatableResourceMappings NodeAllocatableResourceMappingMapInput `pulumi:"nodeAllocatableResourceMappings"`
-	// NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+	// nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
 	NodeAllocatableResources NodeAllocatableResourceMapInput `pulumi:"nodeAllocatableResources"`
-	// NodeName identifies the node where the device is available.
+	// nodeName identifies the node where the device is available.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	NodeName pulumi.StringPtrInput `pulumi:"nodeName"`
-	// NodeSelector defines the nodes where the device is available.
+	// nodeSelector defines the nodes where the device is available.
 	//
 	// Must use exactly one term.
 	//
 	// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 	NodeSelector corev1.NodeSelectorPatchPtrInput `pulumi:"nodeSelector"`
-	// If specified, these are the driver-defined taints.
+	// taints if specified, these are the driver-defined taints.
 	//
 	// The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
 	//
@@ -7010,64 +7831,58 @@ func (o DevicePatchOutput) ToDevicePatchOutputWithContext(ctx context.Context) D
 	return o
 }
 
-// AllNodes indicates that all nodes have access to the device.
+// allNodes indicates that all nodes have access to the device.
 //
 // Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 func (o DevicePatchOutput) AllNodes() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DevicePatch) *bool { return v.AllNodes }).(pulumi.BoolPtrOutput)
 }
 
-// AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+// allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
 //
 // If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
 func (o DevicePatchOutput) AllowMultipleAllocations() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DevicePatch) *bool { return v.AllowMultipleAllocations }).(pulumi.BoolPtrOutput)
 }
 
-// Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+// attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
 //
 // The maximum number of attributes and capacities combined is 32.
 func (o DevicePatchOutput) Attributes() DeviceAttributeMapOutput {
 	return o.ApplyT(func(v DevicePatch) map[string]DeviceAttribute { return v.Attributes }).(DeviceAttributeMapOutput)
 }
 
-// BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+// bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
 //
 // The maximum number of binding conditions is 4.
 //
 // The conditions must be a valid condition type string.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 func (o DevicePatchOutput) BindingConditions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DevicePatch) []string { return v.BindingConditions }).(pulumi.StringArrayOutput)
 }
 
-// BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+// bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
 //
 // The maximum number of binding failure conditions is 4.
 //
 // The conditions must be a valid condition type string.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
 func (o DevicePatchOutput) BindingFailureConditions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DevicePatch) []string { return v.BindingFailureConditions }).(pulumi.StringArrayOutput)
 }
 
-// BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+// bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
 func (o DevicePatchOutput) BindsToNode() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DevicePatch) *bool { return v.BindsToNode }).(pulumi.BoolPtrOutput)
 }
 
-// Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+// capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
 //
 // The maximum number of attributes and capacities combined is 32.
 func (o DevicePatchOutput) Capacity() DeviceCapacityMapOutput {
 	return o.ApplyT(func(v DevicePatch) map[string]DeviceCapacity { return v.Capacity }).(DeviceCapacityMapOutput)
 }
 
-// ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+// consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
 //
 // There can only be a single entry per counterSet.
 //
@@ -7076,7 +7891,7 @@ func (o DevicePatchOutput) ConsumesCounters() DeviceCounterConsumptionPatchArray
 	return o.ApplyT(func(v DevicePatch) []DeviceCounterConsumptionPatch { return v.ConsumesCounters }).(DeviceCounterConsumptionPatchArrayOutput)
 }
 
-// Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+// name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
 func (o DevicePatchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DevicePatch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -7088,19 +7903,19 @@ func (o DevicePatchOutput) NodeAllocatableResourceMappings() NodeAllocatableReso
 	}).(NodeAllocatableResourceMappingMapOutput)
 }
 
-// NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+// nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
 func (o DevicePatchOutput) NodeAllocatableResources() NodeAllocatableResourceMapOutput {
 	return o.ApplyT(func(v DevicePatch) map[string]NodeAllocatableResource { return v.NodeAllocatableResources }).(NodeAllocatableResourceMapOutput)
 }
 
-// NodeName identifies the node where the device is available.
+// nodeName identifies the node where the device is available.
 //
 // Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
 func (o DevicePatchOutput) NodeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DevicePatch) *string { return v.NodeName }).(pulumi.StringPtrOutput)
 }
 
-// NodeSelector defines the nodes where the device is available.
+// nodeSelector defines the nodes where the device is available.
 //
 // Must use exactly one term.
 //
@@ -7109,7 +7924,7 @@ func (o DevicePatchOutput) NodeSelector() corev1.NodeSelectorPatchPtrOutput {
 	return o.ApplyT(func(v DevicePatch) *corev1.NodeSelectorPatch { return v.NodeSelector }).(corev1.NodeSelectorPatchPtrOutput)
 }
 
-// If specified, these are the driver-defined taints.
+// taints if specified, these are the driver-defined taints.
 //
 // The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
 //
@@ -7140,15 +7955,15 @@ func (o DevicePatchArrayOutput) Index(i pulumi.IntInput) DevicePatchOutput {
 
 // DeviceRequest is a request for devices required for a claim. This is typically a request for a single resource like a device, but can also ask for several identical devices. With FirstAvailable it is also possible to provide a prioritized list of requests.
 type DeviceRequest struct {
-	// Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+	// exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
 	//
 	// One of Exactly or FirstAvailable must be set.
 	Exactly *ExactDeviceRequest `pulumi:"exactly"`
-	// FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+	// firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
 	//
 	// DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
 	FirstAvailable []DeviceSubRequest `pulumi:"firstAvailable"`
-	// Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+	// name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
 	//
 	// References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
 	//
@@ -7169,15 +7984,15 @@ type DeviceRequestInput interface {
 
 // DeviceRequest is a request for devices required for a claim. This is typically a request for a single resource like a device, but can also ask for several identical devices. With FirstAvailable it is also possible to provide a prioritized list of requests.
 type DeviceRequestArgs struct {
-	// Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+	// exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
 	//
 	// One of Exactly or FirstAvailable must be set.
 	Exactly ExactDeviceRequestPtrInput `pulumi:"exactly"`
-	// FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+	// firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
 	//
 	// DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
 	FirstAvailable DeviceSubRequestArrayInput `pulumi:"firstAvailable"`
-	// Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+	// name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
 	//
 	// References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
 	//
@@ -7237,21 +8052,21 @@ func (o DeviceRequestOutput) ToDeviceRequestOutputWithContext(ctx context.Contex
 	return o
 }
 
-// Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+// exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
 //
 // One of Exactly or FirstAvailable must be set.
 func (o DeviceRequestOutput) Exactly() ExactDeviceRequestPtrOutput {
 	return o.ApplyT(func(v DeviceRequest) *ExactDeviceRequest { return v.Exactly }).(ExactDeviceRequestPtrOutput)
 }
 
-// FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+// firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
 //
 // DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
 func (o DeviceRequestOutput) FirstAvailable() DeviceSubRequestArrayOutput {
 	return o.ApplyT(func(v DeviceRequest) []DeviceSubRequest { return v.FirstAvailable }).(DeviceSubRequestArrayOutput)
 }
 
-// Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+// name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
 //
 // References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
 //
@@ -7282,43 +8097,57 @@ func (o DeviceRequestArrayOutput) Index(i pulumi.IntInput) DeviceRequestOutput {
 
 // DeviceRequestAllocationResult contains the allocation result for one request.
 type DeviceRequestAllocationResult struct {
-	// AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+	// adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
 	//
 	// This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 	AdminAccess *bool `pulumi:"adminAccess"`
-	// BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
 	BindingConditions []string `pulumi:"bindingConditions"`
-	// BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
 	BindingFailureConditions []string `pulumi:"bindingFailureConditions"`
-	// ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+	// consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
 	//
 	// The total consumed capacity for each device must not exceed the DeviceCapacity's Value.
 	//
-	// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+	// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+	//
+	// ConsumedCapacity may have at most 32 entries. The values must not be negative.
 	ConsumedCapacity map[string]string `pulumi:"consumedCapacity"`
-	// Device references one device instance via its name in the driver's resource pool. It must be a DNS label.
+	// consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device's pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+	//
+	// Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter's policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+	//
+	// The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation's consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+	//
+	// Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+	//
+	// Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+	//
+	// ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+	//
+	// This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation's request-dependent counter consumption as zero. It does not reconstruct that consumption from the device's current valueFrom mappings.
+	//
+	// The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+	ConsumedCounters []CounterSetConsumption `pulumi:"consumedCounters"`
+	// device references one device instance via its name in the driver's resource pool. It must be a DNS label.
 	Device string `pulumi:"device"`
-	// Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+	// driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
 	Driver string `pulumi:"driver"`
-	// This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
+	// pool together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
 	//
 	// Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
 	Pool string `pulumi:"pool"`
-	// Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
+	// request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
 	//
 	// Multiple devices may have been allocated per request.
 	Request string `pulumi:"request"`
-	// ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+	// shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
 	ShareID *string `pulumi:"shareID"`
-	// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+	// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
 	SkipNodeOperations []string `pulumi:"skipNodeOperations"`
-	// A copy of all tolerations specified in the request at the time when the device got allocated.
+	// tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
 	//
 	// The maximum number of tolerations is 16.
 	//
@@ -7339,43 +8168,57 @@ type DeviceRequestAllocationResultInput interface {
 
 // DeviceRequestAllocationResult contains the allocation result for one request.
 type DeviceRequestAllocationResultArgs struct {
-	// AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+	// adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
 	//
 	// This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 	AdminAccess pulumi.BoolPtrInput `pulumi:"adminAccess"`
-	// BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
 	BindingConditions pulumi.StringArrayInput `pulumi:"bindingConditions"`
-	// BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
 	BindingFailureConditions pulumi.StringArrayInput `pulumi:"bindingFailureConditions"`
-	// ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+	// consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
 	//
 	// The total consumed capacity for each device must not exceed the DeviceCapacity's Value.
 	//
-	// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+	// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+	//
+	// ConsumedCapacity may have at most 32 entries. The values must not be negative.
 	ConsumedCapacity pulumi.StringMapInput `pulumi:"consumedCapacity"`
-	// Device references one device instance via its name in the driver's resource pool. It must be a DNS label.
+	// consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device's pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+	//
+	// Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter's policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+	//
+	// The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation's consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+	//
+	// Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+	//
+	// Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+	//
+	// ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+	//
+	// This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation's request-dependent counter consumption as zero. It does not reconstruct that consumption from the device's current valueFrom mappings.
+	//
+	// The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+	ConsumedCounters CounterSetConsumptionArrayInput `pulumi:"consumedCounters"`
+	// device references one device instance via its name in the driver's resource pool. It must be a DNS label.
 	Device pulumi.StringInput `pulumi:"device"`
-	// Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+	// driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
 	Driver pulumi.StringInput `pulumi:"driver"`
-	// This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
+	// pool together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
 	//
 	// Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
 	Pool pulumi.StringInput `pulumi:"pool"`
-	// Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
+	// request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
 	//
 	// Multiple devices may have been allocated per request.
 	Request pulumi.StringInput `pulumi:"request"`
-	// ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+	// shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
 	ShareID pulumi.StringPtrInput `pulumi:"shareID"`
-	// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+	// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
 	SkipNodeOperations pulumi.StringArrayInput `pulumi:"skipNodeOperations"`
-	// A copy of all tolerations specified in the request at the time when the device got allocated.
+	// tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
 	//
 	// The maximum number of tolerations is 16.
 	//
@@ -7435,73 +8278,90 @@ func (o DeviceRequestAllocationResultOutput) ToDeviceRequestAllocationResultOutp
 	return o
 }
 
-// AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+// adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
 //
 // This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 func (o DeviceRequestAllocationResultOutput) AdminAccess() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResult) *bool { return v.AdminAccess }).(pulumi.BoolPtrOutput)
 }
 
-// BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+// bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
 func (o DeviceRequestAllocationResultOutput) BindingConditions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResult) []string { return v.BindingConditions }).(pulumi.StringArrayOutput)
 }
 
-// BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+// bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
 func (o DeviceRequestAllocationResultOutput) BindingFailureConditions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResult) []string { return v.BindingFailureConditions }).(pulumi.StringArrayOutput)
 }
 
-// ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+// consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
 //
 // The total consumed capacity for each device must not exceed the DeviceCapacity's Value.
 //
-// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+//
+// ConsumedCapacity may have at most 32 entries. The values must not be negative.
 func (o DeviceRequestAllocationResultOutput) ConsumedCapacity() pulumi.StringMapOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResult) map[string]string { return v.ConsumedCapacity }).(pulumi.StringMapOutput)
 }
 
-// Device references one device instance via its name in the driver's resource pool. It must be a DNS label.
+// consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device's pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+//
+// Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter's policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+//
+// The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation's consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+//
+// Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+//
+// Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+//
+// ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+//
+// This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation's request-dependent counter consumption as zero. It does not reconstruct that consumption from the device's current valueFrom mappings.
+//
+// The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+func (o DeviceRequestAllocationResultOutput) ConsumedCounters() CounterSetConsumptionArrayOutput {
+	return o.ApplyT(func(v DeviceRequestAllocationResult) []CounterSetConsumption { return v.ConsumedCounters }).(CounterSetConsumptionArrayOutput)
+}
+
+// device references one device instance via its name in the driver's resource pool. It must be a DNS label.
 func (o DeviceRequestAllocationResultOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResult) string { return v.Device }).(pulumi.StringOutput)
 }
 
-// Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+// driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
 //
 // Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
 func (o DeviceRequestAllocationResultOutput) Driver() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResult) string { return v.Driver }).(pulumi.StringOutput)
 }
 
-// This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
+// pool together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
 //
 // Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
 func (o DeviceRequestAllocationResultOutput) Pool() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResult) string { return v.Pool }).(pulumi.StringOutput)
 }
 
-// Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
+// request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
 //
 // Multiple devices may have been allocated per request.
 func (o DeviceRequestAllocationResultOutput) Request() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResult) string { return v.Request }).(pulumi.StringOutput)
 }
 
-// ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+// shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
 func (o DeviceRequestAllocationResultOutput) ShareID() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResult) *string { return v.ShareID }).(pulumi.StringPtrOutput)
 }
 
-// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
 func (o DeviceRequestAllocationResultOutput) SkipNodeOperations() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResult) []string { return v.SkipNodeOperations }).(pulumi.StringArrayOutput)
 }
 
-// A copy of all tolerations specified in the request at the time when the device got allocated.
+// tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
 //
 // The maximum number of tolerations is 16.
 //
@@ -7532,43 +8392,57 @@ func (o DeviceRequestAllocationResultArrayOutput) Index(i pulumi.IntInput) Devic
 
 // DeviceRequestAllocationResult contains the allocation result for one request.
 type DeviceRequestAllocationResultPatch struct {
-	// AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+	// adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
 	//
 	// This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 	AdminAccess *bool `pulumi:"adminAccess"`
-	// BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
 	BindingConditions []string `pulumi:"bindingConditions"`
-	// BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
 	BindingFailureConditions []string `pulumi:"bindingFailureConditions"`
-	// ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+	// consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
 	//
 	// The total consumed capacity for each device must not exceed the DeviceCapacity's Value.
 	//
-	// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+	// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+	//
+	// ConsumedCapacity may have at most 32 entries. The values must not be negative.
 	ConsumedCapacity map[string]string `pulumi:"consumedCapacity"`
-	// Device references one device instance via its name in the driver's resource pool. It must be a DNS label.
+	// consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device's pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+	//
+	// Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter's policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+	//
+	// The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation's consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+	//
+	// Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+	//
+	// Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+	//
+	// ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+	//
+	// This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation's request-dependent counter consumption as zero. It does not reconstruct that consumption from the device's current valueFrom mappings.
+	//
+	// The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+	ConsumedCounters []CounterSetConsumptionPatch `pulumi:"consumedCounters"`
+	// device references one device instance via its name in the driver's resource pool. It must be a DNS label.
 	Device *string `pulumi:"device"`
-	// Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+	// driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
 	Driver *string `pulumi:"driver"`
-	// This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
+	// pool together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
 	//
 	// Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
 	Pool *string `pulumi:"pool"`
-	// Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
+	// request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
 	//
 	// Multiple devices may have been allocated per request.
 	Request *string `pulumi:"request"`
-	// ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+	// shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
 	ShareID *string `pulumi:"shareID"`
-	// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+	// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
 	SkipNodeOperations []string `pulumi:"skipNodeOperations"`
-	// A copy of all tolerations specified in the request at the time when the device got allocated.
+	// tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
 	//
 	// The maximum number of tolerations is 16.
 	//
@@ -7589,43 +8463,57 @@ type DeviceRequestAllocationResultPatchInput interface {
 
 // DeviceRequestAllocationResult contains the allocation result for one request.
 type DeviceRequestAllocationResultPatchArgs struct {
-	// AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+	// adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
 	//
 	// This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 	AdminAccess pulumi.BoolPtrInput `pulumi:"adminAccess"`
-	// BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
 	BindingConditions pulumi.StringArrayInput `pulumi:"bindingConditions"`
-	// BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-	//
-	// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+	// bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
 	BindingFailureConditions pulumi.StringArrayInput `pulumi:"bindingFailureConditions"`
-	// ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+	// consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
 	//
 	// The total consumed capacity for each device must not exceed the DeviceCapacity's Value.
 	//
-	// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+	// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+	//
+	// ConsumedCapacity may have at most 32 entries. The values must not be negative.
 	ConsumedCapacity pulumi.StringMapInput `pulumi:"consumedCapacity"`
-	// Device references one device instance via its name in the driver's resource pool. It must be a DNS label.
+	// consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device's pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+	//
+	// Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter's policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+	//
+	// The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation's consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+	//
+	// Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+	//
+	// Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+	//
+	// ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+	//
+	// This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation's request-dependent counter consumption as zero. It does not reconstruct that consumption from the device's current valueFrom mappings.
+	//
+	// The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+	ConsumedCounters CounterSetConsumptionPatchArrayInput `pulumi:"consumedCounters"`
+	// device references one device instance via its name in the driver's resource pool. It must be a DNS label.
 	Device pulumi.StringPtrInput `pulumi:"device"`
-	// Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+	// driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
 	Driver pulumi.StringPtrInput `pulumi:"driver"`
-	// This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
+	// pool together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
 	//
 	// Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
 	Pool pulumi.StringPtrInput `pulumi:"pool"`
-	// Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
+	// request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
 	//
 	// Multiple devices may have been allocated per request.
 	Request pulumi.StringPtrInput `pulumi:"request"`
-	// ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+	// shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
 	ShareID pulumi.StringPtrInput `pulumi:"shareID"`
-	// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+	// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
 	SkipNodeOperations pulumi.StringArrayInput `pulumi:"skipNodeOperations"`
-	// A copy of all tolerations specified in the request at the time when the device got allocated.
+	// tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
 	//
 	// The maximum number of tolerations is 16.
 	//
@@ -7685,73 +8573,90 @@ func (o DeviceRequestAllocationResultPatchOutput) ToDeviceRequestAllocationResul
 	return o
 }
 
-// AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+// adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
 //
 // This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 func (o DeviceRequestAllocationResultPatchOutput) AdminAccess() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) *bool { return v.AdminAccess }).(pulumi.BoolPtrOutput)
 }
 
-// BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+// bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
 func (o DeviceRequestAllocationResultPatchOutput) BindingConditions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) []string { return v.BindingConditions }).(pulumi.StringArrayOutput)
 }
 
-// BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-//
-// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+// bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
 func (o DeviceRequestAllocationResultPatchOutput) BindingFailureConditions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) []string { return v.BindingFailureConditions }).(pulumi.StringArrayOutput)
 }
 
-// ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+// consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
 //
 // The total consumed capacity for each device must not exceed the DeviceCapacity's Value.
 //
-// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+// This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+//
+// ConsumedCapacity may have at most 32 entries. The values must not be negative.
 func (o DeviceRequestAllocationResultPatchOutput) ConsumedCapacity() pulumi.StringMapOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) map[string]string { return v.ConsumedCapacity }).(pulumi.StringMapOutput)
 }
 
-// Device references one device instance via its name in the driver's resource pool. It must be a DNS label.
+// consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device's pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+//
+// Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter's policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+//
+// The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation's consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+//
+// Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+//
+// Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+//
+// ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+//
+// This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation's request-dependent counter consumption as zero. It does not reconstruct that consumption from the device's current valueFrom mappings.
+//
+// The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+func (o DeviceRequestAllocationResultPatchOutput) ConsumedCounters() CounterSetConsumptionPatchArrayOutput {
+	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) []CounterSetConsumptionPatch { return v.ConsumedCounters }).(CounterSetConsumptionPatchArrayOutput)
+}
+
+// device references one device instance via its name in the driver's resource pool. It must be a DNS label.
 func (o DeviceRequestAllocationResultPatchOutput) Device() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) *string { return v.Device }).(pulumi.StringPtrOutput)
 }
 
-// Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+// driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
 //
 // Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
 func (o DeviceRequestAllocationResultPatchOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) *string { return v.Driver }).(pulumi.StringPtrOutput)
 }
 
-// This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
+// pool together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
 //
 // Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
 func (o DeviceRequestAllocationResultPatchOutput) Pool() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) *string { return v.Pool }).(pulumi.StringPtrOutput)
 }
 
-// Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
+// request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
 //
 // Multiple devices may have been allocated per request.
 func (o DeviceRequestAllocationResultPatchOutput) Request() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) *string { return v.Request }).(pulumi.StringPtrOutput)
 }
 
-// ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+// shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
 func (o DeviceRequestAllocationResultPatchOutput) ShareID() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) *string { return v.ShareID }).(pulumi.StringPtrOutput)
 }
 
-// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
 func (o DeviceRequestAllocationResultPatchOutput) SkipNodeOperations() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v DeviceRequestAllocationResultPatch) []string { return v.SkipNodeOperations }).(pulumi.StringArrayOutput)
 }
 
-// A copy of all tolerations specified in the request at the time when the device got allocated.
+// tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
 //
 // The maximum number of tolerations is 16.
 //
@@ -7782,15 +8687,15 @@ func (o DeviceRequestAllocationResultPatchArrayOutput) Index(i pulumi.IntInput) 
 
 // DeviceRequest is a request for devices required for a claim. This is typically a request for a single resource like a device, but can also ask for several identical devices. With FirstAvailable it is also possible to provide a prioritized list of requests.
 type DeviceRequestPatch struct {
-	// Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+	// exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
 	//
 	// One of Exactly or FirstAvailable must be set.
 	Exactly *ExactDeviceRequestPatch `pulumi:"exactly"`
-	// FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+	// firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
 	//
 	// DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
 	FirstAvailable []DeviceSubRequestPatch `pulumi:"firstAvailable"`
-	// Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+	// name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
 	//
 	// References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
 	//
@@ -7811,15 +8716,15 @@ type DeviceRequestPatchInput interface {
 
 // DeviceRequest is a request for devices required for a claim. This is typically a request for a single resource like a device, but can also ask for several identical devices. With FirstAvailable it is also possible to provide a prioritized list of requests.
 type DeviceRequestPatchArgs struct {
-	// Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+	// exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
 	//
 	// One of Exactly or FirstAvailable must be set.
 	Exactly ExactDeviceRequestPatchPtrInput `pulumi:"exactly"`
-	// FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+	// firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
 	//
 	// DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
 	FirstAvailable DeviceSubRequestPatchArrayInput `pulumi:"firstAvailable"`
-	// Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+	// name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
 	//
 	// References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
 	//
@@ -7879,21 +8784,21 @@ func (o DeviceRequestPatchOutput) ToDeviceRequestPatchOutputWithContext(ctx cont
 	return o
 }
 
-// Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+// exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
 //
 // One of Exactly or FirstAvailable must be set.
 func (o DeviceRequestPatchOutput) Exactly() ExactDeviceRequestPatchPtrOutput {
 	return o.ApplyT(func(v DeviceRequestPatch) *ExactDeviceRequestPatch { return v.Exactly }).(ExactDeviceRequestPatchPtrOutput)
 }
 
-// FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+// firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
 //
 // DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
 func (o DeviceRequestPatchOutput) FirstAvailable() DeviceSubRequestPatchArrayOutput {
 	return o.ApplyT(func(v DeviceRequestPatch) []DeviceSubRequestPatch { return v.FirstAvailable }).(DeviceSubRequestPatchArrayOutput)
 }
 
-// Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+// name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
 //
 // References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
 //
@@ -7924,7 +8829,7 @@ func (o DeviceRequestPatchArrayOutput) Index(i pulumi.IntInput) DeviceRequestPat
 
 // DeviceSelector must have exactly one field set.
 type DeviceSelector struct {
-	// CEL contains a CEL expression for selecting a device.
+	// cel contains a CEL expression for selecting a device.
 	Cel *CELDeviceSelector `pulumi:"cel"`
 }
 
@@ -7941,7 +8846,7 @@ type DeviceSelectorInput interface {
 
 // DeviceSelector must have exactly one field set.
 type DeviceSelectorArgs struct {
-	// CEL contains a CEL expression for selecting a device.
+	// cel contains a CEL expression for selecting a device.
 	Cel CELDeviceSelectorPtrInput `pulumi:"cel"`
 }
 
@@ -7997,7 +8902,7 @@ func (o DeviceSelectorOutput) ToDeviceSelectorOutputWithContext(ctx context.Cont
 	return o
 }
 
-// CEL contains a CEL expression for selecting a device.
+// cel contains a CEL expression for selecting a device.
 func (o DeviceSelectorOutput) Cel() CELDeviceSelectorPtrOutput {
 	return o.ApplyT(func(v DeviceSelector) *CELDeviceSelector { return v.Cel }).(CELDeviceSelectorPtrOutput)
 }
@@ -8024,7 +8929,7 @@ func (o DeviceSelectorArrayOutput) Index(i pulumi.IntInput) DeviceSelectorOutput
 
 // DeviceSelector must have exactly one field set.
 type DeviceSelectorPatch struct {
-	// CEL contains a CEL expression for selecting a device.
+	// cel contains a CEL expression for selecting a device.
 	Cel *CELDeviceSelectorPatch `pulumi:"cel"`
 }
 
@@ -8041,7 +8946,7 @@ type DeviceSelectorPatchInput interface {
 
 // DeviceSelector must have exactly one field set.
 type DeviceSelectorPatchArgs struct {
-	// CEL contains a CEL expression for selecting a device.
+	// cel contains a CEL expression for selecting a device.
 	Cel CELDeviceSelectorPatchPtrInput `pulumi:"cel"`
 }
 
@@ -8097,7 +9002,7 @@ func (o DeviceSelectorPatchOutput) ToDeviceSelectorPatchOutputWithContext(ctx co
 	return o
 }
 
-// CEL contains a CEL expression for selecting a device.
+// cel contains a CEL expression for selecting a device.
 func (o DeviceSelectorPatchOutput) Cel() CELDeviceSelectorPatchPtrOutput {
 	return o.ApplyT(func(v DeviceSelectorPatch) *CELDeviceSelectorPatch { return v.Cel }).(CELDeviceSelectorPatchPtrOutput)
 }
@@ -8126,7 +9031,7 @@ func (o DeviceSelectorPatchArrayOutput) Index(i pulumi.IntInput) DeviceSelectorP
 //
 // DeviceSubRequest is similar to ExactDeviceRequest, but doesn't expose the AdminAccess field as that one is only supported when requesting a specific device.
 type DeviceSubRequest struct {
-	// AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+	// allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
 	//
 	// - ExactCount: This request is for a specific number of devices.
 	// This is the default. The exact number is provided in the
@@ -8140,15 +9045,15 @@ type DeviceSubRequest struct {
 	//
 	// More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
 	AllocationMode *string `pulumi:"allocationMode"`
-	// Capacity define resource requirements against each capacity.
+	// capacity define resource requirements against each capacity.
 	//
 	// If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 	//
 	// Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
 	Capacity *CapacityRequirements `pulumi:"capacity"`
-	// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+	// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 	Count *int `pulumi:"count"`
-	// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+	// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 	//
 	// Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 	//
@@ -8158,19 +9063,19 @@ type DeviceSubRequest struct {
 	//
 	// This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
 	DerivedAttributes []DeviceDerivedAttribute `pulumi:"derivedAttributes"`
-	// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+	// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
 	//
 	// A class is required. Which classes are available depends on the cluster.
 	//
 	// Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
 	DeviceClassName string `pulumi:"deviceClassName"`
-	// Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+	// name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
 	//
 	// Must be a DNS label.
 	Name string `pulumi:"name"`
-	// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+	// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
 	Selectors []DeviceSelector `pulumi:"selectors"`
-	// If specified, the request's tolerations.
+	// tolerations if specified, the request's tolerations.
 	//
 	// Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 	//
@@ -8197,7 +9102,7 @@ type DeviceSubRequestInput interface {
 //
 // DeviceSubRequest is similar to ExactDeviceRequest, but doesn't expose the AdminAccess field as that one is only supported when requesting a specific device.
 type DeviceSubRequestArgs struct {
-	// AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+	// allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
 	//
 	// - ExactCount: This request is for a specific number of devices.
 	// This is the default. The exact number is provided in the
@@ -8211,15 +9116,15 @@ type DeviceSubRequestArgs struct {
 	//
 	// More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
 	AllocationMode pulumi.StringPtrInput `pulumi:"allocationMode"`
-	// Capacity define resource requirements against each capacity.
+	// capacity define resource requirements against each capacity.
 	//
 	// If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 	//
 	// Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
 	Capacity CapacityRequirementsPtrInput `pulumi:"capacity"`
-	// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+	// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 	Count pulumi.IntPtrInput `pulumi:"count"`
-	// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+	// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 	//
 	// Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 	//
@@ -8229,19 +9134,19 @@ type DeviceSubRequestArgs struct {
 	//
 	// This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
 	DerivedAttributes DeviceDerivedAttributeArrayInput `pulumi:"derivedAttributes"`
-	// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+	// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
 	//
 	// A class is required. Which classes are available depends on the cluster.
 	//
 	// Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
 	DeviceClassName pulumi.StringInput `pulumi:"deviceClassName"`
-	// Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+	// name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
 	//
 	// Must be a DNS label.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+	// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
 	Selectors DeviceSelectorArrayInput `pulumi:"selectors"`
-	// If specified, the request's tolerations.
+	// tolerations if specified, the request's tolerations.
 	//
 	// Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 	//
@@ -8307,7 +9212,7 @@ func (o DeviceSubRequestOutput) ToDeviceSubRequestOutputWithContext(ctx context.
 	return o
 }
 
-// AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+// allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
 //
 // - ExactCount: This request is for a specific number of devices.
 // This is the default. The exact number is provided in the
@@ -8324,7 +9229,7 @@ func (o DeviceSubRequestOutput) AllocationMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceSubRequest) *string { return v.AllocationMode }).(pulumi.StringPtrOutput)
 }
 
-// Capacity define resource requirements against each capacity.
+// capacity define resource requirements against each capacity.
 //
 // If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 //
@@ -8333,12 +9238,12 @@ func (o DeviceSubRequestOutput) Capacity() CapacityRequirementsPtrOutput {
 	return o.ApplyT(func(v DeviceSubRequest) *CapacityRequirements { return v.Capacity }).(CapacityRequirementsPtrOutput)
 }
 
-// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 func (o DeviceSubRequestOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeviceSubRequest) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 //
 // Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 //
@@ -8351,7 +9256,7 @@ func (o DeviceSubRequestOutput) DerivedAttributes() DeviceDerivedAttributeArrayO
 	return o.ApplyT(func(v DeviceSubRequest) []DeviceDerivedAttribute { return v.DerivedAttributes }).(DeviceDerivedAttributeArrayOutput)
 }
 
-// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
 //
 // A class is required. Which classes are available depends on the cluster.
 //
@@ -8360,19 +9265,19 @@ func (o DeviceSubRequestOutput) DeviceClassName() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceSubRequest) string { return v.DeviceClassName }).(pulumi.StringOutput)
 }
 
-// Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+// name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
 //
 // Must be a DNS label.
 func (o DeviceSubRequestOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceSubRequest) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
 func (o DeviceSubRequestOutput) Selectors() DeviceSelectorArrayOutput {
 	return o.ApplyT(func(v DeviceSubRequest) []DeviceSelector { return v.Selectors }).(DeviceSelectorArrayOutput)
 }
 
-// If specified, the request's tolerations.
+// tolerations if specified, the request's tolerations.
 //
 // Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 //
@@ -8409,7 +9314,7 @@ func (o DeviceSubRequestArrayOutput) Index(i pulumi.IntInput) DeviceSubRequestOu
 //
 // DeviceSubRequest is similar to ExactDeviceRequest, but doesn't expose the AdminAccess field as that one is only supported when requesting a specific device.
 type DeviceSubRequestPatch struct {
-	// AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+	// allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
 	//
 	// - ExactCount: This request is for a specific number of devices.
 	// This is the default. The exact number is provided in the
@@ -8423,15 +9328,15 @@ type DeviceSubRequestPatch struct {
 	//
 	// More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
 	AllocationMode *string `pulumi:"allocationMode"`
-	// Capacity define resource requirements against each capacity.
+	// capacity define resource requirements against each capacity.
 	//
 	// If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 	//
 	// Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
 	Capacity *CapacityRequirementsPatch `pulumi:"capacity"`
-	// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+	// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 	Count *int `pulumi:"count"`
-	// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+	// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 	//
 	// Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 	//
@@ -8441,19 +9346,19 @@ type DeviceSubRequestPatch struct {
 	//
 	// This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
 	DerivedAttributes []DeviceDerivedAttributePatch `pulumi:"derivedAttributes"`
-	// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+	// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
 	//
 	// A class is required. Which classes are available depends on the cluster.
 	//
 	// Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
 	DeviceClassName *string `pulumi:"deviceClassName"`
-	// Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+	// name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
 	//
 	// Must be a DNS label.
 	Name *string `pulumi:"name"`
-	// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+	// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
 	Selectors []DeviceSelectorPatch `pulumi:"selectors"`
-	// If specified, the request's tolerations.
+	// tolerations if specified, the request's tolerations.
 	//
 	// Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 	//
@@ -8480,7 +9385,7 @@ type DeviceSubRequestPatchInput interface {
 //
 // DeviceSubRequest is similar to ExactDeviceRequest, but doesn't expose the AdminAccess field as that one is only supported when requesting a specific device.
 type DeviceSubRequestPatchArgs struct {
-	// AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+	// allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
 	//
 	// - ExactCount: This request is for a specific number of devices.
 	// This is the default. The exact number is provided in the
@@ -8494,15 +9399,15 @@ type DeviceSubRequestPatchArgs struct {
 	//
 	// More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
 	AllocationMode pulumi.StringPtrInput `pulumi:"allocationMode"`
-	// Capacity define resource requirements against each capacity.
+	// capacity define resource requirements against each capacity.
 	//
 	// If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 	//
 	// Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
 	Capacity CapacityRequirementsPatchPtrInput `pulumi:"capacity"`
-	// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+	// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 	Count pulumi.IntPtrInput `pulumi:"count"`
-	// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+	// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 	//
 	// Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 	//
@@ -8512,19 +9417,19 @@ type DeviceSubRequestPatchArgs struct {
 	//
 	// This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
 	DerivedAttributes DeviceDerivedAttributePatchArrayInput `pulumi:"derivedAttributes"`
-	// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+	// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
 	//
 	// A class is required. Which classes are available depends on the cluster.
 	//
 	// Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
 	DeviceClassName pulumi.StringPtrInput `pulumi:"deviceClassName"`
-	// Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+	// name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
 	//
 	// Must be a DNS label.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+	// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
 	Selectors DeviceSelectorPatchArrayInput `pulumi:"selectors"`
-	// If specified, the request's tolerations.
+	// tolerations if specified, the request's tolerations.
 	//
 	// Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 	//
@@ -8590,7 +9495,7 @@ func (o DeviceSubRequestPatchOutput) ToDeviceSubRequestPatchOutputWithContext(ct
 	return o
 }
 
-// AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+// allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
 //
 // - ExactCount: This request is for a specific number of devices.
 // This is the default. The exact number is provided in the
@@ -8607,7 +9512,7 @@ func (o DeviceSubRequestPatchOutput) AllocationMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceSubRequestPatch) *string { return v.AllocationMode }).(pulumi.StringPtrOutput)
 }
 
-// Capacity define resource requirements against each capacity.
+// capacity define resource requirements against each capacity.
 //
 // If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 //
@@ -8616,12 +9521,12 @@ func (o DeviceSubRequestPatchOutput) Capacity() CapacityRequirementsPatchPtrOutp
 	return o.ApplyT(func(v DeviceSubRequestPatch) *CapacityRequirementsPatch { return v.Capacity }).(CapacityRequirementsPatchPtrOutput)
 }
 
-// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 func (o DeviceSubRequestPatchOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeviceSubRequestPatch) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 //
 // Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 //
@@ -8634,7 +9539,7 @@ func (o DeviceSubRequestPatchOutput) DerivedAttributes() DeviceDerivedAttributeP
 	return o.ApplyT(func(v DeviceSubRequestPatch) []DeviceDerivedAttributePatch { return v.DerivedAttributes }).(DeviceDerivedAttributePatchArrayOutput)
 }
 
-// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
 //
 // A class is required. Which classes are available depends on the cluster.
 //
@@ -8643,19 +9548,19 @@ func (o DeviceSubRequestPatchOutput) DeviceClassName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceSubRequestPatch) *string { return v.DeviceClassName }).(pulumi.StringPtrOutput)
 }
 
-// Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+// name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
 //
 // Must be a DNS label.
 func (o DeviceSubRequestPatchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceSubRequestPatch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
 func (o DeviceSubRequestPatchOutput) Selectors() DeviceSelectorPatchArrayOutput {
 	return o.ApplyT(func(v DeviceSubRequestPatch) []DeviceSelectorPatch { return v.Selectors }).(DeviceSelectorPatchArrayOutput)
 }
 
-// If specified, the request's tolerations.
+// tolerations if specified, the request's tolerations.
 //
 // Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 //
@@ -8690,17 +9595,17 @@ func (o DeviceSubRequestPatchArrayOutput) Index(i pulumi.IntInput) DeviceSubRequ
 
 // The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 type DeviceTaint struct {
-	// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+	// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 	//
 	// Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 	Effect string `pulumi:"effect"`
-	// The taint key to be applied to a device. Must be a label name.
+	// key is the taint key to be applied to a device. Must be a label name.
 	Key string `pulumi:"key"`
-	// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+	// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 	//
 	// In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 	TimeAdded *string `pulumi:"timeAdded"`
-	// The taint value corresponding to the taint key. Must be a label value.
+	// value is the taint value corresponding to the taint key. Must be a label value.
 	Value *string `pulumi:"value"`
 }
 
@@ -8717,17 +9622,17 @@ type DeviceTaintInput interface {
 
 // The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 type DeviceTaintArgs struct {
-	// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+	// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 	//
 	// Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 	Effect pulumi.StringInput `pulumi:"effect"`
-	// The taint key to be applied to a device. Must be a label name.
+	// key is the taint key to be applied to a device. Must be a label name.
 	Key pulumi.StringInput `pulumi:"key"`
-	// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+	// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 	//
 	// In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 	TimeAdded pulumi.StringPtrInput `pulumi:"timeAdded"`
-	// The taint value corresponding to the taint key. Must be a label value.
+	// value is the taint value corresponding to the taint key. Must be a label value.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -8783,26 +9688,26 @@ func (o DeviceTaintOutput) ToDeviceTaintOutputWithContext(ctx context.Context) D
 	return o
 }
 
-// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 //
 // Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 func (o DeviceTaintOutput) Effect() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceTaint) string { return v.Effect }).(pulumi.StringOutput)
 }
 
-// The taint key to be applied to a device. Must be a label name.
+// key is the taint key to be applied to a device. Must be a label name.
 func (o DeviceTaintOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceTaint) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 //
 // In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 func (o DeviceTaintOutput) TimeAdded() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaint) *string { return v.TimeAdded }).(pulumi.StringPtrOutput)
 }
 
-// The taint value corresponding to the taint key. Must be a label value.
+// value is the taint value corresponding to the taint key. Must be a label value.
 func (o DeviceTaintOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaint) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -8829,17 +9734,17 @@ func (o DeviceTaintArrayOutput) Index(i pulumi.IntInput) DeviceTaintOutput {
 
 // The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 type DeviceTaintPatch struct {
-	// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+	// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 	//
 	// Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 	Effect *string `pulumi:"effect"`
-	// The taint key to be applied to a device. Must be a label name.
+	// key is the taint key to be applied to a device. Must be a label name.
 	Key *string `pulumi:"key"`
-	// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+	// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 	//
 	// In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 	TimeAdded *string `pulumi:"timeAdded"`
-	// The taint value corresponding to the taint key. Must be a label value.
+	// value is the taint value corresponding to the taint key. Must be a label value.
 	Value *string `pulumi:"value"`
 }
 
@@ -8856,17 +9761,17 @@ type DeviceTaintPatchInput interface {
 
 // The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 type DeviceTaintPatchArgs struct {
-	// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+	// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 	//
 	// Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 	Effect pulumi.StringPtrInput `pulumi:"effect"`
-	// The taint key to be applied to a device. Must be a label name.
+	// key is the taint key to be applied to a device. Must be a label name.
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+	// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 	//
 	// In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 	TimeAdded pulumi.StringPtrInput `pulumi:"timeAdded"`
-	// The taint value corresponding to the taint key. Must be a label value.
+	// value is the taint value corresponding to the taint key. Must be a label value.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -8973,26 +9878,26 @@ func (o DeviceTaintPatchOutput) ToDeviceTaintPatchPtrOutputWithContext(ctx conte
 	}).(DeviceTaintPatchPtrOutput)
 }
 
-// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 //
 // Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 func (o DeviceTaintPatchOutput) Effect() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintPatch) *string { return v.Effect }).(pulumi.StringPtrOutput)
 }
 
-// The taint key to be applied to a device. Must be a label name.
+// key is the taint key to be applied to a device. Must be a label name.
 func (o DeviceTaintPatchOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintPatch) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 //
 // In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 func (o DeviceTaintPatchOutput) TimeAdded() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintPatch) *string { return v.TimeAdded }).(pulumi.StringPtrOutput)
 }
 
-// The taint value corresponding to the taint key. Must be a label value.
+// value is the taint value corresponding to the taint key. Must be a label value.
 func (o DeviceTaintPatchOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintPatch) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -9021,7 +9926,7 @@ func (o DeviceTaintPatchPtrOutput) Elem() DeviceTaintPatchOutput {
 	}).(DeviceTaintPatchOutput)
 }
 
-// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 //
 // Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 func (o DeviceTaintPatchPtrOutput) Effect() pulumi.StringPtrOutput {
@@ -9033,7 +9938,7 @@ func (o DeviceTaintPatchPtrOutput) Effect() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The taint key to be applied to a device. Must be a label name.
+// key is the taint key to be applied to a device. Must be a label name.
 func (o DeviceTaintPatchPtrOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintPatch) *string {
 		if v == nil {
@@ -9043,7 +9948,7 @@ func (o DeviceTaintPatchPtrOutput) Key() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 //
 // In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 func (o DeviceTaintPatchPtrOutput) TimeAdded() pulumi.StringPtrOutput {
@@ -9055,7 +9960,7 @@ func (o DeviceTaintPatchPtrOutput) TimeAdded() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The taint value corresponding to the taint key. Must be a label value.
+// value is the taint value corresponding to the taint key. Must be a label value.
 func (o DeviceTaintPatchPtrOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintPatch) *string {
 		if v == nil {
@@ -9091,13 +9996,13 @@ type DeviceTaintRuleType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec DeviceTaintRuleSpec `pulumi:"spec"`
-	// Status provides information about what was requested in the spec.
+	// status provides information about what was requested in the spec.
 	Status *DeviceTaintRuleStatus `pulumi:"status"`
 }
 
@@ -9118,13 +10023,13 @@ type DeviceTaintRuleTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec DeviceTaintRuleSpecInput `pulumi:"spec"`
-	// Status provides information about what was requested in the spec.
+	// status provides information about what was requested in the spec.
 	Status DeviceTaintRuleStatusPtrInput `pulumi:"status"`
 }
 
@@ -9190,19 +10095,19 @@ func (o DeviceTaintRuleTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o DeviceTaintRuleTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Spec specifies the selector and one taint.
+// spec specifies the selector and one taint.
 //
 // Changing the spec automatically increments the metadata.generation number.
 func (o DeviceTaintRuleTypeOutput) Spec() DeviceTaintRuleSpecOutput {
 	return o.ApplyT(func(v DeviceTaintRuleType) DeviceTaintRuleSpec { return v.Spec }).(DeviceTaintRuleSpecOutput)
 }
 
-// Status provides information about what was requested in the spec.
+// status provides information about what was requested in the spec.
 func (o DeviceTaintRuleTypeOutput) Status() DeviceTaintRuleStatusPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleType) *DeviceTaintRuleStatus { return v.Status }).(DeviceTaintRuleStatusPtrOutput)
 }
@@ -9315,13 +10220,13 @@ type DeviceTaintRulePatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec *DeviceTaintRuleSpecPatch `pulumi:"spec"`
-	// Status provides information about what was requested in the spec.
+	// status provides information about what was requested in the spec.
 	Status *DeviceTaintRuleStatusPatch `pulumi:"status"`
 }
 
@@ -9342,13 +10247,13 @@ type DeviceTaintRulePatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec DeviceTaintRuleSpecPatchPtrInput `pulumi:"spec"`
-	// Status provides information about what was requested in the spec.
+	// status provides information about what was requested in the spec.
 	Status DeviceTaintRuleStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -9389,28 +10294,28 @@ func (o DeviceTaintRulePatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRulePatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o DeviceTaintRulePatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRulePatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec specifies the selector and one taint.
+// spec specifies the selector and one taint.
 //
 // Changing the spec automatically increments the metadata.generation number.
 func (o DeviceTaintRulePatchTypeOutput) Spec() DeviceTaintRuleSpecPatchPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRulePatchType) *DeviceTaintRuleSpecPatch { return v.Spec }).(DeviceTaintRuleSpecPatchPtrOutput)
 }
 
-// Status provides information about what was requested in the spec.
+// status provides information about what was requested in the spec.
 func (o DeviceTaintRulePatchTypeOutput) Status() DeviceTaintRuleStatusPatchPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRulePatchType) *DeviceTaintRuleStatusPatch { return v.Status }).(DeviceTaintRuleStatusPatchPtrOutput)
 }
 
 // DeviceTaintRuleSpec specifies the selector and one taint.
 type DeviceTaintRuleSpec struct {
-	// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+	// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 	DeviceSelector *DeviceTaintSelector `pulumi:"deviceSelector"`
-	// The taint that gets applied to matching devices.
+	// taint is the taint that gets applied to matching devices.
 	Taint DeviceTaint `pulumi:"taint"`
 }
 
@@ -9427,9 +10332,9 @@ type DeviceTaintRuleSpecInput interface {
 
 // DeviceTaintRuleSpec specifies the selector and one taint.
 type DeviceTaintRuleSpecArgs struct {
-	// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+	// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 	DeviceSelector DeviceTaintSelectorPtrInput `pulumi:"deviceSelector"`
-	// The taint that gets applied to matching devices.
+	// taint is the taint that gets applied to matching devices.
 	Taint DeviceTaintInput `pulumi:"taint"`
 }
 
@@ -9460,21 +10365,21 @@ func (o DeviceTaintRuleSpecOutput) ToDeviceTaintRuleSpecOutputWithContext(ctx co
 	return o
 }
 
-// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 func (o DeviceTaintRuleSpecOutput) DeviceSelector() DeviceTaintSelectorPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleSpec) *DeviceTaintSelector { return v.DeviceSelector }).(DeviceTaintSelectorPtrOutput)
 }
 
-// The taint that gets applied to matching devices.
+// taint is the taint that gets applied to matching devices.
 func (o DeviceTaintRuleSpecOutput) Taint() DeviceTaintOutput {
 	return o.ApplyT(func(v DeviceTaintRuleSpec) DeviceTaint { return v.Taint }).(DeviceTaintOutput)
 }
 
 // DeviceTaintRuleSpec specifies the selector and one taint.
 type DeviceTaintRuleSpecPatch struct {
-	// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+	// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 	DeviceSelector *DeviceTaintSelectorPatch `pulumi:"deviceSelector"`
-	// The taint that gets applied to matching devices.
+	// taint is the taint that gets applied to matching devices.
 	Taint *DeviceTaintPatch `pulumi:"taint"`
 }
 
@@ -9491,9 +10396,9 @@ type DeviceTaintRuleSpecPatchInput interface {
 
 // DeviceTaintRuleSpec specifies the selector and one taint.
 type DeviceTaintRuleSpecPatchArgs struct {
-	// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+	// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 	DeviceSelector DeviceTaintSelectorPatchPtrInput `pulumi:"deviceSelector"`
-	// The taint that gets applied to matching devices.
+	// taint is the taint that gets applied to matching devices.
 	Taint DeviceTaintPatchPtrInput `pulumi:"taint"`
 }
 
@@ -9575,12 +10480,12 @@ func (o DeviceTaintRuleSpecPatchOutput) ToDeviceTaintRuleSpecPatchPtrOutputWithC
 	}).(DeviceTaintRuleSpecPatchPtrOutput)
 }
 
-// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 func (o DeviceTaintRuleSpecPatchOutput) DeviceSelector() DeviceTaintSelectorPatchPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleSpecPatch) *DeviceTaintSelectorPatch { return v.DeviceSelector }).(DeviceTaintSelectorPatchPtrOutput)
 }
 
-// The taint that gets applied to matching devices.
+// taint is the taint that gets applied to matching devices.
 func (o DeviceTaintRuleSpecPatchOutput) Taint() DeviceTaintPatchPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleSpecPatch) *DeviceTaintPatch { return v.Taint }).(DeviceTaintPatchPtrOutput)
 }
@@ -9609,7 +10514,7 @@ func (o DeviceTaintRuleSpecPatchPtrOutput) Elem() DeviceTaintRuleSpecPatchOutput
 	}).(DeviceTaintRuleSpecPatchOutput)
 }
 
-// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 func (o DeviceTaintRuleSpecPatchPtrOutput) DeviceSelector() DeviceTaintSelectorPatchPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintRuleSpecPatch) *DeviceTaintSelectorPatch {
 		if v == nil {
@@ -9619,7 +10524,7 @@ func (o DeviceTaintRuleSpecPatchPtrOutput) DeviceSelector() DeviceTaintSelectorP
 	}).(DeviceTaintSelectorPatchPtrOutput)
 }
 
-// The taint that gets applied to matching devices.
+// taint is the taint that gets applied to matching devices.
 func (o DeviceTaintRuleSpecPatchPtrOutput) Taint() DeviceTaintPatchPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintRuleSpecPatch) *DeviceTaintPatch {
 		if v == nil {
@@ -9631,7 +10536,7 @@ func (o DeviceTaintRuleSpecPatchPtrOutput) Taint() DeviceTaintPatchPtrOutput {
 
 // DeviceTaintRuleStatus provides information about an on-going pod eviction.
 type DeviceTaintRuleStatus struct {
-	// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+	// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 	//
 	// The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 	//   (includes the effects which don't cause eviction).
@@ -9657,7 +10562,7 @@ type DeviceTaintRuleStatusInput interface {
 
 // DeviceTaintRuleStatus provides information about an on-going pod eviction.
 type DeviceTaintRuleStatusArgs struct {
-	// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+	// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 	//
 	// The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 	//   (includes the effects which don't cause eviction).
@@ -9748,7 +10653,7 @@ func (o DeviceTaintRuleStatusOutput) ToDeviceTaintRuleStatusPtrOutputWithContext
 	}).(DeviceTaintRuleStatusPtrOutput)
 }
 
-// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 //
 // The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 //
@@ -9787,7 +10692,7 @@ func (o DeviceTaintRuleStatusPtrOutput) Elem() DeviceTaintRuleStatusOutput {
 	}).(DeviceTaintRuleStatusOutput)
 }
 
-// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 //
 // The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 //
@@ -9809,7 +10714,7 @@ func (o DeviceTaintRuleStatusPtrOutput) Conditions() metav1.ConditionArrayOutput
 
 // DeviceTaintRuleStatus provides information about an on-going pod eviction.
 type DeviceTaintRuleStatusPatch struct {
-	// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+	// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 	//
 	// The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 	//   (includes the effects which don't cause eviction).
@@ -9835,7 +10740,7 @@ type DeviceTaintRuleStatusPatchInput interface {
 
 // DeviceTaintRuleStatus provides information about an on-going pod eviction.
 type DeviceTaintRuleStatusPatchArgs struct {
-	// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+	// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 	//
 	// The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 	//   (includes the effects which don't cause eviction).
@@ -9926,7 +10831,7 @@ func (o DeviceTaintRuleStatusPatchOutput) ToDeviceTaintRuleStatusPatchPtrOutputW
 	}).(DeviceTaintRuleStatusPatchPtrOutput)
 }
 
-// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 //
 // The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 //
@@ -9965,7 +10870,7 @@ func (o DeviceTaintRuleStatusPatchPtrOutput) Elem() DeviceTaintRuleStatusPatchOu
 	}).(DeviceTaintRuleStatusPatchOutput)
 }
 
-// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 //
 // The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 //
@@ -9987,13 +10892,17 @@ func (o DeviceTaintRuleStatusPatchPtrOutput) Conditions() metav1.ConditionPatchA
 
 // DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 type DeviceTaintSelector struct {
-	// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+	// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+	//
+	// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+	All *bool `pulumi:"all"`
+	// device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 	//
 	// Setting also driver and pool may be required to avoid ambiguity, but is not required.
 	Device *string `pulumi:"device"`
-	// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+	// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 	Driver *string `pulumi:"driver"`
-	// If pool is set, only devices in that pool are selected.
+	// pool is the pool name. If pool is set, only devices in that pool are selected.
 	//
 	// Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 	Pool *string `pulumi:"pool"`
@@ -10012,13 +10921,17 @@ type DeviceTaintSelectorInput interface {
 
 // DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 type DeviceTaintSelectorArgs struct {
-	// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+	// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+	//
+	// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+	All pulumi.BoolPtrInput `pulumi:"all"`
+	// device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 	//
 	// Setting also driver and pool may be required to avoid ambiguity, but is not required.
 	Device pulumi.StringPtrInput `pulumi:"device"`
-	// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+	// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 	Driver pulumi.StringPtrInput `pulumi:"driver"`
-	// If pool is set, only devices in that pool are selected.
+	// pool is the pool name. If pool is set, only devices in that pool are selected.
 	//
 	// Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 	Pool pulumi.StringPtrInput `pulumi:"pool"`
@@ -10102,19 +11015,26 @@ func (o DeviceTaintSelectorOutput) ToDeviceTaintSelectorPtrOutputWithContext(ctx
 	}).(DeviceTaintSelectorPtrOutput)
 }
 
-// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+//
+// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+func (o DeviceTaintSelectorOutput) All() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceTaintSelector) *bool { return v.All }).(pulumi.BoolPtrOutput)
+}
+
+// device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 //
 // Setting also driver and pool may be required to avoid ambiguity, but is not required.
 func (o DeviceTaintSelectorOutput) Device() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintSelector) *string { return v.Device }).(pulumi.StringPtrOutput)
 }
 
-// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 func (o DeviceTaintSelectorOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintSelector) *string { return v.Driver }).(pulumi.StringPtrOutput)
 }
 
-// If pool is set, only devices in that pool are selected.
+// pool is the pool name. If pool is set, only devices in that pool are selected.
 //
 // Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 func (o DeviceTaintSelectorOutput) Pool() pulumi.StringPtrOutput {
@@ -10145,7 +11065,19 @@ func (o DeviceTaintSelectorPtrOutput) Elem() DeviceTaintSelectorOutput {
 	}).(DeviceTaintSelectorOutput)
 }
 
-// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+//
+// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+func (o DeviceTaintSelectorPtrOutput) All() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceTaintSelector) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.All
+	}).(pulumi.BoolPtrOutput)
+}
+
+// device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 //
 // Setting also driver and pool may be required to avoid ambiguity, but is not required.
 func (o DeviceTaintSelectorPtrOutput) Device() pulumi.StringPtrOutput {
@@ -10157,7 +11089,7 @@ func (o DeviceTaintSelectorPtrOutput) Device() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 func (o DeviceTaintSelectorPtrOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintSelector) *string {
 		if v == nil {
@@ -10167,7 +11099,7 @@ func (o DeviceTaintSelectorPtrOutput) Driver() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// If pool is set, only devices in that pool are selected.
+// pool is the pool name. If pool is set, only devices in that pool are selected.
 //
 // Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 func (o DeviceTaintSelectorPtrOutput) Pool() pulumi.StringPtrOutput {
@@ -10181,13 +11113,17 @@ func (o DeviceTaintSelectorPtrOutput) Pool() pulumi.StringPtrOutput {
 
 // DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 type DeviceTaintSelectorPatch struct {
-	// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+	// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+	//
+	// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+	All *bool `pulumi:"all"`
+	// device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 	//
 	// Setting also driver and pool may be required to avoid ambiguity, but is not required.
 	Device *string `pulumi:"device"`
-	// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+	// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 	Driver *string `pulumi:"driver"`
-	// If pool is set, only devices in that pool are selected.
+	// pool is the pool name. If pool is set, only devices in that pool are selected.
 	//
 	// Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 	Pool *string `pulumi:"pool"`
@@ -10206,13 +11142,17 @@ type DeviceTaintSelectorPatchInput interface {
 
 // DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 type DeviceTaintSelectorPatchArgs struct {
-	// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+	// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+	//
+	// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+	All pulumi.BoolPtrInput `pulumi:"all"`
+	// device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 	//
 	// Setting also driver and pool may be required to avoid ambiguity, but is not required.
 	Device pulumi.StringPtrInput `pulumi:"device"`
-	// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+	// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 	Driver pulumi.StringPtrInput `pulumi:"driver"`
-	// If pool is set, only devices in that pool are selected.
+	// pool is the pool name. If pool is set, only devices in that pool are selected.
 	//
 	// Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 	Pool pulumi.StringPtrInput `pulumi:"pool"`
@@ -10296,19 +11236,26 @@ func (o DeviceTaintSelectorPatchOutput) ToDeviceTaintSelectorPatchPtrOutputWithC
 	}).(DeviceTaintSelectorPatchPtrOutput)
 }
 
-// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+//
+// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+func (o DeviceTaintSelectorPatchOutput) All() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceTaintSelectorPatch) *bool { return v.All }).(pulumi.BoolPtrOutput)
+}
+
+// device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 //
 // Setting also driver and pool may be required to avoid ambiguity, but is not required.
 func (o DeviceTaintSelectorPatchOutput) Device() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintSelectorPatch) *string { return v.Device }).(pulumi.StringPtrOutput)
 }
 
-// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 func (o DeviceTaintSelectorPatchOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintSelectorPatch) *string { return v.Driver }).(pulumi.StringPtrOutput)
 }
 
-// If pool is set, only devices in that pool are selected.
+// pool is the pool name. If pool is set, only devices in that pool are selected.
 //
 // Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 func (o DeviceTaintSelectorPatchOutput) Pool() pulumi.StringPtrOutput {
@@ -10339,7 +11286,19 @@ func (o DeviceTaintSelectorPatchPtrOutput) Elem() DeviceTaintSelectorPatchOutput
 	}).(DeviceTaintSelectorPatchOutput)
 }
 
-// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+//
+// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+func (o DeviceTaintSelectorPatchPtrOutput) All() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceTaintSelectorPatch) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.All
+	}).(pulumi.BoolPtrOutput)
+}
+
+// device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 //
 // Setting also driver and pool may be required to avoid ambiguity, but is not required.
 func (o DeviceTaintSelectorPatchPtrOutput) Device() pulumi.StringPtrOutput {
@@ -10351,7 +11310,7 @@ func (o DeviceTaintSelectorPatchPtrOutput) Device() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 func (o DeviceTaintSelectorPatchPtrOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintSelectorPatch) *string {
 		if v == nil {
@@ -10361,7 +11320,7 @@ func (o DeviceTaintSelectorPatchPtrOutput) Driver() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// If pool is set, only devices in that pool are selected.
+// pool is the pool name. If pool is set, only devices in that pool are selected.
 //
 // Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 func (o DeviceTaintSelectorPatchPtrOutput) Pool() pulumi.StringPtrOutput {
@@ -10375,15 +11334,15 @@ func (o DeviceTaintSelectorPatchPtrOutput) Pool() pulumi.StringPtrOutput {
 
 // The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple <key,value,effect> using the matching operator <operator>.
 type DeviceToleration struct {
-	// Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+	// effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
 	Effect *string `pulumi:"effect"`
-	// Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+	// key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
 	Key *string `pulumi:"key"`
-	// Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+	// operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
 	Operator *string `pulumi:"operator"`
-	// TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+	// tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
 	TolerationSeconds *int `pulumi:"tolerationSeconds"`
-	// Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+	// value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
 	Value *string `pulumi:"value"`
 }
 
@@ -10400,15 +11359,15 @@ type DeviceTolerationInput interface {
 
 // The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple <key,value,effect> using the matching operator <operator>.
 type DeviceTolerationArgs struct {
-	// Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+	// effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
 	Effect pulumi.StringPtrInput `pulumi:"effect"`
-	// Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+	// key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+	// operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
 	Operator pulumi.StringPtrInput `pulumi:"operator"`
-	// TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+	// tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
 	TolerationSeconds pulumi.IntPtrInput `pulumi:"tolerationSeconds"`
-	// Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+	// value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -10464,27 +11423,27 @@ func (o DeviceTolerationOutput) ToDeviceTolerationOutputWithContext(ctx context.
 	return o
 }
 
-// Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+// effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
 func (o DeviceTolerationOutput) Effect() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceToleration) *string { return v.Effect }).(pulumi.StringPtrOutput)
 }
 
-// Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+// key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
 func (o DeviceTolerationOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceToleration) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+// operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
 func (o DeviceTolerationOutput) Operator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceToleration) *string { return v.Operator }).(pulumi.StringPtrOutput)
 }
 
-// TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+// tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
 func (o DeviceTolerationOutput) TolerationSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeviceToleration) *int { return v.TolerationSeconds }).(pulumi.IntPtrOutput)
 }
 
-// Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+// value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
 func (o DeviceTolerationOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceToleration) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -10511,15 +11470,15 @@ func (o DeviceTolerationArrayOutput) Index(i pulumi.IntInput) DeviceTolerationOu
 
 // The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple <key,value,effect> using the matching operator <operator>.
 type DeviceTolerationPatch struct {
-	// Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+	// effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
 	Effect *string `pulumi:"effect"`
-	// Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+	// key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
 	Key *string `pulumi:"key"`
-	// Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+	// operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
 	Operator *string `pulumi:"operator"`
-	// TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+	// tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
 	TolerationSeconds *int `pulumi:"tolerationSeconds"`
-	// Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+	// value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
 	Value *string `pulumi:"value"`
 }
 
@@ -10536,15 +11495,15 @@ type DeviceTolerationPatchInput interface {
 
 // The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple <key,value,effect> using the matching operator <operator>.
 type DeviceTolerationPatchArgs struct {
-	// Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+	// effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
 	Effect pulumi.StringPtrInput `pulumi:"effect"`
-	// Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+	// key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+	// operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
 	Operator pulumi.StringPtrInput `pulumi:"operator"`
-	// TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+	// tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
 	TolerationSeconds pulumi.IntPtrInput `pulumi:"tolerationSeconds"`
-	// Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+	// value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -10600,27 +11559,27 @@ func (o DeviceTolerationPatchOutput) ToDeviceTolerationPatchOutputWithContext(ct
 	return o
 }
 
-// Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+// effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
 func (o DeviceTolerationPatchOutput) Effect() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTolerationPatch) *string { return v.Effect }).(pulumi.StringPtrOutput)
 }
 
-// Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+// key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
 func (o DeviceTolerationPatchOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTolerationPatch) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+// operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
 func (o DeviceTolerationPatchOutput) Operator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTolerationPatch) *string { return v.Operator }).(pulumi.StringPtrOutput)
 }
 
-// TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+// tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
 func (o DeviceTolerationPatchOutput) TolerationSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeviceTolerationPatch) *int { return v.TolerationSeconds }).(pulumi.IntPtrOutput)
 }
 
-// Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+// value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
 func (o DeviceTolerationPatchOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTolerationPatch) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -10647,11 +11606,11 @@ func (o DeviceTolerationPatchArrayOutput) Index(i pulumi.IntInput) DeviceTolerat
 
 // ExactDeviceRequest is a request for one or more identical devices.
 type ExactDeviceRequest struct {
-	// AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+	// adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
 	//
 	// This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 	AdminAccess *bool `pulumi:"adminAccess"`
-	// AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+	// allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
 	//
 	// - ExactCount: This request is for a specific number of devices.
 	// This is the default. The exact number is provided in the
@@ -10666,15 +11625,15 @@ type ExactDeviceRequest struct {
 	//
 	// More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
 	AllocationMode *string `pulumi:"allocationMode"`
-	// Capacity define resource requirements against each capacity.
+	// capacity define resource requirements against each capacity.
 	//
 	// If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 	//
 	// Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
 	Capacity *CapacityRequirements `pulumi:"capacity"`
-	// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+	// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 	Count *int `pulumi:"count"`
-	// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+	// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 	//
 	// Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 	//
@@ -10684,15 +11643,15 @@ type ExactDeviceRequest struct {
 	//
 	// This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
 	DerivedAttributes []DeviceDerivedAttribute `pulumi:"derivedAttributes"`
-	// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+	// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
 	//
 	// A DeviceClassName is required.
 	//
 	// Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
 	DeviceClassName string `pulumi:"deviceClassName"`
-	// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+	// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
 	Selectors []DeviceSelector `pulumi:"selectors"`
-	// If specified, the request's tolerations.
+	// tolerations if specified, the request's tolerations.
 	//
 	// Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 	//
@@ -10717,11 +11676,11 @@ type ExactDeviceRequestInput interface {
 
 // ExactDeviceRequest is a request for one or more identical devices.
 type ExactDeviceRequestArgs struct {
-	// AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+	// adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
 	//
 	// This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 	AdminAccess pulumi.BoolPtrInput `pulumi:"adminAccess"`
-	// AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+	// allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
 	//
 	// - ExactCount: This request is for a specific number of devices.
 	// This is the default. The exact number is provided in the
@@ -10736,15 +11695,15 @@ type ExactDeviceRequestArgs struct {
 	//
 	// More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
 	AllocationMode pulumi.StringPtrInput `pulumi:"allocationMode"`
-	// Capacity define resource requirements against each capacity.
+	// capacity define resource requirements against each capacity.
 	//
 	// If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 	//
 	// Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
 	Capacity CapacityRequirementsPtrInput `pulumi:"capacity"`
-	// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+	// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 	Count pulumi.IntPtrInput `pulumi:"count"`
-	// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+	// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 	//
 	// Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 	//
@@ -10754,15 +11713,15 @@ type ExactDeviceRequestArgs struct {
 	//
 	// This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
 	DerivedAttributes DeviceDerivedAttributeArrayInput `pulumi:"derivedAttributes"`
-	// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+	// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
 	//
 	// A DeviceClassName is required.
 	//
 	// Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
 	DeviceClassName pulumi.StringInput `pulumi:"deviceClassName"`
-	// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+	// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
 	Selectors DeviceSelectorArrayInput `pulumi:"selectors"`
-	// If specified, the request's tolerations.
+	// tolerations if specified, the request's tolerations.
 	//
 	// Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 	//
@@ -10852,14 +11811,14 @@ func (o ExactDeviceRequestOutput) ToExactDeviceRequestPtrOutputWithContext(ctx c
 	}).(ExactDeviceRequestPtrOutput)
 }
 
-// AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+// adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
 //
 // This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 func (o ExactDeviceRequestOutput) AdminAccess() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ExactDeviceRequest) *bool { return v.AdminAccess }).(pulumi.BoolPtrOutput)
 }
 
-// AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+// allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
 //
 // - ExactCount: This request is for a specific number of devices.
 // This is the default. The exact number is provided in the
@@ -10877,7 +11836,7 @@ func (o ExactDeviceRequestOutput) AllocationMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExactDeviceRequest) *string { return v.AllocationMode }).(pulumi.StringPtrOutput)
 }
 
-// Capacity define resource requirements against each capacity.
+// capacity define resource requirements against each capacity.
 //
 // If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 //
@@ -10886,12 +11845,12 @@ func (o ExactDeviceRequestOutput) Capacity() CapacityRequirementsPtrOutput {
 	return o.ApplyT(func(v ExactDeviceRequest) *CapacityRequirements { return v.Capacity }).(CapacityRequirementsPtrOutput)
 }
 
-// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 func (o ExactDeviceRequestOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ExactDeviceRequest) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 //
 // Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 //
@@ -10904,7 +11863,7 @@ func (o ExactDeviceRequestOutput) DerivedAttributes() DeviceDerivedAttributeArra
 	return o.ApplyT(func(v ExactDeviceRequest) []DeviceDerivedAttribute { return v.DerivedAttributes }).(DeviceDerivedAttributeArrayOutput)
 }
 
-// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
 //
 // A DeviceClassName is required.
 //
@@ -10913,12 +11872,12 @@ func (o ExactDeviceRequestOutput) DeviceClassName() pulumi.StringOutput {
 	return o.ApplyT(func(v ExactDeviceRequest) string { return v.DeviceClassName }).(pulumi.StringOutput)
 }
 
-// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
 func (o ExactDeviceRequestOutput) Selectors() DeviceSelectorArrayOutput {
 	return o.ApplyT(func(v ExactDeviceRequest) []DeviceSelector { return v.Selectors }).(DeviceSelectorArrayOutput)
 }
 
-// If specified, the request's tolerations.
+// tolerations if specified, the request's tolerations.
 //
 // Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 //
@@ -10955,7 +11914,7 @@ func (o ExactDeviceRequestPtrOutput) Elem() ExactDeviceRequestOutput {
 	}).(ExactDeviceRequestOutput)
 }
 
-// AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+// adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
 //
 // This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 func (o ExactDeviceRequestPtrOutput) AdminAccess() pulumi.BoolPtrOutput {
@@ -10967,7 +11926,7 @@ func (o ExactDeviceRequestPtrOutput) AdminAccess() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+// allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
 //
 // - ExactCount: This request is for a specific number of devices.
 // This is the default. The exact number is provided in the
@@ -10990,7 +11949,7 @@ func (o ExactDeviceRequestPtrOutput) AllocationMode() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Capacity define resource requirements against each capacity.
+// capacity define resource requirements against each capacity.
 //
 // If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 //
@@ -11004,7 +11963,7 @@ func (o ExactDeviceRequestPtrOutput) Capacity() CapacityRequirementsPtrOutput {
 	}).(CapacityRequirementsPtrOutput)
 }
 
-// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 func (o ExactDeviceRequestPtrOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ExactDeviceRequest) *int {
 		if v == nil {
@@ -11014,7 +11973,7 @@ func (o ExactDeviceRequestPtrOutput) Count() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 //
 // Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 //
@@ -11032,7 +11991,7 @@ func (o ExactDeviceRequestPtrOutput) DerivedAttributes() DeviceDerivedAttributeA
 	}).(DeviceDerivedAttributeArrayOutput)
 }
 
-// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
 //
 // A DeviceClassName is required.
 //
@@ -11046,7 +12005,7 @@ func (o ExactDeviceRequestPtrOutput) DeviceClassName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
 func (o ExactDeviceRequestPtrOutput) Selectors() DeviceSelectorArrayOutput {
 	return o.ApplyT(func(v *ExactDeviceRequest) []DeviceSelector {
 		if v == nil {
@@ -11056,7 +12015,7 @@ func (o ExactDeviceRequestPtrOutput) Selectors() DeviceSelectorArrayOutput {
 	}).(DeviceSelectorArrayOutput)
 }
 
-// If specified, the request's tolerations.
+// tolerations if specified, the request's tolerations.
 //
 // Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 //
@@ -11076,11 +12035,11 @@ func (o ExactDeviceRequestPtrOutput) Tolerations() DeviceTolerationArrayOutput {
 
 // ExactDeviceRequest is a request for one or more identical devices.
 type ExactDeviceRequestPatch struct {
-	// AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+	// adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
 	//
 	// This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 	AdminAccess *bool `pulumi:"adminAccess"`
-	// AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+	// allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
 	//
 	// - ExactCount: This request is for a specific number of devices.
 	// This is the default. The exact number is provided in the
@@ -11095,15 +12054,15 @@ type ExactDeviceRequestPatch struct {
 	//
 	// More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
 	AllocationMode *string `pulumi:"allocationMode"`
-	// Capacity define resource requirements against each capacity.
+	// capacity define resource requirements against each capacity.
 	//
 	// If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 	//
 	// Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
 	Capacity *CapacityRequirementsPatch `pulumi:"capacity"`
-	// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+	// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 	Count *int `pulumi:"count"`
-	// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+	// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 	//
 	// Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 	//
@@ -11113,15 +12072,15 @@ type ExactDeviceRequestPatch struct {
 	//
 	// This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
 	DerivedAttributes []DeviceDerivedAttributePatch `pulumi:"derivedAttributes"`
-	// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+	// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
 	//
 	// A DeviceClassName is required.
 	//
 	// Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
 	DeviceClassName *string `pulumi:"deviceClassName"`
-	// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+	// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
 	Selectors []DeviceSelectorPatch `pulumi:"selectors"`
-	// If specified, the request's tolerations.
+	// tolerations if specified, the request's tolerations.
 	//
 	// Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 	//
@@ -11146,11 +12105,11 @@ type ExactDeviceRequestPatchInput interface {
 
 // ExactDeviceRequest is a request for one or more identical devices.
 type ExactDeviceRequestPatchArgs struct {
-	// AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+	// adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
 	//
 	// This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 	AdminAccess pulumi.BoolPtrInput `pulumi:"adminAccess"`
-	// AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+	// allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
 	//
 	// - ExactCount: This request is for a specific number of devices.
 	// This is the default. The exact number is provided in the
@@ -11165,15 +12124,15 @@ type ExactDeviceRequestPatchArgs struct {
 	//
 	// More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
 	AllocationMode pulumi.StringPtrInput `pulumi:"allocationMode"`
-	// Capacity define resource requirements against each capacity.
+	// capacity define resource requirements against each capacity.
 	//
 	// If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 	//
 	// Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
 	Capacity CapacityRequirementsPatchPtrInput `pulumi:"capacity"`
-	// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+	// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 	Count pulumi.IntPtrInput `pulumi:"count"`
-	// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+	// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 	//
 	// Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 	//
@@ -11183,15 +12142,15 @@ type ExactDeviceRequestPatchArgs struct {
 	//
 	// This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
 	DerivedAttributes DeviceDerivedAttributePatchArrayInput `pulumi:"derivedAttributes"`
-	// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+	// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
 	//
 	// A DeviceClassName is required.
 	//
 	// Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
 	DeviceClassName pulumi.StringPtrInput `pulumi:"deviceClassName"`
-	// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+	// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
 	Selectors DeviceSelectorPatchArrayInput `pulumi:"selectors"`
-	// If specified, the request's tolerations.
+	// tolerations if specified, the request's tolerations.
 	//
 	// Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 	//
@@ -11281,14 +12240,14 @@ func (o ExactDeviceRequestPatchOutput) ToExactDeviceRequestPatchPtrOutputWithCon
 	}).(ExactDeviceRequestPatchPtrOutput)
 }
 
-// AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+// adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
 //
 // This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 func (o ExactDeviceRequestPatchOutput) AdminAccess() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ExactDeviceRequestPatch) *bool { return v.AdminAccess }).(pulumi.BoolPtrOutput)
 }
 
-// AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+// allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
 //
 // - ExactCount: This request is for a specific number of devices.
 // This is the default. The exact number is provided in the
@@ -11306,7 +12265,7 @@ func (o ExactDeviceRequestPatchOutput) AllocationMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExactDeviceRequestPatch) *string { return v.AllocationMode }).(pulumi.StringPtrOutput)
 }
 
-// Capacity define resource requirements against each capacity.
+// capacity define resource requirements against each capacity.
 //
 // If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 //
@@ -11315,12 +12274,12 @@ func (o ExactDeviceRequestPatchOutput) Capacity() CapacityRequirementsPatchPtrOu
 	return o.ApplyT(func(v ExactDeviceRequestPatch) *CapacityRequirementsPatch { return v.Capacity }).(CapacityRequirementsPatchPtrOutput)
 }
 
-// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 func (o ExactDeviceRequestPatchOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ExactDeviceRequestPatch) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 //
 // Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 //
@@ -11333,7 +12292,7 @@ func (o ExactDeviceRequestPatchOutput) DerivedAttributes() DeviceDerivedAttribut
 	return o.ApplyT(func(v ExactDeviceRequestPatch) []DeviceDerivedAttributePatch { return v.DerivedAttributes }).(DeviceDerivedAttributePatchArrayOutput)
 }
 
-// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
 //
 // A DeviceClassName is required.
 //
@@ -11342,12 +12301,12 @@ func (o ExactDeviceRequestPatchOutput) DeviceClassName() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v ExactDeviceRequestPatch) *string { return v.DeviceClassName }).(pulumi.StringPtrOutput)
 }
 
-// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
 func (o ExactDeviceRequestPatchOutput) Selectors() DeviceSelectorPatchArrayOutput {
 	return o.ApplyT(func(v ExactDeviceRequestPatch) []DeviceSelectorPatch { return v.Selectors }).(DeviceSelectorPatchArrayOutput)
 }
 
-// If specified, the request's tolerations.
+// tolerations if specified, the request's tolerations.
 //
 // Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 //
@@ -11384,7 +12343,7 @@ func (o ExactDeviceRequestPatchPtrOutput) Elem() ExactDeviceRequestPatchOutput {
 	}).(ExactDeviceRequestPatchOutput)
 }
 
-// AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+// adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
 //
 // This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
 func (o ExactDeviceRequestPatchPtrOutput) AdminAccess() pulumi.BoolPtrOutput {
@@ -11396,7 +12355,7 @@ func (o ExactDeviceRequestPatchPtrOutput) AdminAccess() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+// allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
 //
 // - ExactCount: This request is for a specific number of devices.
 // This is the default. The exact number is provided in the
@@ -11419,7 +12378,7 @@ func (o ExactDeviceRequestPatchPtrOutput) AllocationMode() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Capacity define resource requirements against each capacity.
+// capacity define resource requirements against each capacity.
 //
 // If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 //
@@ -11433,7 +12392,7 @@ func (o ExactDeviceRequestPatchPtrOutput) Capacity() CapacityRequirementsPatchPt
 	}).(CapacityRequirementsPatchPtrOutput)
 }
 
-// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
 func (o ExactDeviceRequestPatchPtrOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ExactDeviceRequestPatch) *int {
 		if v == nil {
@@ -11443,7 +12402,7 @@ func (o ExactDeviceRequestPatchPtrOutput) Count() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 //
 // Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 //
@@ -11461,7 +12420,7 @@ func (o ExactDeviceRequestPatchPtrOutput) DerivedAttributes() DeviceDerivedAttri
 	}).(DeviceDerivedAttributePatchArrayOutput)
 }
 
-// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
 //
 // A DeviceClassName is required.
 //
@@ -11475,7 +12434,7 @@ func (o ExactDeviceRequestPatchPtrOutput) DeviceClassName() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
-// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
 func (o ExactDeviceRequestPatchPtrOutput) Selectors() DeviceSelectorPatchArrayOutput {
 	return o.ApplyT(func(v *ExactDeviceRequestPatch) []DeviceSelectorPatch {
 		if v == nil {
@@ -11485,7 +12444,7 @@ func (o ExactDeviceRequestPatchPtrOutput) Selectors() DeviceSelectorPatchArrayOu
 	}).(DeviceSelectorPatchArrayOutput)
 }
 
-// If specified, the request's tolerations.
+// tolerations if specified, the request's tolerations.
 //
 // Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 //
@@ -11503,17 +12462,329 @@ func (o ExactDeviceRequestPatchPtrOutput) Tolerations() DeviceTolerationPatchArr
 	}).(DeviceTolerationPatchArrayOutput)
 }
 
+// ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+type ExtendedResourceRequest struct {
+	// capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+	//
+	// The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+	//
+	// The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+	Capacity *CapacityRequirements `pulumi:"capacity"`
+}
+
+// ExtendedResourceRequestInput is an input type that accepts ExtendedResourceRequestArgs and ExtendedResourceRequestOutput values.
+// You can construct a concrete instance of `ExtendedResourceRequestInput` via:
+//
+//	ExtendedResourceRequestArgs{...}
+type ExtendedResourceRequestInput interface {
+	pulumi.Input
+
+	ToExtendedResourceRequestOutput() ExtendedResourceRequestOutput
+	ToExtendedResourceRequestOutputWithContext(context.Context) ExtendedResourceRequestOutput
+}
+
+// ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+type ExtendedResourceRequestArgs struct {
+	// capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+	//
+	// The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+	//
+	// The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+	Capacity CapacityRequirementsPtrInput `pulumi:"capacity"`
+}
+
+func (ExtendedResourceRequestArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExtendedResourceRequest)(nil)).Elem()
+}
+
+func (i ExtendedResourceRequestArgs) ToExtendedResourceRequestOutput() ExtendedResourceRequestOutput {
+	return i.ToExtendedResourceRequestOutputWithContext(context.Background())
+}
+
+func (i ExtendedResourceRequestArgs) ToExtendedResourceRequestOutputWithContext(ctx context.Context) ExtendedResourceRequestOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExtendedResourceRequestOutput)
+}
+
+func (i ExtendedResourceRequestArgs) ToExtendedResourceRequestPtrOutput() ExtendedResourceRequestPtrOutput {
+	return i.ToExtendedResourceRequestPtrOutputWithContext(context.Background())
+}
+
+func (i ExtendedResourceRequestArgs) ToExtendedResourceRequestPtrOutputWithContext(ctx context.Context) ExtendedResourceRequestPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExtendedResourceRequestOutput).ToExtendedResourceRequestPtrOutputWithContext(ctx)
+}
+
+// ExtendedResourceRequestPtrInput is an input type that accepts ExtendedResourceRequestArgs, ExtendedResourceRequestPtr and ExtendedResourceRequestPtrOutput values.
+// You can construct a concrete instance of `ExtendedResourceRequestPtrInput` via:
+//
+//	        ExtendedResourceRequestArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExtendedResourceRequestPtrInput interface {
+	pulumi.Input
+
+	ToExtendedResourceRequestPtrOutput() ExtendedResourceRequestPtrOutput
+	ToExtendedResourceRequestPtrOutputWithContext(context.Context) ExtendedResourceRequestPtrOutput
+}
+
+type extendedResourceRequestPtrType ExtendedResourceRequestArgs
+
+func ExtendedResourceRequestPtr(v *ExtendedResourceRequestArgs) ExtendedResourceRequestPtrInput {
+	return (*extendedResourceRequestPtrType)(v)
+}
+
+func (*extendedResourceRequestPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExtendedResourceRequest)(nil)).Elem()
+}
+
+func (i *extendedResourceRequestPtrType) ToExtendedResourceRequestPtrOutput() ExtendedResourceRequestPtrOutput {
+	return i.ToExtendedResourceRequestPtrOutputWithContext(context.Background())
+}
+
+func (i *extendedResourceRequestPtrType) ToExtendedResourceRequestPtrOutputWithContext(ctx context.Context) ExtendedResourceRequestPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExtendedResourceRequestPtrOutput)
+}
+
+// ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+type ExtendedResourceRequestOutput struct{ *pulumi.OutputState }
+
+func (ExtendedResourceRequestOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExtendedResourceRequest)(nil)).Elem()
+}
+
+func (o ExtendedResourceRequestOutput) ToExtendedResourceRequestOutput() ExtendedResourceRequestOutput {
+	return o
+}
+
+func (o ExtendedResourceRequestOutput) ToExtendedResourceRequestOutputWithContext(ctx context.Context) ExtendedResourceRequestOutput {
+	return o
+}
+
+func (o ExtendedResourceRequestOutput) ToExtendedResourceRequestPtrOutput() ExtendedResourceRequestPtrOutput {
+	return o.ToExtendedResourceRequestPtrOutputWithContext(context.Background())
+}
+
+func (o ExtendedResourceRequestOutput) ToExtendedResourceRequestPtrOutputWithContext(ctx context.Context) ExtendedResourceRequestPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExtendedResourceRequest) *ExtendedResourceRequest {
+		return &v
+	}).(ExtendedResourceRequestPtrOutput)
+}
+
+// capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+//
+// The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+//
+// The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+func (o ExtendedResourceRequestOutput) Capacity() CapacityRequirementsPtrOutput {
+	return o.ApplyT(func(v ExtendedResourceRequest) *CapacityRequirements { return v.Capacity }).(CapacityRequirementsPtrOutput)
+}
+
+type ExtendedResourceRequestPtrOutput struct{ *pulumi.OutputState }
+
+func (ExtendedResourceRequestPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExtendedResourceRequest)(nil)).Elem()
+}
+
+func (o ExtendedResourceRequestPtrOutput) ToExtendedResourceRequestPtrOutput() ExtendedResourceRequestPtrOutput {
+	return o
+}
+
+func (o ExtendedResourceRequestPtrOutput) ToExtendedResourceRequestPtrOutputWithContext(ctx context.Context) ExtendedResourceRequestPtrOutput {
+	return o
+}
+
+func (o ExtendedResourceRequestPtrOutput) Elem() ExtendedResourceRequestOutput {
+	return o.ApplyT(func(v *ExtendedResourceRequest) ExtendedResourceRequest {
+		if v != nil {
+			return *v
+		}
+		var ret ExtendedResourceRequest
+		return ret
+	}).(ExtendedResourceRequestOutput)
+}
+
+// capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+//
+// The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+//
+// The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+func (o ExtendedResourceRequestPtrOutput) Capacity() CapacityRequirementsPtrOutput {
+	return o.ApplyT(func(v *ExtendedResourceRequest) *CapacityRequirements {
+		if v == nil {
+			return nil
+		}
+		return v.Capacity
+	}).(CapacityRequirementsPtrOutput)
+}
+
+// ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+type ExtendedResourceRequestPatch struct {
+	// capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+	//
+	// The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+	//
+	// The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+	Capacity *CapacityRequirementsPatch `pulumi:"capacity"`
+}
+
+// ExtendedResourceRequestPatchInput is an input type that accepts ExtendedResourceRequestPatchArgs and ExtendedResourceRequestPatchOutput values.
+// You can construct a concrete instance of `ExtendedResourceRequestPatchInput` via:
+//
+//	ExtendedResourceRequestPatchArgs{...}
+type ExtendedResourceRequestPatchInput interface {
+	pulumi.Input
+
+	ToExtendedResourceRequestPatchOutput() ExtendedResourceRequestPatchOutput
+	ToExtendedResourceRequestPatchOutputWithContext(context.Context) ExtendedResourceRequestPatchOutput
+}
+
+// ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+type ExtendedResourceRequestPatchArgs struct {
+	// capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+	//
+	// The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+	//
+	// The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+	Capacity CapacityRequirementsPatchPtrInput `pulumi:"capacity"`
+}
+
+func (ExtendedResourceRequestPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExtendedResourceRequestPatch)(nil)).Elem()
+}
+
+func (i ExtendedResourceRequestPatchArgs) ToExtendedResourceRequestPatchOutput() ExtendedResourceRequestPatchOutput {
+	return i.ToExtendedResourceRequestPatchOutputWithContext(context.Background())
+}
+
+func (i ExtendedResourceRequestPatchArgs) ToExtendedResourceRequestPatchOutputWithContext(ctx context.Context) ExtendedResourceRequestPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExtendedResourceRequestPatchOutput)
+}
+
+func (i ExtendedResourceRequestPatchArgs) ToExtendedResourceRequestPatchPtrOutput() ExtendedResourceRequestPatchPtrOutput {
+	return i.ToExtendedResourceRequestPatchPtrOutputWithContext(context.Background())
+}
+
+func (i ExtendedResourceRequestPatchArgs) ToExtendedResourceRequestPatchPtrOutputWithContext(ctx context.Context) ExtendedResourceRequestPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExtendedResourceRequestPatchOutput).ToExtendedResourceRequestPatchPtrOutputWithContext(ctx)
+}
+
+// ExtendedResourceRequestPatchPtrInput is an input type that accepts ExtendedResourceRequestPatchArgs, ExtendedResourceRequestPatchPtr and ExtendedResourceRequestPatchPtrOutput values.
+// You can construct a concrete instance of `ExtendedResourceRequestPatchPtrInput` via:
+//
+//	        ExtendedResourceRequestPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExtendedResourceRequestPatchPtrInput interface {
+	pulumi.Input
+
+	ToExtendedResourceRequestPatchPtrOutput() ExtendedResourceRequestPatchPtrOutput
+	ToExtendedResourceRequestPatchPtrOutputWithContext(context.Context) ExtendedResourceRequestPatchPtrOutput
+}
+
+type extendedResourceRequestPatchPtrType ExtendedResourceRequestPatchArgs
+
+func ExtendedResourceRequestPatchPtr(v *ExtendedResourceRequestPatchArgs) ExtendedResourceRequestPatchPtrInput {
+	return (*extendedResourceRequestPatchPtrType)(v)
+}
+
+func (*extendedResourceRequestPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExtendedResourceRequestPatch)(nil)).Elem()
+}
+
+func (i *extendedResourceRequestPatchPtrType) ToExtendedResourceRequestPatchPtrOutput() ExtendedResourceRequestPatchPtrOutput {
+	return i.ToExtendedResourceRequestPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *extendedResourceRequestPatchPtrType) ToExtendedResourceRequestPatchPtrOutputWithContext(ctx context.Context) ExtendedResourceRequestPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExtendedResourceRequestPatchPtrOutput)
+}
+
+// ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+type ExtendedResourceRequestPatchOutput struct{ *pulumi.OutputState }
+
+func (ExtendedResourceRequestPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExtendedResourceRequestPatch)(nil)).Elem()
+}
+
+func (o ExtendedResourceRequestPatchOutput) ToExtendedResourceRequestPatchOutput() ExtendedResourceRequestPatchOutput {
+	return o
+}
+
+func (o ExtendedResourceRequestPatchOutput) ToExtendedResourceRequestPatchOutputWithContext(ctx context.Context) ExtendedResourceRequestPatchOutput {
+	return o
+}
+
+func (o ExtendedResourceRequestPatchOutput) ToExtendedResourceRequestPatchPtrOutput() ExtendedResourceRequestPatchPtrOutput {
+	return o.ToExtendedResourceRequestPatchPtrOutputWithContext(context.Background())
+}
+
+func (o ExtendedResourceRequestPatchOutput) ToExtendedResourceRequestPatchPtrOutputWithContext(ctx context.Context) ExtendedResourceRequestPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExtendedResourceRequestPatch) *ExtendedResourceRequestPatch {
+		return &v
+	}).(ExtendedResourceRequestPatchPtrOutput)
+}
+
+// capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+//
+// The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+//
+// The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+func (o ExtendedResourceRequestPatchOutput) Capacity() CapacityRequirementsPatchPtrOutput {
+	return o.ApplyT(func(v ExtendedResourceRequestPatch) *CapacityRequirementsPatch { return v.Capacity }).(CapacityRequirementsPatchPtrOutput)
+}
+
+type ExtendedResourceRequestPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (ExtendedResourceRequestPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExtendedResourceRequestPatch)(nil)).Elem()
+}
+
+func (o ExtendedResourceRequestPatchPtrOutput) ToExtendedResourceRequestPatchPtrOutput() ExtendedResourceRequestPatchPtrOutput {
+	return o
+}
+
+func (o ExtendedResourceRequestPatchPtrOutput) ToExtendedResourceRequestPatchPtrOutputWithContext(ctx context.Context) ExtendedResourceRequestPatchPtrOutput {
+	return o
+}
+
+func (o ExtendedResourceRequestPatchPtrOutput) Elem() ExtendedResourceRequestPatchOutput {
+	return o.ApplyT(func(v *ExtendedResourceRequestPatch) ExtendedResourceRequestPatch {
+		if v != nil {
+			return *v
+		}
+		var ret ExtendedResourceRequestPatch
+		return ret
+	}).(ExtendedResourceRequestPatchOutput)
+}
+
+// capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+//
+// The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+//
+// The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+func (o ExtendedResourceRequestPatchPtrOutput) Capacity() CapacityRequirementsPatchPtrOutput {
+	return o.ApplyT(func(v *ExtendedResourceRequestPatch) *CapacityRequirementsPatch {
+		if v == nil {
+			return nil
+		}
+		return v.Capacity
+	}).(CapacityRequirementsPatchPtrOutput)
+}
+
 // NetworkDeviceData provides network-related details for the allocated device. This information may be filled by drivers or other components to configure or identify the device within a network context.
 type NetworkDeviceData struct {
-	// HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+	// hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 	//
 	// Must not be longer than 128 bytes.
 	HardwareAddress *string `pulumi:"hardwareAddress"`
-	// InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+	// interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 	//
 	// Must not be longer than 256 bytes.
 	InterfaceName *string `pulumi:"interfaceName"`
-	// IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+	// ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
 	Ips []string `pulumi:"ips"`
 }
 
@@ -11530,15 +12801,15 @@ type NetworkDeviceDataInput interface {
 
 // NetworkDeviceData provides network-related details for the allocated device. This information may be filled by drivers or other components to configure or identify the device within a network context.
 type NetworkDeviceDataArgs struct {
-	// HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+	// hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 	//
 	// Must not be longer than 128 bytes.
 	HardwareAddress pulumi.StringPtrInput `pulumi:"hardwareAddress"`
-	// InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+	// interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 	//
 	// Must not be longer than 256 bytes.
 	InterfaceName pulumi.StringPtrInput `pulumi:"interfaceName"`
-	// IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+	// ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
 	Ips pulumi.StringArrayInput `pulumi:"ips"`
 }
 
@@ -11620,21 +12891,21 @@ func (o NetworkDeviceDataOutput) ToNetworkDeviceDataPtrOutputWithContext(ctx con
 	}).(NetworkDeviceDataPtrOutput)
 }
 
-// HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+// hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 //
 // Must not be longer than 128 bytes.
 func (o NetworkDeviceDataOutput) HardwareAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkDeviceData) *string { return v.HardwareAddress }).(pulumi.StringPtrOutput)
 }
 
-// InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+// interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 //
 // Must not be longer than 256 bytes.
 func (o NetworkDeviceDataOutput) InterfaceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkDeviceData) *string { return v.InterfaceName }).(pulumi.StringPtrOutput)
 }
 
-// IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+// ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
 func (o NetworkDeviceDataOutput) Ips() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v NetworkDeviceData) []string { return v.Ips }).(pulumi.StringArrayOutput)
 }
@@ -11663,7 +12934,7 @@ func (o NetworkDeviceDataPtrOutput) Elem() NetworkDeviceDataOutput {
 	}).(NetworkDeviceDataOutput)
 }
 
-// HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+// hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 //
 // Must not be longer than 128 bytes.
 func (o NetworkDeviceDataPtrOutput) HardwareAddress() pulumi.StringPtrOutput {
@@ -11675,7 +12946,7 @@ func (o NetworkDeviceDataPtrOutput) HardwareAddress() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+// interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 //
 // Must not be longer than 256 bytes.
 func (o NetworkDeviceDataPtrOutput) InterfaceName() pulumi.StringPtrOutput {
@@ -11687,7 +12958,7 @@ func (o NetworkDeviceDataPtrOutput) InterfaceName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+// ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
 func (o NetworkDeviceDataPtrOutput) Ips() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *NetworkDeviceData) []string {
 		if v == nil {
@@ -11699,15 +12970,15 @@ func (o NetworkDeviceDataPtrOutput) Ips() pulumi.StringArrayOutput {
 
 // NetworkDeviceData provides network-related details for the allocated device. This information may be filled by drivers or other components to configure or identify the device within a network context.
 type NetworkDeviceDataPatch struct {
-	// HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+	// hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 	//
 	// Must not be longer than 128 bytes.
 	HardwareAddress *string `pulumi:"hardwareAddress"`
-	// InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+	// interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 	//
 	// Must not be longer than 256 bytes.
 	InterfaceName *string `pulumi:"interfaceName"`
-	// IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+	// ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
 	Ips []string `pulumi:"ips"`
 }
 
@@ -11724,15 +12995,15 @@ type NetworkDeviceDataPatchInput interface {
 
 // NetworkDeviceData provides network-related details for the allocated device. This information may be filled by drivers or other components to configure or identify the device within a network context.
 type NetworkDeviceDataPatchArgs struct {
-	// HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+	// hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 	//
 	// Must not be longer than 128 bytes.
 	HardwareAddress pulumi.StringPtrInput `pulumi:"hardwareAddress"`
-	// InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+	// interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 	//
 	// Must not be longer than 256 bytes.
 	InterfaceName pulumi.StringPtrInput `pulumi:"interfaceName"`
-	// IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+	// ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
 	Ips pulumi.StringArrayInput `pulumi:"ips"`
 }
 
@@ -11814,21 +13085,21 @@ func (o NetworkDeviceDataPatchOutput) ToNetworkDeviceDataPatchPtrOutputWithConte
 	}).(NetworkDeviceDataPatchPtrOutput)
 }
 
-// HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+// hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 //
 // Must not be longer than 128 bytes.
 func (o NetworkDeviceDataPatchOutput) HardwareAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkDeviceDataPatch) *string { return v.HardwareAddress }).(pulumi.StringPtrOutput)
 }
 
-// InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+// interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 //
 // Must not be longer than 256 bytes.
 func (o NetworkDeviceDataPatchOutput) InterfaceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkDeviceDataPatch) *string { return v.InterfaceName }).(pulumi.StringPtrOutput)
 }
 
-// IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+// ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
 func (o NetworkDeviceDataPatchOutput) Ips() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v NetworkDeviceDataPatch) []string { return v.Ips }).(pulumi.StringArrayOutput)
 }
@@ -11857,7 +13128,7 @@ func (o NetworkDeviceDataPatchPtrOutput) Elem() NetworkDeviceDataPatchOutput {
 	}).(NetworkDeviceDataPatchOutput)
 }
 
-// HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+// hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 //
 // Must not be longer than 128 bytes.
 func (o NetworkDeviceDataPatchPtrOutput) HardwareAddress() pulumi.StringPtrOutput {
@@ -11869,7 +13140,7 @@ func (o NetworkDeviceDataPatchPtrOutput) HardwareAddress() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+// interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 //
 // Must not be longer than 256 bytes.
 func (o NetworkDeviceDataPatchPtrOutput) InterfaceName() pulumi.StringPtrOutput {
@@ -11881,7 +13152,7 @@ func (o NetworkDeviceDataPatchPtrOutput) InterfaceName() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+// ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
 func (o NetworkDeviceDataPatchPtrOutput) Ips() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *NetworkDeviceDataPatch) []string {
 		if v == nil {
@@ -11891,13 +13162,17 @@ func (o NetworkDeviceDataPatchPtrOutput) Ips() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod's `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
 type NodeAllocatableMapping struct {
-	// CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+	// capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+	//
+	// For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+	//
+	// In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
 	CapacityKey *string `pulumi:"capacityKey"`
-	// CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+	// capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
 	CapacityMultiplier *string `pulumi:"capacityMultiplier"`
-	// DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+	// deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
 	DeviceMultiplier *string `pulumi:"deviceMultiplier"`
 }
 
@@ -11912,13 +13187,17 @@ type NodeAllocatableMappingInput interface {
 	ToNodeAllocatableMappingOutputWithContext(context.Context) NodeAllocatableMappingOutput
 }
 
-// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod's `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
 type NodeAllocatableMappingArgs struct {
-	// CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+	// capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+	//
+	// For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+	//
+	// In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
 	CapacityKey pulumi.StringPtrInput `pulumi:"capacityKey"`
-	// CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+	// capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
 	CapacityMultiplier pulumi.StringPtrInput `pulumi:"capacityMultiplier"`
-	// DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+	// deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
 	DeviceMultiplier pulumi.StringPtrInput `pulumi:"deviceMultiplier"`
 }
 
@@ -11975,7 +13254,7 @@ func (i *nodeAllocatableMappingPtrType) ToNodeAllocatableMappingPtrOutputWithCon
 	return pulumi.ToOutputWithContext(ctx, i).(NodeAllocatableMappingPtrOutput)
 }
 
-// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod's `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
 type NodeAllocatableMappingOutput struct{ *pulumi.OutputState }
 
 func (NodeAllocatableMappingOutput) ElementType() reflect.Type {
@@ -12000,17 +13279,21 @@ func (o NodeAllocatableMappingOutput) ToNodeAllocatableMappingPtrOutputWithConte
 	}).(NodeAllocatableMappingPtrOutput)
 }
 
-// CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+// capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+//
+// For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+//
+// In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
 func (o NodeAllocatableMappingOutput) CapacityKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableMapping) *string { return v.CapacityKey }).(pulumi.StringPtrOutput)
 }
 
-// CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+// capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
 func (o NodeAllocatableMappingOutput) CapacityMultiplier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableMapping) *string { return v.CapacityMultiplier }).(pulumi.StringPtrOutput)
 }
 
-// DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+// deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
 func (o NodeAllocatableMappingOutput) DeviceMultiplier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableMapping) *string { return v.DeviceMultiplier }).(pulumi.StringPtrOutput)
 }
@@ -12039,7 +13322,11 @@ func (o NodeAllocatableMappingPtrOutput) Elem() NodeAllocatableMappingOutput {
 	}).(NodeAllocatableMappingOutput)
 }
 
-// CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+// capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+//
+// For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+//
+// In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
 func (o NodeAllocatableMappingPtrOutput) CapacityKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeAllocatableMapping) *string {
 		if v == nil {
@@ -12049,7 +13336,7 @@ func (o NodeAllocatableMappingPtrOutput) CapacityKey() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+// capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
 func (o NodeAllocatableMappingPtrOutput) CapacityMultiplier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeAllocatableMapping) *string {
 		if v == nil {
@@ -12059,7 +13346,7 @@ func (o NodeAllocatableMappingPtrOutput) CapacityMultiplier() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+// deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
 func (o NodeAllocatableMappingPtrOutput) DeviceMultiplier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeAllocatableMapping) *string {
 		if v == nil {
@@ -12069,13 +13356,17 @@ func (o NodeAllocatableMappingPtrOutput) DeviceMultiplier() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
-// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod's `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
 type NodeAllocatableMappingPatch struct {
-	// CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+	// capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+	//
+	// For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+	//
+	// In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
 	CapacityKey *string `pulumi:"capacityKey"`
-	// CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+	// capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
 	CapacityMultiplier *string `pulumi:"capacityMultiplier"`
-	// DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+	// deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
 	DeviceMultiplier *string `pulumi:"deviceMultiplier"`
 }
 
@@ -12090,13 +13381,17 @@ type NodeAllocatableMappingPatchInput interface {
 	ToNodeAllocatableMappingPatchOutputWithContext(context.Context) NodeAllocatableMappingPatchOutput
 }
 
-// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod's `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
 type NodeAllocatableMappingPatchArgs struct {
-	// CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+	// capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+	//
+	// For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+	//
+	// In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
 	CapacityKey pulumi.StringPtrInput `pulumi:"capacityKey"`
-	// CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+	// capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
 	CapacityMultiplier pulumi.StringPtrInput `pulumi:"capacityMultiplier"`
-	// DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+	// deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
 	DeviceMultiplier pulumi.StringPtrInput `pulumi:"deviceMultiplier"`
 }
 
@@ -12153,7 +13448,7 @@ func (i *nodeAllocatableMappingPatchPtrType) ToNodeAllocatableMappingPatchPtrOut
 	return pulumi.ToOutputWithContext(ctx, i).(NodeAllocatableMappingPatchPtrOutput)
 }
 
-// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+// NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod's `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
 type NodeAllocatableMappingPatchOutput struct{ *pulumi.OutputState }
 
 func (NodeAllocatableMappingPatchOutput) ElementType() reflect.Type {
@@ -12178,17 +13473,21 @@ func (o NodeAllocatableMappingPatchOutput) ToNodeAllocatableMappingPatchPtrOutpu
 	}).(NodeAllocatableMappingPatchPtrOutput)
 }
 
-// CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+// capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+//
+// For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+//
+// In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
 func (o NodeAllocatableMappingPatchOutput) CapacityKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableMappingPatch) *string { return v.CapacityKey }).(pulumi.StringPtrOutput)
 }
 
-// CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+// capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
 func (o NodeAllocatableMappingPatchOutput) CapacityMultiplier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableMappingPatch) *string { return v.CapacityMultiplier }).(pulumi.StringPtrOutput)
 }
 
-// DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+// deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
 func (o NodeAllocatableMappingPatchOutput) DeviceMultiplier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableMappingPatch) *string { return v.DeviceMultiplier }).(pulumi.StringPtrOutput)
 }
@@ -12217,7 +13516,11 @@ func (o NodeAllocatableMappingPatchPtrOutput) Elem() NodeAllocatableMappingPatch
 	}).(NodeAllocatableMappingPatchOutput)
 }
 
-// CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+// capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+//
+// For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+//
+// In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
 func (o NodeAllocatableMappingPatchPtrOutput) CapacityKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeAllocatableMappingPatch) *string {
 		if v == nil {
@@ -12227,7 +13530,7 @@ func (o NodeAllocatableMappingPatchPtrOutput) CapacityKey() pulumi.StringPtrOutp
 	}).(pulumi.StringPtrOutput)
 }
 
-// CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+// capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
 func (o NodeAllocatableMappingPatchPtrOutput) CapacityMultiplier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeAllocatableMappingPatch) *string {
 		if v == nil {
@@ -12237,7 +13540,7 @@ func (o NodeAllocatableMappingPatchPtrOutput) CapacityMultiplier() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+// deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
 func (o NodeAllocatableMappingPatchPtrOutput) DeviceMultiplier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeAllocatableMappingPatch) *string {
 		if v == nil {
@@ -12247,11 +13550,16 @@ func (o NodeAllocatableMappingPatchPtrOutput) DeviceMultiplier() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
+// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. The scheduler records the overhead in the pod's `status.extraNodeAllocatableResources`, as described for perContainer.
 type NodeAllocatableOverhead struct {
-	// PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+	// perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+	//   PerContainer of a non-restartable init container counts towards the pod's peak resource
+	//   calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+	// - The container entry of each referencing container gets PerContainer in its requests,
+	//   and PerPod + PerContainer in its limits.
+	//   This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
 	PerContainer *string `pulumi:"perContainer"`
-	// PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+	// perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
 	PerPod *string `pulumi:"perPod"`
 }
 
@@ -12266,11 +13574,16 @@ type NodeAllocatableOverheadInput interface {
 	ToNodeAllocatableOverheadOutputWithContext(context.Context) NodeAllocatableOverheadOutput
 }
 
-// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
+// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. The scheduler records the overhead in the pod's `status.extraNodeAllocatableResources`, as described for perContainer.
 type NodeAllocatableOverheadArgs struct {
-	// PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+	// perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+	//   PerContainer of a non-restartable init container counts towards the pod's peak resource
+	//   calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+	// - The container entry of each referencing container gets PerContainer in its requests,
+	//   and PerPod + PerContainer in its limits.
+	//   This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
 	PerContainer pulumi.StringPtrInput `pulumi:"perContainer"`
-	// PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+	// perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
 	PerPod pulumi.StringPtrInput `pulumi:"perPod"`
 }
 
@@ -12327,7 +13640,7 @@ func (i *nodeAllocatableOverheadPtrType) ToNodeAllocatableOverheadPtrOutputWithC
 	return pulumi.ToOutputWithContext(ctx, i).(NodeAllocatableOverheadPtrOutput)
 }
 
-// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
+// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. The scheduler records the overhead in the pod's `status.extraNodeAllocatableResources`, as described for perContainer.
 type NodeAllocatableOverheadOutput struct{ *pulumi.OutputState }
 
 func (NodeAllocatableOverheadOutput) ElementType() reflect.Type {
@@ -12352,12 +13665,18 @@ func (o NodeAllocatableOverheadOutput) ToNodeAllocatableOverheadPtrOutputWithCon
 	}).(NodeAllocatableOverheadPtrOutput)
 }
 
-// PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+// perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+//
+//	PerContainer of a non-restartable init container counts towards the pod's peak resource
+//	calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+//   - The container entry of each referencing container gets PerContainer in its requests,
+//     and PerPod + PerContainer in its limits.
+//     This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
 func (o NodeAllocatableOverheadOutput) PerContainer() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableOverhead) *string { return v.PerContainer }).(pulumi.StringPtrOutput)
 }
 
-// PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+// perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
 func (o NodeAllocatableOverheadOutput) PerPod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableOverhead) *string { return v.PerPod }).(pulumi.StringPtrOutput)
 }
@@ -12386,7 +13705,13 @@ func (o NodeAllocatableOverheadPtrOutput) Elem() NodeAllocatableOverheadOutput {
 	}).(NodeAllocatableOverheadOutput)
 }
 
-// PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+// perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+//
+//	PerContainer of a non-restartable init container counts towards the pod's peak resource
+//	calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+//   - The container entry of each referencing container gets PerContainer in its requests,
+//     and PerPod + PerContainer in its limits.
+//     This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
 func (o NodeAllocatableOverheadPtrOutput) PerContainer() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeAllocatableOverhead) *string {
 		if v == nil {
@@ -12396,7 +13721,7 @@ func (o NodeAllocatableOverheadPtrOutput) PerContainer() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+// perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
 func (o NodeAllocatableOverheadPtrOutput) PerPod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeAllocatableOverhead) *string {
 		if v == nil {
@@ -12406,11 +13731,16 @@ func (o NodeAllocatableOverheadPtrOutput) PerPod() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
+// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. The scheduler records the overhead in the pod's `status.extraNodeAllocatableResources`, as described for perContainer.
 type NodeAllocatableOverheadPatch struct {
-	// PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+	// perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+	//   PerContainer of a non-restartable init container counts towards the pod's peak resource
+	//   calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+	// - The container entry of each referencing container gets PerContainer in its requests,
+	//   and PerPod + PerContainer in its limits.
+	//   This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
 	PerContainer *string `pulumi:"perContainer"`
-	// PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+	// perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
 	PerPod *string `pulumi:"perPod"`
 }
 
@@ -12425,11 +13755,16 @@ type NodeAllocatableOverheadPatchInput interface {
 	ToNodeAllocatableOverheadPatchOutputWithContext(context.Context) NodeAllocatableOverheadPatchOutput
 }
 
-// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
+// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. The scheduler records the overhead in the pod's `status.extraNodeAllocatableResources`, as described for perContainer.
 type NodeAllocatableOverheadPatchArgs struct {
-	// PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+	// perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+	//   PerContainer of a non-restartable init container counts towards the pod's peak resource
+	//   calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+	// - The container entry of each referencing container gets PerContainer in its requests,
+	//   and PerPod + PerContainer in its limits.
+	//   This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
 	PerContainer pulumi.StringPtrInput `pulumi:"perContainer"`
-	// PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+	// perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
 	PerPod pulumi.StringPtrInput `pulumi:"perPod"`
 }
 
@@ -12486,7 +13821,7 @@ func (i *nodeAllocatableOverheadPatchPtrType) ToNodeAllocatableOverheadPatchPtrO
 	return pulumi.ToOutputWithContext(ctx, i).(NodeAllocatableOverheadPatchPtrOutput)
 }
 
-// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
+// NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. The scheduler records the overhead in the pod's `status.extraNodeAllocatableResources`, as described for perContainer.
 type NodeAllocatableOverheadPatchOutput struct{ *pulumi.OutputState }
 
 func (NodeAllocatableOverheadPatchOutput) ElementType() reflect.Type {
@@ -12511,12 +13846,18 @@ func (o NodeAllocatableOverheadPatchOutput) ToNodeAllocatableOverheadPatchPtrOut
 	}).(NodeAllocatableOverheadPatchPtrOutput)
 }
 
-// PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+// perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+//
+//	PerContainer of a non-restartable init container counts towards the pod's peak resource
+//	calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+//   - The container entry of each referencing container gets PerContainer in its requests,
+//     and PerPod + PerContainer in its limits.
+//     This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
 func (o NodeAllocatableOverheadPatchOutput) PerContainer() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableOverheadPatch) *string { return v.PerContainer }).(pulumi.StringPtrOutput)
 }
 
-// PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+// perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
 func (o NodeAllocatableOverheadPatchOutput) PerPod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableOverheadPatch) *string { return v.PerPod }).(pulumi.StringPtrOutput)
 }
@@ -12545,7 +13886,13 @@ func (o NodeAllocatableOverheadPatchPtrOutput) Elem() NodeAllocatableOverheadPat
 	}).(NodeAllocatableOverheadPatchOutput)
 }
 
-// PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+// perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+//
+//	PerContainer of a non-restartable init container counts towards the pod's peak resource
+//	calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+//   - The container entry of each referencing container gets PerContainer in its requests,
+//     and PerPod + PerContainer in its limits.
+//     This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
 func (o NodeAllocatableOverheadPatchPtrOutput) PerContainer() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeAllocatableOverheadPatch) *string {
 		if v == nil {
@@ -12555,7 +13902,7 @@ func (o NodeAllocatableOverheadPatchPtrOutput) PerContainer() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+// perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
 func (o NodeAllocatableOverheadPatchPtrOutput) PerPod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NodeAllocatableOverheadPatch) *string {
 		if v == nil {
@@ -12567,9 +13914,9 @@ func (o NodeAllocatableOverheadPatchPtrOutput) PerPod() pulumi.StringPtrOutput {
 
 // NodeAllocatableResource defines the translation between the DRA device/capacity units requested to the corresponding quantity of the node allocatable resource. At least one of Mapping or Overhead must be specified. Not specifying either is an invalid configuration.
 type NodeAllocatableResource struct {
-	// Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
+	// mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
 	Mapping *NodeAllocatableMapping `pulumi:"mapping"`
-	// Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
+	// overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
 	Overhead *NodeAllocatableOverhead `pulumi:"overhead"`
 }
 
@@ -12586,9 +13933,9 @@ type NodeAllocatableResourceInput interface {
 
 // NodeAllocatableResource defines the translation between the DRA device/capacity units requested to the corresponding quantity of the node allocatable resource. At least one of Mapping or Overhead must be specified. Not specifying either is an invalid configuration.
 type NodeAllocatableResourceArgs struct {
-	// Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
+	// mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
 	Mapping NodeAllocatableMappingPtrInput `pulumi:"mapping"`
-	// Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
+	// overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
 	Overhead NodeAllocatableOverheadPtrInput `pulumi:"overhead"`
 }
 
@@ -12644,12 +13991,12 @@ func (o NodeAllocatableResourceOutput) ToNodeAllocatableResourceOutputWithContex
 	return o
 }
 
-// Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
+// mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
 func (o NodeAllocatableResourceOutput) Mapping() NodeAllocatableMappingPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableResource) *NodeAllocatableMapping { return v.Mapping }).(NodeAllocatableMappingPtrOutput)
 }
 
-// Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
+// overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
 func (o NodeAllocatableResourceOutput) Overhead() NodeAllocatableOverheadPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableResource) *NodeAllocatableOverhead { return v.Overhead }).(NodeAllocatableOverheadPtrOutput)
 }
@@ -12935,9 +14282,9 @@ func (o NodeAllocatableResourceMappingPatchOutput) CapacityKey() pulumi.StringPt
 
 // NodeAllocatableResource defines the translation between the DRA device/capacity units requested to the corresponding quantity of the node allocatable resource. At least one of Mapping or Overhead must be specified. Not specifying either is an invalid configuration.
 type NodeAllocatableResourcePatch struct {
-	// Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
+	// mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
 	Mapping *NodeAllocatableMappingPatch `pulumi:"mapping"`
-	// Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
+	// overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
 	Overhead *NodeAllocatableOverheadPatch `pulumi:"overhead"`
 }
 
@@ -12954,9 +14301,9 @@ type NodeAllocatableResourcePatchInput interface {
 
 // NodeAllocatableResource defines the translation between the DRA device/capacity units requested to the corresponding quantity of the node allocatable resource. At least one of Mapping or Overhead must be specified. Not specifying either is an invalid configuration.
 type NodeAllocatableResourcePatchArgs struct {
-	// Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
+	// mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
 	Mapping NodeAllocatableMappingPatchPtrInput `pulumi:"mapping"`
-	// Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
+	// overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
 	Overhead NodeAllocatableOverheadPatchPtrInput `pulumi:"overhead"`
 }
 
@@ -12987,25 +14334,25 @@ func (o NodeAllocatableResourcePatchOutput) ToNodeAllocatableResourcePatchOutput
 	return o
 }
 
-// Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
+// mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
 func (o NodeAllocatableResourcePatchOutput) Mapping() NodeAllocatableMappingPatchPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableResourcePatch) *NodeAllocatableMappingPatch { return v.Mapping }).(NodeAllocatableMappingPatchPtrOutput)
 }
 
-// Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
+// overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
 func (o NodeAllocatableResourcePatchOutput) Overhead() NodeAllocatableOverheadPatchPtrOutput {
 	return o.ApplyT(func(v NodeAllocatableResourcePatch) *NodeAllocatableOverheadPatch { return v.Overhead }).(NodeAllocatableOverheadPatchPtrOutput)
 }
 
 // OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor.
 type OpaqueDeviceConfiguration struct {
-	// Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+	// driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
 	//
 	// An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
 	Driver string `pulumi:"driver"`
-	// Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+	// parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
 	//
 	// The length of the raw data must be smaller or equal to 10 Ki.
 	Parameters interface{} `pulumi:"parameters"`
@@ -13024,13 +14371,13 @@ type OpaqueDeviceConfigurationInput interface {
 
 // OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor.
 type OpaqueDeviceConfigurationArgs struct {
-	// Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+	// driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
 	//
 	// An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
 	Driver pulumi.StringInput `pulumi:"driver"`
-	// Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+	// parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
 	//
 	// The length of the raw data must be smaller or equal to 10 Ki.
 	Parameters pulumi.Input `pulumi:"parameters"`
@@ -13114,7 +14461,7 @@ func (o OpaqueDeviceConfigurationOutput) ToOpaqueDeviceConfigurationPtrOutputWit
 	}).(OpaqueDeviceConfigurationPtrOutput)
 }
 
-// Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+// driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
 //
 // An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
 //
@@ -13123,7 +14470,7 @@ func (o OpaqueDeviceConfigurationOutput) Driver() pulumi.StringOutput {
 	return o.ApplyT(func(v OpaqueDeviceConfiguration) string { return v.Driver }).(pulumi.StringOutput)
 }
 
-// Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+// parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
 //
 // The length of the raw data must be smaller or equal to 10 Ki.
 func (o OpaqueDeviceConfigurationOutput) Parameters() pulumi.AnyOutput {
@@ -13154,7 +14501,7 @@ func (o OpaqueDeviceConfigurationPtrOutput) Elem() OpaqueDeviceConfigurationOutp
 	}).(OpaqueDeviceConfigurationOutput)
 }
 
-// Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+// driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
 //
 // An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
 //
@@ -13168,7 +14515,7 @@ func (o OpaqueDeviceConfigurationPtrOutput) Driver() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+// parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
 //
 // The length of the raw data must be smaller or equal to 10 Ki.
 func (o OpaqueDeviceConfigurationPtrOutput) Parameters() pulumi.AnyOutput {
@@ -13182,13 +14529,13 @@ func (o OpaqueDeviceConfigurationPtrOutput) Parameters() pulumi.AnyOutput {
 
 // OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor.
 type OpaqueDeviceConfigurationPatch struct {
-	// Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+	// driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
 	//
 	// An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
 	Driver *string `pulumi:"driver"`
-	// Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+	// parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
 	//
 	// The length of the raw data must be smaller or equal to 10 Ki.
 	Parameters interface{} `pulumi:"parameters"`
@@ -13207,13 +14554,13 @@ type OpaqueDeviceConfigurationPatchInput interface {
 
 // OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor.
 type OpaqueDeviceConfigurationPatchArgs struct {
-	// Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+	// driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
 	//
 	// An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
 	Driver pulumi.StringPtrInput `pulumi:"driver"`
-	// Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+	// parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
 	//
 	// The length of the raw data must be smaller or equal to 10 Ki.
 	Parameters pulumi.Input `pulumi:"parameters"`
@@ -13297,7 +14644,7 @@ func (o OpaqueDeviceConfigurationPatchOutput) ToOpaqueDeviceConfigurationPatchPt
 	}).(OpaqueDeviceConfigurationPatchPtrOutput)
 }
 
-// Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+// driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
 //
 // An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
 //
@@ -13306,7 +14653,7 @@ func (o OpaqueDeviceConfigurationPatchOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OpaqueDeviceConfigurationPatch) *string { return v.Driver }).(pulumi.StringPtrOutput)
 }
 
-// Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+// parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
 //
 // The length of the raw data must be smaller or equal to 10 Ki.
 func (o OpaqueDeviceConfigurationPatchOutput) Parameters() pulumi.AnyOutput {
@@ -13337,7 +14684,7 @@ func (o OpaqueDeviceConfigurationPatchPtrOutput) Elem() OpaqueDeviceConfiguratio
 	}).(OpaqueDeviceConfigurationPatchOutput)
 }
 
-// Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+// driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
 //
 // An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
 //
@@ -13351,7 +14698,7 @@ func (o OpaqueDeviceConfigurationPatchPtrOutput) Driver() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+// parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
 //
 // The length of the raw data must be smaller or equal to 10 Ki.
 func (o OpaqueDeviceConfigurationPatchPtrOutput) Parameters() pulumi.AnyOutput {
@@ -13364,18 +14711,16 @@ func (o OpaqueDeviceConfigurationPatchPtrOutput) Parameters() pulumi.AnyOutput {
 }
 
 // ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Spec describes what is being requested and how to configure it. The spec is immutable.
+	// spec describes what is being requested and how to configure it. The spec is immutable.
 	Spec ResourceClaimSpec `pulumi:"spec"`
-	// Status describes whether the claim is ready to use and what has been allocated.
+	// status describes whether the claim is ready to use and what has been allocated.
 	Status *ResourceClaimStatus `pulumi:"status"`
 }
 
@@ -13391,18 +14736,16 @@ type ResourceClaimTypeInput interface {
 }
 
 // ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Spec describes what is being requested and how to configure it. The spec is immutable.
+	// spec describes what is being requested and how to configure it. The spec is immutable.
 	Spec ResourceClaimSpecInput `pulumi:"spec"`
-	// Status describes whether the claim is ready to use and what has been allocated.
+	// status describes whether the claim is ready to use and what has been allocated.
 	Status ResourceClaimStatusPtrInput `pulumi:"status"`
 }
 
@@ -13444,8 +14787,6 @@ func (i ResourceClaimTypeArray) ToResourceClaimTypeArrayOutputWithContext(ctx co
 }
 
 // ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimTypeOutput struct{ *pulumi.OutputState }
 
 func (ResourceClaimTypeOutput) ElementType() reflect.Type {
@@ -13470,17 +14811,17 @@ func (o ResourceClaimTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceClaimType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourceClaimTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v ResourceClaimType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Spec describes what is being requested and how to configure it. The spec is immutable.
+// spec describes what is being requested and how to configure it. The spec is immutable.
 func (o ResourceClaimTypeOutput) Spec() ResourceClaimSpecOutput {
 	return o.ApplyT(func(v ResourceClaimType) ResourceClaimSpec { return v.Spec }).(ResourceClaimSpecOutput)
 }
 
-// Status describes whether the claim is ready to use and what has been allocated.
+// status describes whether the claim is ready to use and what has been allocated.
 func (o ResourceClaimTypeOutput) Status() ResourceClaimStatusPtrOutput {
 	return o.ApplyT(func(v ResourceClaimType) *ResourceClaimStatus { return v.Status }).(ResourceClaimStatusPtrOutput)
 }
@@ -13507,13 +14848,13 @@ func (o ResourceClaimTypeArrayOutput) Index(i pulumi.IntInput) ResourceClaimType
 
 // ResourceClaimConsumerReference contains enough information to let you locate the consumer of a ResourceClaim. The user must be a resource in the same namespace as the ResourceClaim.
 type ResourceClaimConsumerReference struct {
-	// APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+	// apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
 	ApiGroup *string `pulumi:"apiGroup"`
-	// Name is the name of resource being referenced.
+	// name is the name of resource being referenced.
 	Name string `pulumi:"name"`
-	// Resource is the type of resource being referenced, for example "pods".
+	// resource is the type of resource being referenced, for example "pods".
 	Resource string `pulumi:"resource"`
-	// UID identifies exactly one incarnation of the resource.
+	// uid identifies exactly one incarnation of the resource.
 	Uid string `pulumi:"uid"`
 }
 
@@ -13530,13 +14871,13 @@ type ResourceClaimConsumerReferenceInput interface {
 
 // ResourceClaimConsumerReference contains enough information to let you locate the consumer of a ResourceClaim. The user must be a resource in the same namespace as the ResourceClaim.
 type ResourceClaimConsumerReferenceArgs struct {
-	// APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+	// apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
 	ApiGroup pulumi.StringPtrInput `pulumi:"apiGroup"`
-	// Name is the name of resource being referenced.
+	// name is the name of resource being referenced.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Resource is the type of resource being referenced, for example "pods".
+	// resource is the type of resource being referenced, for example "pods".
 	Resource pulumi.StringInput `pulumi:"resource"`
-	// UID identifies exactly one incarnation of the resource.
+	// uid identifies exactly one incarnation of the resource.
 	Uid pulumi.StringInput `pulumi:"uid"`
 }
 
@@ -13592,22 +14933,22 @@ func (o ResourceClaimConsumerReferenceOutput) ToResourceClaimConsumerReferenceOu
 	return o
 }
 
-// APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+// apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
 func (o ResourceClaimConsumerReferenceOutput) ApiGroup() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceClaimConsumerReference) *string { return v.ApiGroup }).(pulumi.StringPtrOutput)
 }
 
-// Name is the name of resource being referenced.
+// name is the name of resource being referenced.
 func (o ResourceClaimConsumerReferenceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v ResourceClaimConsumerReference) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Resource is the type of resource being referenced, for example "pods".
+// resource is the type of resource being referenced, for example "pods".
 func (o ResourceClaimConsumerReferenceOutput) Resource() pulumi.StringOutput {
 	return o.ApplyT(func(v ResourceClaimConsumerReference) string { return v.Resource }).(pulumi.StringOutput)
 }
 
-// UID identifies exactly one incarnation of the resource.
+// uid identifies exactly one incarnation of the resource.
 func (o ResourceClaimConsumerReferenceOutput) Uid() pulumi.StringOutput {
 	return o.ApplyT(func(v ResourceClaimConsumerReference) string { return v.Uid }).(pulumi.StringOutput)
 }
@@ -13634,13 +14975,13 @@ func (o ResourceClaimConsumerReferenceArrayOutput) Index(i pulumi.IntInput) Reso
 
 // ResourceClaimConsumerReference contains enough information to let you locate the consumer of a ResourceClaim. The user must be a resource in the same namespace as the ResourceClaim.
 type ResourceClaimConsumerReferencePatch struct {
-	// APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+	// apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
 	ApiGroup *string `pulumi:"apiGroup"`
-	// Name is the name of resource being referenced.
+	// name is the name of resource being referenced.
 	Name *string `pulumi:"name"`
-	// Resource is the type of resource being referenced, for example "pods".
+	// resource is the type of resource being referenced, for example "pods".
 	Resource *string `pulumi:"resource"`
-	// UID identifies exactly one incarnation of the resource.
+	// uid identifies exactly one incarnation of the resource.
 	Uid *string `pulumi:"uid"`
 }
 
@@ -13657,13 +14998,13 @@ type ResourceClaimConsumerReferencePatchInput interface {
 
 // ResourceClaimConsumerReference contains enough information to let you locate the consumer of a ResourceClaim. The user must be a resource in the same namespace as the ResourceClaim.
 type ResourceClaimConsumerReferencePatchArgs struct {
-	// APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+	// apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
 	ApiGroup pulumi.StringPtrInput `pulumi:"apiGroup"`
-	// Name is the name of resource being referenced.
+	// name is the name of resource being referenced.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// Resource is the type of resource being referenced, for example "pods".
+	// resource is the type of resource being referenced, for example "pods".
 	Resource pulumi.StringPtrInput `pulumi:"resource"`
-	// UID identifies exactly one incarnation of the resource.
+	// uid identifies exactly one incarnation of the resource.
 	Uid pulumi.StringPtrInput `pulumi:"uid"`
 }
 
@@ -13719,22 +15060,22 @@ func (o ResourceClaimConsumerReferencePatchOutput) ToResourceClaimConsumerRefere
 	return o
 }
 
-// APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+// apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
 func (o ResourceClaimConsumerReferencePatchOutput) ApiGroup() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceClaimConsumerReferencePatch) *string { return v.ApiGroup }).(pulumi.StringPtrOutput)
 }
 
-// Name is the name of resource being referenced.
+// name is the name of resource being referenced.
 func (o ResourceClaimConsumerReferencePatchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceClaimConsumerReferencePatch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// Resource is the type of resource being referenced, for example "pods".
+// resource is the type of resource being referenced, for example "pods".
 func (o ResourceClaimConsumerReferencePatchOutput) Resource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceClaimConsumerReferencePatch) *string { return v.Resource }).(pulumi.StringPtrOutput)
 }
 
-// UID identifies exactly one incarnation of the resource.
+// uid identifies exactly one incarnation of the resource.
 func (o ResourceClaimConsumerReferencePatchOutput) Uid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceClaimConsumerReferencePatch) *string { return v.Uid }).(pulumi.StringPtrOutput)
 }
@@ -13842,18 +15183,16 @@ func (o ResourceClaimListTypeOutput) Metadata() metav1.ListMetaPtrOutput {
 }
 
 // ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimPatchType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec describes what is being requested and how to configure it. The spec is immutable.
+	// spec describes what is being requested and how to configure it. The spec is immutable.
 	Spec *ResourceClaimSpecPatch `pulumi:"spec"`
-	// Status describes whether the claim is ready to use and what has been allocated.
+	// status describes whether the claim is ready to use and what has been allocated.
 	Status *ResourceClaimStatusPatch `pulumi:"status"`
 }
 
@@ -13869,18 +15208,16 @@ type ResourceClaimPatchTypeInput interface {
 }
 
 // ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimPatchTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Spec describes what is being requested and how to configure it. The spec is immutable.
+	// spec describes what is being requested and how to configure it. The spec is immutable.
 	Spec ResourceClaimSpecPatchPtrInput `pulumi:"spec"`
-	// Status describes whether the claim is ready to use and what has been allocated.
+	// status describes whether the claim is ready to use and what has been allocated.
 	Status ResourceClaimStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -13897,8 +15234,6 @@ func (i ResourceClaimPatchTypeArgs) ToResourceClaimPatchTypeOutputWithContext(ct
 }
 
 // ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimPatchTypeOutput struct{ *pulumi.OutputState }
 
 func (ResourceClaimPatchTypeOutput) ElementType() reflect.Type {
@@ -13923,24 +15258,24 @@ func (o ResourceClaimPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceClaimPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourceClaimPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v ResourceClaimPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec describes what is being requested and how to configure it. The spec is immutable.
+// spec describes what is being requested and how to configure it. The spec is immutable.
 func (o ResourceClaimPatchTypeOutput) Spec() ResourceClaimSpecPatchPtrOutput {
 	return o.ApplyT(func(v ResourceClaimPatchType) *ResourceClaimSpecPatch { return v.Spec }).(ResourceClaimSpecPatchPtrOutput)
 }
 
-// Status describes whether the claim is ready to use and what has been allocated.
+// status describes whether the claim is ready to use and what has been allocated.
 func (o ResourceClaimPatchTypeOutput) Status() ResourceClaimStatusPatchPtrOutput {
 	return o.ApplyT(func(v ResourceClaimPatchType) *ResourceClaimStatusPatch { return v.Status }).(ResourceClaimStatusPatchPtrOutput)
 }
 
 // ResourceClaimSpec defines what is being requested in a ResourceClaim and how to configure it.
 type ResourceClaimSpec struct {
-	// Devices defines how to request devices.
+	// devices defines how to request devices.
 	Devices *DeviceClaim `pulumi:"devices"`
 }
 
@@ -13957,7 +15292,7 @@ type ResourceClaimSpecInput interface {
 
 // ResourceClaimSpec defines what is being requested in a ResourceClaim and how to configure it.
 type ResourceClaimSpecArgs struct {
-	// Devices defines how to request devices.
+	// devices defines how to request devices.
 	Devices DeviceClaimPtrInput `pulumi:"devices"`
 }
 
@@ -13988,14 +15323,14 @@ func (o ResourceClaimSpecOutput) ToResourceClaimSpecOutputWithContext(ctx contex
 	return o
 }
 
-// Devices defines how to request devices.
+// devices defines how to request devices.
 func (o ResourceClaimSpecOutput) Devices() DeviceClaimPtrOutput {
 	return o.ApplyT(func(v ResourceClaimSpec) *DeviceClaim { return v.Devices }).(DeviceClaimPtrOutput)
 }
 
 // ResourceClaimSpec defines what is being requested in a ResourceClaim and how to configure it.
 type ResourceClaimSpecPatch struct {
-	// Devices defines how to request devices.
+	// devices defines how to request devices.
 	Devices *DeviceClaimPatch `pulumi:"devices"`
 }
 
@@ -14012,7 +15347,7 @@ type ResourceClaimSpecPatchInput interface {
 
 // ResourceClaimSpec defines what is being requested in a ResourceClaim and how to configure it.
 type ResourceClaimSpecPatchArgs struct {
-	// Devices defines how to request devices.
+	// devices defines how to request devices.
 	Devices DeviceClaimPatchPtrInput `pulumi:"devices"`
 }
 
@@ -14094,7 +15429,7 @@ func (o ResourceClaimSpecPatchOutput) ToResourceClaimSpecPatchPtrOutputWithConte
 	}).(ResourceClaimSpecPatchPtrOutput)
 }
 
-// Devices defines how to request devices.
+// devices defines how to request devices.
 func (o ResourceClaimSpecPatchOutput) Devices() DeviceClaimPatchPtrOutput {
 	return o.ApplyT(func(v ResourceClaimSpecPatch) *DeviceClaimPatch { return v.Devices }).(DeviceClaimPatchPtrOutput)
 }
@@ -14123,7 +15458,7 @@ func (o ResourceClaimSpecPatchPtrOutput) Elem() ResourceClaimSpecPatchOutput {
 	}).(ResourceClaimSpecPatchOutput)
 }
 
-// Devices defines how to request devices.
+// devices defines how to request devices.
 func (o ResourceClaimSpecPatchPtrOutput) Devices() DeviceClaimPatchPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimSpecPatch) *DeviceClaimPatch {
 		if v == nil {
@@ -14135,11 +15470,11 @@ func (o ResourceClaimSpecPatchPtrOutput) Devices() DeviceClaimPatchPtrOutput {
 
 // ResourceClaimStatus tracks whether the resource has been allocated and what the result of that was.
 type ResourceClaimStatus struct {
-	// Allocation is set once the claim has been allocated successfully.
+	// allocation is set once the claim has been allocated successfully.
 	Allocation *AllocationResult `pulumi:"allocation"`
-	// Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+	// devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
 	Devices []AllocatedDeviceStatus `pulumi:"devices"`
-	// ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+	// reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
 	//
 	// In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
 	//
@@ -14162,11 +15497,11 @@ type ResourceClaimStatusInput interface {
 
 // ResourceClaimStatus tracks whether the resource has been allocated and what the result of that was.
 type ResourceClaimStatusArgs struct {
-	// Allocation is set once the claim has been allocated successfully.
+	// allocation is set once the claim has been allocated successfully.
 	Allocation AllocationResultPtrInput `pulumi:"allocation"`
-	// Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+	// devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
 	Devices AllocatedDeviceStatusArrayInput `pulumi:"devices"`
-	// ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+	// reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
 	//
 	// In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
 	//
@@ -14254,17 +15589,17 @@ func (o ResourceClaimStatusOutput) ToResourceClaimStatusPtrOutputWithContext(ctx
 	}).(ResourceClaimStatusPtrOutput)
 }
 
-// Allocation is set once the claim has been allocated successfully.
+// allocation is set once the claim has been allocated successfully.
 func (o ResourceClaimStatusOutput) Allocation() AllocationResultPtrOutput {
 	return o.ApplyT(func(v ResourceClaimStatus) *AllocationResult { return v.Allocation }).(AllocationResultPtrOutput)
 }
 
-// Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+// devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
 func (o ResourceClaimStatusOutput) Devices() AllocatedDeviceStatusArrayOutput {
 	return o.ApplyT(func(v ResourceClaimStatus) []AllocatedDeviceStatus { return v.Devices }).(AllocatedDeviceStatusArrayOutput)
 }
 
-// ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+// reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
 //
 // In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
 //
@@ -14299,7 +15634,7 @@ func (o ResourceClaimStatusPtrOutput) Elem() ResourceClaimStatusOutput {
 	}).(ResourceClaimStatusOutput)
 }
 
-// Allocation is set once the claim has been allocated successfully.
+// allocation is set once the claim has been allocated successfully.
 func (o ResourceClaimStatusPtrOutput) Allocation() AllocationResultPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimStatus) *AllocationResult {
 		if v == nil {
@@ -14309,7 +15644,7 @@ func (o ResourceClaimStatusPtrOutput) Allocation() AllocationResultPtrOutput {
 	}).(AllocationResultPtrOutput)
 }
 
-// Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+// devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
 func (o ResourceClaimStatusPtrOutput) Devices() AllocatedDeviceStatusArrayOutput {
 	return o.ApplyT(func(v *ResourceClaimStatus) []AllocatedDeviceStatus {
 		if v == nil {
@@ -14319,7 +15654,7 @@ func (o ResourceClaimStatusPtrOutput) Devices() AllocatedDeviceStatusArrayOutput
 	}).(AllocatedDeviceStatusArrayOutput)
 }
 
-// ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+// reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
 //
 // In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
 //
@@ -14337,11 +15672,11 @@ func (o ResourceClaimStatusPtrOutput) ReservedFor() ResourceClaimConsumerReferen
 
 // ResourceClaimStatus tracks whether the resource has been allocated and what the result of that was.
 type ResourceClaimStatusPatch struct {
-	// Allocation is set once the claim has been allocated successfully.
+	// allocation is set once the claim has been allocated successfully.
 	Allocation *AllocationResultPatch `pulumi:"allocation"`
-	// Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+	// devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
 	Devices []AllocatedDeviceStatusPatch `pulumi:"devices"`
-	// ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+	// reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
 	//
 	// In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
 	//
@@ -14364,11 +15699,11 @@ type ResourceClaimStatusPatchInput interface {
 
 // ResourceClaimStatus tracks whether the resource has been allocated and what the result of that was.
 type ResourceClaimStatusPatchArgs struct {
-	// Allocation is set once the claim has been allocated successfully.
+	// allocation is set once the claim has been allocated successfully.
 	Allocation AllocationResultPatchPtrInput `pulumi:"allocation"`
-	// Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+	// devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
 	Devices AllocatedDeviceStatusPatchArrayInput `pulumi:"devices"`
-	// ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+	// reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
 	//
 	// In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
 	//
@@ -14456,17 +15791,17 @@ func (o ResourceClaimStatusPatchOutput) ToResourceClaimStatusPatchPtrOutputWithC
 	}).(ResourceClaimStatusPatchPtrOutput)
 }
 
-// Allocation is set once the claim has been allocated successfully.
+// allocation is set once the claim has been allocated successfully.
 func (o ResourceClaimStatusPatchOutput) Allocation() AllocationResultPatchPtrOutput {
 	return o.ApplyT(func(v ResourceClaimStatusPatch) *AllocationResultPatch { return v.Allocation }).(AllocationResultPatchPtrOutput)
 }
 
-// Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+// devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
 func (o ResourceClaimStatusPatchOutput) Devices() AllocatedDeviceStatusPatchArrayOutput {
 	return o.ApplyT(func(v ResourceClaimStatusPatch) []AllocatedDeviceStatusPatch { return v.Devices }).(AllocatedDeviceStatusPatchArrayOutput)
 }
 
-// ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+// reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
 //
 // In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
 //
@@ -14501,7 +15836,7 @@ func (o ResourceClaimStatusPatchPtrOutput) Elem() ResourceClaimStatusPatchOutput
 	}).(ResourceClaimStatusPatchOutput)
 }
 
-// Allocation is set once the claim has been allocated successfully.
+// allocation is set once the claim has been allocated successfully.
 func (o ResourceClaimStatusPatchPtrOutput) Allocation() AllocationResultPatchPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimStatusPatch) *AllocationResultPatch {
 		if v == nil {
@@ -14511,7 +15846,7 @@ func (o ResourceClaimStatusPatchPtrOutput) Allocation() AllocationResultPatchPtr
 	}).(AllocationResultPatchPtrOutput)
 }
 
-// Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+// devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
 func (o ResourceClaimStatusPatchPtrOutput) Devices() AllocatedDeviceStatusPatchArrayOutput {
 	return o.ApplyT(func(v *ResourceClaimStatusPatch) []AllocatedDeviceStatusPatch {
 		if v == nil {
@@ -14521,7 +15856,7 @@ func (o ResourceClaimStatusPatchPtrOutput) Devices() AllocatedDeviceStatusPatchA
 	}).(AllocatedDeviceStatusPatchArrayOutput)
 }
 
-// ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+// reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
 //
 // In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
 //
@@ -14538,16 +15873,14 @@ func (o ResourceClaimStatusPatchPtrOutput) ReservedFor() ResourceClaimConsumerRe
 }
 
 // ResourceClaimTemplate is used to produce ResourceClaim objects.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimTemplateType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Describes the ResourceClaim that is to be generated.
+	// spec describes the ResourceClaim that is to be generated.
 	//
 	// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 	Spec ResourceClaimTemplateSpec `pulumi:"spec"`
@@ -14565,16 +15898,14 @@ type ResourceClaimTemplateTypeInput interface {
 }
 
 // ResourceClaimTemplate is used to produce ResourceClaim objects.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimTemplateTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Describes the ResourceClaim that is to be generated.
+	// spec describes the ResourceClaim that is to be generated.
 	//
 	// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 	Spec ResourceClaimTemplateSpecInput `pulumi:"spec"`
@@ -14618,8 +15949,6 @@ func (i ResourceClaimTemplateTypeArray) ToResourceClaimTemplateTypeArrayOutputWi
 }
 
 // ResourceClaimTemplate is used to produce ResourceClaim objects.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimTemplateTypeOutput struct{ *pulumi.OutputState }
 
 func (ResourceClaimTemplateTypeOutput) ElementType() reflect.Type {
@@ -14644,12 +15973,12 @@ func (o ResourceClaimTemplateTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceClaimTemplateType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourceClaimTemplateTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v ResourceClaimTemplateType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Describes the ResourceClaim that is to be generated.
+// spec describes the ResourceClaim that is to be generated.
 //
 // This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 func (o ResourceClaimTemplateTypeOutput) Spec() ResourceClaimTemplateSpecOutput {
@@ -14759,16 +16088,14 @@ func (o ResourceClaimTemplateListTypeOutput) Metadata() metav1.ListMetaPtrOutput
 }
 
 // ResourceClaimTemplate is used to produce ResourceClaim objects.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimTemplatePatchType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Describes the ResourceClaim that is to be generated.
+	// spec describes the ResourceClaim that is to be generated.
 	//
 	// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 	Spec *ResourceClaimTemplateSpecPatch `pulumi:"spec"`
@@ -14786,16 +16113,14 @@ type ResourceClaimTemplatePatchTypeInput interface {
 }
 
 // ResourceClaimTemplate is used to produce ResourceClaim objects.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimTemplatePatchTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Describes the ResourceClaim that is to be generated.
+	// spec describes the ResourceClaim that is to be generated.
 	//
 	// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 	Spec ResourceClaimTemplateSpecPatchPtrInput `pulumi:"spec"`
@@ -14814,8 +16139,6 @@ func (i ResourceClaimTemplatePatchTypeArgs) ToResourceClaimTemplatePatchTypeOutp
 }
 
 // ResourceClaimTemplate is used to produce ResourceClaim objects.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimTemplatePatchTypeOutput struct{ *pulumi.OutputState }
 
 func (ResourceClaimTemplatePatchTypeOutput) ElementType() reflect.Type {
@@ -14840,12 +16163,12 @@ func (o ResourceClaimTemplatePatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceClaimTemplatePatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourceClaimTemplatePatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v ResourceClaimTemplatePatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Describes the ResourceClaim that is to be generated.
+// spec describes the ResourceClaim that is to be generated.
 //
 // This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 func (o ResourceClaimTemplatePatchTypeOutput) Spec() ResourceClaimTemplateSpecPatchPtrOutput {
@@ -14854,9 +16177,9 @@ func (o ResourceClaimTemplatePatchTypeOutput) Spec() ResourceClaimTemplateSpecPa
 
 // ResourceClaimTemplateSpec contains the metadata and fields for a ResourceClaim.
 type ResourceClaimTemplateSpec struct {
-	// ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+	// metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+	// spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
 	Spec ResourceClaimSpec `pulumi:"spec"`
 }
 
@@ -14873,9 +16196,9 @@ type ResourceClaimTemplateSpecInput interface {
 
 // ResourceClaimTemplateSpec contains the metadata and fields for a ResourceClaim.
 type ResourceClaimTemplateSpecArgs struct {
-	// ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+	// metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+	// spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
 	Spec ResourceClaimSpecInput `pulumi:"spec"`
 }
 
@@ -14906,21 +16229,21 @@ func (o ResourceClaimTemplateSpecOutput) ToResourceClaimTemplateSpecOutputWithCo
 	return o
 }
 
-// ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+// metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
 func (o ResourceClaimTemplateSpecOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v ResourceClaimTemplateSpec) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+// spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
 func (o ResourceClaimTemplateSpecOutput) Spec() ResourceClaimSpecOutput {
 	return o.ApplyT(func(v ResourceClaimTemplateSpec) ResourceClaimSpec { return v.Spec }).(ResourceClaimSpecOutput)
 }
 
 // ResourceClaimTemplateSpec contains the metadata and fields for a ResourceClaim.
 type ResourceClaimTemplateSpecPatch struct {
-	// ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+	// metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+	// spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
 	Spec *ResourceClaimSpecPatch `pulumi:"spec"`
 }
 
@@ -14937,9 +16260,9 @@ type ResourceClaimTemplateSpecPatchInput interface {
 
 // ResourceClaimTemplateSpec contains the metadata and fields for a ResourceClaim.
 type ResourceClaimTemplateSpecPatchArgs struct {
-	// ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+	// metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+	// spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
 	Spec ResourceClaimSpecPatchPtrInput `pulumi:"spec"`
 }
 
@@ -15021,12 +16344,12 @@ func (o ResourceClaimTemplateSpecPatchOutput) ToResourceClaimTemplateSpecPatchPt
 	}).(ResourceClaimTemplateSpecPatchPtrOutput)
 }
 
-// ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+// metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
 func (o ResourceClaimTemplateSpecPatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v ResourceClaimTemplateSpecPatch) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+// spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
 func (o ResourceClaimTemplateSpecPatchOutput) Spec() ResourceClaimSpecPatchPtrOutput {
 	return o.ApplyT(func(v ResourceClaimTemplateSpecPatch) *ResourceClaimSpecPatch { return v.Spec }).(ResourceClaimSpecPatchPtrOutput)
 }
@@ -15055,7 +16378,7 @@ func (o ResourceClaimTemplateSpecPatchPtrOutput) Elem() ResourceClaimTemplateSpe
 	}).(ResourceClaimTemplateSpecPatchOutput)
 }
 
-// ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+// metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
 func (o ResourceClaimTemplateSpecPatchPtrOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimTemplateSpecPatch) *metav1.ObjectMetaPatch {
 		if v == nil {
@@ -15065,7 +16388,7 @@ func (o ResourceClaimTemplateSpecPatchPtrOutput) Metadata() metav1.ObjectMetaPat
 	}).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+// spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
 func (o ResourceClaimTemplateSpecPatchPtrOutput) Spec() ResourceClaimSpecPatchPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimTemplateSpecPatch) *ResourceClaimSpecPatch {
 		if v == nil {
@@ -15077,15 +16400,15 @@ func (o ResourceClaimTemplateSpecPatchPtrOutput) Spec() ResourceClaimSpecPatchPt
 
 // ResourcePool describes the pool that ResourceSlices belong to.
 type ResourcePool struct {
-	// Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+	// generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
 	//
 	// Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
 	Generation int `pulumi:"generation"`
-	// Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+	// name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
 	//
 	// It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
 	Name string `pulumi:"name"`
-	// ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+	// resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
 	//
 	// Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
 	ResourceSliceCount int `pulumi:"resourceSliceCount"`
@@ -15104,15 +16427,15 @@ type ResourcePoolInput interface {
 
 // ResourcePool describes the pool that ResourceSlices belong to.
 type ResourcePoolArgs struct {
-	// Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+	// generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
 	//
 	// Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
 	Generation pulumi.IntInput `pulumi:"generation"`
-	// Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+	// name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
 	//
 	// It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
 	Name pulumi.StringInput `pulumi:"name"`
-	// ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+	// resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
 	//
 	// Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
 	ResourceSliceCount pulumi.IntInput `pulumi:"resourceSliceCount"`
@@ -15145,21 +16468,21 @@ func (o ResourcePoolOutput) ToResourcePoolOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+// generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
 //
 // Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
 func (o ResourcePoolOutput) Generation() pulumi.IntOutput {
 	return o.ApplyT(func(v ResourcePool) int { return v.Generation }).(pulumi.IntOutput)
 }
 
-// Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+// name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
 //
 // It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
 func (o ResourcePoolOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v ResourcePool) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+// resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
 //
 // Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
 func (o ResourcePoolOutput) ResourceSliceCount() pulumi.IntOutput {
@@ -15168,15 +16491,15 @@ func (o ResourcePoolOutput) ResourceSliceCount() pulumi.IntOutput {
 
 // ResourcePool describes the pool that ResourceSlices belong to.
 type ResourcePoolPatch struct {
-	// Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+	// generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
 	//
 	// Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
 	Generation *int `pulumi:"generation"`
-	// Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+	// name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
 	//
 	// It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
 	Name *string `pulumi:"name"`
-	// ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+	// resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
 	//
 	// Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
 	ResourceSliceCount *int `pulumi:"resourceSliceCount"`
@@ -15195,15 +16518,15 @@ type ResourcePoolPatchInput interface {
 
 // ResourcePool describes the pool that ResourceSlices belong to.
 type ResourcePoolPatchArgs struct {
-	// Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+	// generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
 	//
 	// Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
 	Generation pulumi.IntPtrInput `pulumi:"generation"`
-	// Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+	// name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
 	//
 	// It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+	// resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
 	//
 	// Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
 	ResourceSliceCount pulumi.IntPtrInput `pulumi:"resourceSliceCount"`
@@ -15287,21 +16610,21 @@ func (o ResourcePoolPatchOutput) ToResourcePoolPatchPtrOutputWithContext(ctx con
 	}).(ResourcePoolPatchPtrOutput)
 }
 
-// Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+// generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
 //
 // Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
 func (o ResourcePoolPatchOutput) Generation() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ResourcePoolPatch) *int { return v.Generation }).(pulumi.IntPtrOutput)
 }
 
-// Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+// name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
 //
 // It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
 func (o ResourcePoolPatchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourcePoolPatch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+// resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
 //
 // Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
 func (o ResourcePoolPatchOutput) ResourceSliceCount() pulumi.IntPtrOutput {
@@ -15332,7 +16655,7 @@ func (o ResourcePoolPatchPtrOutput) Elem() ResourcePoolPatchOutput {
 	}).(ResourcePoolPatchOutput)
 }
 
-// Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+// generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
 //
 // Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
 func (o ResourcePoolPatchPtrOutput) Generation() pulumi.IntPtrOutput {
@@ -15344,7 +16667,7 @@ func (o ResourcePoolPatchPtrOutput) Generation() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+// name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
 //
 // It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
 func (o ResourcePoolPatchPtrOutput) Name() pulumi.StringPtrOutput {
@@ -15356,7 +16679,7 @@ func (o ResourcePoolPatchPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+// resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
 //
 // Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
 func (o ResourcePoolPatchPtrOutput) ResourceSliceCount() pulumi.IntPtrOutput {
@@ -15377,16 +16700,14 @@ func (o ResourcePoolPatchPtrOutput) ResourceSliceCount() pulumi.IntPtrOutput {
 // When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
 //
 // For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceSliceType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Contains the information published by the driver.
+	// spec contains the information published by the driver.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec ResourceSliceSpec `pulumi:"spec"`
@@ -15412,16 +16733,14 @@ type ResourceSliceTypeInput interface {
 // When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
 //
 // For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceSliceTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Contains the information published by the driver.
+	// spec contains the information published by the driver.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec ResourceSliceSpecInput `pulumi:"spec"`
@@ -15473,8 +16792,6 @@ func (i ResourceSliceTypeArray) ToResourceSliceTypeArrayOutputWithContext(ctx co
 // When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
 //
 // For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceSliceTypeOutput struct{ *pulumi.OutputState }
 
 func (ResourceSliceTypeOutput) ElementType() reflect.Type {
@@ -15499,12 +16816,12 @@ func (o ResourceSliceTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceSliceType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourceSliceTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v ResourceSliceType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Contains the information published by the driver.
+// spec contains the information published by the driver.
 //
 // Changing the spec automatically increments the metadata.generation number.
 func (o ResourceSliceTypeOutput) Spec() ResourceSliceSpecOutput {
@@ -15622,16 +16939,14 @@ func (o ResourceSliceListTypeOutput) Metadata() metav1.ListMetaPtrOutput {
 // When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
 //
 // For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceSlicePatchType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Contains the information published by the driver.
+	// spec contains the information published by the driver.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec *ResourceSliceSpecPatch `pulumi:"spec"`
@@ -15657,16 +16972,14 @@ type ResourceSlicePatchTypeInput interface {
 // When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
 //
 // For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceSlicePatchTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Contains the information published by the driver.
+	// spec contains the information published by the driver.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec ResourceSliceSpecPatchPtrInput `pulumi:"spec"`
@@ -15693,8 +17006,6 @@ func (i ResourceSlicePatchTypeArgs) ToResourceSlicePatchTypeOutputWithContext(ct
 // When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
 //
 // For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceSlicePatchTypeOutput struct{ *pulumi.OutputState }
 
 func (ResourceSlicePatchTypeOutput) ElementType() reflect.Type {
@@ -15719,12 +17030,12 @@ func (o ResourceSlicePatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceSlicePatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourceSlicePatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v ResourceSlicePatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Contains the information published by the driver.
+// spec contains the information published by the driver.
 //
 // Changing the spec automatically increments the metadata.generation number.
 func (o ResourceSlicePatchTypeOutput) Spec() ResourceSliceSpecPatchPtrOutput {
@@ -15733,43 +17044,43 @@ func (o ResourceSlicePatchTypeOutput) Spec() ResourceSliceSpecPatchPtrOutput {
 
 // ResourceSliceSpec contains the information published by the driver in one ResourceSlice.
 type ResourceSliceSpec struct {
-	// AllNodes indicates that all nodes have access to the resources in the pool.
+	// allNodes indicates that all nodes have access to the resources in the pool.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	AllNodes *bool `pulumi:"allNodes"`
-	// Devices lists some or all of the devices in this pool.
+	// devices lists some or all of the devices in this pool.
 	//
 	// Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
 	//
 	// Only one of Devices and SharedCounters can be set in a ResourceSlice.
 	Devices []Device `pulumi:"devices"`
-	// Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+	// driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
 	Driver string `pulumi:"driver"`
-	// NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+	// nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
 	//
 	// This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
 	NodeName *string `pulumi:"nodeName"`
-	// NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+	// nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
 	//
 	// Must use exactly one term.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	NodeSelector *corev1.NodeSelector `pulumi:"nodeSelector"`
-	// PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+	// partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
 	//
 	// When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
 	PartitionTypeAttribute *string `pulumi:"partitionTypeAttribute"`
-	// PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+	// perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	PerDeviceNodeSelection *bool `pulumi:"perDeviceNodeSelection"`
-	// Pool describes the pool that this ResourceSlice belongs to.
+	// pool describes the pool that this ResourceSlice belongs to.
 	Pool ResourcePool `pulumi:"pool"`
-	// SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+	// sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
 	//
 	// The names of the counter sets must be unique in the ResourcePool.
 	//
@@ -15777,7 +17088,7 @@ type ResourceSliceSpec struct {
 	//
 	// The maximum number of counter sets is 8.
 	SharedCounters []CounterSet `pulumi:"sharedCounters"`
-	// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+	// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
 	//
 	// - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
 	//   value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -15801,43 +17112,43 @@ type ResourceSliceSpecInput interface {
 
 // ResourceSliceSpec contains the information published by the driver in one ResourceSlice.
 type ResourceSliceSpecArgs struct {
-	// AllNodes indicates that all nodes have access to the resources in the pool.
+	// allNodes indicates that all nodes have access to the resources in the pool.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	AllNodes pulumi.BoolPtrInput `pulumi:"allNodes"`
-	// Devices lists some or all of the devices in this pool.
+	// devices lists some or all of the devices in this pool.
 	//
 	// Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
 	//
 	// Only one of Devices and SharedCounters can be set in a ResourceSlice.
 	Devices DeviceArrayInput `pulumi:"devices"`
-	// Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+	// driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
 	Driver pulumi.StringInput `pulumi:"driver"`
-	// NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+	// nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
 	//
 	// This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
 	NodeName pulumi.StringPtrInput `pulumi:"nodeName"`
-	// NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+	// nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
 	//
 	// Must use exactly one term.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	NodeSelector corev1.NodeSelectorPtrInput `pulumi:"nodeSelector"`
-	// PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+	// partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
 	//
 	// When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
 	PartitionTypeAttribute pulumi.StringPtrInput `pulumi:"partitionTypeAttribute"`
-	// PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+	// perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	PerDeviceNodeSelection pulumi.BoolPtrInput `pulumi:"perDeviceNodeSelection"`
-	// Pool describes the pool that this ResourceSlice belongs to.
+	// pool describes the pool that this ResourceSlice belongs to.
 	Pool ResourcePoolInput `pulumi:"pool"`
-	// SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+	// sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
 	//
 	// The names of the counter sets must be unique in the ResourcePool.
 	//
@@ -15845,7 +17156,7 @@ type ResourceSliceSpecArgs struct {
 	//
 	// The maximum number of counter sets is 8.
 	SharedCounters CounterSetArrayInput `pulumi:"sharedCounters"`
-	// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+	// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
 	//
 	// - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
 	//   value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -15883,14 +17194,14 @@ func (o ResourceSliceSpecOutput) ToResourceSliceSpecOutputWithContext(ctx contex
 	return o
 }
 
-// AllNodes indicates that all nodes have access to the resources in the pool.
+// allNodes indicates that all nodes have access to the resources in the pool.
 //
 // Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 func (o ResourceSliceSpecOutput) AllNodes() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpec) *bool { return v.AllNodes }).(pulumi.BoolPtrOutput)
 }
 
-// Devices lists some or all of the devices in this pool.
+// devices lists some or all of the devices in this pool.
 //
 // Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
 //
@@ -15899,14 +17210,14 @@ func (o ResourceSliceSpecOutput) Devices() DeviceArrayOutput {
 	return o.ApplyT(func(v ResourceSliceSpec) []Device { return v.Devices }).(DeviceArrayOutput)
 }
 
-// Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+// driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
 //
 // Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
 func (o ResourceSliceSpecOutput) Driver() pulumi.StringOutput {
 	return o.ApplyT(func(v ResourceSliceSpec) string { return v.Driver }).(pulumi.StringOutput)
 }
 
-// NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+// nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
 //
 // This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
 //
@@ -15915,7 +17226,7 @@ func (o ResourceSliceSpecOutput) NodeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpec) *string { return v.NodeName }).(pulumi.StringPtrOutput)
 }
 
-// NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+// nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
 //
 // Must use exactly one term.
 //
@@ -15924,26 +17235,26 @@ func (o ResourceSliceSpecOutput) NodeSelector() corev1.NodeSelectorPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpec) *corev1.NodeSelector { return v.NodeSelector }).(corev1.NodeSelectorPtrOutput)
 }
 
-// PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+// partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
 //
 // When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
 func (o ResourceSliceSpecOutput) PartitionTypeAttribute() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpec) *string { return v.PartitionTypeAttribute }).(pulumi.StringPtrOutput)
 }
 
-// PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+// perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
 //
 // Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 func (o ResourceSliceSpecOutput) PerDeviceNodeSelection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpec) *bool { return v.PerDeviceNodeSelection }).(pulumi.BoolPtrOutput)
 }
 
-// Pool describes the pool that this ResourceSlice belongs to.
+// pool describes the pool that this ResourceSlice belongs to.
 func (o ResourceSliceSpecOutput) Pool() ResourcePoolOutput {
 	return o.ApplyT(func(v ResourceSliceSpec) ResourcePool { return v.Pool }).(ResourcePoolOutput)
 }
 
-// SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+// sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
 //
 // The names of the counter sets must be unique in the ResourcePool.
 //
@@ -15954,7 +17265,7 @@ func (o ResourceSliceSpecOutput) SharedCounters() CounterSetArrayOutput {
 	return o.ApplyT(func(v ResourceSliceSpec) []CounterSet { return v.SharedCounters }).(CounterSetArrayOutput)
 }
 
-// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
 //
 //   - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
 //     value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -15968,43 +17279,43 @@ func (o ResourceSliceSpecOutput) SkipNodeOperations() pulumi.StringArrayOutput {
 
 // ResourceSliceSpec contains the information published by the driver in one ResourceSlice.
 type ResourceSliceSpecPatch struct {
-	// AllNodes indicates that all nodes have access to the resources in the pool.
+	// allNodes indicates that all nodes have access to the resources in the pool.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	AllNodes *bool `pulumi:"allNodes"`
-	// Devices lists some or all of the devices in this pool.
+	// devices lists some or all of the devices in this pool.
 	//
 	// Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
 	//
 	// Only one of Devices and SharedCounters can be set in a ResourceSlice.
 	Devices []DevicePatch `pulumi:"devices"`
-	// Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+	// driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
 	Driver *string `pulumi:"driver"`
-	// NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+	// nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
 	//
 	// This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
 	NodeName *string `pulumi:"nodeName"`
-	// NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+	// nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
 	//
 	// Must use exactly one term.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	NodeSelector *corev1.NodeSelectorPatch `pulumi:"nodeSelector"`
-	// PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+	// partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
 	//
 	// When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
 	PartitionTypeAttribute *string `pulumi:"partitionTypeAttribute"`
-	// PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+	// perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	PerDeviceNodeSelection *bool `pulumi:"perDeviceNodeSelection"`
-	// Pool describes the pool that this ResourceSlice belongs to.
+	// pool describes the pool that this ResourceSlice belongs to.
 	Pool *ResourcePoolPatch `pulumi:"pool"`
-	// SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+	// sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
 	//
 	// The names of the counter sets must be unique in the ResourcePool.
 	//
@@ -16012,7 +17323,7 @@ type ResourceSliceSpecPatch struct {
 	//
 	// The maximum number of counter sets is 8.
 	SharedCounters []CounterSetPatch `pulumi:"sharedCounters"`
-	// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+	// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
 	//
 	// - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
 	//   value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -16036,43 +17347,43 @@ type ResourceSliceSpecPatchInput interface {
 
 // ResourceSliceSpec contains the information published by the driver in one ResourceSlice.
 type ResourceSliceSpecPatchArgs struct {
-	// AllNodes indicates that all nodes have access to the resources in the pool.
+	// allNodes indicates that all nodes have access to the resources in the pool.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	AllNodes pulumi.BoolPtrInput `pulumi:"allNodes"`
-	// Devices lists some or all of the devices in this pool.
+	// devices lists some or all of the devices in this pool.
 	//
 	// Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
 	//
 	// Only one of Devices and SharedCounters can be set in a ResourceSlice.
 	Devices DevicePatchArrayInput `pulumi:"devices"`
-	// Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+	// driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
 	//
 	// Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
 	Driver pulumi.StringPtrInput `pulumi:"driver"`
-	// NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+	// nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
 	//
 	// This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
 	NodeName pulumi.StringPtrInput `pulumi:"nodeName"`
-	// NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+	// nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
 	//
 	// Must use exactly one term.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	NodeSelector corev1.NodeSelectorPatchPtrInput `pulumi:"nodeSelector"`
-	// PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+	// partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
 	//
 	// When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
 	PartitionTypeAttribute pulumi.StringPtrInput `pulumi:"partitionTypeAttribute"`
-	// PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+	// perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
 	//
 	// Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 	PerDeviceNodeSelection pulumi.BoolPtrInput `pulumi:"perDeviceNodeSelection"`
-	// Pool describes the pool that this ResourceSlice belongs to.
+	// pool describes the pool that this ResourceSlice belongs to.
 	Pool ResourcePoolPatchPtrInput `pulumi:"pool"`
-	// SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+	// sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
 	//
 	// The names of the counter sets must be unique in the ResourcePool.
 	//
@@ -16080,7 +17391,7 @@ type ResourceSliceSpecPatchArgs struct {
 	//
 	// The maximum number of counter sets is 8.
 	SharedCounters CounterSetPatchArrayInput `pulumi:"sharedCounters"`
-	// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+	// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
 	//
 	// - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
 	//   value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -16169,14 +17480,14 @@ func (o ResourceSliceSpecPatchOutput) ToResourceSliceSpecPatchPtrOutputWithConte
 	}).(ResourceSliceSpecPatchPtrOutput)
 }
 
-// AllNodes indicates that all nodes have access to the resources in the pool.
+// allNodes indicates that all nodes have access to the resources in the pool.
 //
 // Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 func (o ResourceSliceSpecPatchOutput) AllNodes() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpecPatch) *bool { return v.AllNodes }).(pulumi.BoolPtrOutput)
 }
 
-// Devices lists some or all of the devices in this pool.
+// devices lists some or all of the devices in this pool.
 //
 // Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
 //
@@ -16185,14 +17496,14 @@ func (o ResourceSliceSpecPatchOutput) Devices() DevicePatchArrayOutput {
 	return o.ApplyT(func(v ResourceSliceSpecPatch) []DevicePatch { return v.Devices }).(DevicePatchArrayOutput)
 }
 
-// Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+// driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
 //
 // Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
 func (o ResourceSliceSpecPatchOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpecPatch) *string { return v.Driver }).(pulumi.StringPtrOutput)
 }
 
-// NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+// nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
 //
 // This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
 //
@@ -16201,7 +17512,7 @@ func (o ResourceSliceSpecPatchOutput) NodeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpecPatch) *string { return v.NodeName }).(pulumi.StringPtrOutput)
 }
 
-// NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+// nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
 //
 // Must use exactly one term.
 //
@@ -16210,26 +17521,26 @@ func (o ResourceSliceSpecPatchOutput) NodeSelector() corev1.NodeSelectorPatchPtr
 	return o.ApplyT(func(v ResourceSliceSpecPatch) *corev1.NodeSelectorPatch { return v.NodeSelector }).(corev1.NodeSelectorPatchPtrOutput)
 }
 
-// PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+// partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
 //
 // When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
 func (o ResourceSliceSpecPatchOutput) PartitionTypeAttribute() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpecPatch) *string { return v.PartitionTypeAttribute }).(pulumi.StringPtrOutput)
 }
 
-// PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+// perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
 //
 // Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 func (o ResourceSliceSpecPatchOutput) PerDeviceNodeSelection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpecPatch) *bool { return v.PerDeviceNodeSelection }).(pulumi.BoolPtrOutput)
 }
 
-// Pool describes the pool that this ResourceSlice belongs to.
+// pool describes the pool that this ResourceSlice belongs to.
 func (o ResourceSliceSpecPatchOutput) Pool() ResourcePoolPatchPtrOutput {
 	return o.ApplyT(func(v ResourceSliceSpecPatch) *ResourcePoolPatch { return v.Pool }).(ResourcePoolPatchPtrOutput)
 }
 
-// SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+// sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
 //
 // The names of the counter sets must be unique in the ResourcePool.
 //
@@ -16240,7 +17551,7 @@ func (o ResourceSliceSpecPatchOutput) SharedCounters() CounterSetPatchArrayOutpu
 	return o.ApplyT(func(v ResourceSliceSpecPatch) []CounterSetPatch { return v.SharedCounters }).(CounterSetPatchArrayOutput)
 }
 
-// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
 //
 //   - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
 //     value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -16276,7 +17587,7 @@ func (o ResourceSliceSpecPatchPtrOutput) Elem() ResourceSliceSpecPatchOutput {
 	}).(ResourceSliceSpecPatchOutput)
 }
 
-// AllNodes indicates that all nodes have access to the resources in the pool.
+// allNodes indicates that all nodes have access to the resources in the pool.
 //
 // Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 func (o ResourceSliceSpecPatchPtrOutput) AllNodes() pulumi.BoolPtrOutput {
@@ -16288,7 +17599,7 @@ func (o ResourceSliceSpecPatchPtrOutput) AllNodes() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Devices lists some or all of the devices in this pool.
+// devices lists some or all of the devices in this pool.
 //
 // Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
 //
@@ -16302,7 +17613,7 @@ func (o ResourceSliceSpecPatchPtrOutput) Devices() DevicePatchArrayOutput {
 	}).(DevicePatchArrayOutput)
 }
 
-// Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+// driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
 //
 // Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
 func (o ResourceSliceSpecPatchPtrOutput) Driver() pulumi.StringPtrOutput {
@@ -16314,7 +17625,7 @@ func (o ResourceSliceSpecPatchPtrOutput) Driver() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+// nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
 //
 // This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
 //
@@ -16328,7 +17639,7 @@ func (o ResourceSliceSpecPatchPtrOutput) NodeName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+// nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
 //
 // Must use exactly one term.
 //
@@ -16342,7 +17653,7 @@ func (o ResourceSliceSpecPatchPtrOutput) NodeSelector() corev1.NodeSelectorPatch
 	}).(corev1.NodeSelectorPatchPtrOutput)
 }
 
-// PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+// partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
 //
 // When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
 func (o ResourceSliceSpecPatchPtrOutput) PartitionTypeAttribute() pulumi.StringPtrOutput {
@@ -16354,7 +17665,7 @@ func (o ResourceSliceSpecPatchPtrOutput) PartitionTypeAttribute() pulumi.StringP
 	}).(pulumi.StringPtrOutput)
 }
 
-// PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+// perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
 //
 // Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
 func (o ResourceSliceSpecPatchPtrOutput) PerDeviceNodeSelection() pulumi.BoolPtrOutput {
@@ -16366,7 +17677,7 @@ func (o ResourceSliceSpecPatchPtrOutput) PerDeviceNodeSelection() pulumi.BoolPtr
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Pool describes the pool that this ResourceSlice belongs to.
+// pool describes the pool that this ResourceSlice belongs to.
 func (o ResourceSliceSpecPatchPtrOutput) Pool() ResourcePoolPatchPtrOutput {
 	return o.ApplyT(func(v *ResourceSliceSpecPatch) *ResourcePoolPatch {
 		if v == nil {
@@ -16376,7 +17687,7 @@ func (o ResourceSliceSpecPatchPtrOutput) Pool() ResourcePoolPatchPtrOutput {
 	}).(ResourcePoolPatchPtrOutput)
 }
 
-// SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+// sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
 //
 // The names of the counter sets must be unique in the ResourcePool.
 //
@@ -16392,7 +17703,7 @@ func (o ResourceSliceSpecPatchPtrOutput) SharedCounters() CounterSetPatchArrayOu
 	}).(CounterSetPatchArrayOutput)
 }
 
-// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+// skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
 //
 //   - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
 //     value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -16437,10 +17748,21 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CounterInput)(nil)).Elem(), CounterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CounterMapInput)(nil)).Elem(), CounterMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CounterPatchInput)(nil)).Elem(), CounterPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterRequirementInput)(nil)).Elem(), CounterRequirementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterRequirementMapInput)(nil)).Elem(), CounterRequirementMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterRequirementPatchInput)(nil)).Elem(), CounterRequirementPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CounterSetInput)(nil)).Elem(), CounterSetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CounterSetArrayInput)(nil)).Elem(), CounterSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterSetConsumptionInput)(nil)).Elem(), CounterSetConsumptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterSetConsumptionArrayInput)(nil)).Elem(), CounterSetConsumptionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterSetConsumptionPatchInput)(nil)).Elem(), CounterSetConsumptionPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterSetConsumptionPatchArrayInput)(nil)).Elem(), CounterSetConsumptionPatchArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CounterSetPatchInput)(nil)).Elem(), CounterSetPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CounterSetPatchArrayInput)(nil)).Elem(), CounterSetPatchArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterValueFromInput)(nil)).Elem(), CounterValueFromArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterValueFromPtrInput)(nil)).Elem(), CounterValueFromArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterValueFromPatchInput)(nil)).Elem(), CounterValueFromPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CounterValueFromPatchPtrInput)(nil)).Elem(), CounterValueFromPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeviceInput)(nil)).Elem(), DeviceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeviceArrayInput)(nil)).Elem(), DeviceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeviceAllocationConfigurationInput)(nil)).Elem(), DeviceAllocationConfigurationArgs{})
@@ -16534,6 +17856,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ExactDeviceRequestPtrInput)(nil)).Elem(), ExactDeviceRequestArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExactDeviceRequestPatchInput)(nil)).Elem(), ExactDeviceRequestPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExactDeviceRequestPatchPtrInput)(nil)).Elem(), ExactDeviceRequestPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExtendedResourceRequestInput)(nil)).Elem(), ExtendedResourceRequestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExtendedResourceRequestPtrInput)(nil)).Elem(), ExtendedResourceRequestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExtendedResourceRequestPatchInput)(nil)).Elem(), ExtendedResourceRequestPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExtendedResourceRequestPatchPtrInput)(nil)).Elem(), ExtendedResourceRequestPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkDeviceDataInput)(nil)).Elem(), NetworkDeviceDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkDeviceDataPtrInput)(nil)).Elem(), NetworkDeviceDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkDeviceDataPatchInput)(nil)).Elem(), NetworkDeviceDataPatchArgs{})
@@ -16615,10 +17941,21 @@ func init() {
 	pulumi.RegisterOutputType(CounterOutput{})
 	pulumi.RegisterOutputType(CounterMapOutput{})
 	pulumi.RegisterOutputType(CounterPatchOutput{})
+	pulumi.RegisterOutputType(CounterRequirementOutput{})
+	pulumi.RegisterOutputType(CounterRequirementMapOutput{})
+	pulumi.RegisterOutputType(CounterRequirementPatchOutput{})
 	pulumi.RegisterOutputType(CounterSetOutput{})
 	pulumi.RegisterOutputType(CounterSetArrayOutput{})
+	pulumi.RegisterOutputType(CounterSetConsumptionOutput{})
+	pulumi.RegisterOutputType(CounterSetConsumptionArrayOutput{})
+	pulumi.RegisterOutputType(CounterSetConsumptionPatchOutput{})
+	pulumi.RegisterOutputType(CounterSetConsumptionPatchArrayOutput{})
 	pulumi.RegisterOutputType(CounterSetPatchOutput{})
 	pulumi.RegisterOutputType(CounterSetPatchArrayOutput{})
+	pulumi.RegisterOutputType(CounterValueFromOutput{})
+	pulumi.RegisterOutputType(CounterValueFromPtrOutput{})
+	pulumi.RegisterOutputType(CounterValueFromPatchOutput{})
+	pulumi.RegisterOutputType(CounterValueFromPatchPtrOutput{})
 	pulumi.RegisterOutputType(DeviceOutput{})
 	pulumi.RegisterOutputType(DeviceArrayOutput{})
 	pulumi.RegisterOutputType(DeviceAllocationConfigurationOutput{})
@@ -16712,6 +18049,10 @@ func init() {
 	pulumi.RegisterOutputType(ExactDeviceRequestPtrOutput{})
 	pulumi.RegisterOutputType(ExactDeviceRequestPatchOutput{})
 	pulumi.RegisterOutputType(ExactDeviceRequestPatchPtrOutput{})
+	pulumi.RegisterOutputType(ExtendedResourceRequestOutput{})
+	pulumi.RegisterOutputType(ExtendedResourceRequestPtrOutput{})
+	pulumi.RegisterOutputType(ExtendedResourceRequestPatchOutput{})
+	pulumi.RegisterOutputType(ExtendedResourceRequestPatchPtrOutput{})
 	pulumi.RegisterOutputType(NetworkDeviceDataOutput{})
 	pulumi.RegisterOutputType(NetworkDeviceDataPtrOutput{})
 	pulumi.RegisterOutputType(NetworkDeviceDataPatchOutput{})

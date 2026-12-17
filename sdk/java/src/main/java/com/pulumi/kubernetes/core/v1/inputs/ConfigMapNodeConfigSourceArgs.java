@@ -21,14 +21,14 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
     public static final ConfigMapNodeConfigSourceArgs Empty = new ConfigMapNodeConfigSourceArgs();
 
     /**
-     * KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+     * kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
      * 
      */
     @Import(name="kubeletConfigKey", required=true)
     private Output<String> kubeletConfigKey;
 
     /**
-     * @return KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+     * @return kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
      * 
      */
     public Output<String> kubeletConfigKey() {
@@ -36,14 +36,14 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+     * name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+     * @return name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
      * 
      */
     public Output<String> name() {
@@ -51,14 +51,14 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+     * namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
      * 
      */
     @Import(name="namespace", required=true)
     private Output<String> namespace;
 
     /**
-     * @return Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+     * @return namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
      * 
      */
     public Output<String> namespace() {
@@ -66,14 +66,14 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      * 
      */
     @Import(name="resourceVersion")
     private @Nullable Output<String> resourceVersion;
 
     /**
-     * @return ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * @return resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      * 
      */
     public Optional<Output<String>> resourceVersion() {
@@ -81,14 +81,14 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      * 
      */
     @Import(name="uid")
     private @Nullable Output<String> uid;
 
     /**
-     * @return UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * @return uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      * 
      */
     public Optional<Output<String>> uid() {
@@ -124,7 +124,7 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param kubeletConfigKey KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+         * @param kubeletConfigKey kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param kubeletConfigKey KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+         * @param kubeletConfigKey kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param name Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+         * @param name name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param name Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+         * @param name name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param namespace Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+         * @param namespace namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param namespace Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+         * @param namespace namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param resourceVersion ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+         * @param resourceVersion resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param resourceVersion ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+         * @param resourceVersion resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param uid UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+         * @param uid uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class ConfigMapNodeConfigSourceArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param uid UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+         * @param uid uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
          * 
          * @return builder
          * 

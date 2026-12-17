@@ -62,11 +62,11 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly apiVersion: pulumi.Output<"v1">;
     /**
-     * Data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
+     * data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
      */
     declare public readonly data: pulumi.Output<{[key: string]: string}>;
     /**
-     * Immutable, if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
+     * immutable if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
      */
     declare public readonly immutable: pulumi.Output<boolean>;
     /**
@@ -74,7 +74,7 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"Secret">;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMeta>;
     /**
@@ -82,7 +82,7 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly stringData: pulumi.Output<{[key: string]: string}>;
     /**
-     * Used to facilitate programmatic handling of secret data. More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
+     * type is used to facilitate programmatic handling of secret data. More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -129,11 +129,11 @@ export interface SecretArgs {
      */
     apiVersion?: pulumi.Input<"v1" | undefined>;
     /**
-     * Data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
+     * data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
      */
     data?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Immutable, if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
+     * immutable if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
      */
     immutable?: pulumi.Input<boolean | undefined>;
     /**
@@ -141,7 +141,7 @@ export interface SecretArgs {
      */
     kind?: pulumi.Input<"Secret" | undefined>;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMeta | undefined>;
     /**
@@ -149,7 +149,7 @@ export interface SecretArgs {
      */
     stringData?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Used to facilitate programmatic handling of secret data. More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
+     * type is used to facilitate programmatic handling of secret data. More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
      */
     type?: pulumi.Input<string | undefined>;
 }

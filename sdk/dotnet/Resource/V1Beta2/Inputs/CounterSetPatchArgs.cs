@@ -21,7 +21,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         private InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.CounterArgs>? _counters;
 
         /// <summary>
-        /// Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+        /// counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
         /// 
         /// The maximum number of counters is 32.
         /// </summary>
@@ -32,7 +32,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         }
 
         /// <summary>
-        /// Name defines the name of the counter set. It must be a DNS label.
+        /// name defines the name of the counter set. It must be a DNS label.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

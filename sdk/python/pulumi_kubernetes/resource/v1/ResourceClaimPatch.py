@@ -32,8 +32,8 @@ class ResourceClaimPatchArgs:
 
         :param pulumi.Input[Literal['resource.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ResourceClaim']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: Standard object metadata
-        :param pulumi.Input['ResourceClaimSpecPatchArgs'] spec: Spec describes what is being requested and how to configure it. The spec is immutable.
+        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: metadata is the standard object metadata.
+        :param pulumi.Input['ResourceClaimSpecPatchArgs'] spec: spec describes what is being requested and how to configure it. The spec is immutable.
         """
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'resource.k8s.io/v1')
@@ -72,7 +72,7 @@ class ResourceClaimPatchArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaPatchArgs']]:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -84,7 +84,7 @@ class ResourceClaimPatchArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional['ResourceClaimSpecPatchArgs']]:
         """
-        Spec describes what is being requested and how to configure it. The spec is immutable.
+        spec describes what is being requested and how to configure it. The spec is immutable.
         """
         return pulumi.get(self, "spec")
 
@@ -117,8 +117,8 @@ class ResourceClaimPatch(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['resource.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ResourceClaim']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: Standard object metadata
-        :param pulumi.Input[Union['ResourceClaimSpecPatchArgs', 'ResourceClaimSpecPatchArgsDict', 'outputs.ResourceClaimSpecPatch']] spec: Spec describes what is being requested and how to configure it. The spec is immutable.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: metadata is the standard object metadata.
+        :param pulumi.Input[Union['ResourceClaimSpecPatchArgs', 'ResourceClaimSpecPatchArgsDict', 'outputs.ResourceClaimSpecPatch']] spec: spec describes what is being requested and how to configure it. The spec is immutable.
         """
         ...
     @overload
@@ -225,7 +225,7 @@ class ResourceClaimPatch(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Optional['_meta.v1.outputs.ObjectMetaPatch']]:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -233,7 +233,7 @@ class ResourceClaimPatch(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output[Optional['outputs.ResourceClaimSpecPatch']]:
         """
-        Spec describes what is being requested and how to configure it. The spec is immutable.
+        spec describes what is being requested and how to configure it. The spec is immutable.
         """
         return pulumi.get(self, "spec")
 
@@ -241,7 +241,7 @@ class ResourceClaimPatch(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[Optional['outputs.ResourceClaimStatusPatch']]:
         """
-        Status describes whether the claim is ready to use and what has been allocated.
+        status describes whether the claim is ready to use and what has been allocated.
         """
         return pulumi.get(self, "status")
 

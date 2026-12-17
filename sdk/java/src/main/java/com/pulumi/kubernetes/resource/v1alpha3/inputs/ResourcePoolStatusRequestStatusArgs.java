@@ -24,18 +24,18 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
     public static final ResourcePoolStatusRequestStatusArgs Empty = new ResourcePoolStatusRequestStatusArgs();
 
     /**
-     * Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+     * conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
      * 
-     * Known condition types: - &#34;Complete&#34;: True when the request has been processed successfully - &#34;Failed&#34;: True when the request could not be processed
+     * Known condition types: - &#34;Complete&#34;: True when the request has been processed successfully - &#34;Failed&#34;: True when the request could not be processed - &#34;WaitingForPools&#34;: True while the controller waits for incomplete pools
      * 
      */
     @Import(name="conditions")
     private @Nullable Output<List<ConditionArgs>> conditions;
 
     /**
-     * @return Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+     * @return conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
      * 
-     * Known condition types: - &#34;Complete&#34;: True when the request has been processed successfully - &#34;Failed&#34;: True when the request could not be processed
+     * Known condition types: - &#34;Complete&#34;: True when the request has been processed successfully - &#34;Failed&#34;: True when the request could not be processed - &#34;WaitingForPools&#34;: True while the controller waits for incomplete pools
      * 
      */
     public Optional<Output<List<ConditionArgs>>> conditions() {
@@ -43,14 +43,14 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
     }
 
     /**
-     * PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+     * poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
      * 
      */
     @Import(name="poolCount", required=true)
     private Output<Integer> poolCount;
 
     /**
-     * @return PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+     * @return poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
      * 
      */
     public Output<Integer> poolCount() {
@@ -58,14 +58,14 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
     }
 
     /**
-     * Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+     * pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
      * 
      */
     @Import(name="pools")
     private @Nullable Output<List<PoolStatusArgs>> pools;
 
     /**
-     * @return Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+     * @return pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
      * 
      */
     public Optional<Output<List<PoolStatusArgs>>> pools() {
@@ -99,9 +99,9 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
         }
 
         /**
-         * @param conditions Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+         * @param conditions conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
          * 
-         * Known condition types: - &#34;Complete&#34;: True when the request has been processed successfully - &#34;Failed&#34;: True when the request could not be processed
+         * Known condition types: - &#34;Complete&#34;: True when the request has been processed successfully - &#34;Failed&#34;: True when the request could not be processed - &#34;WaitingForPools&#34;: True while the controller waits for incomplete pools
          * 
          * @return builder
          * 
@@ -112,9 +112,9 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
         }
 
         /**
-         * @param conditions Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+         * @param conditions conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
          * 
-         * Known condition types: - &#34;Complete&#34;: True when the request has been processed successfully - &#34;Failed&#34;: True when the request could not be processed
+         * Known condition types: - &#34;Complete&#34;: True when the request has been processed successfully - &#34;Failed&#34;: True when the request could not be processed - &#34;WaitingForPools&#34;: True while the controller waits for incomplete pools
          * 
          * @return builder
          * 
@@ -124,9 +124,9 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
         }
 
         /**
-         * @param conditions Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+         * @param conditions conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
          * 
-         * Known condition types: - &#34;Complete&#34;: True when the request has been processed successfully - &#34;Failed&#34;: True when the request could not be processed
+         * Known condition types: - &#34;Complete&#34;: True when the request has been processed successfully - &#34;Failed&#34;: True when the request could not be processed - &#34;WaitingForPools&#34;: True while the controller waits for incomplete pools
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
         }
 
         /**
-         * @param poolCount PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+         * @param poolCount poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
         }
 
         /**
-         * @param poolCount PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+         * @param poolCount poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
         }
 
         /**
-         * @param pools Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+         * @param pools pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
         }
 
         /**
-         * @param pools Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+         * @param pools pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ResourcePoolStatusRequestStatusArgs extends com.pulumi.resour
         }
 
         /**
-         * @param pools Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+         * @param pools pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
          * 
          * @return builder
          * 

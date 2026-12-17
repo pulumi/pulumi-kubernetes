@@ -16,31 +16,31 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ConfigMapNodeConfigSourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+        /// kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
         /// </summary>
         [Input("kubeletConfigKey", required: true)]
         public Input<string> KubeletConfigKey { get; set; } = null!;
 
         /// <summary>
-        /// Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+        /// name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+        /// namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
         /// </summary>
         [Input("namespace", required: true)]
         public Input<string> Namespace { get; set; } = null!;
 
         /// <summary>
-        /// ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+        /// resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
         /// </summary>
         [Input("resourceVersion")]
         public Input<string>? ResourceVersion { get; set; }
 
         /// <summary>
-        /// UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+        /// uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
         /// </summary>
         [Input("uid")]
         public Input<string>? Uid { get; set; }

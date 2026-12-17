@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class PodSchedulingGatePatch
     {
         /// <summary>
-        /// Name of the scheduling gate. Each scheduling gate must have a unique name field.
+        /// name of the scheduling gate. Each scheduling gate must have a unique name field.
         /// </summary>
         public readonly string Name;
 

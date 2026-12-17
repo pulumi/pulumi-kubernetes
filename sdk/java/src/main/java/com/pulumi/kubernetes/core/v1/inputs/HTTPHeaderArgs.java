@@ -19,14 +19,14 @@ public final class HTTPHeaderArgs extends com.pulumi.resources.ResourceArgs {
     public static final HTTPHeaderArgs Empty = new HTTPHeaderArgs();
 
     /**
-     * The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+     * name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+     * @return name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
      * 
      */
     public Output<String> name() {
@@ -34,14 +34,14 @@ public final class HTTPHeaderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The header field value
+     * value is the header field value
      * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
-     * @return The header field value
+     * @return value is the header field value
      * 
      */
     public Output<String> value() {
@@ -74,7 +74,7 @@ public final class HTTPHeaderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+         * @param name name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
          * 
          * @return builder
          * 
@@ -85,7 +85,7 @@ public final class HTTPHeaderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+         * @param name name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
          * 
          * @return builder
          * 
@@ -95,7 +95,7 @@ public final class HTTPHeaderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The header field value
+         * @param value value is the header field value
          * 
          * @return builder
          * 
@@ -106,7 +106,7 @@ public final class HTTPHeaderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The header field value
+         * @param value value is the header field value
          * 
          * @return builder
          * 

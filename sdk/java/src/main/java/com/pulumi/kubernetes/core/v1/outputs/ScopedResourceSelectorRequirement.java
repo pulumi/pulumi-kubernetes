@@ -13,38 +13,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ScopedResourceSelectorRequirement {
     /**
-     * @return Represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
+     * @return operator represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
      * 
      */
     private String operator;
     /**
-     * @return The name of the scope that the selector applies to.
+     * @return scopeName is the name of the scope that the selector applies to.
      * 
      */
     private String scopeName;
     /**
-     * @return An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+     * @return values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
      * 
      */
     private @Nullable List<String> values;
 
     private ScopedResourceSelectorRequirement() {}
     /**
-     * @return Represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
+     * @return operator represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
      * 
      */
     public String operator() {
         return this.operator;
     }
     /**
-     * @return The name of the scope that the selector applies to.
+     * @return scopeName is the name of the scope that the selector applies to.
      * 
      */
     public String scopeName() {
         return this.scopeName;
     }
     /**
-     * @return An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+     * @return values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
      * 
      */
     public List<String> values() {

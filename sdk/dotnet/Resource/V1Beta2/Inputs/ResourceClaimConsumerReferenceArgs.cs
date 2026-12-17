@@ -16,25 +16,25 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
     public class ResourceClaimConsumerReferenceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+        /// apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
         /// </summary>
         [Input("apiGroup")]
         public Input<string>? ApiGroup { get; set; }
 
         /// <summary>
-        /// Name is the name of resource being referenced.
+        /// name is the name of resource being referenced.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Resource is the type of resource being referenced, for example "pods".
+        /// resource is the type of resource being referenced, for example "pods".
         /// </summary>
         [Input("resource", required: true)]
         public Input<string> Resource { get; set; } = null!;
 
         /// <summary>
-        /// UID identifies exactly one incarnation of the resource.
+        /// uid identifies exactly one incarnation of the resource.
         /// </summary>
         [Input("uid", required: true)]
         public Input<string> Uid { get; set; } = null!;

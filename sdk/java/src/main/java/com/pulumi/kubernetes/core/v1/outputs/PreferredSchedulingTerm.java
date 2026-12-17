@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class PreferredSchedulingTerm {
     /**
-     * @return A node selector term, associated with the corresponding weight.
+     * @return preference is a node selector term, associated with the corresponding weight.
      * 
      */
     private NodeSelectorTerm preference;
     /**
-     * @return Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+     * @return weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
      * 
      */
     private Integer weight;
 
     private PreferredSchedulingTerm() {}
     /**
-     * @return A node selector term, associated with the corresponding weight.
+     * @return preference is a node selector term, associated with the corresponding weight.
      * 
      */
     public NodeSelectorTerm preference() {
         return this.preference;
     }
     /**
-     * @return Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+     * @return weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
      * 
      */
     public Integer weight() {

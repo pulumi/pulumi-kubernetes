@@ -13,21 +13,21 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CapacityRequestPolicyRange {
     /**
-     * @return Max defines the upper limit for capacity that can be requested.
+     * @return max defines the upper limit for capacity that can be requested.
      * 
      * Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
      * 
      */
     private @Nullable String max;
     /**
-     * @return Min specifies the minimum capacity allowed for a consumption request.
+     * @return min specifies the minimum capacity allowed for a consumption request.
      * 
      * Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
      * 
      */
     private String min;
     /**
-     * @return Step defines the step size between valid capacity amounts within the range.
+     * @return step defines the step size between valid capacity amounts within the range.
      * 
      * Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
      * 
@@ -36,7 +36,7 @@ public final class CapacityRequestPolicyRange {
 
     private CapacityRequestPolicyRange() {}
     /**
-     * @return Max defines the upper limit for capacity that can be requested.
+     * @return max defines the upper limit for capacity that can be requested.
      * 
      * Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
      * 
@@ -45,7 +45,7 @@ public final class CapacityRequestPolicyRange {
         return Optional.ofNullable(this.max);
     }
     /**
-     * @return Min specifies the minimum capacity allowed for a consumption request.
+     * @return min specifies the minimum capacity allowed for a consumption request.
      * 
      * Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
      * 
@@ -54,7 +54,7 @@ public final class CapacityRequestPolicyRange {
         return this.min;
     }
     /**
-     * @return Step defines the step size between valid capacity amounts within the range.
+     * @return step defines the step size between valid capacity amounts within the range.
      * 
      * Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
      * 

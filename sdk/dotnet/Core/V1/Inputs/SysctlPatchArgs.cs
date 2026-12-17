@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class SysctlPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Name of a property to set
+        /// name of a property to set
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Value of a property to set
+        /// value of a property to set
         /// </summary>
         [Input("value")]
         public Input<string>? Value { get; set; }

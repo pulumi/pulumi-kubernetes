@@ -82,7 +82,7 @@ public final class PersistentVolumeClaimStatusPatch {
      */
     private @Nullable String currentVolumeAttributesClassName;
     /**
-     * @return healthStatus contains the latest controller-reported health information for the volume bound to this claim.
+     * @return healthStatus contains the latest controller-reported health information for the volume bound to this claim. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
      * 
      */
     private @Nullable VolumeHealthStatusPatch healthStatus;
@@ -181,7 +181,7 @@ public final class PersistentVolumeClaimStatusPatch {
         return Optional.ofNullable(this.currentVolumeAttributesClassName);
     }
     /**
-     * @return healthStatus contains the latest controller-reported health information for the volume bound to this claim.
+     * @return healthStatus contains the latest controller-reported health information for the volume bound to this claim. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
      * 
      */
     public Optional<VolumeHealthStatusPatch> healthStatus() {

@@ -45,14 +45,14 @@ public class ControllerRevisionPatch extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.apiVersion);
     }
     /**
-     * Data is the serialized representation of the state.
+     * data is the serialized representation of the state.
      * 
      */
     @Export(name="data", refs={JsonElement.class}, tree="[0]")
     private Output</* @Nullable */ JsonElement> data;
 
     /**
-     * @return Data is the serialized representation of the state.
+     * @return data is the serialized representation of the state.
      * 
      */
     public Output<Optional<JsonElement>> data() {
@@ -73,28 +73,28 @@ public class ControllerRevisionPatch extends com.pulumi.resources.CustomResource
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Revision indicates the revision of the state represented by Data.
+     * revision indicates the revision of the state represented by Data.
      * 
      */
     @Export(name="revision", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> revision;
 
     /**
-     * @return Revision indicates the revision of the state represented by Data.
+     * @return revision indicates the revision of the state represented by Data.
      * 
      */
     public Output<Optional<Integer>> revision() {

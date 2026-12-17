@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class Taint {
     /**
-     * @return Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+     * @return effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
      * 
      */
     private String effect;
     /**
-     * @return Required. The taint key to be applied to a node.
+     * @return key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
      * 
      */
     private String key;
     /**
-     * @return TimeAdded represents the time at which the taint was added.
+     * @return timeAdded represents the time at which the taint was added.
      * 
      */
     private @Nullable String timeAdded;
     /**
-     * @return The taint value corresponding to the taint key.
+     * @return value is the taint value corresponding to the taint key.
      * 
      */
     private @Nullable String value;
 
     private Taint() {}
     /**
-     * @return Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+     * @return effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
      * 
      */
     public String effect() {
         return this.effect;
     }
     /**
-     * @return Required. The taint key to be applied to a node.
+     * @return key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return TimeAdded represents the time at which the taint was added.
+     * @return timeAdded represents the time at which the taint was added.
      * 
      */
     public Optional<String> timeAdded() {
         return Optional.ofNullable(this.timeAdded);
     }
     /**
-     * @return The taint value corresponding to the taint key.
+     * @return value is the taint value corresponding to the taint key.
      * 
      */
     public Optional<String> value() {

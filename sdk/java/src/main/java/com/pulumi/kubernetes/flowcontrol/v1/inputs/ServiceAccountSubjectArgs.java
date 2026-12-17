@@ -19,14 +19,14 @@ public final class ServiceAccountSubjectArgs extends com.pulumi.resources.Resour
     public static final ServiceAccountSubjectArgs Empty = new ServiceAccountSubjectArgs();
 
     /**
-     * `name` is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
+     * name is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return `name` is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
+     * @return name is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
      * 
      */
     public Output<String> name() {
@@ -34,14 +34,14 @@ public final class ServiceAccountSubjectArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * `namespace` is the namespace of matching ServiceAccount objects. Required.
+     * namespace is the namespace of matching ServiceAccount objects. Required.
      * 
      */
     @Import(name="namespace", required=true)
     private Output<String> namespace;
 
     /**
-     * @return `namespace` is the namespace of matching ServiceAccount objects. Required.
+     * @return namespace is the namespace of matching ServiceAccount objects. Required.
      * 
      */
     public Output<String> namespace() {
@@ -74,7 +74,7 @@ public final class ServiceAccountSubjectArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param name `name` is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
+         * @param name name is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
          * 
          * @return builder
          * 
@@ -85,7 +85,7 @@ public final class ServiceAccountSubjectArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param name `name` is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
+         * @param name name is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
          * 
          * @return builder
          * 
@@ -95,7 +95,7 @@ public final class ServiceAccountSubjectArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param namespace `namespace` is the namespace of matching ServiceAccount objects. Required.
+         * @param namespace namespace is the namespace of matching ServiceAccount objects. Required.
          * 
          * @return builder
          * 
@@ -106,7 +106,7 @@ public final class ServiceAccountSubjectArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param namespace `namespace` is the namespace of matching ServiceAccount objects. Required.
+         * @param namespace namespace is the namespace of matching ServiceAccount objects. Required.
          * 
          * @return builder
          * 

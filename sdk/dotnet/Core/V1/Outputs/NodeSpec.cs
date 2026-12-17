@@ -17,15 +17,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class NodeSpec
     {
         /// <summary>
-        /// Deprecated: Previously used to specify the source of the node's configuration for the DynamicKubeletConfig feature. This feature is removed.
+        /// configSource previously used to specify the source of the node's configuration for the DynamicKubeletConfig feature. Deprecated. This feature is removed.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.NodeConfigSource ConfigSource;
         /// <summary>
-        /// Deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
+        /// externalID is deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
         /// </summary>
         public readonly string ExternalID;
         /// <summary>
-        /// PodCIDR represents the pod IP range assigned to the node.
+        /// podCIDR represents the pod IP range assigned to the node.
         /// </summary>
         public readonly string PodCIDR;
         /// <summary>
@@ -33,19 +33,19 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly ImmutableArray<string> PodCIDRs;
         /// <summary>
-        /// PodPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.
+        /// podPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.NodePodPreemptionPolicy PodPreemptionPolicy;
         /// <summary>
-        /// ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
+        /// providerID is the ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
         /// </summary>
         public readonly string ProviderID;
         /// <summary>
-        /// If specified, the node's taints.
+        /// taints if specified, is the node's taints.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.Taint> Taints;
         /// <summary>
-        /// Unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
+        /// unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
         /// </summary>
         public readonly bool Unschedulable;
 

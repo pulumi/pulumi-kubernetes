@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodResourceClaimStatus {
     /**
-     * @return Name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
+     * @return name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
      * 
      */
     private String name;
     /**
-     * @return ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * @return resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      * 
      * When the DRAWorkloadResourceClaims feature is enabled and the corresponding PodResourceClaim matches a PodGroupResourceClaim made by the Pod&#39;s PodGroup, then this is the name of the ResourceClaim generated and reserved for the PodGroup.
      * 
@@ -29,14 +29,14 @@ public final class PodResourceClaimStatus {
 
     private PodResourceClaimStatus() {}
     /**
-     * @return Name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
+     * @return name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * @return resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      * 
      * When the DRAWorkloadResourceClaims feature is enabled and the corresponding PodResourceClaim matches a PodGroupResourceClaim made by the Pod&#39;s PodGroup, then this is the name of the ResourceClaim generated and reserved for the PodGroup.
      * 

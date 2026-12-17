@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class DownwardAPIProjection
     {
         /// <summary>
-        /// Items is a list of DownwardAPIVolume file
+        /// items is a list of DownwardAPIVolume file
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.DownwardAPIVolumeFile> Items;
 

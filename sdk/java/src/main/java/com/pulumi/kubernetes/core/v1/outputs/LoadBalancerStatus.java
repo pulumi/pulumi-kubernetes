@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class LoadBalancerStatus {
     /**
-     * @return Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+     * @return ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
      * 
      */
     private @Nullable List<LoadBalancerIngress> ingress;
 
     private LoadBalancerStatus() {}
     /**
-     * @return Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+     * @return ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
      * 
      */
     public List<LoadBalancerIngress> ingress() {

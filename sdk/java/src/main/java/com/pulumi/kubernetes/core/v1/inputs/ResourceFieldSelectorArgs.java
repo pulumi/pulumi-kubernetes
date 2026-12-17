@@ -21,14 +21,14 @@ public final class ResourceFieldSelectorArgs extends com.pulumi.resources.Resour
     public static final ResourceFieldSelectorArgs Empty = new ResourceFieldSelectorArgs();
 
     /**
-     * Container name: required for volumes, optional for env vars
+     * containerName is the name of the container: required for volumes, optional for env vars
      * 
      */
     @Import(name="containerName")
     private @Nullable Output<String> containerName;
 
     /**
-     * @return Container name: required for volumes, optional for env vars
+     * @return containerName is the name of the container: required for volumes, optional for env vars
      * 
      */
     public Optional<Output<String>> containerName() {
@@ -36,14 +36,14 @@ public final class ResourceFieldSelectorArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies the output format of the exposed resources, defaults to &#34;1&#34;
+     * divisor optionally indicates how the resource from the container should be scaled. If unset or 0, the resource is not scaled (divisor is treated as 1).
      * 
      */
     @Import(name="divisor")
     private @Nullable Output<String> divisor;
 
     /**
-     * @return Specifies the output format of the exposed resources, defaults to &#34;1&#34;
+     * @return divisor optionally indicates how the resource from the container should be scaled. If unset or 0, the resource is not scaled (divisor is treated as 1).
      * 
      */
     public Optional<Output<String>> divisor() {
@@ -51,14 +51,14 @@ public final class ResourceFieldSelectorArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Required: resource to select
+     * resource is the resource to select
      * 
      */
     @Import(name="resource", required=true)
     private Output<String> resource;
 
     /**
-     * @return Required: resource to select
+     * @return resource is the resource to select
      * 
      */
     public Output<String> resource() {
@@ -92,7 +92,7 @@ public final class ResourceFieldSelectorArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param containerName Container name: required for volumes, optional for env vars
+         * @param containerName containerName is the name of the container: required for volumes, optional for env vars
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ResourceFieldSelectorArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param containerName Container name: required for volumes, optional for env vars
+         * @param containerName containerName is the name of the container: required for volumes, optional for env vars
          * 
          * @return builder
          * 
@@ -113,7 +113,7 @@ public final class ResourceFieldSelectorArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param divisor Specifies the output format of the exposed resources, defaults to &#34;1&#34;
+         * @param divisor divisor optionally indicates how the resource from the container should be scaled. If unset or 0, the resource is not scaled (divisor is treated as 1).
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class ResourceFieldSelectorArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param divisor Specifies the output format of the exposed resources, defaults to &#34;1&#34;
+         * @param divisor divisor optionally indicates how the resource from the container should be scaled. If unset or 0, the resource is not scaled (divisor is treated as 1).
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class ResourceFieldSelectorArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param resource Required: resource to select
+         * @param resource resource is the resource to select
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class ResourceFieldSelectorArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param resource Required: resource to select
+         * @param resource resource is the resource to select
          * 
          * @return builder
          * 

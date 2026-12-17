@@ -14,7 +14,7 @@ import * as utilities from "../../utilities";
  * Conflicts will result in an error by default, but can be forced using the "pulumi.com/patchForce" annotation. See the
  * [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
  * additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
- * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+ * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
  */
 export class ResourcePoolStatusRequestPatch extends pulumi.CustomResource {
     /**
@@ -62,15 +62,15 @@ export class ResourcePoolStatusRequestPatch extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"ResourcePoolStatusRequest">;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMetaPatch>;
     /**
-     * Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * spec defines the filters for which pools to include in the status. The spec is immutable once created.
      */
     declare public readonly spec: pulumi.Output<outputs.resource.v1alpha3.ResourcePoolStatusRequestSpecPatch>;
     /**
-     * Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+     * status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
      */
     declare public /*out*/ readonly status: pulumi.Output<outputs.resource.v1alpha3.ResourcePoolStatusRequestStatusPatch>;
 
@@ -115,11 +115,11 @@ export interface ResourcePoolStatusRequestPatchArgs {
      */
     kind?: pulumi.Input<"ResourcePoolStatusRequest" | undefined>;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMetaPatch | undefined>;
     /**
-     * Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * spec defines the filters for which pools to include in the status. The spec is immutable once created.
      */
     spec?: pulumi.Input<inputs.resource.v1alpha3.ResourcePoolStatusRequestSpecPatch | undefined>;
 }

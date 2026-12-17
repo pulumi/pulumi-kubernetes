@@ -764,26 +764,33 @@ class IngressClass(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 spec: 'outputs.IngressClassSpec',
                  api_version: Optional[Literal['networking.k8s.io/v1']] = None,
                  kind: Optional[Literal['IngressClass']] = None,
-                 metadata: Optional['_meta.v1.outputs.ObjectMeta'] = None,
-                 spec: Optional['outputs.IngressClassSpec'] = None):
+                 metadata: Optional['_meta.v1.outputs.ObjectMeta'] = None):
         """
         IngressClass represents the class of the Ingress, referenced by the Ingress Spec. The `ingressclass.kubernetes.io/is-default-class` annotation can be used to indicate that an IngressClass should be considered default. When a single IngressClass resource has this annotation set to true, new Ingress resources without a class specified will be assigned this default class.
 
+        :param 'IngressClassSpecArgs' spec: spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         :param Literal['networking.k8s.io/v1'] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param Literal['IngressClass'] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
         :param '_meta.v1.ObjectMetaArgs' metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param 'IngressClassSpecArgs' spec: spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
+        pulumi.set(__self__, "spec", spec)
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'networking.k8s.io/v1')
         if kind is not None:
             pulumi.set(__self__, "kind", 'IngressClass')
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
-        if spec is not None:
-            pulumi.set(__self__, "spec", spec)
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> 'outputs.IngressClassSpec':
+        """
+        spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        """
+        return pulumi.get(self, "spec")
 
     @_builtins.property
     @pulumi.getter(name="apiVersion")
@@ -808,14 +815,6 @@ class IngressClass(dict):
         metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
-
-    @_builtins.property
-    @pulumi.getter
-    def spec(self) -> Optional['outputs.IngressClassSpec']:
-        """
-        spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-        """
-        return pulumi.get(self, "spec")
 
 
 @pulumi.output_type
@@ -1000,7 +999,7 @@ class IngressClassSpec(dict):
     IngressClassSpec provides information about the class of an Ingress.
     """
     def __init__(__self__, *,
-                 controller: Optional[_builtins.str] = None,
+                 controller: _builtins.str,
                  parameters: Optional['outputs.IngressClassParametersReference'] = None):
         """
         IngressClassSpec provides information about the class of an Ingress.
@@ -1008,14 +1007,13 @@ class IngressClassSpec(dict):
         :param _builtins.str controller: controller refers to the name of the controller that should handle this class. This allows for different "flavors" that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. "acme.io/ingress-controller". This field is immutable.
         :param 'IngressClassParametersReferenceArgs' parameters: parameters is a link to a custom resource containing additional configuration for the controller. This is optional if the controller does not require extra parameters.
         """
-        if controller is not None:
-            pulumi.set(__self__, "controller", controller)
+        pulumi.set(__self__, "controller", controller)
         if parameters is not None:
             pulumi.set(__self__, "parameters", parameters)
 
     @_builtins.property
     @pulumi.getter
-    def controller(self) -> Optional[_builtins.str]:
+    def controller(self) -> _builtins.str:
         """
         controller refers to the name of the controller that should handle this class. This allows for different "flavors" that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. "acme.io/ingress-controller". This field is immutable.
         """

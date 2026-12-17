@@ -20,14 +20,14 @@ public final class PodDNSConfigOptionArgs extends com.pulumi.resources.ResourceA
     public static final PodDNSConfigOptionArgs Empty = new PodDNSConfigOptionArgs();
 
     /**
-     * Name is this DNS resolver option&#39;s name. Required.
+     * name is this DNS resolver option&#39;s name. Required.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name is this DNS resolver option&#39;s name. Required.
+     * @return name is this DNS resolver option&#39;s name. Required.
      * 
      */
     public Optional<Output<String>> name() {
@@ -35,14 +35,14 @@ public final class PodDNSConfigOptionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Value is this DNS resolver option&#39;s value.
+     * value is this DNS resolver option&#39;s value.
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return Value is this DNS resolver option&#39;s value.
+     * @return value is this DNS resolver option&#39;s value.
      * 
      */
     public Optional<Output<String>> value() {
@@ -75,7 +75,7 @@ public final class PodDNSConfigOptionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name Name is this DNS resolver option&#39;s name. Required.
+         * @param name name is this DNS resolver option&#39;s name. Required.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class PodDNSConfigOptionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name Name is this DNS resolver option&#39;s name. Required.
+         * @param name name is this DNS resolver option&#39;s name. Required.
          * 
          * @return builder
          * 
@@ -96,7 +96,7 @@ public final class PodDNSConfigOptionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param value Value is this DNS resolver option&#39;s value.
+         * @param value value is this DNS resolver option&#39;s value.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class PodDNSConfigOptionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param value Value is this DNS resolver option&#39;s value.
+         * @param value value is this DNS resolver option&#39;s value.
          * 
          * @return builder
          * 

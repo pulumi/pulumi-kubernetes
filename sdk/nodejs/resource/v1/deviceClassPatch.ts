@@ -62,11 +62,11 @@ export class DeviceClassPatch extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"DeviceClass">;
     /**
-     * Standard object metadata
+     * metadata is the standard object's metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMetaPatch>;
     /**
-     * Spec defines what can be allocated and how to configure it.
+     * spec defines what can be allocated and how to configure it.
      *
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      *
@@ -115,11 +115,11 @@ export interface DeviceClassPatchArgs {
      */
     kind?: pulumi.Input<"DeviceClass" | undefined>;
     /**
-     * Standard object metadata
+     * metadata is the standard object's metadata.
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMetaPatch | undefined>;
     /**
-     * Spec defines what can be allocated and how to configure it.
+     * spec defines what can be allocated and how to configure it.
      *
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      *

@@ -49,14 +49,14 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaPatchArgs> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Optional<Output<ObjectMetaPatchArgs>> metadata() {
@@ -64,14 +64,14 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Spec describes what is being requested and how to configure it. The spec is immutable.
+     * spec describes what is being requested and how to configure it. The spec is immutable.
      * 
      */
     @Import(name="spec")
     private @Nullable Output<ResourceClaimSpecPatchArgs> spec;
 
     /**
-     * @return Spec describes what is being requested and how to configure it. The spec is immutable.
+     * @return spec describes what is being requested and how to configure it. The spec is immutable.
      * 
      */
     public Optional<Output<ResourceClaimSpecPatchArgs>> spec() {
@@ -160,7 +160,7 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param spec Spec describes what is being requested and how to configure it. The spec is immutable.
+         * @param spec spec describes what is being requested and how to configure it. The spec is immutable.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param spec Spec describes what is being requested and how to configure it. The spec is immutable.
+         * @param spec spec describes what is being requested and how to configure it. The spec is immutable.
          * 
          * @return builder
          * 

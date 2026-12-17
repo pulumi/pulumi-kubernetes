@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class NodeRuntimeHandler
     {
         /// <summary>
-        /// Supported features.
+        /// features is the set of supported features.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.NodeRuntimeHandlerFeatures Features;
         /// <summary>
-        /// Runtime handler name. Empty for the default runtime handler.
+        /// name is the runtime handler name. Empty for the default runtime handler.
         /// </summary>
         public readonly string Name;
 

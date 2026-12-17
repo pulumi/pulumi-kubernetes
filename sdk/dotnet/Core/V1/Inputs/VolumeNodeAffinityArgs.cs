@@ -18,8 +18,8 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         /// <summary>
         /// required specifies hard node constraints that must be met.
         /// </summary>
-        [Input("required")]
-        public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSelectorArgs>? Required { get; set; }
+        [Input("required", required: true)]
+        public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSelectorArgs> Required { get; set; } = null!;
 
         public VolumeNodeAffinityArgs()
         {

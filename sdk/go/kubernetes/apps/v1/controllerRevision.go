@@ -19,13 +19,13 @@ type ControllerRevision struct {
 
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringOutput `pulumi:"apiVersion"`
-	// Data is the serialized representation of the state.
+	// data is the serialized representation of the state.
 	Data pulumi.AnyOutput `pulumi:"data"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringOutput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaOutput `pulumi:"metadata"`
-	// Revision indicates the revision of the state represented by Data.
+	// revision indicates the revision of the state represented by Data.
 	Revision pulumi.IntOutput `pulumi:"revision"`
 }
 
@@ -91,13 +91,13 @@ func ControllerRevisionExists(ctx *pulumi.Context,
 type controllerRevisionArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
-	// Data is the serialized representation of the state.
+	// data is the serialized representation of the state.
 	Data interface{} `pulumi:"data"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Revision indicates the revision of the state represented by Data.
+	// revision indicates the revision of the state represented by Data.
 	Revision *int `pulumi:"revision"`
 }
 
@@ -105,13 +105,13 @@ type controllerRevisionArgs struct {
 type ControllerRevisionArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput
-	// Data is the serialized representation of the state.
+	// data is the serialized representation of the state.
 	Data pulumi.Input
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput
-	// Revision indicates the revision of the state represented by Data.
+	// revision indicates the revision of the state represented by Data.
 	Revision pulumi.IntPtrInput
 }
 
@@ -207,7 +207,7 @@ func (o ControllerRevisionOutput) ApiVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ControllerRevision) pulumi.StringOutput { return v.ApiVersion }).(pulumi.StringOutput)
 }
 
-// Data is the serialized representation of the state.
+// data is the serialized representation of the state.
 func (o ControllerRevisionOutput) Data() pulumi.AnyOutput {
 	return o.ApplyT(func(v *ControllerRevision) pulumi.AnyOutput { return v.Data }).(pulumi.AnyOutput)
 }
@@ -217,12 +217,12 @@ func (o ControllerRevisionOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v *ControllerRevision) pulumi.StringOutput { return v.Kind }).(pulumi.StringOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o ControllerRevisionOutput) Metadata() metav1.ObjectMetaOutput {
 	return o.ApplyT(func(v *ControllerRevision) metav1.ObjectMetaOutput { return v.Metadata }).(metav1.ObjectMetaOutput)
 }
 
-// Revision indicates the revision of the state represented by Data.
+// revision indicates the revision of the state represented by Data.
 func (o ControllerRevisionOutput) Revision() pulumi.IntOutput {
 	return o.ApplyT(func(v *ControllerRevision) pulumi.IntOutput { return v.Revision }).(pulumi.IntOutput)
 }

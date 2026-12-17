@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class NodeSelectorTerm
     {
         /// <summary>
-        /// A list of node selector requirements by node's labels.
+        /// matchExpressions is a list of node selector requirements by node's labels.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.NodeSelectorRequirement> MatchExpressions;
         /// <summary>
-        /// A list of node selector requirements by node's fields.
+        /// matchFields is a list of node selector requirements by node's fields.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.NodeSelectorRequirement> MatchFields;
 

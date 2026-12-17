@@ -13,38 +13,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class LinuxContainerUser {
     /**
-     * @return GID is the primary gid initially attached to the first process in the container
+     * @return gid is the primary gid initially attached to the first process in the container
      * 
      */
     private Integer gid;
     /**
-     * @return SupplementalGroups are the supplemental groups initially attached to the first process in the container
+     * @return supplementalGroups are the supplemental groups initially attached to the first process in the container
      * 
      */
     private @Nullable List<Integer> supplementalGroups;
     /**
-     * @return UID is the primary uid initially attached to the first process in the container
+     * @return uid is the primary uid initially attached to the first process in the container
      * 
      */
     private Integer uid;
 
     private LinuxContainerUser() {}
     /**
-     * @return GID is the primary gid initially attached to the first process in the container
+     * @return gid is the primary gid initially attached to the first process in the container
      * 
      */
     public Integer gid() {
         return this.gid;
     }
     /**
-     * @return SupplementalGroups are the supplemental groups initially attached to the first process in the container
+     * @return supplementalGroups are the supplemental groups initially attached to the first process in the container
      * 
      */
     public List<Integer> supplementalGroups() {
         return this.supplementalGroups == null ? List.of() : this.supplementalGroups;
     }
     /**
-     * @return UID is the primary uid initially attached to the first process in the container
+     * @return uid is the primary uid initially attached to the first process in the container
      * 
      */
     public Integer uid() {

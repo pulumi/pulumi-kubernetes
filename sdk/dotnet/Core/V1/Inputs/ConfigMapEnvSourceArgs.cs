@@ -18,13 +18,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ConfigMapEnvSourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+        /// name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Specify whether the ConfigMap must be defined
+        /// optional specifies whether the ConfigMap must be defined
         /// </summary>
         [Input("optional")]
         public Input<bool>? Optional { get; set; }

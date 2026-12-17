@@ -26,14 +26,14 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
     public static final PodResourceClaimArgs Empty = new PodResourceClaimArgs();
 
     /**
-     * Name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
+     * name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
+     * @return name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
      * 
      */
     public Output<String> name() {
@@ -41,7 +41,7 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * ResourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
+     * resourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
      * 
      * Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
      * 
@@ -50,7 +50,7 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> resourceClaimName;
 
     /**
-     * @return ResourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
+     * @return resourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
      * 
      * Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
      * 
@@ -60,7 +60,7 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * ResourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
+     * resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
      * 
      * The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.
      * 
@@ -75,7 +75,7 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> resourceClaimTemplateName;
 
     /**
-     * @return ResourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
+     * @return resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
      * 
      * The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.
      * 
@@ -133,7 +133,7 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name Name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
+         * @param name name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
          * 
          * @return builder
          * 
@@ -144,7 +144,7 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name Name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
+         * @param name name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
          * 
          * @return builder
          * 
@@ -154,7 +154,7 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param resourceClaimName ResourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
+         * @param resourceClaimName resourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
          * 
          * Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
          * 
@@ -167,7 +167,7 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param resourceClaimName ResourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
+         * @param resourceClaimName resourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
          * 
          * Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
          * 
@@ -179,7 +179,7 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param resourceClaimTemplateName ResourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
+         * @param resourceClaimTemplateName resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
          * 
          * The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.
          * 
@@ -198,7 +198,7 @@ public final class PodResourceClaimArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param resourceClaimTemplateName ResourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
+         * @param resourceClaimTemplateName resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
          * 
          * The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.
          * 

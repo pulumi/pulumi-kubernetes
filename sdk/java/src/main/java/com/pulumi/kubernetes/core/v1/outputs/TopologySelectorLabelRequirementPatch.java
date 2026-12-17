@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class TopologySelectorLabelRequirementPatch {
     /**
-     * @return The label key that the selector applies to.
+     * @return key is the label key that the selector applies to.
      * 
      */
     private @Nullable String key;
     /**
-     * @return An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+     * @return values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
      * 
      */
     private @Nullable List<String> values;
 
     private TopologySelectorLabelRequirementPatch() {}
     /**
-     * @return The label key that the selector applies to.
+     * @return key is the label key that the selector applies to.
      * 
      */
     public Optional<String> key() {
         return Optional.ofNullable(this.key);
     }
     /**
-     * @return An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+     * @return values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
      * 
      */
     public List<String> values() {

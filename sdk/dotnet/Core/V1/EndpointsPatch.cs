@@ -31,8 +31,6 @@ namespace Pulumi.Kubernetes.Core.V1
     ///     ]
     /// 
     /// Endpoints is a legacy API and does not contain information about all Service features. Use discoveryv1.EndpointSlice for complete information about Service endpoints.
-    /// 
-    /// Deprecated: This API is deprecated in v1.33+. Use discoveryv1.EndpointSlice.
     /// </summary>
     [KubernetesResourceType("kubernetes:core/v1:EndpointsPatch")]
     public partial class EndpointsPatch : KubernetesResource

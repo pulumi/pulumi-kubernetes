@@ -22,14 +22,14 @@ public final class NodeSelectorRequirementArgs extends com.pulumi.resources.Reso
     public static final NodeSelectorRequirementArgs Empty = new NodeSelectorRequirementArgs();
 
     /**
-     * The label key that the selector applies to.
+     * key is the label key that the selector applies to.
      * 
      */
     @Import(name="key", required=true)
     private Output<String> key;
 
     /**
-     * @return The label key that the selector applies to.
+     * @return key is the label key that the selector applies to.
      * 
      */
     public Output<String> key() {
@@ -37,14 +37,14 @@ public final class NodeSelectorRequirementArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Represents a key&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
+     * operator represents a key&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
      * 
      */
     @Import(name="operator", required=true)
     private Output<String> operator;
 
     /**
-     * @return Represents a key&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
+     * @return operator represents a key&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
      * 
      */
     public Output<String> operator() {
@@ -52,14 +52,14 @@ public final class NodeSelectorRequirementArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
+     * values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
      * 
      */
     @Import(name="values")
     private @Nullable Output<List<String>> values;
 
     /**
-     * @return An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
+     * @return values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
      * 
      */
     public Optional<Output<List<String>>> values() {
@@ -93,7 +93,7 @@ public final class NodeSelectorRequirementArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param key The label key that the selector applies to.
+         * @param key key is the label key that the selector applies to.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class NodeSelectorRequirementArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param key The label key that the selector applies to.
+         * @param key key is the label key that the selector applies to.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class NodeSelectorRequirementArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param operator Represents a key&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
+         * @param operator operator represents a key&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class NodeSelectorRequirementArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param operator Represents a key&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
+         * @param operator operator represents a key&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class NodeSelectorRequirementArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param values An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
+         * @param values values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class NodeSelectorRequirementArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param values An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
+         * @param values values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class NodeSelectorRequirementArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param values An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
+         * @param values values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
          * 
          * @return builder
          * 

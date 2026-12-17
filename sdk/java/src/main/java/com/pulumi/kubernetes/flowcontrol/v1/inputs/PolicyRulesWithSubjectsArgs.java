@@ -24,14 +24,14 @@ public final class PolicyRulesWithSubjectsArgs extends com.pulumi.resources.Reso
     public static final PolicyRulesWithSubjectsArgs Empty = new PolicyRulesWithSubjectsArgs();
 
     /**
-     * `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+     * nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
      * 
      */
     @Import(name="nonResourceRules")
     private @Nullable Output<List<NonResourcePolicyRuleArgs>> nonResourceRules;
 
     /**
-     * @return `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+     * @return nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
      * 
      */
     public Optional<Output<List<NonResourcePolicyRuleArgs>>> nonResourceRules() {
@@ -39,14 +39,14 @@ public final class PolicyRulesWithSubjectsArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+     * resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
      * 
      */
     @Import(name="resourceRules")
     private @Nullable Output<List<ResourcePolicyRuleArgs>> resourceRules;
 
     /**
-     * @return `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+     * @return resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
      * 
      */
     public Optional<Output<List<ResourcePolicyRuleArgs>>> resourceRules() {
@@ -95,7 +95,7 @@ public final class PolicyRulesWithSubjectsArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param nonResourceRules `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+         * @param nonResourceRules nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
          * 
          * @return builder
          * 
@@ -106,7 +106,7 @@ public final class PolicyRulesWithSubjectsArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param nonResourceRules `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+         * @param nonResourceRules nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
          * 
          * @return builder
          * 
@@ -116,7 +116,7 @@ public final class PolicyRulesWithSubjectsArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param nonResourceRules `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+         * @param nonResourceRules nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
          * 
          * @return builder
          * 
@@ -126,7 +126,7 @@ public final class PolicyRulesWithSubjectsArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resourceRules `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+         * @param resourceRules resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class PolicyRulesWithSubjectsArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resourceRules `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+         * @param resourceRules resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class PolicyRulesWithSubjectsArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resourceRules `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+         * @param resourceRules resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
          * 
          * @return builder
          * 

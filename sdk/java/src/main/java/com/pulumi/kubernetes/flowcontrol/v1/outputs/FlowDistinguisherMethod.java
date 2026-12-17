@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class FlowDistinguisherMethod {
     /**
-     * @return `type` is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
+     * @return type is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
      * 
      */
     private String type;
 
     private FlowDistinguisherMethod() {}
     /**
-     * @return `type` is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
+     * @return type is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
      * 
      */
     public String type() {

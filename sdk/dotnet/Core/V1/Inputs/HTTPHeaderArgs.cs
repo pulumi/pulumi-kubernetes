@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class HTTPHeaderArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+        /// name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// The header field value
+        /// value is the header field value
         /// </summary>
         [Input("value", required: true)]
         public Input<string> Value { get; set; } = null!;

@@ -26,19 +26,19 @@ public final class DeviceTaintRule {
      */
     private @Nullable String kind;
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     private @Nullable ObjectMeta metadata;
     /**
-     * @return Spec specifies the selector and one taint.
+     * @return spec specifies the selector and one taint.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
      */
     private DeviceTaintRuleSpec spec;
     /**
-     * @return Status provides information about what was requested in the spec.
+     * @return status provides information about what was requested in the spec.
      * 
      */
     private @Nullable DeviceTaintRuleStatus status;
@@ -59,14 +59,14 @@ public final class DeviceTaintRule {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }
     /**
-     * @return Spec specifies the selector and one taint.
+     * @return spec specifies the selector and one taint.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -75,7 +75,7 @@ public final class DeviceTaintRule {
         return this.spec;
     }
     /**
-     * @return Status provides information about what was requested in the spec.
+     * @return status provides information about what was requested in the spec.
      * 
      */
     public Optional<DeviceTaintRuleStatus> status() {

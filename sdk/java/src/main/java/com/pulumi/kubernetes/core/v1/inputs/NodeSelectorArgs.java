@@ -20,14 +20,14 @@ public final class NodeSelectorArgs extends com.pulumi.resources.ResourceArgs {
     public static final NodeSelectorArgs Empty = new NodeSelectorArgs();
 
     /**
-     * Required. A list of node selector terms. The terms are ORed.
+     * nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
      * 
      */
     @Import(name="nodeSelectorTerms", required=true)
     private Output<List<NodeSelectorTermArgs>> nodeSelectorTerms;
 
     /**
-     * @return Required. A list of node selector terms. The terms are ORed.
+     * @return nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
      * 
      */
     public Output<List<NodeSelectorTermArgs>> nodeSelectorTerms() {
@@ -59,7 +59,7 @@ public final class NodeSelectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeSelectorTerms Required. A list of node selector terms. The terms are ORed.
+         * @param nodeSelectorTerms nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class NodeSelectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeSelectorTerms Required. A list of node selector terms. The terms are ORed.
+         * @param nodeSelectorTerms nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
          * 
          * @return builder
          * 
@@ -80,7 +80,7 @@ public final class NodeSelectorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeSelectorTerms Required. A list of node selector terms. The terms are ORed.
+         * @param nodeSelectorTerms nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
          * 
          * @return builder
          * 

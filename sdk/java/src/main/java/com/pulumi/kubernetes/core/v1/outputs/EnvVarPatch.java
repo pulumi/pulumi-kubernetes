@@ -13,38 +13,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EnvVarPatch {
     /**
-     * @return Name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+     * @return name is the name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
      * 
      */
     private @Nullable String name;
     /**
-     * @return Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
+     * @return value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
      * 
      */
     private @Nullable String value;
     /**
-     * @return Source for the environment variable&#39;s value. Cannot be used if value is not empty.
+     * @return valueFrom is the source for the environment variable&#39;s value. Cannot be used if value is not empty.
      * 
      */
     private @Nullable EnvVarSourcePatch valueFrom;
 
     private EnvVarPatch() {}
     /**
-     * @return Name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+     * @return name is the name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
+     * @return value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
      * 
      */
     public Optional<String> value() {
         return Optional.ofNullable(this.value);
     }
     /**
-     * @return Source for the environment variable&#39;s value. Cannot be used if value is not empty.
+     * @return valueFrom is the source for the environment variable&#39;s value. Cannot be used if value is not empty.
      * 
      */
     public Optional<EnvVarSourcePatch> valueFrom() {

@@ -13,62 +13,62 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ConfigMapNodeConfigSource {
     /**
-     * @return KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+     * @return kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
      * 
      */
     private String kubeletConfigKey;
     /**
-     * @return Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+     * @return name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
      * 
      */
     private String name;
     /**
-     * @return Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+     * @return namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
      * 
      */
     private String namespace;
     /**
-     * @return ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * @return resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      * 
      */
     private @Nullable String resourceVersion;
     /**
-     * @return UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * @return uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      * 
      */
     private @Nullable String uid;
 
     private ConfigMapNodeConfigSource() {}
     /**
-     * @return KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+     * @return kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
      * 
      */
     public String kubeletConfigKey() {
         return this.kubeletConfigKey;
     }
     /**
-     * @return Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+     * @return name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+     * @return namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
      * 
      */
     public String namespace() {
         return this.namespace;
     }
     /**
-     * @return ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * @return resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      * 
      */
     public Optional<String> resourceVersion() {
         return Optional.ofNullable(this.resourceVersion);
     }
     /**
-     * @return UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+     * @return uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
      * 
      */
     public Optional<String> uid() {

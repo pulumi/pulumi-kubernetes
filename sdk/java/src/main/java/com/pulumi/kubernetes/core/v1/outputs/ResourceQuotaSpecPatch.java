@@ -25,7 +25,7 @@ public final class ResourceQuotaSpecPatch {
      */
     private @Nullable ScopeSelectorPatch scopeSelector;
     /**
-     * @return A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+     * @return scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
      * 
      */
     private @Nullable List<String> scopes;
@@ -46,7 +46,7 @@ public final class ResourceQuotaSpecPatch {
         return Optional.ofNullable(this.scopeSelector);
     }
     /**
-     * @return A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+     * @return scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
      * 
      */
     public List<String> scopes() {

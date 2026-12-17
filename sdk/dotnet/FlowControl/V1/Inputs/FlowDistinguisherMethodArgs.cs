@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.FlowControl.V1
     public class FlowDistinguisherMethodArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+        /// type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

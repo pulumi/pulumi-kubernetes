@@ -21,14 +21,14 @@ public final class NodeRuntimeHandlerArgs extends com.pulumi.resources.ResourceA
     public static final NodeRuntimeHandlerArgs Empty = new NodeRuntimeHandlerArgs();
 
     /**
-     * Supported features.
+     * features is the set of supported features.
      * 
      */
     @Import(name="features")
     private @Nullable Output<NodeRuntimeHandlerFeaturesArgs> features;
 
     /**
-     * @return Supported features.
+     * @return features is the set of supported features.
      * 
      */
     public Optional<Output<NodeRuntimeHandlerFeaturesArgs>> features() {
@@ -36,14 +36,14 @@ public final class NodeRuntimeHandlerArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Runtime handler name. Empty for the default runtime handler.
+     * name is the runtime handler name. Empty for the default runtime handler.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Runtime handler name. Empty for the default runtime handler.
+     * @return name is the runtime handler name. Empty for the default runtime handler.
      * 
      */
     public Optional<Output<String>> name() {
@@ -76,7 +76,7 @@ public final class NodeRuntimeHandlerArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param features Supported features.
+         * @param features features is the set of supported features.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class NodeRuntimeHandlerArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param features Supported features.
+         * @param features features is the set of supported features.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class NodeRuntimeHandlerArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name Runtime handler name. Empty for the default runtime handler.
+         * @param name name is the runtime handler name. Empty for the default runtime handler.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class NodeRuntimeHandlerArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name Runtime handler name. Empty for the default runtime handler.
+         * @param name name is the runtime handler name. Empty for the default runtime handler.
          * 
          * @return builder
          * 

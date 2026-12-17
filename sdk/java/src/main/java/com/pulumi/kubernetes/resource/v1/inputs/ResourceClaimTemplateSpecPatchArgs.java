@@ -21,14 +21,14 @@ public final class ResourceClaimTemplateSpecPatchArgs extends com.pulumi.resourc
     public static final ResourceClaimTemplateSpecPatchArgs Empty = new ResourceClaimTemplateSpecPatchArgs();
 
     /**
-     * ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+     * metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaPatchArgs> metadata;
 
     /**
-     * @return ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+     * @return metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
      * 
      */
     public Optional<Output<ObjectMetaPatchArgs>> metadata() {
@@ -36,14 +36,14 @@ public final class ResourceClaimTemplateSpecPatchArgs extends com.pulumi.resourc
     }
 
     /**
-     * Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+     * spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
      * 
      */
     @Import(name="spec")
     private @Nullable Output<ResourceClaimSpecPatchArgs> spec;
 
     /**
-     * @return Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+     * @return spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
      * 
      */
     public Optional<Output<ResourceClaimSpecPatchArgs>> spec() {
@@ -76,7 +76,7 @@ public final class ResourceClaimTemplateSpecPatchArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param metadata ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+         * @param metadata metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class ResourceClaimTemplateSpecPatchArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param metadata ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+         * @param metadata metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class ResourceClaimTemplateSpecPatchArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param spec Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+         * @param spec spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class ResourceClaimTemplateSpecPatchArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param spec Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+         * @param spec spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
          * 
          * @return builder
          * 

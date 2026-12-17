@@ -16,21 +16,19 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
     public class AllocationResultArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-        /// 
-        /// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+        /// allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
         /// </summary>
         [Input("allocationTimestamp")]
         public Input<string>? AllocationTimestamp { get; set; }
 
         /// <summary>
-        /// Devices is the result of allocating devices.
+        /// devices is the result of allocating devices.
         /// </summary>
         [Input("devices")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.DeviceAllocationResultArgs>? Devices { get; set; }
 
         /// <summary>
-        /// NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+        /// nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
         /// </summary>
         [Input("nodeSelector")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSelectorArgs>? NodeSelector { get; set; }

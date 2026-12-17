@@ -5,7 +5,7 @@ package com.pulumi.kubernetes.resource.v1beta2.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import com.pulumi.kubernetes.resource.v1beta2.outputs.Counter;
+import com.pulumi.kubernetes.resource.v1beta2.outputs.CounterRequirement;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceCounterConsumption {
     /**
-     * @return CompatibilityGroups is a list of opaque group names for this counter set consumption.
+     * @return compatibilityGroups is a list of opaque group names for this counter set consumption.
      * 
      * Devices that consume counters from the same counter set may only be allocated at the same time (&#34;co-allocated&#34;) if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
      * 
@@ -28,21 +28,21 @@ public final class DeviceCounterConsumption {
      */
     private @Nullable List<String> compatibilityGroups;
     /**
-     * @return CounterSet is the name of the set from which the counters defined will be consumed.
+     * @return counterSet is the name of the set from which the counters defined will be consumed.
      * 
      */
     private String counterSet;
     /**
-     * @return Counters defines the counters that will be consumed by the device.
+     * @return counters defines the counters that will be consumed by the device.
      * 
      * The maximum number of counters is 32.
      * 
      */
-    private Map<String,Counter> counters;
+    private Map<String,CounterRequirement> counters;
 
     private DeviceCounterConsumption() {}
     /**
-     * @return CompatibilityGroups is a list of opaque group names for this counter set consumption.
+     * @return compatibilityGroups is a list of opaque group names for this counter set consumption.
      * 
      * Devices that consume counters from the same counter set may only be allocated at the same time (&#34;co-allocated&#34;) if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
      * 
@@ -57,19 +57,19 @@ public final class DeviceCounterConsumption {
         return this.compatibilityGroups == null ? List.of() : this.compatibilityGroups;
     }
     /**
-     * @return CounterSet is the name of the set from which the counters defined will be consumed.
+     * @return counterSet is the name of the set from which the counters defined will be consumed.
      * 
      */
     public String counterSet() {
         return this.counterSet;
     }
     /**
-     * @return Counters defines the counters that will be consumed by the device.
+     * @return counters defines the counters that will be consumed by the device.
      * 
      * The maximum number of counters is 32.
      * 
      */
-    public Map<String,Counter> counters() {
+    public Map<String,CounterRequirement> counters() {
         return this.counters;
     }
 
@@ -84,7 +84,7 @@ public final class DeviceCounterConsumption {
     public static final class Builder {
         private @Nullable List<String> compatibilityGroups;
         private String counterSet;
-        private Map<String,Counter> counters;
+        private Map<String,CounterRequirement> counters;
         public Builder() {}
         public Builder(DeviceCounterConsumption defaults) {
     	      Objects.requireNonNull(defaults);
@@ -111,7 +111,7 @@ public final class DeviceCounterConsumption {
             return this;
         }
         @CustomType.Setter
-        public Builder counters(Map<String,Counter> counters) {
+        public Builder counters(Map<String,CounterRequirement> counters) {
             if (counters == null) {
               throw new MissingRequiredPropertyException("DeviceCounterConsumption", "counters");
             }

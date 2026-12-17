@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceAccountSubjectPatch {
     /**
-     * @return `name` is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
+     * @return name is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
      * 
      */
     private @Nullable String name;
     /**
-     * @return `namespace` is the namespace of matching ServiceAccount objects. Required.
+     * @return namespace is the namespace of matching ServiceAccount objects. Required.
      * 
      */
     private @Nullable String namespace;
 
     private ServiceAccountSubjectPatch() {}
     /**
-     * @return `name` is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
+     * @return name is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return `namespace` is the namespace of matching ServiceAccount objects. Required.
+     * @return namespace is the namespace of matching ServiceAccount objects. Required.
      * 
      */
     public Optional<String> namespace() {

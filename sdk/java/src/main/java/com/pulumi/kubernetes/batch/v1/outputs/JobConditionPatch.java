@@ -12,74 +12,74 @@ import javax.annotation.Nullable;
 @CustomType
 public final class JobConditionPatch {
     /**
-     * @return Last time the condition was checked.
+     * @return lastProbeTime is the last time the condition was checked.
      * 
      */
     private @Nullable String lastProbeTime;
     /**
-     * @return Last time the condition transit from one status to another.
+     * @return lastTransitionTime is the last time the condition transit from one status to another.
      * 
      */
     private @Nullable String lastTransitionTime;
     /**
-     * @return Human readable message indicating details about last transition.
+     * @return message is human readable message indicating details about last transition.
      * 
      */
     private @Nullable String message;
     /**
-     * @return (brief) reason for the condition&#39;s last transition.
+     * @return reason is the brief reason for the condition&#39;s last transition.
      * 
      */
     private @Nullable String reason;
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status is the status of the condition, one of True, False, Unknown.
      * 
      */
     private @Nullable String status;
     /**
-     * @return Type of job condition, Complete or Failed.
+     * @return type is the type of job condition, Complete or Failed.
      * 
      */
     private @Nullable String type;
 
     private JobConditionPatch() {}
     /**
-     * @return Last time the condition was checked.
+     * @return lastProbeTime is the last time the condition was checked.
      * 
      */
     public Optional<String> lastProbeTime() {
         return Optional.ofNullable(this.lastProbeTime);
     }
     /**
-     * @return Last time the condition transit from one status to another.
+     * @return lastTransitionTime is the last time the condition transit from one status to another.
      * 
      */
     public Optional<String> lastTransitionTime() {
         return Optional.ofNullable(this.lastTransitionTime);
     }
     /**
-     * @return Human readable message indicating details about last transition.
+     * @return message is human readable message indicating details about last transition.
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return (brief) reason for the condition&#39;s last transition.
+     * @return reason is the brief reason for the condition&#39;s last transition.
      * 
      */
     public Optional<String> reason() {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status is the status of the condition, one of True, False, Unknown.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Type of job condition, Complete or Failed.
+     * @return type is the type of job condition, Complete or Failed.
      * 
      */
     public Optional<String> type() {

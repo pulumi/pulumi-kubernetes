@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputMap<string>? _hard;
 
         /// <summary>
-        /// Hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+        /// hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
         /// </summary>
         public InputMap<string> Hard
         {
@@ -31,7 +31,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputMap<string>? _used;
 
         /// <summary>
-        /// Used is the current observed total usage of the resource in the namespace.
+        /// used is the current observed total usage of the resource in the namespace.
         /// </summary>
         public InputMap<string> Used
         {

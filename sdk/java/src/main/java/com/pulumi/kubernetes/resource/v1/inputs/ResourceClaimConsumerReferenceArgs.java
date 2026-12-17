@@ -21,14 +21,14 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
     public static final ResourceClaimConsumerReferenceArgs Empty = new ResourceClaimConsumerReferenceArgs();
 
     /**
-     * APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+     * apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
      * 
      */
     @Import(name="apiGroup")
     private @Nullable Output<String> apiGroup;
 
     /**
-     * @return APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+     * @return apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
      * 
      */
     public Optional<Output<String>> apiGroup() {
@@ -36,14 +36,14 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
     }
 
     /**
-     * Name is the name of resource being referenced.
+     * name is the name of resource being referenced.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name is the name of resource being referenced.
+     * @return name is the name of resource being referenced.
      * 
      */
     public Output<String> name() {
@@ -51,14 +51,14 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
     }
 
     /**
-     * Resource is the type of resource being referenced, for example &#34;pods&#34;.
+     * resource is the type of resource being referenced, for example &#34;pods&#34;.
      * 
      */
     @Import(name="resource", required=true)
     private Output<String> resource;
 
     /**
-     * @return Resource is the type of resource being referenced, for example &#34;pods&#34;.
+     * @return resource is the type of resource being referenced, for example &#34;pods&#34;.
      * 
      */
     public Output<String> resource() {
@@ -66,14 +66,14 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
     }
 
     /**
-     * UID identifies exactly one incarnation of the resource.
+     * uid identifies exactly one incarnation of the resource.
      * 
      */
     @Import(name="uid", required=true)
     private Output<String> uid;
 
     /**
-     * @return UID identifies exactly one incarnation of the resource.
+     * @return uid identifies exactly one incarnation of the resource.
      * 
      */
     public Output<String> uid() {
@@ -108,7 +108,7 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param apiGroup APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+         * @param apiGroup apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param apiGroup APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+         * @param apiGroup apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param name Name is the name of resource being referenced.
+         * @param name name is the name of resource being referenced.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param name Name is the name of resource being referenced.
+         * @param name name is the name of resource being referenced.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param resource Resource is the type of resource being referenced, for example &#34;pods&#34;.
+         * @param resource resource is the type of resource being referenced, for example &#34;pods&#34;.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param resource Resource is the type of resource being referenced, for example &#34;pods&#34;.
+         * @param resource resource is the type of resource being referenced, for example &#34;pods&#34;.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param uid UID identifies exactly one incarnation of the resource.
+         * @param uid uid identifies exactly one incarnation of the resource.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class ResourceClaimConsumerReferenceArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param uid UID identifies exactly one incarnation of the resource.
+         * @param uid uid identifies exactly one incarnation of the resource.
          * 
          * @return builder
          * 

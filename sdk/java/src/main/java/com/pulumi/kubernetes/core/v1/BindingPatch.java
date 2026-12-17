@@ -22,7 +22,7 @@ import javax.annotation.Nullable;
  * Conflicts will result in an error by default, but can be forced using the &#34;pulumi.com/patchForce&#34; annotation. See the
  * [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
  * additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
- * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+ * Binding assigns a pod to a node.
  * 
  */
 @ResourceType(type="kubernetes:core/v1:BindingPatch")
@@ -56,28 +56,28 @@ public class BindingPatch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * The target object that you want to bind to the standard object.
+     * target is the node that you want to bind the pod to.
      * 
      */
     @Export(name="target", refs={ObjectReferencePatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectReferencePatch> target;
 
     /**
-     * @return The target object that you want to bind to the standard object.
+     * @return target is the node that you want to bind the pod to.
      * 
      */
     public Output<Optional<ObjectReferencePatch>> target() {

@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class StorageVersionMigrationSpecPatch {
     /**
-     * @return The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+     * @return resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
      * 
      */
     private @Nullable GroupResourcePatch resource;
 
     private StorageVersionMigrationSpecPatch() {}
     /**
-     * @return The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+     * @return resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
      * 
      */
     public Optional<GroupResourcePatch> resource() {

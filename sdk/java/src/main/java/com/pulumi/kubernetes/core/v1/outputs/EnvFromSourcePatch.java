@@ -14,38 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EnvFromSourcePatch {
     /**
-     * @return The ConfigMap to select from
+     * @return configMapRef is the ConfigMap to select from
      * 
      */
     private @Nullable ConfigMapEnvSourcePatch configMapRef;
     /**
-     * @return Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+     * @return prefix is the text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
      * 
      */
     private @Nullable String prefix;
     /**
-     * @return The Secret to select from
+     * @return secretRef is the Secret to select from
      * 
      */
     private @Nullable SecretEnvSourcePatch secretRef;
 
     private EnvFromSourcePatch() {}
     /**
-     * @return The ConfigMap to select from
+     * @return configMapRef is the ConfigMap to select from
      * 
      */
     public Optional<ConfigMapEnvSourcePatch> configMapRef() {
         return Optional.ofNullable(this.configMapRef);
     }
     /**
-     * @return Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+     * @return prefix is the text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
      * 
      */
     public Optional<String> prefix() {
         return Optional.ofNullable(this.prefix);
     }
     /**
-     * @return The Secret to select from
+     * @return secretRef is the Secret to select from
      * 
      */
     public Optional<SecretEnvSourcePatch> secretRef() {

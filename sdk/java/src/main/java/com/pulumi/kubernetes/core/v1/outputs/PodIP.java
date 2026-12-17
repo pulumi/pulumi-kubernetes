@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class PodIP {
     /**
-     * @return IP is the IP address assigned to the pod
+     * @return ip is the IP address assigned to the pod
      * 
      */
     private String ip;
 
     private PodIP() {}
     /**
-     * @return IP is the IP address assigned to the pod
+     * @return ip is the IP address assigned to the pod
      * 
      */
     public String ip() {

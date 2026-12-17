@@ -21,14 +21,14 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
     public static final ContainerPortPatchArgs Empty = new ContainerPortPatchArgs();
 
     /**
-     * Number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
+     * containerPort is the number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
      * 
      */
     @Import(name="containerPort")
     private @Nullable Output<Integer> containerPort;
 
     /**
-     * @return Number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
+     * @return containerPort is the number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
      * 
      */
     public Optional<Output<Integer>> containerPort() {
@@ -36,14 +36,14 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * What host IP to bind the external port to.
+     * hostIP is the host IP to bind the external port to.
      * 
      */
     @Import(name="hostIP")
     private @Nullable Output<String> hostIP;
 
     /**
-     * @return What host IP to bind the external port to.
+     * @return hostIP is the host IP to bind the external port to.
      * 
      */
     public Optional<Output<String>> hostIP() {
@@ -51,14 +51,14 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
+     * hostPort is the number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
      * 
      */
     @Import(name="hostPort")
     private @Nullable Output<Integer> hostPort;
 
     /**
-     * @return Number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
+     * @return hostPort is the number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
      * 
      */
     public Optional<Output<Integer>> hostPort() {
@@ -66,14 +66,14 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
+     * name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
+     * @return name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
      * 
      */
     public Optional<Output<String>> name() {
@@ -81,14 +81,14 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
+     * protocol is the protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return Protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
+     * @return protocol is the protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -124,7 +124,7 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param containerPort Number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
+         * @param containerPort containerPort is the number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param containerPort Number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
+         * @param containerPort containerPort is the number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param hostIP What host IP to bind the external port to.
+         * @param hostIP hostIP is the host IP to bind the external port to.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param hostIP What host IP to bind the external port to.
+         * @param hostIP hostIP is the host IP to bind the external port to.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param hostPort Number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
+         * @param hostPort hostPort is the number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param hostPort Number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
+         * @param hostPort hostPort is the number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
+         * @param name name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
+         * @param name name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param protocol Protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
+         * @param protocol protocol is the protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class ContainerPortPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param protocol Protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
+         * @param protocol protocol is the protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
          * 
          * @return builder
          * 

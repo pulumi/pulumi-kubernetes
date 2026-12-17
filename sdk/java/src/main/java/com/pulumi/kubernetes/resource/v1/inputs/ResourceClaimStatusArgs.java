@@ -23,14 +23,14 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
     public static final ResourceClaimStatusArgs Empty = new ResourceClaimStatusArgs();
 
     /**
-     * Allocation is set once the claim has been allocated successfully.
+     * allocation is set once the claim has been allocated successfully.
      * 
      */
     @Import(name="allocation")
     private @Nullable Output<AllocationResultArgs> allocation;
 
     /**
-     * @return Allocation is set once the claim has been allocated successfully.
+     * @return allocation is set once the claim has been allocated successfully.
      * 
      */
     public Optional<Output<AllocationResultArgs>> allocation() {
@@ -38,14 +38,14 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+     * devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
      * 
      */
     @Import(name="devices")
     private @Nullable Output<List<AllocatedDeviceStatusArgs>> devices;
 
     /**
-     * @return Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+     * @return devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
      * 
      */
     public Optional<Output<List<AllocatedDeviceStatusArgs>>> devices() {
@@ -53,7 +53,7 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+     * reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
      * 
      * In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
      * 
@@ -66,7 +66,7 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
     private @Nullable Output<List<ResourceClaimConsumerReferenceArgs>> reservedFor;
 
     /**
-     * @return ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+     * @return reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
      * 
      * In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
      * 
@@ -106,7 +106,7 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param allocation Allocation is set once the claim has been allocated successfully.
+         * @param allocation allocation is set once the claim has been allocated successfully.
          * 
          * @return builder
          * 
@@ -117,7 +117,7 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param allocation Allocation is set once the claim has been allocated successfully.
+         * @param allocation allocation is set once the claim has been allocated successfully.
          * 
          * @return builder
          * 
@@ -127,7 +127,7 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param devices Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+         * @param devices devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param devices Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+         * @param devices devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param devices Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+         * @param devices devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param reservedFor ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+         * @param reservedFor reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
          * 
          * In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
          * 
@@ -175,7 +175,7 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param reservedFor ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+         * @param reservedFor reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
          * 
          * In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
          * 
@@ -191,7 +191,7 @@ public final class ResourceClaimStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param reservedFor ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+         * @param reservedFor reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
          * 
          * In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
          * 

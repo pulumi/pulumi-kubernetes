@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class SleepActionPatch
     {
         /// <summary>
-        /// Seconds is the number of seconds to sleep.
+        /// seconds is the number of seconds to sleep.
         /// </summary>
         public readonly int Seconds;
 

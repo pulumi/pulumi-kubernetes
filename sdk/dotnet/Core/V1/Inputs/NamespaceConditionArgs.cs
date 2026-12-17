@@ -16,31 +16,31 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class NamespaceConditionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Last time the condition transitioned from one status to another.
+        /// lastTransitionTime is the last time the condition transitioned from one status to another.
         /// </summary>
         [Input("lastTransitionTime")]
         public Input<string>? LastTransitionTime { get; set; }
 
         /// <summary>
-        /// Human-readable message indicating details about last transition.
+        /// message is a human-readable message indicating details about last transition.
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// Unique, one-word, CamelCase reason for the condition's last transition.
+        /// reason is the unique, one-word, CamelCase reason for the condition's last transition.
         /// </summary>
         [Input("reason")]
         public Input<string>? Reason { get; set; }
 
         /// <summary>
-        /// Status of the condition, one of True, False, Unknown.
+        /// status of the condition, one of True, False, Unknown.
         /// </summary>
         [Input("status", required: true)]
         public Input<string> Status { get; set; } = null!;
 
         /// <summary>
-        /// Type of namespace controller condition.
+        /// type of namespace controller condition.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

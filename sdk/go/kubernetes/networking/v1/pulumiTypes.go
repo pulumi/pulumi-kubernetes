@@ -1902,7 +1902,7 @@ type IngressClassType struct {
 	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
 	// spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	Spec *IngressClassSpec `pulumi:"spec"`
+	Spec IngressClassSpec `pulumi:"spec"`
 }
 
 // IngressClassTypeInput is an input type that accepts IngressClassTypeArgs and IngressClassTypeOutput values.
@@ -1925,7 +1925,7 @@ type IngressClassTypeArgs struct {
 	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
 	// spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	Spec IngressClassSpecPtrInput `pulumi:"spec"`
+	Spec IngressClassSpecInput `pulumi:"spec"`
 }
 
 func (IngressClassTypeArgs) ElementType() reflect.Type {
@@ -1996,8 +1996,8 @@ func (o IngressClassTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 }
 
 // spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-func (o IngressClassTypeOutput) Spec() IngressClassSpecPtrOutput {
-	return o.ApplyT(func(v IngressClassType) *IngressClassSpec { return v.Spec }).(IngressClassSpecPtrOutput)
+func (o IngressClassTypeOutput) Spec() IngressClassSpecOutput {
+	return o.ApplyT(func(v IngressClassType) IngressClassSpec { return v.Spec }).(IngressClassSpecOutput)
 }
 
 type IngressClassTypeArrayOutput struct{ *pulumi.OutputState }
@@ -2619,7 +2619,7 @@ func (o IngressClassPatchTypeOutput) Spec() IngressClassSpecPatchPtrOutput {
 // IngressClassSpec provides information about the class of an Ingress.
 type IngressClassSpec struct {
 	// controller refers to the name of the controller that should handle this class. This allows for different "flavors" that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. "acme.io/ingress-controller". This field is immutable.
-	Controller *string `pulumi:"controller"`
+	Controller string `pulumi:"controller"`
 	// parameters is a link to a custom resource containing additional configuration for the controller. This is optional if the controller does not require extra parameters.
 	Parameters *IngressClassParametersReference `pulumi:"parameters"`
 }
@@ -2638,7 +2638,7 @@ type IngressClassSpecInput interface {
 // IngressClassSpec provides information about the class of an Ingress.
 type IngressClassSpecArgs struct {
 	// controller refers to the name of the controller that should handle this class. This allows for different "flavors" that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. "acme.io/ingress-controller". This field is immutable.
-	Controller pulumi.StringPtrInput `pulumi:"controller"`
+	Controller pulumi.StringInput `pulumi:"controller"`
 	// parameters is a link to a custom resource containing additional configuration for the controller. This is optional if the controller does not require extra parameters.
 	Parameters IngressClassParametersReferencePtrInput `pulumi:"parameters"`
 }
@@ -2653,47 +2653,6 @@ func (i IngressClassSpecArgs) ToIngressClassSpecOutput() IngressClassSpecOutput 
 
 func (i IngressClassSpecArgs) ToIngressClassSpecOutputWithContext(ctx context.Context) IngressClassSpecOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(IngressClassSpecOutput)
-}
-
-func (i IngressClassSpecArgs) ToIngressClassSpecPtrOutput() IngressClassSpecPtrOutput {
-	return i.ToIngressClassSpecPtrOutputWithContext(context.Background())
-}
-
-func (i IngressClassSpecArgs) ToIngressClassSpecPtrOutputWithContext(ctx context.Context) IngressClassSpecPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(IngressClassSpecOutput).ToIngressClassSpecPtrOutputWithContext(ctx)
-}
-
-// IngressClassSpecPtrInput is an input type that accepts IngressClassSpecArgs, IngressClassSpecPtr and IngressClassSpecPtrOutput values.
-// You can construct a concrete instance of `IngressClassSpecPtrInput` via:
-//
-//	        IngressClassSpecArgs{...}
-//
-//	or:
-//
-//	        nil
-type IngressClassSpecPtrInput interface {
-	pulumi.Input
-
-	ToIngressClassSpecPtrOutput() IngressClassSpecPtrOutput
-	ToIngressClassSpecPtrOutputWithContext(context.Context) IngressClassSpecPtrOutput
-}
-
-type ingressClassSpecPtrType IngressClassSpecArgs
-
-func IngressClassSpecPtr(v *IngressClassSpecArgs) IngressClassSpecPtrInput {
-	return (*ingressClassSpecPtrType)(v)
-}
-
-func (*ingressClassSpecPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**IngressClassSpec)(nil)).Elem()
-}
-
-func (i *ingressClassSpecPtrType) ToIngressClassSpecPtrOutput() IngressClassSpecPtrOutput {
-	return i.ToIngressClassSpecPtrOutputWithContext(context.Background())
-}
-
-func (i *ingressClassSpecPtrType) ToIngressClassSpecPtrOutputWithContext(ctx context.Context) IngressClassSpecPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(IngressClassSpecPtrOutput)
 }
 
 // IngressClassSpec provides information about the class of an Ingress.
@@ -2711,68 +2670,14 @@ func (o IngressClassSpecOutput) ToIngressClassSpecOutputWithContext(ctx context.
 	return o
 }
 
-func (o IngressClassSpecOutput) ToIngressClassSpecPtrOutput() IngressClassSpecPtrOutput {
-	return o.ToIngressClassSpecPtrOutputWithContext(context.Background())
-}
-
-func (o IngressClassSpecOutput) ToIngressClassSpecPtrOutputWithContext(ctx context.Context) IngressClassSpecPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v IngressClassSpec) *IngressClassSpec {
-		return &v
-	}).(IngressClassSpecPtrOutput)
-}
-
 // controller refers to the name of the controller that should handle this class. This allows for different "flavors" that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. "acme.io/ingress-controller". This field is immutable.
-func (o IngressClassSpecOutput) Controller() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v IngressClassSpec) *string { return v.Controller }).(pulumi.StringPtrOutput)
+func (o IngressClassSpecOutput) Controller() pulumi.StringOutput {
+	return o.ApplyT(func(v IngressClassSpec) string { return v.Controller }).(pulumi.StringOutput)
 }
 
 // parameters is a link to a custom resource containing additional configuration for the controller. This is optional if the controller does not require extra parameters.
 func (o IngressClassSpecOutput) Parameters() IngressClassParametersReferencePtrOutput {
 	return o.ApplyT(func(v IngressClassSpec) *IngressClassParametersReference { return v.Parameters }).(IngressClassParametersReferencePtrOutput)
-}
-
-type IngressClassSpecPtrOutput struct{ *pulumi.OutputState }
-
-func (IngressClassSpecPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**IngressClassSpec)(nil)).Elem()
-}
-
-func (o IngressClassSpecPtrOutput) ToIngressClassSpecPtrOutput() IngressClassSpecPtrOutput {
-	return o
-}
-
-func (o IngressClassSpecPtrOutput) ToIngressClassSpecPtrOutputWithContext(ctx context.Context) IngressClassSpecPtrOutput {
-	return o
-}
-
-func (o IngressClassSpecPtrOutput) Elem() IngressClassSpecOutput {
-	return o.ApplyT(func(v *IngressClassSpec) IngressClassSpec {
-		if v != nil {
-			return *v
-		}
-		var ret IngressClassSpec
-		return ret
-	}).(IngressClassSpecOutput)
-}
-
-// controller refers to the name of the controller that should handle this class. This allows for different "flavors" that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. "acme.io/ingress-controller". This field is immutable.
-func (o IngressClassSpecPtrOutput) Controller() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *IngressClassSpec) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Controller
-	}).(pulumi.StringPtrOutput)
-}
-
-// parameters is a link to a custom resource containing additional configuration for the controller. This is optional if the controller does not require extra parameters.
-func (o IngressClassSpecPtrOutput) Parameters() IngressClassParametersReferencePtrOutput {
-	return o.ApplyT(func(v *IngressClassSpec) *IngressClassParametersReference {
-		if v == nil {
-			return nil
-		}
-		return v.Parameters
-	}).(IngressClassParametersReferencePtrOutput)
 }
 
 // IngressClassSpec provides information about the class of an Ingress.
@@ -8811,7 +8716,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IngressClassParametersReferencePatchPtrInput)(nil)).Elem(), IngressClassParametersReferencePatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IngressClassPatchTypeInput)(nil)).Elem(), IngressClassPatchTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IngressClassSpecInput)(nil)).Elem(), IngressClassSpecArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*IngressClassSpecPtrInput)(nil)).Elem(), IngressClassSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IngressClassSpecPatchInput)(nil)).Elem(), IngressClassSpecPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IngressClassSpecPatchPtrInput)(nil)).Elem(), IngressClassSpecPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IngressListTypeInput)(nil)).Elem(), IngressListTypeArgs{})
@@ -8929,7 +8833,6 @@ func init() {
 	pulumi.RegisterOutputType(IngressClassParametersReferencePatchPtrOutput{})
 	pulumi.RegisterOutputType(IngressClassPatchTypeOutput{})
 	pulumi.RegisterOutputType(IngressClassSpecOutput{})
-	pulumi.RegisterOutputType(IngressClassSpecPtrOutput{})
 	pulumi.RegisterOutputType(IngressClassSpecPatchOutput{})
 	pulumi.RegisterOutputType(IngressClassSpecPatchPtrOutput{})
 	pulumi.RegisterOutputType(IngressListTypeOutput{})

@@ -19,14 +19,14 @@ public final class ContainerExtendedResourceRequestArgs extends com.pulumi.resou
     public static final ContainerExtendedResourceRequestArgs Empty = new ContainerExtendedResourceRequestArgs();
 
     /**
-     * The name of the container requesting resources.
+     * containerName is the name of the container requesting resources.
      * 
      */
     @Import(name="containerName", required=true)
     private Output<String> containerName;
 
     /**
-     * @return The name of the container requesting resources.
+     * @return containerName is the name of the container requesting resources.
      * 
      */
     public Output<String> containerName() {
@@ -34,14 +34,14 @@ public final class ContainerExtendedResourceRequestArgs extends com.pulumi.resou
     }
 
     /**
-     * The name of the request in the special ResourceClaim which corresponds to the extended resource.
+     * requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
      * 
      */
     @Import(name="requestName", required=true)
     private Output<String> requestName;
 
     /**
-     * @return The name of the request in the special ResourceClaim which corresponds to the extended resource.
+     * @return requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
      * 
      */
     public Output<String> requestName() {
@@ -49,14 +49,14 @@ public final class ContainerExtendedResourceRequestArgs extends com.pulumi.resou
     }
 
     /**
-     * The name of the extended resource in that container which gets backed by DRA.
+     * resourceName is the name of the extended resource in that container which gets backed by DRA.
      * 
      */
     @Import(name="resourceName", required=true)
     private Output<String> resourceName;
 
     /**
-     * @return The name of the extended resource in that container which gets backed by DRA.
+     * @return resourceName is the name of the extended resource in that container which gets backed by DRA.
      * 
      */
     public Output<String> resourceName() {
@@ -90,7 +90,7 @@ public final class ContainerExtendedResourceRequestArgs extends com.pulumi.resou
         }
 
         /**
-         * @param containerName The name of the container requesting resources.
+         * @param containerName containerName is the name of the container requesting resources.
          * 
          * @return builder
          * 
@@ -101,7 +101,7 @@ public final class ContainerExtendedResourceRequestArgs extends com.pulumi.resou
         }
 
         /**
-         * @param containerName The name of the container requesting resources.
+         * @param containerName containerName is the name of the container requesting resources.
          * 
          * @return builder
          * 
@@ -111,7 +111,7 @@ public final class ContainerExtendedResourceRequestArgs extends com.pulumi.resou
         }
 
         /**
-         * @param requestName The name of the request in the special ResourceClaim which corresponds to the extended resource.
+         * @param requestName requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
          * 
          * @return builder
          * 
@@ -122,7 +122,7 @@ public final class ContainerExtendedResourceRequestArgs extends com.pulumi.resou
         }
 
         /**
-         * @param requestName The name of the request in the special ResourceClaim which corresponds to the extended resource.
+         * @param requestName requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class ContainerExtendedResourceRequestArgs extends com.pulumi.resou
         }
 
         /**
-         * @param resourceName The name of the extended resource in that container which gets backed by DRA.
+         * @param resourceName resourceName is the name of the extended resource in that container which gets backed by DRA.
          * 
          * @return builder
          * 
@@ -143,7 +143,7 @@ public final class ContainerExtendedResourceRequestArgs extends com.pulumi.resou
         }
 
         /**
-         * @param resourceName The name of the extended resource in that container which gets backed by DRA.
+         * @param resourceName resourceName is the name of the extended resource in that container which gets backed by DRA.
          * 
          * @return builder
          * 

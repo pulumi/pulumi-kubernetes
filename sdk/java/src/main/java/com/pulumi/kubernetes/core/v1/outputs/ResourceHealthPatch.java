@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ResourceHealthPatch {
     /**
-     * @return Health of the resource. can be one of:
+     * @return health of the resource. can be one of:
      *  - Healthy: operates as normal
      *  - Unhealthy: reported unhealthy. We consider this a temporary health issue
      *               since we do not have a mechanism today to distinguish
@@ -25,19 +25,19 @@ public final class ResourceHealthPatch {
      */
     private @Nullable String health;
     /**
-     * @return Message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
+     * @return message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
      * 
      */
     private @Nullable String message;
     /**
-     * @return ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
+     * @return resourceID is the unique identifier of the resource. See the ResourceID type for more information.
      * 
      */
     private @Nullable String resourceID;
 
     private ResourceHealthPatch() {}
     /**
-     * @return Health of the resource. can be one of:
+     * @return health of the resource. can be one of:
      *  - Healthy: operates as normal
      *  - Unhealthy: reported unhealthy. We consider this a temporary health issue
      *               since we do not have a mechanism today to distinguish
@@ -52,14 +52,14 @@ public final class ResourceHealthPatch {
         return Optional.ofNullable(this.health);
     }
     /**
-     * @return Message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
+     * @return message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
+     * @return resourceID is the unique identifier of the resource. See the ResourceID type for more information.
      * 
      */
     public Optional<String> resourceID() {

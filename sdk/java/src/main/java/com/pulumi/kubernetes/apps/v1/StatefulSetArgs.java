@@ -50,14 +50,14 @@ public final class StatefulSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaArgs> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<Output<ObjectMetaArgs>> metadata() {
@@ -65,14 +65,14 @@ public final class StatefulSetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Spec defines the desired identities of pods in this set.
+     * spec defines the desired identities of pods in this set.
      * 
      */
     @Import(name="spec", required=true)
     private Output<StatefulSetSpecArgs> spec;
 
     /**
-     * @return Spec defines the desired identities of pods in this set.
+     * @return spec defines the desired identities of pods in this set.
      * 
      */
     public Output<StatefulSetSpecArgs> spec() {
@@ -161,7 +161,7 @@ public final class StatefulSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class StatefulSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class StatefulSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Spec defines the desired identities of pods in this set.
+         * @param spec spec defines the desired identities of pods in this set.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class StatefulSetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Spec defines the desired identities of pods in this set.
+         * @param spec spec defines the desired identities of pods in this set.
          * 
          * @return builder
          * 

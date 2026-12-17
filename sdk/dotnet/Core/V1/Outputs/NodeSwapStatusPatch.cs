@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class NodeSwapStatusPatch
     {
         /// <summary>
-        /// Total amount of swap memory in bytes.
+        /// capacity is the total amount of swap memory in bytes.
         /// </summary>
         public readonly int Capacity;
 

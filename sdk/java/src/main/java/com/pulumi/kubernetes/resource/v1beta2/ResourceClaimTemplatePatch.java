@@ -26,8 +26,6 @@ import javax.annotation.Nullable;
  * additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
  * ResourceClaimTemplate is used to produce ResourceClaim objects.
  * 
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- * 
  */
 @ResourceType(type="kubernetes:resource.k8s.io/v1beta2:ResourceClaimTemplatePatch")
 public class ResourceClaimTemplatePatch extends com.pulumi.resources.CustomResource {
@@ -60,21 +58,21 @@ public class ResourceClaimTemplatePatch extends com.pulumi.resources.CustomResou
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Describes the ResourceClaim that is to be generated.
+     * spec describes the ResourceClaim that is to be generated.
      * 
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      * 
@@ -83,7 +81,7 @@ public class ResourceClaimTemplatePatch extends com.pulumi.resources.CustomResou
     private Output</* @Nullable */ ResourceClaimTemplateSpecPatch> spec;
 
     /**
-     * @return Describes the ResourceClaim that is to be generated.
+     * @return spec describes the ResourceClaim that is to be generated.
      * 
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      * 

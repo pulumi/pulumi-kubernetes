@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class HostIPArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// IP is the IP address assigned to the host
+        /// ip is the IP address assigned to the host
         /// </summary>
         [Input("ip", required: true)]
         public Input<string> Ip { get; set; } = null!;

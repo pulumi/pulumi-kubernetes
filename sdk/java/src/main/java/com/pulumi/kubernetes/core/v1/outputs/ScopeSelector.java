@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ScopeSelector {
     /**
-     * @return A list of scope selector requirements by scope of the resources.
+     * @return matchExpressions is a list of scope selector requirements by scope of the resources.
      * 
      */
     private @Nullable List<ScopedResourceSelectorRequirement> matchExpressions;
 
     private ScopeSelector() {}
     /**
-     * @return A list of scope selector requirements by scope of the resources.
+     * @return matchExpressions is a list of scope selector requirements by scope of the resources.
      * 
      */
     public List<ScopedResourceSelectorRequirement> matchExpressions() {

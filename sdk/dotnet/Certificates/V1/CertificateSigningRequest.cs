@@ -33,6 +33,9 @@ namespace Pulumi.Kubernetes.Certificates.V1
         [Output("kind")]
         public Output<string> Kind { get; private set; } = null!;
 
+        /// <summary>
+        /// metadata is the standard object's metadata.
+        /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta> Metadata { get; private set; } = null!;
 
@@ -124,6 +127,9 @@ namespace Pulumi.Kubernetes.Types.Inputs.Certificates.V1
         [Input("kind")]
         public Input<string>? Kind { get; set; }
 
+        /// <summary>
+        /// metadata is the standard object's metadata.
+        /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaArgs>? Metadata { get; set; }
 

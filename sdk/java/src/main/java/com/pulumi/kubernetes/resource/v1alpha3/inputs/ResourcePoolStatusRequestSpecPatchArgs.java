@@ -21,7 +21,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
     public static final ResourcePoolStatusRequestSpecPatchArgs Empty = new ResourcePoolStatusRequestSpecPatchArgs();
 
     /**
-     * DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+     * defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
      * 
      * A slice&#39;s own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
      * 
@@ -32,7 +32,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
     private @Nullable Output<String> defaultPartitionTypeAttribute;
 
     /**
-     * @return DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+     * @return defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
      * 
      * A slice&#39;s own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
      * 
@@ -44,14 +44,14 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
     }
 
     /**
-     * Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
+     * driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
      * 
      */
     @Import(name="driver")
     private @Nullable Output<String> driver;
 
     /**
-     * @return Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
+     * @return driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
      * 
      */
     public Optional<Output<String>> driver() {
@@ -59,7 +59,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
     }
 
     /**
-     * Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).
+     * limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).
      * 
      * Default: 100 Minimum: 1 Maximum: 1000
      * 
@@ -68,7 +68,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
     private @Nullable Output<Integer> limit;
 
     /**
-     * @return Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).
+     * @return limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).
      * 
      * Default: 100 Minimum: 1 Maximum: 1000
      * 
@@ -78,14 +78,14 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
     }
 
     /**
-     * PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by &#34;/&#34;).
+     * poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by &#34;/&#34;).
      * 
      */
     @Import(name="poolName")
     private @Nullable Output<String> poolName;
 
     /**
-     * @return PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by &#34;/&#34;).
+     * @return poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by &#34;/&#34;).
      * 
      */
     public Optional<Output<String>> poolName() {
@@ -120,7 +120,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
         }
 
         /**
-         * @param defaultPartitionTypeAttribute DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+         * @param defaultPartitionTypeAttribute defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
          * 
          * A slice&#39;s own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
          * 
@@ -135,7 +135,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
         }
 
         /**
-         * @param defaultPartitionTypeAttribute DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+         * @param defaultPartitionTypeAttribute defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
          * 
          * A slice&#39;s own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
          * 
@@ -149,7 +149,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
         }
 
         /**
-         * @param driver Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
+         * @param driver driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
         }
 
         /**
-         * @param driver Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
+         * @param driver driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
         }
 
         /**
-         * @param limit Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).
+         * @param limit limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).
          * 
          * Default: 100 Minimum: 1 Maximum: 1000
          * 
@@ -183,7 +183,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
         }
 
         /**
-         * @param limit Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).
+         * @param limit limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) &lt; status.poolCount).
          * 
          * Default: 100 Minimum: 1 Maximum: 1000
          * 
@@ -195,7 +195,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
         }
 
         /**
-         * @param poolName PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by &#34;/&#34;).
+         * @param poolName poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by &#34;/&#34;).
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class ResourcePoolStatusRequestSpecPatchArgs extends com.pulumi.res
         }
 
         /**
-         * @param poolName PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by &#34;/&#34;).
+         * @param poolName poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by &#34;/&#34;).
          * 
          * @return builder
          * 

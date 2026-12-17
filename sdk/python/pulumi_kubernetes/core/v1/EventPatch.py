@@ -42,23 +42,23 @@ class EventPatchArgs:
         """
         The set of arguments for constructing a EventPatch resource.
 
-        :param pulumi.Input[_builtins.str] action: What action was taken/failed regarding to the Regarding object.
+        :param pulumi.Input[_builtins.str] action: action is what action was taken/failed regarding to the Regarding object.
         :param pulumi.Input[Literal['v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-        :param pulumi.Input[_builtins.int] count: The number of times this event has occurred.
-        :param pulumi.Input[_builtins.str] event_time: Time when this Event was first observed.
-        :param pulumi.Input[_builtins.str] first_timestamp: The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
-        :param pulumi.Input['ObjectReferencePatchArgs'] involved_object: The object that this event is about.
+        :param pulumi.Input[_builtins.int] count: count is the number of times this event has occurred.
+        :param pulumi.Input[_builtins.str] event_time: eventTime is the time when this Event was first observed.
+        :param pulumi.Input[_builtins.str] first_timestamp: firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+        :param pulumi.Input['ObjectReferencePatchArgs'] involved_object: involvedObject is the object that this event is about.
         :param pulumi.Input[Literal['Event']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[_builtins.str] last_timestamp: The time at which the most recent occurrence of this event was recorded.
-        :param pulumi.Input[_builtins.str] message: A human-readable description of the status of this operation.
-        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input[_builtins.str] reason: This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
-        :param pulumi.Input['ObjectReferencePatchArgs'] related: Optional secondary object for more complex actions.
-        :param pulumi.Input[_builtins.str] reporting_component: Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
-        :param pulumi.Input[_builtins.str] reporting_instance: ID of the controller instance, e.g. `kubelet-xyzf`.
-        :param pulumi.Input['EventSeriesPatchArgs'] series: Data about the Event series this event represents or nil if it's a singleton Event.
-        :param pulumi.Input['EventSourcePatchArgs'] source: The component reporting this event. Should be a short machine understandable string.
-        :param pulumi.Input[_builtins.str] type: Type of this event (Normal, Warning), new types could be added in the future
+        :param pulumi.Input[_builtins.str] last_timestamp: lastTimestamp is the time at which the most recent occurrence of this event was recorded.
+        :param pulumi.Input[_builtins.str] message: message is a human-readable description of the status of this operation.
+        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input[_builtins.str] reason: reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
+        :param pulumi.Input['ObjectReferencePatchArgs'] related: related is an optional secondary object for more complex actions.
+        :param pulumi.Input[_builtins.str] reporting_component: reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+        :param pulumi.Input[_builtins.str] reporting_instance: reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
+        :param pulumi.Input['EventSeriesPatchArgs'] series: series is data about the Event series this event represents or nil if it's a singleton Event.
+        :param pulumi.Input['EventSourcePatchArgs'] source: source is the component reporting this event. Should be a short machine understandable string.
+        :param pulumi.Input[_builtins.str] type: type is the type of this event (Normal, Warning), new types could be added in the future
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -99,7 +99,7 @@ class EventPatchArgs:
     @pulumi.getter
     def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        What action was taken/failed regarding to the Regarding object.
+        action is what action was taken/failed regarding to the Regarding object.
         """
         return pulumi.get(self, "action")
 
@@ -123,7 +123,7 @@ class EventPatchArgs:
     @pulumi.getter
     def count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of times this event has occurred.
+        count is the number of times this event has occurred.
         """
         return pulumi.get(self, "count")
 
@@ -135,7 +135,7 @@ class EventPatchArgs:
     @pulumi.getter(name="eventTime")
     def event_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Time when this Event was first observed.
+        eventTime is the time when this Event was first observed.
         """
         return pulumi.get(self, "event_time")
 
@@ -147,7 +147,7 @@ class EventPatchArgs:
     @pulumi.getter(name="firstTimestamp")
     def first_timestamp(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+        firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
         """
         return pulumi.get(self, "first_timestamp")
 
@@ -159,7 +159,7 @@ class EventPatchArgs:
     @pulumi.getter(name="involvedObject")
     def involved_object(self) -> pulumi.Input[Optional['ObjectReferencePatchArgs']]:
         """
-        The object that this event is about.
+        involvedObject is the object that this event is about.
         """
         return pulumi.get(self, "involved_object")
 
@@ -183,7 +183,7 @@ class EventPatchArgs:
     @pulumi.getter(name="lastTimestamp")
     def last_timestamp(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time at which the most recent occurrence of this event was recorded.
+        lastTimestamp is the time at which the most recent occurrence of this event was recorded.
         """
         return pulumi.get(self, "last_timestamp")
 
@@ -195,7 +195,7 @@ class EventPatchArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A human-readable description of the status of this operation.
+        message is a human-readable description of the status of this operation.
         """
         return pulumi.get(self, "message")
 
@@ -207,7 +207,7 @@ class EventPatchArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaPatchArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -219,7 +219,7 @@ class EventPatchArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+        reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
         """
         return pulumi.get(self, "reason")
 
@@ -231,7 +231,7 @@ class EventPatchArgs:
     @pulumi.getter
     def related(self) -> pulumi.Input[Optional['ObjectReferencePatchArgs']]:
         """
-        Optional secondary object for more complex actions.
+        related is an optional secondary object for more complex actions.
         """
         return pulumi.get(self, "related")
 
@@ -243,7 +243,7 @@ class EventPatchArgs:
     @pulumi.getter(name="reportingComponent")
     def reporting_component(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+        reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
         """
         return pulumi.get(self, "reporting_component")
 
@@ -255,7 +255,7 @@ class EventPatchArgs:
     @pulumi.getter(name="reportingInstance")
     def reporting_instance(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the controller instance, e.g. `kubelet-xyzf`.
+        reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
         """
         return pulumi.get(self, "reporting_instance")
 
@@ -267,7 +267,7 @@ class EventPatchArgs:
     @pulumi.getter
     def series(self) -> pulumi.Input[Optional['EventSeriesPatchArgs']]:
         """
-        Data about the Event series this event represents or nil if it's a singleton Event.
+        series is data about the Event series this event represents or nil if it's a singleton Event.
         """
         return pulumi.get(self, "series")
 
@@ -279,7 +279,7 @@ class EventPatchArgs:
     @pulumi.getter
     def source(self) -> pulumi.Input[Optional['EventSourcePatchArgs']]:
         """
-        The component reporting this event. Should be a short machine understandable string.
+        source is the component reporting this event. Should be a short machine understandable string.
         """
         return pulumi.get(self, "source")
 
@@ -291,7 +291,7 @@ class EventPatchArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of this event (Normal, Warning), new types could be added in the future
+        type is the type of this event (Normal, Warning), new types could be added in the future
         """
         return pulumi.get(self, "type")
 
@@ -335,23 +335,23 @@ class EventPatch(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action: What action was taken/failed regarding to the Regarding object.
+        :param pulumi.Input[_builtins.str] action: action is what action was taken/failed regarding to the Regarding object.
         :param pulumi.Input[Literal['v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-        :param pulumi.Input[_builtins.int] count: The number of times this event has occurred.
-        :param pulumi.Input[_builtins.str] event_time: Time when this Event was first observed.
-        :param pulumi.Input[_builtins.str] first_timestamp: The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
-        :param pulumi.Input[Union['ObjectReferencePatchArgs', 'ObjectReferencePatchArgsDict', 'outputs.ObjectReferencePatch']] involved_object: The object that this event is about.
+        :param pulumi.Input[_builtins.int] count: count is the number of times this event has occurred.
+        :param pulumi.Input[_builtins.str] event_time: eventTime is the time when this Event was first observed.
+        :param pulumi.Input[_builtins.str] first_timestamp: firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+        :param pulumi.Input[Union['ObjectReferencePatchArgs', 'ObjectReferencePatchArgsDict', 'outputs.ObjectReferencePatch']] involved_object: involvedObject is the object that this event is about.
         :param pulumi.Input[Literal['Event']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[_builtins.str] last_timestamp: The time at which the most recent occurrence of this event was recorded.
-        :param pulumi.Input[_builtins.str] message: A human-readable description of the status of this operation.
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input[_builtins.str] reason: This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
-        :param pulumi.Input[Union['ObjectReferencePatchArgs', 'ObjectReferencePatchArgsDict', 'outputs.ObjectReferencePatch']] related: Optional secondary object for more complex actions.
-        :param pulumi.Input[_builtins.str] reporting_component: Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
-        :param pulumi.Input[_builtins.str] reporting_instance: ID of the controller instance, e.g. `kubelet-xyzf`.
-        :param pulumi.Input[Union['EventSeriesPatchArgs', 'EventSeriesPatchArgsDict', 'outputs.EventSeriesPatch']] series: Data about the Event series this event represents or nil if it's a singleton Event.
-        :param pulumi.Input[Union['EventSourcePatchArgs', 'EventSourcePatchArgsDict', 'outputs.EventSourcePatch']] source: The component reporting this event. Should be a short machine understandable string.
-        :param pulumi.Input[_builtins.str] type: Type of this event (Normal, Warning), new types could be added in the future
+        :param pulumi.Input[_builtins.str] last_timestamp: lastTimestamp is the time at which the most recent occurrence of this event was recorded.
+        :param pulumi.Input[_builtins.str] message: message is a human-readable description of the status of this operation.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input[_builtins.str] reason: reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
+        :param pulumi.Input[Union['ObjectReferencePatchArgs', 'ObjectReferencePatchArgsDict', 'outputs.ObjectReferencePatch']] related: related is an optional secondary object for more complex actions.
+        :param pulumi.Input[_builtins.str] reporting_component: reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+        :param pulumi.Input[_builtins.str] reporting_instance: reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
+        :param pulumi.Input[Union['EventSeriesPatchArgs', 'EventSeriesPatchArgsDict', 'outputs.EventSeriesPatch']] series: series is data about the Event series this event represents or nil if it's a singleton Event.
+        :param pulumi.Input[Union['EventSourcePatchArgs', 'EventSourcePatchArgsDict', 'outputs.EventSourcePatch']] source: source is the component reporting this event. Should be a short machine understandable string.
+        :param pulumi.Input[_builtins.str] type: type is the type of this event (Normal, Warning), new types could be added in the future
         """
         ...
     @overload
@@ -479,7 +479,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter
     def action(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        What action was taken/failed regarding to the Regarding object.
+        action is what action was taken/failed regarding to the Regarding object.
         """
         return pulumi.get(self, "action")
 
@@ -495,7 +495,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter
     def count(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The number of times this event has occurred.
+        count is the number of times this event has occurred.
         """
         return pulumi.get(self, "count")
 
@@ -503,7 +503,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter(name="eventTime")
     def event_time(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Time when this Event was first observed.
+        eventTime is the time when this Event was first observed.
         """
         return pulumi.get(self, "event_time")
 
@@ -511,7 +511,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter(name="firstTimestamp")
     def first_timestamp(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+        firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
         """
         return pulumi.get(self, "first_timestamp")
 
@@ -519,7 +519,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter(name="involvedObject")
     def involved_object(self) -> pulumi.Output[Optional['outputs.ObjectReferencePatch']]:
         """
-        The object that this event is about.
+        involvedObject is the object that this event is about.
         """
         return pulumi.get(self, "involved_object")
 
@@ -535,7 +535,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter(name="lastTimestamp")
     def last_timestamp(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The time at which the most recent occurrence of this event was recorded.
+        lastTimestamp is the time at which the most recent occurrence of this event was recorded.
         """
         return pulumi.get(self, "last_timestamp")
 
@@ -543,7 +543,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter
     def message(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        A human-readable description of the status of this operation.
+        message is a human-readable description of the status of this operation.
         """
         return pulumi.get(self, "message")
 
@@ -551,7 +551,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Optional['_meta.v1.outputs.ObjectMetaPatch']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -559,7 +559,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter
     def reason(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+        reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
         """
         return pulumi.get(self, "reason")
 
@@ -567,7 +567,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter
     def related(self) -> pulumi.Output[Optional['outputs.ObjectReferencePatch']]:
         """
-        Optional secondary object for more complex actions.
+        related is an optional secondary object for more complex actions.
         """
         return pulumi.get(self, "related")
 
@@ -575,7 +575,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter(name="reportingComponent")
     def reporting_component(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+        reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
         """
         return pulumi.get(self, "reporting_component")
 
@@ -583,7 +583,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter(name="reportingInstance")
     def reporting_instance(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        ID of the controller instance, e.g. `kubelet-xyzf`.
+        reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
         """
         return pulumi.get(self, "reporting_instance")
 
@@ -591,7 +591,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter
     def series(self) -> pulumi.Output[Optional['outputs.EventSeriesPatch']]:
         """
-        Data about the Event series this event represents or nil if it's a singleton Event.
+        series is data about the Event series this event represents or nil if it's a singleton Event.
         """
         return pulumi.get(self, "series")
 
@@ -599,7 +599,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter
     def source(self) -> pulumi.Output[Optional['outputs.EventSourcePatch']]:
         """
-        The component reporting this event. Should be a short machine understandable string.
+        source is the component reporting this event. Should be a short machine understandable string.
         """
         return pulumi.get(self, "source")
 
@@ -607,7 +607,7 @@ class EventPatch(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Type of this event (Normal, Warning), new types could be added in the future
+        type is the type of this event (Normal, Warning), new types could be added in the future
         """
         return pulumi.get(self, "type")
 

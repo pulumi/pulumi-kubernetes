@@ -177,9 +177,9 @@ public final class CertificateSigningRequestSpecPatchArgs extends com.pulumi.res
     /**
      * usages specifies a set of key usages requested in the issued certificate.
      * 
-     * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;key encipherment&#34;, &#34;client auth&#34;.
+     * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;client auth&#34;.
      * 
-     * Requests for TLS serving certificates typically request: &#34;key encipherment&#34;, &#34;digital signature&#34;, &#34;server auth&#34;.
+     * Requests for TLS serving certificates typically request: &#34;digital signature&#34;, &#34;server auth&#34;.
      * 
      * Valid values are:
      *  &#34;signing&#34;, &#34;digital signature&#34;, &#34;content commitment&#34;,
@@ -189,6 +189,8 @@ public final class CertificateSigningRequestSpecPatchArgs extends com.pulumi.res
      *  &#34;code signing&#34;, &#34;email protection&#34;, &#34;s/mime&#34;,
      *  &#34;ipsec end system&#34;, &#34;ipsec tunnel&#34;, &#34;ipsec user&#34;,
      *  &#34;timestamping&#34;, &#34;ocsp signing&#34;, &#34;microsoft sgc&#34;, &#34;netscape sgc&#34;
+     * 
+     * When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of &#34;digital signature&#34;, &#34;content commitment&#34;, &#34;cert sign&#34;, or &#34;crl sign&#34; and must not contain &#34;key encipherment&#34;, &#34;key agreement&#34;, &#34;data encipherment&#34;, &#34;encipher only&#34;, or &#34;decipher only&#34;.
      * 
      */
     @Import(name="usages")
@@ -197,9 +199,9 @@ public final class CertificateSigningRequestSpecPatchArgs extends com.pulumi.res
     /**
      * @return usages specifies a set of key usages requested in the issued certificate.
      * 
-     * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;key encipherment&#34;, &#34;client auth&#34;.
+     * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;client auth&#34;.
      * 
-     * Requests for TLS serving certificates typically request: &#34;key encipherment&#34;, &#34;digital signature&#34;, &#34;server auth&#34;.
+     * Requests for TLS serving certificates typically request: &#34;digital signature&#34;, &#34;server auth&#34;.
      * 
      * Valid values are:
      *  &#34;signing&#34;, &#34;digital signature&#34;, &#34;content commitment&#34;,
@@ -209,6 +211,8 @@ public final class CertificateSigningRequestSpecPatchArgs extends com.pulumi.res
      *  &#34;code signing&#34;, &#34;email protection&#34;, &#34;s/mime&#34;,
      *  &#34;ipsec end system&#34;, &#34;ipsec tunnel&#34;, &#34;ipsec user&#34;,
      *  &#34;timestamping&#34;, &#34;ocsp signing&#34;, &#34;microsoft sgc&#34;, &#34;netscape sgc&#34;
+     * 
+     * When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of &#34;digital signature&#34;, &#34;content commitment&#34;, &#34;cert sign&#34;, or &#34;crl sign&#34; and must not contain &#34;key encipherment&#34;, &#34;key agreement&#34;, &#34;data encipherment&#34;, &#34;encipher only&#34;, or &#34;decipher only&#34;.
      * 
      */
     public Optional<Output<List<String>>> usages() {
@@ -462,9 +466,9 @@ public final class CertificateSigningRequestSpecPatchArgs extends com.pulumi.res
         /**
          * @param usages usages specifies a set of key usages requested in the issued certificate.
          * 
-         * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;key encipherment&#34;, &#34;client auth&#34;.
+         * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;client auth&#34;.
          * 
-         * Requests for TLS serving certificates typically request: &#34;key encipherment&#34;, &#34;digital signature&#34;, &#34;server auth&#34;.
+         * Requests for TLS serving certificates typically request: &#34;digital signature&#34;, &#34;server auth&#34;.
          * 
          * Valid values are:
          *  &#34;signing&#34;, &#34;digital signature&#34;, &#34;content commitment&#34;,
@@ -474,6 +478,8 @@ public final class CertificateSigningRequestSpecPatchArgs extends com.pulumi.res
          *  &#34;code signing&#34;, &#34;email protection&#34;, &#34;s/mime&#34;,
          *  &#34;ipsec end system&#34;, &#34;ipsec tunnel&#34;, &#34;ipsec user&#34;,
          *  &#34;timestamping&#34;, &#34;ocsp signing&#34;, &#34;microsoft sgc&#34;, &#34;netscape sgc&#34;
+         * 
+         * When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of &#34;digital signature&#34;, &#34;content commitment&#34;, &#34;cert sign&#34;, or &#34;crl sign&#34; and must not contain &#34;key encipherment&#34;, &#34;key agreement&#34;, &#34;data encipherment&#34;, &#34;encipher only&#34;, or &#34;decipher only&#34;.
          * 
          * @return builder
          * 
@@ -486,9 +492,9 @@ public final class CertificateSigningRequestSpecPatchArgs extends com.pulumi.res
         /**
          * @param usages usages specifies a set of key usages requested in the issued certificate.
          * 
-         * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;key encipherment&#34;, &#34;client auth&#34;.
+         * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;client auth&#34;.
          * 
-         * Requests for TLS serving certificates typically request: &#34;key encipherment&#34;, &#34;digital signature&#34;, &#34;server auth&#34;.
+         * Requests for TLS serving certificates typically request: &#34;digital signature&#34;, &#34;server auth&#34;.
          * 
          * Valid values are:
          *  &#34;signing&#34;, &#34;digital signature&#34;, &#34;content commitment&#34;,
@@ -498,6 +504,8 @@ public final class CertificateSigningRequestSpecPatchArgs extends com.pulumi.res
          *  &#34;code signing&#34;, &#34;email protection&#34;, &#34;s/mime&#34;,
          *  &#34;ipsec end system&#34;, &#34;ipsec tunnel&#34;, &#34;ipsec user&#34;,
          *  &#34;timestamping&#34;, &#34;ocsp signing&#34;, &#34;microsoft sgc&#34;, &#34;netscape sgc&#34;
+         * 
+         * When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of &#34;digital signature&#34;, &#34;content commitment&#34;, &#34;cert sign&#34;, or &#34;crl sign&#34; and must not contain &#34;key encipherment&#34;, &#34;key agreement&#34;, &#34;data encipherment&#34;, &#34;encipher only&#34;, or &#34;decipher only&#34;.
          * 
          * @return builder
          * 
@@ -509,9 +517,9 @@ public final class CertificateSigningRequestSpecPatchArgs extends com.pulumi.res
         /**
          * @param usages usages specifies a set of key usages requested in the issued certificate.
          * 
-         * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;key encipherment&#34;, &#34;client auth&#34;.
+         * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;client auth&#34;.
          * 
-         * Requests for TLS serving certificates typically request: &#34;key encipherment&#34;, &#34;digital signature&#34;, &#34;server auth&#34;.
+         * Requests for TLS serving certificates typically request: &#34;digital signature&#34;, &#34;server auth&#34;.
          * 
          * Valid values are:
          *  &#34;signing&#34;, &#34;digital signature&#34;, &#34;content commitment&#34;,
@@ -521,6 +529,8 @@ public final class CertificateSigningRequestSpecPatchArgs extends com.pulumi.res
          *  &#34;code signing&#34;, &#34;email protection&#34;, &#34;s/mime&#34;,
          *  &#34;ipsec end system&#34;, &#34;ipsec tunnel&#34;, &#34;ipsec user&#34;,
          *  &#34;timestamping&#34;, &#34;ocsp signing&#34;, &#34;microsoft sgc&#34;, &#34;netscape sgc&#34;
+         * 
+         * When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of &#34;digital signature&#34;, &#34;content commitment&#34;, &#34;cert sign&#34;, or &#34;crl sign&#34; and must not contain &#34;key encipherment&#34;, &#34;key agreement&#34;, &#34;data encipherment&#34;, &#34;encipher only&#34;, or &#34;decipher only&#34;.
          * 
          * @return builder
          * 

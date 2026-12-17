@@ -20,14 +20,14 @@ public final class EventSourceArgs extends com.pulumi.resources.ResourceArgs {
     public static final EventSourceArgs Empty = new EventSourceArgs();
 
     /**
-     * Component from which the event is generated.
+     * component from which the event is generated.
      * 
      */
     @Import(name="component")
     private @Nullable Output<String> component;
 
     /**
-     * @return Component from which the event is generated.
+     * @return component from which the event is generated.
      * 
      */
     public Optional<Output<String>> component() {
@@ -35,14 +35,14 @@ public final class EventSourceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Node name on which the event is generated.
+     * host name on which the event is generated.
      * 
      */
     @Import(name="host")
     private @Nullable Output<String> host;
 
     /**
-     * @return Node name on which the event is generated.
+     * @return host name on which the event is generated.
      * 
      */
     public Optional<Output<String>> host() {
@@ -75,7 +75,7 @@ public final class EventSourceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param component Component from which the event is generated.
+         * @param component component from which the event is generated.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class EventSourceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param component Component from which the event is generated.
+         * @param component component from which the event is generated.
          * 
          * @return builder
          * 
@@ -96,7 +96,7 @@ public final class EventSourceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param host Node name on which the event is generated.
+         * @param host host name on which the event is generated.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class EventSourceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param host Node name on which the event is generated.
+         * @param host host name on which the event is generated.
          * 
          * @return builder
          * 

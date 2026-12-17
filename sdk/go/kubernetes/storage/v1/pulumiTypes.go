@@ -1211,7 +1211,7 @@ func (o CSIDriverSpecPatchPtrOutput) VolumeLifecycleModes() pulumi.StringArrayOu
 	}).(pulumi.StringArrayOutput)
 }
 
-// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. For a driver in spec.driverRegistrations, the kubelet only adds the registration, and external-attacher populates its spec.drivers entry. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
 type CSINodeType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
@@ -1236,7 +1236,7 @@ type CSINodeTypeInput interface {
 	ToCSINodeTypeOutputWithContext(context.Context) CSINodeTypeOutput
 }
 
-// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. For a driver in spec.driverRegistrations, the kubelet only adds the registration, and external-attacher populates its spec.drivers entry. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
 type CSINodeTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
@@ -1287,7 +1287,7 @@ func (i CSINodeTypeArray) ToCSINodeTypeArrayOutputWithContext(ctx context.Contex
 	return pulumi.ToOutputWithContext(ctx, i).(CSINodeTypeArrayOutput)
 }
 
-// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. For a driver in spec.driverRegistrations, the kubelet only adds the registration, and external-attacher populates its spec.drivers entry. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
 type CSINodeTypeOutput struct{ *pulumi.OutputState }
 
 func (CSINodeTypeOutput) ElementType() reflect.Type {
@@ -1355,7 +1355,7 @@ type CSINodeDriver struct {
 	Name string `pulumi:"name"`
 	// nodeID of the node from the driver point of view. This field enables Kubernetes to communicate with storage systems that do not share the same nomenclature for nodes. For example, Kubernetes may refer to a given node as "node1", but the storage system may refer to the same node as "nodeA". When Kubernetes issues a command to the storage system to attach a volume to a specific node, it can use this field to refer to the node name using the ID that the storage system will understand, e.g. "nodeA" instead of "node1". This field is required.
 	NodeID string `pulumi:"nodeID"`
-	// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+	// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
 	TopologyKeys []string `pulumi:"topologyKeys"`
 }
 
@@ -1378,7 +1378,7 @@ type CSINodeDriverArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// nodeID of the node from the driver point of view. This field enables Kubernetes to communicate with storage systems that do not share the same nomenclature for nodes. For example, Kubernetes may refer to a given node as "node1", but the storage system may refer to the same node as "nodeA". When Kubernetes issues a command to the storage system to attach a volume to a specific node, it can use this field to refer to the node name using the ID that the storage system will understand, e.g. "nodeA" instead of "node1". This field is required.
 	NodeID pulumi.StringInput `pulumi:"nodeID"`
-	// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+	// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
 	TopologyKeys pulumi.StringArrayInput `pulumi:"topologyKeys"`
 }
 
@@ -1449,7 +1449,7 @@ func (o CSINodeDriverOutput) NodeID() pulumi.StringOutput {
 	return o.ApplyT(func(v CSINodeDriver) string { return v.NodeID }).(pulumi.StringOutput)
 }
 
-// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
 func (o CSINodeDriverOutput) TopologyKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v CSINodeDriver) []string { return v.TopologyKeys }).(pulumi.StringArrayOutput)
 }
@@ -1482,7 +1482,7 @@ type CSINodeDriverPatch struct {
 	Name *string `pulumi:"name"`
 	// nodeID of the node from the driver point of view. This field enables Kubernetes to communicate with storage systems that do not share the same nomenclature for nodes. For example, Kubernetes may refer to a given node as "node1", but the storage system may refer to the same node as "nodeA". When Kubernetes issues a command to the storage system to attach a volume to a specific node, it can use this field to refer to the node name using the ID that the storage system will understand, e.g. "nodeA" instead of "node1". This field is required.
 	NodeID *string `pulumi:"nodeID"`
-	// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+	// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
 	TopologyKeys []string `pulumi:"topologyKeys"`
 }
 
@@ -1505,7 +1505,7 @@ type CSINodeDriverPatchArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// nodeID of the node from the driver point of view. This field enables Kubernetes to communicate with storage systems that do not share the same nomenclature for nodes. For example, Kubernetes may refer to a given node as "node1", but the storage system may refer to the same node as "nodeA". When Kubernetes issues a command to the storage system to attach a volume to a specific node, it can use this field to refer to the node name using the ID that the storage system will understand, e.g. "nodeA" instead of "node1". This field is required.
 	NodeID pulumi.StringPtrInput `pulumi:"nodeID"`
-	// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+	// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
 	TopologyKeys pulumi.StringArrayInput `pulumi:"topologyKeys"`
 }
 
@@ -1576,7 +1576,7 @@ func (o CSINodeDriverPatchOutput) NodeID() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CSINodeDriverPatch) *string { return v.NodeID }).(pulumi.StringPtrOutput)
 }
 
-// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+// topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
 func (o CSINodeDriverPatchOutput) TopologyKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v CSINodeDriverPatch) []string { return v.TopologyKeys }).(pulumi.StringArrayOutput)
 }
@@ -1599,6 +1599,224 @@ func (o CSINodeDriverPatchArrayOutput) Index(i pulumi.IntInput) CSINodeDriverPat
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CSINodeDriverPatch {
 		return vs[0].([]CSINodeDriverPatch)[vs[1].(int)]
 	}).(CSINodeDriverPatchOutput)
+}
+
+// CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+type CSINodeDriverRegistration struct {
+	// name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+	Name string `pulumi:"name"`
+	// nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+	NodeID string `pulumi:"nodeID"`
+}
+
+// CSINodeDriverRegistrationInput is an input type that accepts CSINodeDriverRegistrationArgs and CSINodeDriverRegistrationOutput values.
+// You can construct a concrete instance of `CSINodeDriverRegistrationInput` via:
+//
+//	CSINodeDriverRegistrationArgs{...}
+type CSINodeDriverRegistrationInput interface {
+	pulumi.Input
+
+	ToCSINodeDriverRegistrationOutput() CSINodeDriverRegistrationOutput
+	ToCSINodeDriverRegistrationOutputWithContext(context.Context) CSINodeDriverRegistrationOutput
+}
+
+// CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+type CSINodeDriverRegistrationArgs struct {
+	// name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+	Name pulumi.StringInput `pulumi:"name"`
+	// nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+	NodeID pulumi.StringInput `pulumi:"nodeID"`
+}
+
+func (CSINodeDriverRegistrationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CSINodeDriverRegistration)(nil)).Elem()
+}
+
+func (i CSINodeDriverRegistrationArgs) ToCSINodeDriverRegistrationOutput() CSINodeDriverRegistrationOutput {
+	return i.ToCSINodeDriverRegistrationOutputWithContext(context.Background())
+}
+
+func (i CSINodeDriverRegistrationArgs) ToCSINodeDriverRegistrationOutputWithContext(ctx context.Context) CSINodeDriverRegistrationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CSINodeDriverRegistrationOutput)
+}
+
+// CSINodeDriverRegistrationArrayInput is an input type that accepts CSINodeDriverRegistrationArray and CSINodeDriverRegistrationArrayOutput values.
+// You can construct a concrete instance of `CSINodeDriverRegistrationArrayInput` via:
+//
+//	CSINodeDriverRegistrationArray{ CSINodeDriverRegistrationArgs{...} }
+type CSINodeDriverRegistrationArrayInput interface {
+	pulumi.Input
+
+	ToCSINodeDriverRegistrationArrayOutput() CSINodeDriverRegistrationArrayOutput
+	ToCSINodeDriverRegistrationArrayOutputWithContext(context.Context) CSINodeDriverRegistrationArrayOutput
+}
+
+type CSINodeDriverRegistrationArray []CSINodeDriverRegistrationInput
+
+func (CSINodeDriverRegistrationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CSINodeDriverRegistration)(nil)).Elem()
+}
+
+func (i CSINodeDriverRegistrationArray) ToCSINodeDriverRegistrationArrayOutput() CSINodeDriverRegistrationArrayOutput {
+	return i.ToCSINodeDriverRegistrationArrayOutputWithContext(context.Background())
+}
+
+func (i CSINodeDriverRegistrationArray) ToCSINodeDriverRegistrationArrayOutputWithContext(ctx context.Context) CSINodeDriverRegistrationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CSINodeDriverRegistrationArrayOutput)
+}
+
+// CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+type CSINodeDriverRegistrationOutput struct{ *pulumi.OutputState }
+
+func (CSINodeDriverRegistrationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CSINodeDriverRegistration)(nil)).Elem()
+}
+
+func (o CSINodeDriverRegistrationOutput) ToCSINodeDriverRegistrationOutput() CSINodeDriverRegistrationOutput {
+	return o
+}
+
+func (o CSINodeDriverRegistrationOutput) ToCSINodeDriverRegistrationOutputWithContext(ctx context.Context) CSINodeDriverRegistrationOutput {
+	return o
+}
+
+// name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+func (o CSINodeDriverRegistrationOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v CSINodeDriverRegistration) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+func (o CSINodeDriverRegistrationOutput) NodeID() pulumi.StringOutput {
+	return o.ApplyT(func(v CSINodeDriverRegistration) string { return v.NodeID }).(pulumi.StringOutput)
+}
+
+type CSINodeDriverRegistrationArrayOutput struct{ *pulumi.OutputState }
+
+func (CSINodeDriverRegistrationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CSINodeDriverRegistration)(nil)).Elem()
+}
+
+func (o CSINodeDriverRegistrationArrayOutput) ToCSINodeDriverRegistrationArrayOutput() CSINodeDriverRegistrationArrayOutput {
+	return o
+}
+
+func (o CSINodeDriverRegistrationArrayOutput) ToCSINodeDriverRegistrationArrayOutputWithContext(ctx context.Context) CSINodeDriverRegistrationArrayOutput {
+	return o
+}
+
+func (o CSINodeDriverRegistrationArrayOutput) Index(i pulumi.IntInput) CSINodeDriverRegistrationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CSINodeDriverRegistration {
+		return vs[0].([]CSINodeDriverRegistration)[vs[1].(int)]
+	}).(CSINodeDriverRegistrationOutput)
+}
+
+// CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+type CSINodeDriverRegistrationPatch struct {
+	// name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+	Name *string `pulumi:"name"`
+	// nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+	NodeID *string `pulumi:"nodeID"`
+}
+
+// CSINodeDriverRegistrationPatchInput is an input type that accepts CSINodeDriverRegistrationPatchArgs and CSINodeDriverRegistrationPatchOutput values.
+// You can construct a concrete instance of `CSINodeDriverRegistrationPatchInput` via:
+//
+//	CSINodeDriverRegistrationPatchArgs{...}
+type CSINodeDriverRegistrationPatchInput interface {
+	pulumi.Input
+
+	ToCSINodeDriverRegistrationPatchOutput() CSINodeDriverRegistrationPatchOutput
+	ToCSINodeDriverRegistrationPatchOutputWithContext(context.Context) CSINodeDriverRegistrationPatchOutput
+}
+
+// CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+type CSINodeDriverRegistrationPatchArgs struct {
+	// name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+	NodeID pulumi.StringPtrInput `pulumi:"nodeID"`
+}
+
+func (CSINodeDriverRegistrationPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CSINodeDriverRegistrationPatch)(nil)).Elem()
+}
+
+func (i CSINodeDriverRegistrationPatchArgs) ToCSINodeDriverRegistrationPatchOutput() CSINodeDriverRegistrationPatchOutput {
+	return i.ToCSINodeDriverRegistrationPatchOutputWithContext(context.Background())
+}
+
+func (i CSINodeDriverRegistrationPatchArgs) ToCSINodeDriverRegistrationPatchOutputWithContext(ctx context.Context) CSINodeDriverRegistrationPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CSINodeDriverRegistrationPatchOutput)
+}
+
+// CSINodeDriverRegistrationPatchArrayInput is an input type that accepts CSINodeDriverRegistrationPatchArray and CSINodeDriverRegistrationPatchArrayOutput values.
+// You can construct a concrete instance of `CSINodeDriverRegistrationPatchArrayInput` via:
+//
+//	CSINodeDriverRegistrationPatchArray{ CSINodeDriverRegistrationPatchArgs{...} }
+type CSINodeDriverRegistrationPatchArrayInput interface {
+	pulumi.Input
+
+	ToCSINodeDriverRegistrationPatchArrayOutput() CSINodeDriverRegistrationPatchArrayOutput
+	ToCSINodeDriverRegistrationPatchArrayOutputWithContext(context.Context) CSINodeDriverRegistrationPatchArrayOutput
+}
+
+type CSINodeDriverRegistrationPatchArray []CSINodeDriverRegistrationPatchInput
+
+func (CSINodeDriverRegistrationPatchArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CSINodeDriverRegistrationPatch)(nil)).Elem()
+}
+
+func (i CSINodeDriverRegistrationPatchArray) ToCSINodeDriverRegistrationPatchArrayOutput() CSINodeDriverRegistrationPatchArrayOutput {
+	return i.ToCSINodeDriverRegistrationPatchArrayOutputWithContext(context.Background())
+}
+
+func (i CSINodeDriverRegistrationPatchArray) ToCSINodeDriverRegistrationPatchArrayOutputWithContext(ctx context.Context) CSINodeDriverRegistrationPatchArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CSINodeDriverRegistrationPatchArrayOutput)
+}
+
+// CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+type CSINodeDriverRegistrationPatchOutput struct{ *pulumi.OutputState }
+
+func (CSINodeDriverRegistrationPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CSINodeDriverRegistrationPatch)(nil)).Elem()
+}
+
+func (o CSINodeDriverRegistrationPatchOutput) ToCSINodeDriverRegistrationPatchOutput() CSINodeDriverRegistrationPatchOutput {
+	return o
+}
+
+func (o CSINodeDriverRegistrationPatchOutput) ToCSINodeDriverRegistrationPatchOutputWithContext(ctx context.Context) CSINodeDriverRegistrationPatchOutput {
+	return o
+}
+
+// name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+func (o CSINodeDriverRegistrationPatchOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CSINodeDriverRegistrationPatch) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+func (o CSINodeDriverRegistrationPatchOutput) NodeID() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CSINodeDriverRegistrationPatch) *string { return v.NodeID }).(pulumi.StringPtrOutput)
+}
+
+type CSINodeDriverRegistrationPatchArrayOutput struct{ *pulumi.OutputState }
+
+func (CSINodeDriverRegistrationPatchArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CSINodeDriverRegistrationPatch)(nil)).Elem()
+}
+
+func (o CSINodeDriverRegistrationPatchArrayOutput) ToCSINodeDriverRegistrationPatchArrayOutput() CSINodeDriverRegistrationPatchArrayOutput {
+	return o
+}
+
+func (o CSINodeDriverRegistrationPatchArrayOutput) ToCSINodeDriverRegistrationPatchArrayOutputWithContext(ctx context.Context) CSINodeDriverRegistrationPatchArrayOutput {
+	return o
+}
+
+func (o CSINodeDriverRegistrationPatchArrayOutput) Index(i pulumi.IntInput) CSINodeDriverRegistrationPatchOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CSINodeDriverRegistrationPatch {
+		return vs[0].([]CSINodeDriverRegistrationPatch)[vs[1].(int)]
+	}).(CSINodeDriverRegistrationPatchOutput)
 }
 
 // CSINodeList is a collection of CSINode objects.
@@ -1683,7 +1901,7 @@ func (o CSINodeListTypeOutput) Metadata() metav1.ListMetaPtrOutput {
 	return o.ApplyT(func(v CSINodeListType) *metav1.ListMeta { return v.Metadata }).(metav1.ListMetaPtrOutput)
 }
 
-// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. For a driver in spec.driverRegistrations, the kubelet only adds the registration, and external-attacher populates its spec.drivers entry. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
 type CSINodePatchType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
@@ -1708,7 +1926,7 @@ type CSINodePatchTypeInput interface {
 	ToCSINodePatchTypeOutputWithContext(context.Context) CSINodePatchTypeOutput
 }
 
-// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. For a driver in spec.driverRegistrations, the kubelet only adds the registration, and external-attacher populates its spec.drivers entry. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
 type CSINodePatchTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
@@ -1734,7 +1952,7 @@ func (i CSINodePatchTypeArgs) ToCSINodePatchTypeOutputWithContext(ctx context.Co
 	return pulumi.ToOutputWithContext(ctx, i).(CSINodePatchTypeOutput)
 }
 
-// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+// CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. For a driver in spec.driverRegistrations, the kubelet only adds the registration, and external-attacher populates its spec.drivers entry. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
 type CSINodePatchTypeOutput struct{ *pulumi.OutputState }
 
 func (CSINodePatchTypeOutput) ElementType() reflect.Type {
@@ -1776,7 +1994,9 @@ func (o CSINodePatchTypeOutput) Status() CSINodeStatusPatchPtrOutput {
 
 // CSINodeSpec holds information about the specification of all CSI drivers installed on a node
 type CSINodeSpec struct {
-	// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+	// driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+	DriverRegistrations []CSINodeDriverRegistration `pulumi:"driverRegistrations"`
+	// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
 	Drivers []CSINodeDriver `pulumi:"drivers"`
 }
 
@@ -1793,7 +2013,9 @@ type CSINodeSpecInput interface {
 
 // CSINodeSpec holds information about the specification of all CSI drivers installed on a node
 type CSINodeSpecArgs struct {
-	// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+	// driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+	DriverRegistrations CSINodeDriverRegistrationArrayInput `pulumi:"driverRegistrations"`
+	// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
 	Drivers CSINodeDriverArrayInput `pulumi:"drivers"`
 }
 
@@ -1824,14 +2046,21 @@ func (o CSINodeSpecOutput) ToCSINodeSpecOutputWithContext(ctx context.Context) C
 	return o
 }
 
-// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+// driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+func (o CSINodeSpecOutput) DriverRegistrations() CSINodeDriverRegistrationArrayOutput {
+	return o.ApplyT(func(v CSINodeSpec) []CSINodeDriverRegistration { return v.DriverRegistrations }).(CSINodeDriverRegistrationArrayOutput)
+}
+
+// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
 func (o CSINodeSpecOutput) Drivers() CSINodeDriverArrayOutput {
 	return o.ApplyT(func(v CSINodeSpec) []CSINodeDriver { return v.Drivers }).(CSINodeDriverArrayOutput)
 }
 
 // CSINodeSpec holds information about the specification of all CSI drivers installed on a node
 type CSINodeSpecPatch struct {
-	// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+	// driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+	DriverRegistrations []CSINodeDriverRegistrationPatch `pulumi:"driverRegistrations"`
+	// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
 	Drivers []CSINodeDriverPatch `pulumi:"drivers"`
 }
 
@@ -1848,7 +2077,9 @@ type CSINodeSpecPatchInput interface {
 
 // CSINodeSpec holds information about the specification of all CSI drivers installed on a node
 type CSINodeSpecPatchArgs struct {
-	// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+	// driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+	DriverRegistrations CSINodeDriverRegistrationPatchArrayInput `pulumi:"driverRegistrations"`
+	// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
 	Drivers CSINodeDriverPatchArrayInput `pulumi:"drivers"`
 }
 
@@ -1930,7 +2161,12 @@ func (o CSINodeSpecPatchOutput) ToCSINodeSpecPatchPtrOutputWithContext(ctx conte
 	}).(CSINodeSpecPatchPtrOutput)
 }
 
-// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+// driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+func (o CSINodeSpecPatchOutput) DriverRegistrations() CSINodeDriverRegistrationPatchArrayOutput {
+	return o.ApplyT(func(v CSINodeSpecPatch) []CSINodeDriverRegistrationPatch { return v.DriverRegistrations }).(CSINodeDriverRegistrationPatchArrayOutput)
+}
+
+// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
 func (o CSINodeSpecPatchOutput) Drivers() CSINodeDriverPatchArrayOutput {
 	return o.ApplyT(func(v CSINodeSpecPatch) []CSINodeDriverPatch { return v.Drivers }).(CSINodeDriverPatchArrayOutput)
 }
@@ -1959,7 +2195,17 @@ func (o CSINodeSpecPatchPtrOutput) Elem() CSINodeSpecPatchOutput {
 	}).(CSINodeSpecPatchOutput)
 }
 
-// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+// driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+func (o CSINodeSpecPatchPtrOutput) DriverRegistrations() CSINodeDriverRegistrationPatchArrayOutput {
+	return o.ApplyT(func(v *CSINodeSpecPatch) []CSINodeDriverRegistrationPatch {
+		if v == nil {
+			return nil
+		}
+		return v.DriverRegistrations
+	}).(CSINodeDriverRegistrationPatchArrayOutput)
+}
+
+// drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
 func (o CSINodeSpecPatchPtrOutput) Drivers() CSINodeDriverPatchArrayOutput {
 	return o.ApplyT(func(v *CSINodeSpecPatch) []CSINodeDriverPatch {
 		if v == nil {
@@ -1971,7 +2217,7 @@ func (o CSINodeSpecPatchPtrOutput) Drivers() CSINodeDriverPatchArrayOutput {
 
 // CSINodeStatus contains health and status information for storage on a node.
 type CSINodeStatus struct {
-	// storageHealth contains backend health reports for CSI drivers registered on the node.
+	// storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
 	StorageHealth []StorageHealth `pulumi:"storageHealth"`
 }
 
@@ -1988,7 +2234,7 @@ type CSINodeStatusInput interface {
 
 // CSINodeStatus contains health and status information for storage on a node.
 type CSINodeStatusArgs struct {
-	// storageHealth contains backend health reports for CSI drivers registered on the node.
+	// storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
 	StorageHealth StorageHealthArrayInput `pulumi:"storageHealth"`
 }
 
@@ -2070,7 +2316,7 @@ func (o CSINodeStatusOutput) ToCSINodeStatusPtrOutputWithContext(ctx context.Con
 	}).(CSINodeStatusPtrOutput)
 }
 
-// storageHealth contains backend health reports for CSI drivers registered on the node.
+// storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
 func (o CSINodeStatusOutput) StorageHealth() StorageHealthArrayOutput {
 	return o.ApplyT(func(v CSINodeStatus) []StorageHealth { return v.StorageHealth }).(StorageHealthArrayOutput)
 }
@@ -2099,7 +2345,7 @@ func (o CSINodeStatusPtrOutput) Elem() CSINodeStatusOutput {
 	}).(CSINodeStatusOutput)
 }
 
-// storageHealth contains backend health reports for CSI drivers registered on the node.
+// storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
 func (o CSINodeStatusPtrOutput) StorageHealth() StorageHealthArrayOutput {
 	return o.ApplyT(func(v *CSINodeStatus) []StorageHealth {
 		if v == nil {
@@ -2111,7 +2357,7 @@ func (o CSINodeStatusPtrOutput) StorageHealth() StorageHealthArrayOutput {
 
 // CSINodeStatus contains health and status information for storage on a node.
 type CSINodeStatusPatch struct {
-	// storageHealth contains backend health reports for CSI drivers registered on the node.
+	// storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
 	StorageHealth []StorageHealthPatch `pulumi:"storageHealth"`
 }
 
@@ -2128,7 +2374,7 @@ type CSINodeStatusPatchInput interface {
 
 // CSINodeStatus contains health and status information for storage on a node.
 type CSINodeStatusPatchArgs struct {
-	// storageHealth contains backend health reports for CSI drivers registered on the node.
+	// storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
 	StorageHealth StorageHealthPatchArrayInput `pulumi:"storageHealth"`
 }
 
@@ -2210,7 +2456,7 @@ func (o CSINodeStatusPatchOutput) ToCSINodeStatusPatchPtrOutputWithContext(ctx c
 	}).(CSINodeStatusPatchPtrOutput)
 }
 
-// storageHealth contains backend health reports for CSI drivers registered on the node.
+// storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
 func (o CSINodeStatusPatchOutput) StorageHealth() StorageHealthPatchArrayOutput {
 	return o.ApplyT(func(v CSINodeStatusPatch) []StorageHealthPatch { return v.StorageHealth }).(StorageHealthPatchArrayOutput)
 }
@@ -2239,7 +2485,7 @@ func (o CSINodeStatusPatchPtrOutput) Elem() CSINodeStatusPatchOutput {
 	}).(CSINodeStatusPatchOutput)
 }
 
-// storageHealth contains backend health reports for CSI drivers registered on the node.
+// storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
 func (o CSINodeStatusPatchPtrOutput) StorageHealth() StorageHealthPatchArrayOutput {
 	return o.ApplyT(func(v *CSINodeStatusPatch) []StorageHealthPatch {
 		if v == nil {
@@ -3103,7 +3349,7 @@ func (o StorageClassPatchTypeOutput) VolumeBindingMode() pulumi.StringPtrOutput 
 
 // StorageHealth contains storage backend health reported by a CSI driver on a node.
 type StorageHealth struct {
-	// healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+	// healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
 	HealthConditions []StorageHealthCondition `pulumi:"healthConditions"`
 	// name is the CSI driver name, matching CSINodeDriver.name.
 	Name string `pulumi:"name"`
@@ -3122,7 +3368,7 @@ type StorageHealthInput interface {
 
 // StorageHealth contains storage backend health reported by a CSI driver on a node.
 type StorageHealthArgs struct {
-	// healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+	// healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
 	HealthConditions StorageHealthConditionArrayInput `pulumi:"healthConditions"`
 	// name is the CSI driver name, matching CSINodeDriver.name.
 	Name pulumi.StringInput `pulumi:"name"`
@@ -3180,7 +3426,7 @@ func (o StorageHealthOutput) ToStorageHealthOutputWithContext(ctx context.Contex
 	return o
 }
 
-// healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+// healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
 func (o StorageHealthOutput) HealthConditions() StorageHealthConditionArrayOutput {
 	return o.ApplyT(func(v StorageHealth) []StorageHealthCondition { return v.HealthConditions }).(StorageHealthConditionArrayOutput)
 }
@@ -3210,17 +3456,19 @@ func (o StorageHealthArrayOutput) Index(i pulumi.IntInput) StorageHealthOutput {
 	}).(StorageHealthOutput)
 }
 
-// StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+// StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
 type StorageHealthCondition struct {
 	// accessMode is the access mode affected. Nil means all access modes are affected.
 	AccessMode *string `pulumi:"accessMode"`
-	// lastTransitionTime is when this condition first appeared at its current state.
+	// lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+	// message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
 	Message *string `pulumi:"message"`
-	// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+	// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
 	Reason string `pulumi:"reason"`
-	// status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+	// status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.
+	//
+	// Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
 	Status string `pulumi:"status"`
 	// volumeMode is the volume mode affected. Nil means both are affected.
 	VolumeMode *string `pulumi:"volumeMode"`
@@ -3237,17 +3485,19 @@ type StorageHealthConditionInput interface {
 	ToStorageHealthConditionOutputWithContext(context.Context) StorageHealthConditionOutput
 }
 
-// StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+// StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
 type StorageHealthConditionArgs struct {
 	// accessMode is the access mode affected. Nil means all access modes are affected.
 	AccessMode pulumi.StringPtrInput `pulumi:"accessMode"`
-	// lastTransitionTime is when this condition first appeared at its current state.
+	// lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+	// message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+	// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
 	Reason pulumi.StringInput `pulumi:"reason"`
-	// status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+	// status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.
+	//
+	// Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
 	Status pulumi.StringInput `pulumi:"status"`
 	// volumeMode is the volume mode affected. Nil means both are affected.
 	VolumeMode pulumi.StringPtrInput `pulumi:"volumeMode"`
@@ -3290,7 +3540,7 @@ func (i StorageHealthConditionArray) ToStorageHealthConditionArrayOutputWithCont
 	return pulumi.ToOutputWithContext(ctx, i).(StorageHealthConditionArrayOutput)
 }
 
-// StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+// StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
 type StorageHealthConditionOutput struct{ *pulumi.OutputState }
 
 func (StorageHealthConditionOutput) ElementType() reflect.Type {
@@ -3310,22 +3560,24 @@ func (o StorageHealthConditionOutput) AccessMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageHealthCondition) *string { return v.AccessMode }).(pulumi.StringPtrOutput)
 }
 
-// lastTransitionTime is when this condition first appeared at its current state.
+// lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
 func (o StorageHealthConditionOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageHealthCondition) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+// message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
 func (o StorageHealthConditionOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageHealthCondition) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
 func (o StorageHealthConditionOutput) Reason() pulumi.StringOutput {
 	return o.ApplyT(func(v StorageHealthCondition) string { return v.Reason }).(pulumi.StringOutput)
 }
 
-// status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+// status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.
+//
+// Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
 func (o StorageHealthConditionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v StorageHealthCondition) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -3355,17 +3607,19 @@ func (o StorageHealthConditionArrayOutput) Index(i pulumi.IntInput) StorageHealt
 	}).(StorageHealthConditionOutput)
 }
 
-// StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+// StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
 type StorageHealthConditionPatch struct {
 	// accessMode is the access mode affected. Nil means all access modes are affected.
 	AccessMode *string `pulumi:"accessMode"`
-	// lastTransitionTime is when this condition first appeared at its current state.
+	// lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+	// message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
 	Message *string `pulumi:"message"`
-	// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+	// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
 	Reason *string `pulumi:"reason"`
-	// status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+	// status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.
+	//
+	// Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
 	Status *string `pulumi:"status"`
 	// volumeMode is the volume mode affected. Nil means both are affected.
 	VolumeMode *string `pulumi:"volumeMode"`
@@ -3382,17 +3636,19 @@ type StorageHealthConditionPatchInput interface {
 	ToStorageHealthConditionPatchOutputWithContext(context.Context) StorageHealthConditionPatchOutput
 }
 
-// StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+// StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
 type StorageHealthConditionPatchArgs struct {
 	// accessMode is the access mode affected. Nil means all access modes are affected.
 	AccessMode pulumi.StringPtrInput `pulumi:"accessMode"`
-	// lastTransitionTime is when this condition first appeared at its current state.
+	// lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+	// message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+	// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+	// status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.
+	//
+	// Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// volumeMode is the volume mode affected. Nil means both are affected.
 	VolumeMode pulumi.StringPtrInput `pulumi:"volumeMode"`
@@ -3435,7 +3691,7 @@ func (i StorageHealthConditionPatchArray) ToStorageHealthConditionPatchArrayOutp
 	return pulumi.ToOutputWithContext(ctx, i).(StorageHealthConditionPatchArrayOutput)
 }
 
-// StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+// StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
 type StorageHealthConditionPatchOutput struct{ *pulumi.OutputState }
 
 func (StorageHealthConditionPatchOutput) ElementType() reflect.Type {
@@ -3455,22 +3711,24 @@ func (o StorageHealthConditionPatchOutput) AccessMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageHealthConditionPatch) *string { return v.AccessMode }).(pulumi.StringPtrOutput)
 }
 
-// lastTransitionTime is when this condition first appeared at its current state.
+// lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
 func (o StorageHealthConditionPatchOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageHealthConditionPatch) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+// message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
 func (o StorageHealthConditionPatchOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageHealthConditionPatch) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
 func (o StorageHealthConditionPatchOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageHealthConditionPatch) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+// status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.
+//
+// Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
 func (o StorageHealthConditionPatchOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageHealthConditionPatch) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -3502,7 +3760,7 @@ func (o StorageHealthConditionPatchArrayOutput) Index(i pulumi.IntInput) Storage
 
 // StorageHealth contains storage backend health reported by a CSI driver on a node.
 type StorageHealthPatch struct {
-	// healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+	// healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
 	HealthConditions []StorageHealthConditionPatch `pulumi:"healthConditions"`
 	// name is the CSI driver name, matching CSINodeDriver.name.
 	Name *string `pulumi:"name"`
@@ -3521,7 +3779,7 @@ type StorageHealthPatchInput interface {
 
 // StorageHealth contains storage backend health reported by a CSI driver on a node.
 type StorageHealthPatchArgs struct {
-	// healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+	// healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
 	HealthConditions StorageHealthConditionPatchArrayInput `pulumi:"healthConditions"`
 	// name is the CSI driver name, matching CSINodeDriver.name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
@@ -3579,7 +3837,7 @@ func (o StorageHealthPatchOutput) ToStorageHealthPatchOutputWithContext(ctx cont
 	return o
 }
 
-// healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+// healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
 func (o StorageHealthPatchOutput) HealthConditions() StorageHealthConditionPatchArrayOutput {
 	return o.ApplyT(func(v StorageHealthPatch) []StorageHealthConditionPatch { return v.HealthConditions }).(StorageHealthConditionPatchArrayOutput)
 }
@@ -6003,6 +6261,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CSINodeDriverArrayInput)(nil)).Elem(), CSINodeDriverArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CSINodeDriverPatchInput)(nil)).Elem(), CSINodeDriverPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CSINodeDriverPatchArrayInput)(nil)).Elem(), CSINodeDriverPatchArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CSINodeDriverRegistrationInput)(nil)).Elem(), CSINodeDriverRegistrationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CSINodeDriverRegistrationArrayInput)(nil)).Elem(), CSINodeDriverRegistrationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CSINodeDriverRegistrationPatchInput)(nil)).Elem(), CSINodeDriverRegistrationPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CSINodeDriverRegistrationPatchArrayInput)(nil)).Elem(), CSINodeDriverRegistrationPatchArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CSINodeListTypeInput)(nil)).Elem(), CSINodeListTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CSINodePatchTypeInput)(nil)).Elem(), CSINodePatchTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CSINodeSpecInput)(nil)).Elem(), CSINodeSpecArgs{})
@@ -6071,6 +6333,10 @@ func init() {
 	pulumi.RegisterOutputType(CSINodeDriverArrayOutput{})
 	pulumi.RegisterOutputType(CSINodeDriverPatchOutput{})
 	pulumi.RegisterOutputType(CSINodeDriverPatchArrayOutput{})
+	pulumi.RegisterOutputType(CSINodeDriverRegistrationOutput{})
+	pulumi.RegisterOutputType(CSINodeDriverRegistrationArrayOutput{})
+	pulumi.RegisterOutputType(CSINodeDriverRegistrationPatchOutput{})
+	pulumi.RegisterOutputType(CSINodeDriverRegistrationPatchArrayOutput{})
 	pulumi.RegisterOutputType(CSINodeListTypeOutput{})
 	pulumi.RegisterOutputType(CSINodePatchTypeOutput{})
 	pulumi.RegisterOutputType(CSINodeSpecOutput{})

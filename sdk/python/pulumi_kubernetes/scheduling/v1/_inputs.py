@@ -18,6 +18,42 @@ from ... import meta as _meta
 __all__ = [
     'PriorityClassArgs',
     'PriorityClassArgsDict',
+    'WorkloadPodGroupAllDisruptionModeArgs',
+    'WorkloadPodGroupAllDisruptionModeArgsDict',
+    'WorkloadPodGroupAllDisruptionModePatchArgs',
+    'WorkloadPodGroupAllDisruptionModePatchArgsDict',
+    'WorkloadPodGroupBasicSchedulingPolicyArgs',
+    'WorkloadPodGroupBasicSchedulingPolicyArgsDict',
+    'WorkloadPodGroupBasicSchedulingPolicyPatchArgs',
+    'WorkloadPodGroupBasicSchedulingPolicyPatchArgsDict',
+    'WorkloadPodGroupDisruptionModeArgs',
+    'WorkloadPodGroupDisruptionModeArgsDict',
+    'WorkloadPodGroupDisruptionModePatchArgs',
+    'WorkloadPodGroupDisruptionModePatchArgsDict',
+    'WorkloadPodGroupGangSchedulingPolicyArgs',
+    'WorkloadPodGroupGangSchedulingPolicyArgsDict',
+    'WorkloadPodGroupGangSchedulingPolicyPatchArgs',
+    'WorkloadPodGroupGangSchedulingPolicyPatchArgsDict',
+    'WorkloadPodGroupResourceClaimArgs',
+    'WorkloadPodGroupResourceClaimArgsDict',
+    'WorkloadPodGroupResourceClaimPatchArgs',
+    'WorkloadPodGroupResourceClaimPatchArgsDict',
+    'WorkloadPodGroupSchedulingConstraintsArgs',
+    'WorkloadPodGroupSchedulingConstraintsArgsDict',
+    'WorkloadPodGroupSchedulingConstraintsPatchArgs',
+    'WorkloadPodGroupSchedulingConstraintsPatchArgsDict',
+    'WorkloadPodGroupSchedulingPolicyArgs',
+    'WorkloadPodGroupSchedulingPolicyArgsDict',
+    'WorkloadPodGroupSchedulingPolicyPatchArgs',
+    'WorkloadPodGroupSchedulingPolicyPatchArgsDict',
+    'WorkloadPodGroupSingleDisruptionModeArgs',
+    'WorkloadPodGroupSingleDisruptionModeArgsDict',
+    'WorkloadPodGroupSingleDisruptionModePatchArgs',
+    'WorkloadPodGroupSingleDisruptionModePatchArgsDict',
+    'WorkloadTopologyConstraintArgs',
+    'WorkloadTopologyConstraintArgsDict',
+    'WorkloadTopologyConstraintPatchArgs',
+    'WorkloadTopologyConstraintPatchArgsDict',
 ]
 
 class PriorityClassArgsDict(TypedDict):
@@ -171,5 +207,661 @@ class PriorityClassArgs:
     @preemption_policy.setter
     def preemption_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "preemption_policy", value)
+
+
+class WorkloadPodGroupAllDisruptionModeArgsDict(TypedDict):
+    """
+    WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
+    """
+    pass
+
+@pulumi.input_type
+class WorkloadPodGroupAllDisruptionModeArgs:
+    def __init__(__self__):
+        """
+        WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
+        """
+        pass
+
+
+class WorkloadPodGroupAllDisruptionModePatchArgsDict(TypedDict):
+    """
+    WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
+    """
+    pass
+
+@pulumi.input_type
+class WorkloadPodGroupAllDisruptionModePatchArgs:
+    def __init__(__self__):
+        """
+        WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
+        """
+        pass
+
+
+class WorkloadPodGroupBasicSchedulingPolicyArgsDict(TypedDict):
+    """
+    WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
+    """
+    pass
+
+@pulumi.input_type
+class WorkloadPodGroupBasicSchedulingPolicyArgs:
+    def __init__(__self__):
+        """
+        WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
+        """
+        pass
+
+
+class WorkloadPodGroupBasicSchedulingPolicyPatchArgsDict(TypedDict):
+    """
+    WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
+    """
+    pass
+
+@pulumi.input_type
+class WorkloadPodGroupBasicSchedulingPolicyPatchArgs:
+    def __init__(__self__):
+        """
+        WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
+        """
+        pass
+
+
+class WorkloadPodGroupDisruptionModeArgsDict(TypedDict):
+    """
+    WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+    """
+    all: NotRequired[pulumi.Input[Optional['WorkloadPodGroupAllDisruptionModeArgsDict']]]
+    """
+    all specifies that all pods in the group must be disrupted together.
+    """
+    single: NotRequired[pulumi.Input[Optional['WorkloadPodGroupSingleDisruptionModeArgsDict']]]
+    """
+    single specifies that pods can be disrupted independently from each other.
+    """
+
+@pulumi.input_type
+class WorkloadPodGroupDisruptionModeArgs:
+    def __init__(__self__, *,
+                 all: pulumi.Input[Optional['WorkloadPodGroupAllDisruptionModeArgs']] = None,
+                 single: pulumi.Input[Optional['WorkloadPodGroupSingleDisruptionModeArgs']] = None):
+        """
+        WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+
+        :param pulumi.Input['WorkloadPodGroupAllDisruptionModeArgs'] all: all specifies that all pods in the group must be disrupted together.
+        :param pulumi.Input['WorkloadPodGroupSingleDisruptionModeArgs'] single: single specifies that pods can be disrupted independently from each other.
+        """
+        if all is not None:
+            pulumi.set(__self__, "all", all)
+        if single is not None:
+            pulumi.set(__self__, "single", single)
+
+    @_builtins.property
+    @pulumi.getter
+    def all(self) -> pulumi.Input[Optional['WorkloadPodGroupAllDisruptionModeArgs']]:
+        """
+        all specifies that all pods in the group must be disrupted together.
+        """
+        return pulumi.get(self, "all")
+
+    @all.setter
+    def all(self, value: pulumi.Input[Optional['WorkloadPodGroupAllDisruptionModeArgs']]):
+        pulumi.set(self, "all", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def single(self) -> pulumi.Input[Optional['WorkloadPodGroupSingleDisruptionModeArgs']]:
+        """
+        single specifies that pods can be disrupted independently from each other.
+        """
+        return pulumi.get(self, "single")
+
+    @single.setter
+    def single(self, value: pulumi.Input[Optional['WorkloadPodGroupSingleDisruptionModeArgs']]):
+        pulumi.set(self, "single", value)
+
+
+class WorkloadPodGroupDisruptionModePatchArgsDict(TypedDict):
+    """
+    WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+    """
+    all: NotRequired[pulumi.Input[Optional['WorkloadPodGroupAllDisruptionModePatchArgsDict']]]
+    """
+    all specifies that all pods in the group must be disrupted together.
+    """
+    single: NotRequired[pulumi.Input[Optional['WorkloadPodGroupSingleDisruptionModePatchArgsDict']]]
+    """
+    single specifies that pods can be disrupted independently from each other.
+    """
+
+@pulumi.input_type
+class WorkloadPodGroupDisruptionModePatchArgs:
+    def __init__(__self__, *,
+                 all: pulumi.Input[Optional['WorkloadPodGroupAllDisruptionModePatchArgs']] = None,
+                 single: pulumi.Input[Optional['WorkloadPodGroupSingleDisruptionModePatchArgs']] = None):
+        """
+        WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+
+        :param pulumi.Input['WorkloadPodGroupAllDisruptionModePatchArgs'] all: all specifies that all pods in the group must be disrupted together.
+        :param pulumi.Input['WorkloadPodGroupSingleDisruptionModePatchArgs'] single: single specifies that pods can be disrupted independently from each other.
+        """
+        if all is not None:
+            pulumi.set(__self__, "all", all)
+        if single is not None:
+            pulumi.set(__self__, "single", single)
+
+    @_builtins.property
+    @pulumi.getter
+    def all(self) -> pulumi.Input[Optional['WorkloadPodGroupAllDisruptionModePatchArgs']]:
+        """
+        all specifies that all pods in the group must be disrupted together.
+        """
+        return pulumi.get(self, "all")
+
+    @all.setter
+    def all(self, value: pulumi.Input[Optional['WorkloadPodGroupAllDisruptionModePatchArgs']]):
+        pulumi.set(self, "all", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def single(self) -> pulumi.Input[Optional['WorkloadPodGroupSingleDisruptionModePatchArgs']]:
+        """
+        single specifies that pods can be disrupted independently from each other.
+        """
+        return pulumi.get(self, "single")
+
+    @single.setter
+    def single(self, value: pulumi.Input[Optional['WorkloadPodGroupSingleDisruptionModePatchArgs']]):
+        pulumi.set(self, "single", value)
+
+
+class WorkloadPodGroupGangSchedulingPolicyArgsDict(TypedDict):
+    """
+    WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+    """
+    min_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+    """
+
+@pulumi.input_type
+class WorkloadPodGroupGangSchedulingPolicyArgs:
+    def __init__(__self__, *,
+                 min_count: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+
+        :param pulumi.Input[_builtins.int] min_count: minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+        """
+        if min_count is not None:
+            pulumi.set(__self__, "min_count", min_count)
+
+    @_builtins.property
+    @pulumi.getter(name="minCount")
+    def min_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+        """
+        return pulumi.get(self, "min_count")
+
+    @min_count.setter
+    def min_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_count", value)
+
+
+class WorkloadPodGroupGangSchedulingPolicyPatchArgsDict(TypedDict):
+    """
+    WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+    """
+    min_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+    """
+
+@pulumi.input_type
+class WorkloadPodGroupGangSchedulingPolicyPatchArgs:
+    def __init__(__self__, *,
+                 min_count: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+
+        :param pulumi.Input[_builtins.int] min_count: minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+        """
+        if min_count is not None:
+            pulumi.set(__self__, "min_count", min_count)
+
+    @_builtins.property
+    @pulumi.getter(name="minCount")
+    def min_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+        """
+        return pulumi.get(self, "min_count")
+
+    @min_count.setter
+    def min_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_count", value)
+
+
+class WorkloadPodGroupResourceClaimArgsDict(TypedDict):
+    """
+    WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+    """
+    resource_claim_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+    """
+    resource_claim_template_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+    """
+
+@pulumi.input_type
+class WorkloadPodGroupResourceClaimArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 resource_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_claim_template_name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+
+        :param pulumi.Input[_builtins.str] name: name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+        :param pulumi.Input[_builtins.str] resource_claim_name: resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+        :param pulumi.Input[_builtins.str] resource_claim_template_name: resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+        """
+        pulumi.set(__self__, "name", name)
+        if resource_claim_name is not None:
+            pulumi.set(__self__, "resource_claim_name", resource_claim_name)
+        if resource_claim_template_name is not None:
+            pulumi.set(__self__, "resource_claim_template_name", resource_claim_template_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceClaimName")
+    def resource_claim_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+        """
+        return pulumi.get(self, "resource_claim_name")
+
+    @resource_claim_name.setter
+    def resource_claim_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_claim_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceClaimTemplateName")
+    def resource_claim_template_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+        """
+        return pulumi.get(self, "resource_claim_template_name")
+
+    @resource_claim_template_name.setter
+    def resource_claim_template_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_claim_template_name", value)
+
+
+class WorkloadPodGroupResourceClaimPatchArgsDict(TypedDict):
+    """
+    WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+    """
+    resource_claim_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+    """
+    resource_claim_template_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+    """
+
+@pulumi.input_type
+class WorkloadPodGroupResourceClaimPatchArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_claim_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_claim_template_name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+
+        :param pulumi.Input[_builtins.str] name: name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+        :param pulumi.Input[_builtins.str] resource_claim_name: resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+        :param pulumi.Input[_builtins.str] resource_claim_template_name: resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if resource_claim_name is not None:
+            pulumi.set(__self__, "resource_claim_name", resource_claim_name)
+        if resource_claim_template_name is not None:
+            pulumi.set(__self__, "resource_claim_template_name", resource_claim_template_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceClaimName")
+    def resource_claim_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+        """
+        return pulumi.get(self, "resource_claim_name")
+
+    @resource_claim_name.setter
+    def resource_claim_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_claim_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceClaimTemplateName")
+    def resource_claim_template_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+        """
+        return pulumi.get(self, "resource_claim_template_name")
+
+    @resource_claim_template_name.setter
+    def resource_claim_template_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_claim_template_name", value)
+
+
+class WorkloadPodGroupSchedulingConstraintsArgsDict(TypedDict):
+    """
+    WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+    """
+    topology: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadTopologyConstraintArgsDict']]]]]
+    """
+    topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+    """
+
+@pulumi.input_type
+class WorkloadPodGroupSchedulingConstraintsArgs:
+    def __init__(__self__, *,
+                 topology: pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadTopologyConstraintArgs']]]] = None):
+        """
+        WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+
+        :param pulumi.Input[Sequence[pulumi.Input['WorkloadTopologyConstraintArgs']]] topology: topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+        """
+        if topology is not None:
+            pulumi.set(__self__, "topology", topology)
+
+    @_builtins.property
+    @pulumi.getter
+    def topology(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadTopologyConstraintArgs']]]]:
+        """
+        topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+        """
+        return pulumi.get(self, "topology")
+
+    @topology.setter
+    def topology(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadTopologyConstraintArgs']]]]):
+        pulumi.set(self, "topology", value)
+
+
+class WorkloadPodGroupSchedulingConstraintsPatchArgsDict(TypedDict):
+    """
+    WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+    """
+    topology: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadTopologyConstraintPatchArgsDict']]]]]
+    """
+    topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+    """
+
+@pulumi.input_type
+class WorkloadPodGroupSchedulingConstraintsPatchArgs:
+    def __init__(__self__, *,
+                 topology: pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadTopologyConstraintPatchArgs']]]] = None):
+        """
+        WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+
+        :param pulumi.Input[Sequence[pulumi.Input['WorkloadTopologyConstraintPatchArgs']]] topology: topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+        """
+        if topology is not None:
+            pulumi.set(__self__, "topology", topology)
+
+    @_builtins.property
+    @pulumi.getter
+    def topology(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadTopologyConstraintPatchArgs']]]]:
+        """
+        topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+        """
+        return pulumi.get(self, "topology")
+
+    @topology.setter
+    def topology(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['WorkloadTopologyConstraintPatchArgs']]]]):
+        pulumi.set(self, "topology", value)
+
+
+class WorkloadPodGroupSchedulingPolicyArgsDict(TypedDict):
+    """
+    WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+    """
+    basic: NotRequired[pulumi.Input[Optional['WorkloadPodGroupBasicSchedulingPolicyArgsDict']]]
+    """
+    basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+    """
+    gang: NotRequired[pulumi.Input[Optional['WorkloadPodGroupGangSchedulingPolicyArgsDict']]]
+    """
+    gang specifies all-or-nothing scheduling semantics.
+    """
+
+@pulumi.input_type
+class WorkloadPodGroupSchedulingPolicyArgs:
+    def __init__(__self__, *,
+                 basic: pulumi.Input[Optional['WorkloadPodGroupBasicSchedulingPolicyArgs']] = None,
+                 gang: pulumi.Input[Optional['WorkloadPodGroupGangSchedulingPolicyArgs']] = None):
+        """
+        WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+
+        :param pulumi.Input['WorkloadPodGroupBasicSchedulingPolicyArgs'] basic: basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+        :param pulumi.Input['WorkloadPodGroupGangSchedulingPolicyArgs'] gang: gang specifies all-or-nothing scheduling semantics.
+        """
+        if basic is not None:
+            pulumi.set(__self__, "basic", basic)
+        if gang is not None:
+            pulumi.set(__self__, "gang", gang)
+
+    @_builtins.property
+    @pulumi.getter
+    def basic(self) -> pulumi.Input[Optional['WorkloadPodGroupBasicSchedulingPolicyArgs']]:
+        """
+        basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+        """
+        return pulumi.get(self, "basic")
+
+    @basic.setter
+    def basic(self, value: pulumi.Input[Optional['WorkloadPodGroupBasicSchedulingPolicyArgs']]):
+        pulumi.set(self, "basic", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def gang(self) -> pulumi.Input[Optional['WorkloadPodGroupGangSchedulingPolicyArgs']]:
+        """
+        gang specifies all-or-nothing scheduling semantics.
+        """
+        return pulumi.get(self, "gang")
+
+    @gang.setter
+    def gang(self, value: pulumi.Input[Optional['WorkloadPodGroupGangSchedulingPolicyArgs']]):
+        pulumi.set(self, "gang", value)
+
+
+class WorkloadPodGroupSchedulingPolicyPatchArgsDict(TypedDict):
+    """
+    WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+    """
+    basic: NotRequired[pulumi.Input[Optional['WorkloadPodGroupBasicSchedulingPolicyPatchArgsDict']]]
+    """
+    basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+    """
+    gang: NotRequired[pulumi.Input[Optional['WorkloadPodGroupGangSchedulingPolicyPatchArgsDict']]]
+    """
+    gang specifies all-or-nothing scheduling semantics.
+    """
+
+@pulumi.input_type
+class WorkloadPodGroupSchedulingPolicyPatchArgs:
+    def __init__(__self__, *,
+                 basic: pulumi.Input[Optional['WorkloadPodGroupBasicSchedulingPolicyPatchArgs']] = None,
+                 gang: pulumi.Input[Optional['WorkloadPodGroupGangSchedulingPolicyPatchArgs']] = None):
+        """
+        WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+
+        :param pulumi.Input['WorkloadPodGroupBasicSchedulingPolicyPatchArgs'] basic: basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+        :param pulumi.Input['WorkloadPodGroupGangSchedulingPolicyPatchArgs'] gang: gang specifies all-or-nothing scheduling semantics.
+        """
+        if basic is not None:
+            pulumi.set(__self__, "basic", basic)
+        if gang is not None:
+            pulumi.set(__self__, "gang", gang)
+
+    @_builtins.property
+    @pulumi.getter
+    def basic(self) -> pulumi.Input[Optional['WorkloadPodGroupBasicSchedulingPolicyPatchArgs']]:
+        """
+        basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+        """
+        return pulumi.get(self, "basic")
+
+    @basic.setter
+    def basic(self, value: pulumi.Input[Optional['WorkloadPodGroupBasicSchedulingPolicyPatchArgs']]):
+        pulumi.set(self, "basic", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def gang(self) -> pulumi.Input[Optional['WorkloadPodGroupGangSchedulingPolicyPatchArgs']]:
+        """
+        gang specifies all-or-nothing scheduling semantics.
+        """
+        return pulumi.get(self, "gang")
+
+    @gang.setter
+    def gang(self, value: pulumi.Input[Optional['WorkloadPodGroupGangSchedulingPolicyPatchArgs']]):
+        pulumi.set(self, "gang", value)
+
+
+class WorkloadPodGroupSingleDisruptionModeArgsDict(TypedDict):
+    """
+    WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
+    """
+    pass
+
+@pulumi.input_type
+class WorkloadPodGroupSingleDisruptionModeArgs:
+    def __init__(__self__):
+        """
+        WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
+        """
+        pass
+
+
+class WorkloadPodGroupSingleDisruptionModePatchArgsDict(TypedDict):
+    """
+    WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
+    """
+    pass
+
+@pulumi.input_type
+class WorkloadPodGroupSingleDisruptionModePatchArgs:
+    def __init__(__self__):
+        """
+        WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
+        """
+        pass
+
+
+class WorkloadTopologyConstraintArgsDict(TypedDict):
+    """
+    WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+    """
+    key: pulumi.Input[_builtins.str]
+    """
+    key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+    """
+
+@pulumi.input_type
+class WorkloadTopologyConstraintArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str]):
+        """
+        WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+
+        :param pulumi.Input[_builtins.str] key: key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+        """
+        pulumi.set(__self__, "key", key)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+
+class WorkloadTopologyConstraintPatchArgsDict(TypedDict):
+    """
+    WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+    """
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+    """
+
+@pulumi.input_type
+class WorkloadTopologyConstraintPatchArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+
+        :param pulumi.Input[_builtins.str] key: key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
 
 

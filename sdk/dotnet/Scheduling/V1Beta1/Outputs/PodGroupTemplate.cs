@@ -25,7 +25,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Scheduling.V1Beta1
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        /// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
         /// </summary>
         public readonly string PreemptionPolicy;
         /// <summary>

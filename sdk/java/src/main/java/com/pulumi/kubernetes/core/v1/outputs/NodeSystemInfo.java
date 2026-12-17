@@ -15,146 +15,146 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeSystemInfo {
     /**
-     * @return The Architecture reported by the node
+     * @return architecture reported by the node.
      * 
      */
     private String architecture;
     /**
-     * @return Boot ID reported by the node.
+     * @return bootID reported by the node.
      * 
      */
     private String bootID;
     /**
-     * @return ContainerRuntime Version reported by the node through runtime remote API (e.g. containerd://1.4.2).
+     * @return containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).
      * 
      */
     private String containerRuntimeVersion;
     /**
-     * @return Kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
+     * @return kernelVersion is kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
      * 
      */
     private String kernelVersion;
     /**
-     * @return Deprecated: KubeProxy Version reported by the node.
+     * @return kubeProxyVersion reported by the node, deprecated.
      * 
      */
     private String kubeProxyVersion;
     /**
-     * @return Kubelet Version reported by the node.
+     * @return kubeletVersion reported by the node.
      * 
      */
     private String kubeletVersion;
     /**
-     * @return MachineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
+     * @return machineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
      * 
      */
     private String machineID;
     /**
-     * @return The Operating System reported by the node
+     * @return operatingSystem reported by the node.
      * 
      */
     private String operatingSystem;
     /**
-     * @return OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
+     * @return osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
      * 
      */
     private String osImage;
     /**
-     * @return Whether the node is running in a user namespace.
+     * @return runningInUserNamespace indicates whether the node is running in a user namespace.
      * 
      */
     private @Nullable Boolean runningInUserNamespace;
     /**
-     * @return Swap Info reported by the node.
+     * @return swap reported by the node.
      * 
      */
     private @Nullable NodeSwapStatus swap;
     /**
-     * @return SystemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
+     * @return systemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
      * 
      */
     private String systemUUID;
 
     private NodeSystemInfo() {}
     /**
-     * @return The Architecture reported by the node
+     * @return architecture reported by the node.
      * 
      */
     public String architecture() {
         return this.architecture;
     }
     /**
-     * @return Boot ID reported by the node.
+     * @return bootID reported by the node.
      * 
      */
     public String bootID() {
         return this.bootID;
     }
     /**
-     * @return ContainerRuntime Version reported by the node through runtime remote API (e.g. containerd://1.4.2).
+     * @return containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).
      * 
      */
     public String containerRuntimeVersion() {
         return this.containerRuntimeVersion;
     }
     /**
-     * @return Kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
+     * @return kernelVersion is kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
      * 
      */
     public String kernelVersion() {
         return this.kernelVersion;
     }
     /**
-     * @return Deprecated: KubeProxy Version reported by the node.
+     * @return kubeProxyVersion reported by the node, deprecated.
      * 
      */
     public String kubeProxyVersion() {
         return this.kubeProxyVersion;
     }
     /**
-     * @return Kubelet Version reported by the node.
+     * @return kubeletVersion reported by the node.
      * 
      */
     public String kubeletVersion() {
         return this.kubeletVersion;
     }
     /**
-     * @return MachineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
+     * @return machineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
      * 
      */
     public String machineID() {
         return this.machineID;
     }
     /**
-     * @return The Operating System reported by the node
+     * @return operatingSystem reported by the node.
      * 
      */
     public String operatingSystem() {
         return this.operatingSystem;
     }
     /**
-     * @return OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
+     * @return osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
      * 
      */
     public String osImage() {
         return this.osImage;
     }
     /**
-     * @return Whether the node is running in a user namespace.
+     * @return runningInUserNamespace indicates whether the node is running in a user namespace.
      * 
      */
     public Optional<Boolean> runningInUserNamespace() {
         return Optional.ofNullable(this.runningInUserNamespace);
     }
     /**
-     * @return Swap Info reported by the node.
+     * @return swap reported by the node.
      * 
      */
     public Optional<NodeSwapStatus> swap() {
         return Optional.ofNullable(this.swap);
     }
     /**
-     * @return SystemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
+     * @return systemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
      * 
      */
     public String systemUUID() {

@@ -20,14 +20,14 @@ public final class SysctlPatchArgs extends com.pulumi.resources.ResourceArgs {
     public static final SysctlPatchArgs Empty = new SysctlPatchArgs();
 
     /**
-     * Name of a property to set
+     * name of a property to set
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of a property to set
+     * @return name of a property to set
      * 
      */
     public Optional<Output<String>> name() {
@@ -35,14 +35,14 @@ public final class SysctlPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Value of a property to set
+     * value of a property to set
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return Value of a property to set
+     * @return value of a property to set
      * 
      */
     public Optional<Output<String>> value() {
@@ -75,7 +75,7 @@ public final class SysctlPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name of a property to set
+         * @param name name of a property to set
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class SysctlPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name of a property to set
+         * @param name name of a property to set
          * 
          * @return builder
          * 
@@ -96,7 +96,7 @@ public final class SysctlPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value Value of a property to set
+         * @param value value of a property to set
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class SysctlPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value Value of a property to set
+         * @param value value of a property to set
          * 
          * @return builder
          * 

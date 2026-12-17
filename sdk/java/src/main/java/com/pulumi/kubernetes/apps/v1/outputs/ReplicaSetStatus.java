@@ -15,37 +15,37 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ReplicaSetStatus {
     /**
-     * @return The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+     * @return availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
      * 
      */
     private @Nullable Integer availableReplicas;
     /**
-     * @return Represents the latest available observations of a replica set&#39;s current state.
+     * @return conditions lists the latest available observations of a ReplicaSet&#39;s current state.
      * 
      */
     private @Nullable List<ReplicaSetCondition> conditions;
     /**
-     * @return The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+     * @return fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
      * 
      */
     private @Nullable Integer fullyLabeledReplicas;
     /**
-     * @return ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+     * @return observedGeneration reflects the generation of the most recently observed ReplicaSet.
      * 
      */
     private @Nullable Integer observedGeneration;
     /**
-     * @return The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+     * @return readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
      * 
      */
     private @Nullable Integer readyReplicas;
     /**
-     * @return Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+     * @return replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
      * 
      */
     private Integer replicas;
     /**
-     * @return The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+     * @return terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
      * 
      * This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
      * 
@@ -54,49 +54,49 @@ public final class ReplicaSetStatus {
 
     private ReplicaSetStatus() {}
     /**
-     * @return The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+     * @return availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
      * 
      */
     public Optional<Integer> availableReplicas() {
         return Optional.ofNullable(this.availableReplicas);
     }
     /**
-     * @return Represents the latest available observations of a replica set&#39;s current state.
+     * @return conditions lists the latest available observations of a ReplicaSet&#39;s current state.
      * 
      */
     public List<ReplicaSetCondition> conditions() {
         return this.conditions == null ? List.of() : this.conditions;
     }
     /**
-     * @return The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+     * @return fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
      * 
      */
     public Optional<Integer> fullyLabeledReplicas() {
         return Optional.ofNullable(this.fullyLabeledReplicas);
     }
     /**
-     * @return ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+     * @return observedGeneration reflects the generation of the most recently observed ReplicaSet.
      * 
      */
     public Optional<Integer> observedGeneration() {
         return Optional.ofNullable(this.observedGeneration);
     }
     /**
-     * @return The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+     * @return readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
      * 
      */
     public Optional<Integer> readyReplicas() {
         return Optional.ofNullable(this.readyReplicas);
     }
     /**
-     * @return Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+     * @return replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
      * 
      */
     public Integer replicas() {
         return this.replicas;
     }
     /**
-     * @return The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+     * @return terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
      * 
      * This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
      * 

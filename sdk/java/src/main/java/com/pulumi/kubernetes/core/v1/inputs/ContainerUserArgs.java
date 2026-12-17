@@ -20,14 +20,14 @@ public final class ContainerUserArgs extends com.pulumi.resources.ResourceArgs {
     public static final ContainerUserArgs Empty = new ContainerUserArgs();
 
     /**
-     * Linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
+     * linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
      * 
      */
     @Import(name="linux")
     private @Nullable Output<LinuxContainerUserArgs> linux;
 
     /**
-     * @return Linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
+     * @return linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
      * 
      */
     public Optional<Output<LinuxContainerUserArgs>> linux() {
@@ -59,7 +59,7 @@ public final class ContainerUserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param linux Linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
+         * @param linux linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class ContainerUserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param linux Linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
+         * @param linux linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
          * 
          * @return builder
          * 

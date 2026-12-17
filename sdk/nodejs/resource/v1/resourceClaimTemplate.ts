@@ -56,11 +56,11 @@ export class ResourceClaimTemplate extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"ResourceClaimTemplate">;
     /**
-     * Standard object metadata
+     * metadata is the standard object's metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMeta>;
     /**
-     * Describes the ResourceClaim that is to be generated.
+     * spec describes the ResourceClaim that is to be generated.
      *
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      */
@@ -110,11 +110,11 @@ export interface ResourceClaimTemplateArgs {
      */
     kind?: pulumi.Input<"ResourceClaimTemplate" | undefined>;
     /**
-     * Standard object metadata
+     * metadata is the standard object's metadata.
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMeta | undefined>;
     /**
-     * Describes the ResourceClaim that is to be generated.
+     * spec describes the ResourceClaim that is to be generated.
      *
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      */

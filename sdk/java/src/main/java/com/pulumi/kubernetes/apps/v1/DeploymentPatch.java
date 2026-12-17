@@ -81,42 +81,42 @@ public class DeploymentPatch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Specification of the desired behavior of the Deployment.
+     * spec defines the desired behavior of the Deployment.
      * 
      */
     @Export(name="spec", refs={DeploymentSpecPatch.class}, tree="[0]")
     private Output</* @Nullable */ DeploymentSpecPatch> spec;
 
     /**
-     * @return Specification of the desired behavior of the Deployment.
+     * @return spec defines the desired behavior of the Deployment.
      * 
      */
     public Output<Optional<DeploymentSpecPatch>> spec() {
         return Codegen.optional(this.spec);
     }
     /**
-     * Most recently observed status of the Deployment.
+     * status is the most recently observed status of the Deployment.
      * 
      */
     @Export(name="status", refs={DeploymentStatusPatch.class}, tree="[0]")
     private Output</* @Nullable */ DeploymentStatusPatch> status;
 
     /**
-     * @return Most recently observed status of the Deployment.
+     * @return status is the most recently observed status of the Deployment.
      * 
      */
     public Output<Optional<DeploymentStatusPatch>> status() {

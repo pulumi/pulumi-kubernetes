@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class PriorityLevelConfigurationReference {
     /**
-     * @return `name` is the name of the priority level configuration being referenced Required.
+     * @return name is the name of the priority level configuration being referenced Required.
      * 
      */
     private String name;
 
     private PriorityLevelConfigurationReference() {}
     /**
-     * @return `name` is the name of the priority level configuration being referenced Required.
+     * @return name is the name of the priority level configuration being referenced Required.
      * 
      */
     public String name() {

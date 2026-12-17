@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.kubernetes.resource.v1.inputs.DeviceClassConfigurationPatchArgs;
 import com.pulumi.kubernetes.resource.v1.inputs.DeviceSelectorPatchArgs;
+import com.pulumi.kubernetes.resource.v1.inputs.ExtendedResourceRequestPatchArgs;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -23,7 +24,7 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
     public static final DeviceClassSpecPatchArgs Empty = new DeviceClassSpecPatchArgs();
 
     /**
-     * Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+     * config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
      * 
      * They are passed to the driver, but are not considered while allocating the claim.
      * 
@@ -32,7 +33,7 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<List<DeviceClassConfigurationPatchArgs>> config;
 
     /**
-     * @return Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+     * @return config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
      * 
      * They are passed to the driver, but are not considered while allocating the claim.
      * 
@@ -42,14 +43,14 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+     * extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
      * 
      */
     @Import(name="extendedResourceName")
     private @Nullable Output<String> extendedResourceName;
 
     /**
-     * @return ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+     * @return extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
      * 
      */
     public Optional<Output<String>> extendedResourceName() {
@@ -57,14 +58,33 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Each selector must be satisfied by a device which is claimed via this class.
+     * extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+     * 
+     * This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+     * 
+     */
+    @Import(name="extendedResourceRequest")
+    private @Nullable Output<ExtendedResourceRequestPatchArgs> extendedResourceRequest;
+
+    /**
+     * @return extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+     * 
+     * This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+     * 
+     */
+    public Optional<Output<ExtendedResourceRequestPatchArgs>> extendedResourceRequest() {
+        return Optional.ofNullable(this.extendedResourceRequest);
+    }
+
+    /**
+     * selectors is the list of device selectors. Each selector must be satisfied by a device which is claimed via this class.
      * 
      */
     @Import(name="selectors")
     private @Nullable Output<List<DeviceSelectorPatchArgs>> selectors;
 
     /**
-     * @return Each selector must be satisfied by a device which is claimed via this class.
+     * @return selectors is the list of device selectors. Each selector must be satisfied by a device which is claimed via this class.
      * 
      */
     public Optional<Output<List<DeviceSelectorPatchArgs>>> selectors() {
@@ -76,6 +96,7 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
     private DeviceClassSpecPatchArgs(DeviceClassSpecPatchArgs $) {
         this.config = $.config;
         this.extendedResourceName = $.extendedResourceName;
+        this.extendedResourceRequest = $.extendedResourceRequest;
         this.selectors = $.selectors;
     }
 
@@ -98,7 +119,7 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param config Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+         * @param config config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
          * 
          * They are passed to the driver, but are not considered while allocating the claim.
          * 
@@ -111,7 +132,7 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param config Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+         * @param config config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
          * 
          * They are passed to the driver, but are not considered while allocating the claim.
          * 
@@ -123,7 +144,7 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param config Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+         * @param config config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
          * 
          * They are passed to the driver, but are not considered while allocating the claim.
          * 
@@ -135,7 +156,7 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param extendedResourceName ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+         * @param extendedResourceName extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
          * 
          * @return builder
          * 
@@ -146,7 +167,7 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param extendedResourceName ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+         * @param extendedResourceName extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
          * 
          * @return builder
          * 
@@ -156,7 +177,32 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param selectors Each selector must be satisfied by a device which is claimed via this class.
+         * @param extendedResourceRequest extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+         * 
+         * This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder extendedResourceRequest(@Nullable Output<ExtendedResourceRequestPatchArgs> extendedResourceRequest) {
+            $.extendedResourceRequest = extendedResourceRequest;
+            return this;
+        }
+
+        /**
+         * @param extendedResourceRequest extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+         * 
+         * This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder extendedResourceRequest(ExtendedResourceRequestPatchArgs extendedResourceRequest) {
+            return extendedResourceRequest(Output.of(extendedResourceRequest));
+        }
+
+        /**
+         * @param selectors selectors is the list of device selectors. Each selector must be satisfied by a device which is claimed via this class.
          * 
          * @return builder
          * 
@@ -167,7 +213,7 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param selectors Each selector must be satisfied by a device which is claimed via this class.
+         * @param selectors selectors is the list of device selectors. Each selector must be satisfied by a device which is claimed via this class.
          * 
          * @return builder
          * 
@@ -177,7 +223,7 @@ public final class DeviceClassSpecPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param selectors Each selector must be satisfied by a device which is claimed via this class.
+         * @param selectors selectors is the list of device selectors. Each selector must be satisfied by a device which is claimed via this class.
          * 
          * @return builder
          * 

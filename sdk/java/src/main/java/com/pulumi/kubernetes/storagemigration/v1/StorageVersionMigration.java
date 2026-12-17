@@ -53,42 +53,42 @@ public class StorageVersionMigration extends com.pulumi.resources.CustomResource
         return this.kind;
     }
     /**
-     * Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * Specification of the migration.
+     * spec is the specification of the migration.
      * 
      */
     @Export(name="spec", refs={StorageVersionMigrationSpec.class}, tree="[0]")
     private Output<StorageVersionMigrationSpec> spec;
 
     /**
-     * @return Specification of the migration.
+     * @return spec is the specification of the migration.
      * 
      */
     public Output<StorageVersionMigrationSpec> spec() {
         return this.spec;
     }
     /**
-     * Status of the migration.
+     * status is the status of the migration.
      * 
      */
     @Export(name="status", refs={StorageVersionMigrationStatus.class}, tree="[0]")
     private Output</* @Nullable */ StorageVersionMigrationStatus> status;
 
     /**
-     * @return Status of the migration.
+     * @return status is the status of the migration.
      * 
      */
     public Output<Optional<StorageVersionMigrationStatus>> status() {
@@ -107,7 +107,7 @@ public class StorageVersionMigration extends com.pulumi.resources.CustomResource
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public StorageVersionMigration(java.lang.String name, @Nullable StorageVersionMigrationArgs args) {
+    public StorageVersionMigration(java.lang.String name, StorageVersionMigrationArgs args) {
         this(name, args, null);
     }
     /**
@@ -116,7 +116,7 @@ public class StorageVersionMigration extends com.pulumi.resources.CustomResource
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public StorageVersionMigration(java.lang.String name, @Nullable StorageVersionMigrationArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public StorageVersionMigration(java.lang.String name, StorageVersionMigrationArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("kubernetes:storagemigration.k8s.io/v1:StorageVersionMigration", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -124,7 +124,7 @@ public class StorageVersionMigration extends com.pulumi.resources.CustomResource
         super("kubernetes:storagemigration.k8s.io/v1:StorageVersionMigration", name, null, makeResourceOptions(options, id), false);
     }
 
-    private static StorageVersionMigrationArgs makeArgs(@Nullable StorageVersionMigrationArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static StorageVersionMigrationArgs makeArgs(StorageVersionMigrationArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

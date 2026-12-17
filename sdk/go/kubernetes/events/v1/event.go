@@ -61,8 +61,23 @@ func NewEvent(ctx *pulumi.Context,
 		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.Action == nil {
+		return nil, errors.New("invalid value for required argument 'Action'")
+	}
 	if args.EventTime == nil {
 		return nil, errors.New("invalid value for required argument 'EventTime'")
+	}
+	if args.Reason == nil {
+		return nil, errors.New("invalid value for required argument 'Reason'")
+	}
+	if args.ReportingController == nil {
+		return nil, errors.New("invalid value for required argument 'ReportingController'")
+	}
+	if args.ReportingInstance == nil {
+		return nil, errors.New("invalid value for required argument 'ReportingInstance'")
+	}
+	if args.Type == nil {
+		return nil, errors.New("invalid value for required argument 'Type'")
 	}
 	args.ApiVersion = pulumi.StringPtr("events.k8s.io/v1")
 	args.Kind = pulumi.StringPtr("Event")
@@ -115,7 +130,7 @@ func EventExists(ctx *pulumi.Context,
 
 type eventArgs struct {
 	// action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
-	Action *string `pulumi:"action"`
+	Action string `pulumi:"action"`
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// deprecatedCount is the deprecated field assuring backward compatibility with core.v1 Event type.
@@ -135,25 +150,25 @@ type eventArgs struct {
 	// note is a human-readable description of the status of this operation. Maximal length of the note is 1kB, but libraries should be prepared to handle values up to 64kB.
 	Note *string `pulumi:"note"`
 	// reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
-	Reason *string `pulumi:"reason"`
+	Reason string `pulumi:"reason"`
 	// regarding contains the object this Event is about. In most cases it's an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object.
 	Regarding *corev1.ObjectReference `pulumi:"regarding"`
 	// related is the optional secondary object for more complex actions. E.g. when regarding object triggers a creation or deletion of related object.
 	Related *corev1.ObjectReference `pulumi:"related"`
 	// reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
-	ReportingController *string `pulumi:"reportingController"`
+	ReportingController string `pulumi:"reportingController"`
 	// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
-	ReportingInstance *string `pulumi:"reportingInstance"`
+	ReportingInstance string `pulumi:"reportingInstance"`
 	// series is data about the Event series this event represents or nil if it's a singleton Event.
 	Series *EventSeries `pulumi:"series"`
 	// type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
-	Type *string `pulumi:"type"`
+	Type string `pulumi:"type"`
 }
 
 // The set of arguments for constructing a Event resource.
 type EventArgs struct {
 	// action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
-	Action pulumi.StringPtrInput
+	Action pulumi.StringInput
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput
 	// deprecatedCount is the deprecated field assuring backward compatibility with core.v1 Event type.
@@ -173,19 +188,19 @@ type EventArgs struct {
 	// note is a human-readable description of the status of this operation. Maximal length of the note is 1kB, but libraries should be prepared to handle values up to 64kB.
 	Note pulumi.StringPtrInput
 	// reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
-	Reason pulumi.StringPtrInput
+	Reason pulumi.StringInput
 	// regarding contains the object this Event is about. In most cases it's an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object.
 	Regarding corev1.ObjectReferencePtrInput
 	// related is the optional secondary object for more complex actions. E.g. when regarding object triggers a creation or deletion of related object.
 	Related corev1.ObjectReferencePtrInput
 	// reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
-	ReportingController pulumi.StringPtrInput
+	ReportingController pulumi.StringInput
 	// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
-	ReportingInstance pulumi.StringPtrInput
+	ReportingInstance pulumi.StringInput
 	// series is data about the Event series this event represents or nil if it's a singleton Event.
 	Series EventSeriesPtrInput
 	// type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
-	Type pulumi.StringPtrInput
+	Type pulumi.StringInput
 }
 
 func (EventArgs) ElementType() reflect.Type {

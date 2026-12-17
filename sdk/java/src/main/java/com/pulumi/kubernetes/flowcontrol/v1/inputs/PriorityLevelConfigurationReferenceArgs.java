@@ -19,14 +19,14 @@ public final class PriorityLevelConfigurationReferenceArgs extends com.pulumi.re
     public static final PriorityLevelConfigurationReferenceArgs Empty = new PriorityLevelConfigurationReferenceArgs();
 
     /**
-     * `name` is the name of the priority level configuration being referenced Required.
+     * name is the name of the priority level configuration being referenced Required.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return `name` is the name of the priority level configuration being referenced Required.
+     * @return name is the name of the priority level configuration being referenced Required.
      * 
      */
     public Output<String> name() {
@@ -58,7 +58,7 @@ public final class PriorityLevelConfigurationReferenceArgs extends com.pulumi.re
         }
 
         /**
-         * @param name `name` is the name of the priority level configuration being referenced Required.
+         * @param name name is the name of the priority level configuration being referenced Required.
          * 
          * @return builder
          * 
@@ -69,7 +69,7 @@ public final class PriorityLevelConfigurationReferenceArgs extends com.pulumi.re
         }
 
         /**
-         * @param name `name` is the name of the priority level configuration being referenced Required.
+         * @param name name is the name of the priority level configuration being referenced Required.
          * 
          * @return builder
          * 

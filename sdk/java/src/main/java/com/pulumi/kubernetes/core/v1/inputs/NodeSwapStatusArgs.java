@@ -20,14 +20,14 @@ public final class NodeSwapStatusArgs extends com.pulumi.resources.ResourceArgs 
     public static final NodeSwapStatusArgs Empty = new NodeSwapStatusArgs();
 
     /**
-     * Total amount of swap memory in bytes.
+     * capacity is the total amount of swap memory in bytes.
      * 
      */
     @Import(name="capacity")
     private @Nullable Output<Integer> capacity;
 
     /**
-     * @return Total amount of swap memory in bytes.
+     * @return capacity is the total amount of swap memory in bytes.
      * 
      */
     public Optional<Output<Integer>> capacity() {
@@ -59,7 +59,7 @@ public final class NodeSwapStatusArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param capacity Total amount of swap memory in bytes.
+         * @param capacity capacity is the total amount of swap memory in bytes.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class NodeSwapStatusArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param capacity Total amount of swap memory in bytes.
+         * @param capacity capacity is the total amount of swap memory in bytes.
          * 
          * @return builder
          * 

@@ -22,14 +22,14 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
     public static final LoadBalancerIngressArgs Empty = new LoadBalancerIngressArgs();
 
     /**
-     * Hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
+     * hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
      * 
      */
     @Import(name="hostname")
     private @Nullable Output<String> hostname;
 
     /**
-     * @return Hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
+     * @return hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
      * 
      */
     public Optional<Output<String>> hostname() {
@@ -37,14 +37,14 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * IP is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
+     * ip is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
      * 
      */
     @Import(name="ip")
     private @Nullable Output<String> ip;
 
     /**
-     * @return IP is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
+     * @return ip is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
      * 
      */
     public Optional<Output<String>> ip() {
@@ -52,14 +52,14 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * IPMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
+     * ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
      * 
      */
     @Import(name="ipMode")
     private @Nullable Output<String> ipMode;
 
     /**
-     * @return IPMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
+     * @return ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
      * 
      */
     public Optional<Output<String>> ipMode() {
@@ -67,14 +67,14 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
+     * ports is a list of records of service ports If used, every port defined in the service should have an entry in it
      * 
      */
     @Import(name="ports")
     private @Nullable Output<List<PortStatusArgs>> ports;
 
     /**
-     * @return Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
+     * @return ports is a list of records of service ports If used, every port defined in the service should have an entry in it
      * 
      */
     public Optional<Output<List<PortStatusArgs>>> ports() {
@@ -109,7 +109,7 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param hostname Hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
+         * @param hostname hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param hostname Hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
+         * @param hostname hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ip IP is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
+         * @param ip ip is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ip IP is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
+         * @param ip ip is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ipMode IPMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
+         * @param ipMode ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ipMode IPMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
+         * @param ipMode ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ports Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
+         * @param ports ports is a list of records of service ports If used, every port defined in the service should have an entry in it
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ports Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
+         * @param ports ports is a list of records of service ports If used, every port defined in the service should have an entry in it
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class LoadBalancerIngressArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ports Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
+         * @param ports ports is a list of records of service ports If used, every port defined in the service should have an entry in it
          * 
          * @return builder
          * 

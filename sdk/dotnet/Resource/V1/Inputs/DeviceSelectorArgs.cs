@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
     public class DeviceSelectorArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// CEL contains a CEL expression for selecting a device.
+        /// cel contains a CEL expression for selecting a device.
         /// </summary>
         [Input("cel")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Resource.V1.CELDeviceSelectorArgs>? Cel { get; set; }

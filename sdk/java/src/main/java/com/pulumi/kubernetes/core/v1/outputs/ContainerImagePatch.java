@@ -14,26 +14,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerImagePatch {
     /**
-     * @return Names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
+     * @return names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
      * 
      */
     private @Nullable List<String> names;
     /**
-     * @return The size of the image in bytes.
+     * @return sizeBytes is the size of the image in bytes.
      * 
      */
     private @Nullable Integer sizeBytes;
 
     private ContainerImagePatch() {}
     /**
-     * @return Names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
+     * @return names by which this image is known. e.g. [&#34;kubernetes.example/hyperkube:v1.0.7&#34;, &#34;cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7&#34;]
      * 
      */
     public List<String> names() {
         return this.names == null ? List.of() : this.names;
     }
     /**
-     * @return The size of the image in bytes.
+     * @return sizeBytes is the size of the image in bytes.
      * 
      */
     public Optional<Integer> sizeBytes() {

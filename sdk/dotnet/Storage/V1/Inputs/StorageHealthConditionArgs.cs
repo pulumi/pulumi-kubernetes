@@ -11,7 +11,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Storage.V1
 {
 
     /// <summary>
-    /// StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+    /// StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
     /// </summary>
     public class StorageHealthConditionArgs : global::Pulumi.ResourceArgs
     {
@@ -22,25 +22,27 @@ namespace Pulumi.Kubernetes.Types.Inputs.Storage.V1
         public Input<string>? AccessMode { get; set; }
 
         /// <summary>
-        /// lastTransitionTime is when this condition first appeared at its current state.
+        /// lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
         /// </summary>
         [Input("lastTransitionTime")]
         public Input<string>? LastTransitionTime { get; set; }
 
         /// <summary>
-        /// message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+        /// message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+        /// reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
         /// </summary>
         [Input("reason", required: true)]
         public Input<string> Reason { get; set; } = null!;
 
         /// <summary>
-        /// status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+        /// status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.
+        /// 
+        /// Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
         /// </summary>
         [Input("status", required: true)]
         public Input<string> Status { get; set; } = null!;

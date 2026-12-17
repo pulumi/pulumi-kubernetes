@@ -29,12 +29,12 @@ class ResourceClaimTemplateInitArgs:
         """
         The set of arguments for constructing a ResourceClaimTemplate resource.
 
-        :param pulumi.Input['ResourceClaimTemplateSpecArgs'] spec: Describes the ResourceClaim that is to be generated.
+        :param pulumi.Input['ResourceClaimTemplateSpecArgs'] spec: spec describes the ResourceClaim that is to be generated.
                
                This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
         :param pulumi.Input[Literal['resource.k8s.io/v1beta2']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ResourceClaimTemplate']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object metadata
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata.
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -48,7 +48,7 @@ class ResourceClaimTemplateInitArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['ResourceClaimTemplateSpecArgs']:
         """
-        Describes the ResourceClaim that is to be generated.
+        spec describes the ResourceClaim that is to be generated.
 
         This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
         """
@@ -86,7 +86,7 @@ class ResourceClaimTemplateInitArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -109,14 +109,12 @@ class ResourceClaimTemplate(pulumi.CustomResource):
         """
         ResourceClaimTemplate is used to produce ResourceClaim objects.
 
-        This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
-
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['resource.k8s.io/v1beta2']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ResourceClaimTemplate']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaArgs', '_meta.v1.ObjectMetaArgsDict', '_meta.v1.outputs.ObjectMeta']] metadata: Standard object metadata
-        :param pulumi.Input[Union['ResourceClaimTemplateSpecArgs', 'ResourceClaimTemplateSpecArgsDict', 'outputs.ResourceClaimTemplateSpec']] spec: Describes the ResourceClaim that is to be generated.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaArgs', '_meta.v1.ObjectMetaArgsDict', '_meta.v1.outputs.ObjectMeta']] metadata: metadata is the standard object metadata.
+        :param pulumi.Input[Union['ResourceClaimTemplateSpecArgs', 'ResourceClaimTemplateSpecArgsDict', 'outputs.ResourceClaimTemplateSpec']] spec: spec describes the ResourceClaim that is to be generated.
                
                This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
         """
@@ -128,8 +126,6 @@ class ResourceClaimTemplate(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         ResourceClaimTemplate is used to produce ResourceClaim objects.
-
-        This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 
         :param str resource_name: The name of the resource.
         :param ResourceClaimTemplateInitArgs args: The arguments to use to populate this resource's properties.
@@ -221,7 +217,7 @@ class ResourceClaimTemplate(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output['_meta.v1.outputs.ObjectMeta']:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -229,7 +225,7 @@ class ResourceClaimTemplate(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output['outputs.ResourceClaimTemplateSpec']:
         """
-        Describes the ResourceClaim that is to be generated.
+        spec describes the ResourceClaim that is to be generated.
 
         This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
         """

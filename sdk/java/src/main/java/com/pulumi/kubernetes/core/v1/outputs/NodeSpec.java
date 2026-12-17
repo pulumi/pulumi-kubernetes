@@ -17,17 +17,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeSpec {
     /**
-     * @return Deprecated: Previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. This feature is removed.
+     * @return configSource previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. Deprecated. This feature is removed.
      * 
      */
     private @Nullable NodeConfigSource configSource;
     /**
-     * @return Deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
+     * @return externalID is deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
      * 
      */
     private @Nullable String externalID;
     /**
-     * @return PodCIDR represents the pod IP range assigned to the node.
+     * @return podCIDR represents the pod IP range assigned to the node.
      * 
      */
     private @Nullable String podCIDR;
@@ -37,43 +37,43 @@ public final class NodeSpec {
      */
     private @Nullable List<String> podCIDRs;
     /**
-     * @return PodPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.
+     * @return podPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
      * 
      */
     private @Nullable NodePodPreemptionPolicy podPreemptionPolicy;
     /**
-     * @return ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
+     * @return providerID is the ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
      * 
      */
     private @Nullable String providerID;
     /**
-     * @return If specified, the node&#39;s taints.
+     * @return taints if specified, is the node&#39;s taints.
      * 
      */
     private @Nullable List<Taint> taints;
     /**
-     * @return Unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
+     * @return unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
      * 
      */
     private @Nullable Boolean unschedulable;
 
     private NodeSpec() {}
     /**
-     * @return Deprecated: Previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. This feature is removed.
+     * @return configSource previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. Deprecated. This feature is removed.
      * 
      */
     public Optional<NodeConfigSource> configSource() {
         return Optional.ofNullable(this.configSource);
     }
     /**
-     * @return Deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
+     * @return externalID is deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
      * 
      */
     public Optional<String> externalID() {
         return Optional.ofNullable(this.externalID);
     }
     /**
-     * @return PodCIDR represents the pod IP range assigned to the node.
+     * @return podCIDR represents the pod IP range assigned to the node.
      * 
      */
     public Optional<String> podCIDR() {
@@ -87,28 +87,28 @@ public final class NodeSpec {
         return this.podCIDRs == null ? List.of() : this.podCIDRs;
     }
     /**
-     * @return PodPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.
+     * @return podPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
      * 
      */
     public Optional<NodePodPreemptionPolicy> podPreemptionPolicy() {
         return Optional.ofNullable(this.podPreemptionPolicy);
     }
     /**
-     * @return ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
+     * @return providerID is the ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
      * 
      */
     public Optional<String> providerID() {
         return Optional.ofNullable(this.providerID);
     }
     /**
-     * @return If specified, the node&#39;s taints.
+     * @return taints if specified, is the node&#39;s taints.
      * 
      */
     public List<Taint> taints() {
         return this.taints == null ? List.of() : this.taints;
     }
     /**
-     * @return Unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
+     * @return unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
      * 
      */
     public Optional<Boolean> unschedulable() {

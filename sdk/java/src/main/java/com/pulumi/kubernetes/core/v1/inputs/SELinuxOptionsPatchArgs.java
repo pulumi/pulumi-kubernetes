@@ -20,14 +20,14 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
     public static final SELinuxOptionsPatchArgs Empty = new SELinuxOptionsPatchArgs();
 
     /**
-     * Level is SELinux level label that applies to the container.
+     * level is SELinux level label that applies to the container.
      * 
      */
     @Import(name="level")
     private @Nullable Output<String> level;
 
     /**
-     * @return Level is SELinux level label that applies to the container.
+     * @return level is SELinux level label that applies to the container.
      * 
      */
     public Optional<Output<String>> level() {
@@ -35,14 +35,14 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Role is a SELinux role label that applies to the container.
+     * role is a SELinux role label that applies to the container.
      * 
      */
     @Import(name="role")
     private @Nullable Output<String> role;
 
     /**
-     * @return Role is a SELinux role label that applies to the container.
+     * @return role is a SELinux role label that applies to the container.
      * 
      */
     public Optional<Output<String>> role() {
@@ -50,14 +50,14 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Type is a SELinux type label that applies to the container.
+     * type is a SELinux type label that applies to the container.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Type is a SELinux type label that applies to the container.
+     * @return type is a SELinux type label that applies to the container.
      * 
      */
     public Optional<Output<String>> type() {
@@ -65,14 +65,14 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * User is a SELinux user label that applies to the container.
+     * user is a SELinux user label that applies to the container.
      * 
      */
     @Import(name="user")
     private @Nullable Output<String> user;
 
     /**
-     * @return User is a SELinux user label that applies to the container.
+     * @return user is a SELinux user label that applies to the container.
      * 
      */
     public Optional<Output<String>> user() {
@@ -107,7 +107,7 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param level Level is SELinux level label that applies to the container.
+         * @param level level is SELinux level label that applies to the container.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param level Level is SELinux level label that applies to the container.
+         * @param level level is SELinux level label that applies to the container.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param role Role is a SELinux role label that applies to the container.
+         * @param role role is a SELinux role label that applies to the container.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param role Role is a SELinux role label that applies to the container.
+         * @param role role is a SELinux role label that applies to the container.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Type is a SELinux type label that applies to the container.
+         * @param type type is a SELinux type label that applies to the container.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Type is a SELinux type label that applies to the container.
+         * @param type type is a SELinux type label that applies to the container.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param user User is a SELinux user label that applies to the container.
+         * @param user user is a SELinux user label that applies to the container.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class SELinuxOptionsPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param user User is a SELinux user label that applies to the container.
+         * @param user user is a SELinux user label that applies to the container.
          * 
          * @return builder
          * 

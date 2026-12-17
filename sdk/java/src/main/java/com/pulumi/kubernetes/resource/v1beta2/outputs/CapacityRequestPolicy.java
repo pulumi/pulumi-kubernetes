@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CapacityRequestPolicy {
     /**
-     * @return Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
+     * @return default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
      * 
      */
     private @Nullable String default_;
     /**
-     * @return ValidRange defines an acceptable quantity value range in consuming requests.
+     * @return validRange defines an acceptable quantity value range in consuming requests.
      * 
      * If this field is set, Default must be defined and it must fall within the defined ValidRange.
      * 
@@ -30,7 +30,7 @@ public final class CapacityRequestPolicy {
      */
     private @Nullable CapacityRequestPolicyRange validRange;
     /**
-     * @return ValidValues defines a set of acceptable quantity values in consuming requests.
+     * @return validValues defines a set of acceptable quantity values in consuming requests.
      * 
      * Must not contain more than 10 entries. Must be sorted in ascending order.
      * 
@@ -45,14 +45,14 @@ public final class CapacityRequestPolicy {
 
     private CapacityRequestPolicy() {}
     /**
-     * @return Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
+     * @return default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
      * 
      */
     public Optional<String> default_() {
         return Optional.ofNullable(this.default_);
     }
     /**
-     * @return ValidRange defines an acceptable quantity value range in consuming requests.
+     * @return validRange defines an acceptable quantity value range in consuming requests.
      * 
      * If this field is set, Default must be defined and it must fall within the defined ValidRange.
      * 
@@ -65,7 +65,7 @@ public final class CapacityRequestPolicy {
         return Optional.ofNullable(this.validRange);
     }
     /**
-     * @return ValidValues defines a set of acceptable quantity values in consuming requests.
+     * @return validValues defines a set of acceptable quantity values in consuming requests.
      * 
      * Must not contain more than 10 entries. Must be sorted in ascending order.
      * 

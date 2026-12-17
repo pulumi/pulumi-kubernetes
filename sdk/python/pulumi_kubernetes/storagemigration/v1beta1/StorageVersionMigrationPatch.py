@@ -31,8 +31,8 @@ class StorageVersionMigrationPatchArgs:
 
         :param pulumi.Input[Literal['storagemigration.k8s.io/v1beta1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['StorageVersionMigration']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['StorageVersionMigrationSpecPatchArgs'] spec: Specification of the migration.
+        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['StorageVersionMigrationSpecPatchArgs'] spec: spec is the specification of the migration.
         """
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'storagemigration.k8s.io/v1beta1')
@@ -71,7 +71,7 @@ class StorageVersionMigrationPatchArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaPatchArgs']]:
         """
-        Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -83,7 +83,7 @@ class StorageVersionMigrationPatchArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional['StorageVersionMigrationSpecPatchArgs']]:
         """
-        Specification of the migration.
+        spec is the specification of the migration.
         """
         return pulumi.get(self, "spec")
 
@@ -116,8 +116,8 @@ class StorageVersionMigrationPatch(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['storagemigration.k8s.io/v1beta1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['StorageVersionMigration']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input[Union['StorageVersionMigrationSpecPatchArgs', 'StorageVersionMigrationSpecPatchArgsDict', 'outputs.StorageVersionMigrationSpecPatch']] spec: Specification of the migration.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input[Union['StorageVersionMigrationSpecPatchArgs', 'StorageVersionMigrationSpecPatchArgsDict', 'outputs.StorageVersionMigrationSpecPatch']] spec: spec is the specification of the migration.
         """
         ...
     @overload
@@ -224,7 +224,7 @@ class StorageVersionMigrationPatch(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Optional['_meta.v1.outputs.ObjectMetaPatch']]:
         """
-        Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -232,7 +232,7 @@ class StorageVersionMigrationPatch(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output[Optional['outputs.StorageVersionMigrationSpecPatch']]:
         """
-        Specification of the migration.
+        spec is the specification of the migration.
         """
         return pulumi.get(self, "spec")
 
@@ -240,7 +240,7 @@ class StorageVersionMigrationPatch(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[Optional['outputs.StorageVersionMigrationStatusPatch']]:
         """
-        Status of the migration.
+        status is the status of the migration.
         """
         return pulumi.get(self, "status")
 

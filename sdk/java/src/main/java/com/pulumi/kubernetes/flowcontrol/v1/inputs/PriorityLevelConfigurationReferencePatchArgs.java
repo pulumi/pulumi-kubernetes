@@ -20,14 +20,14 @@ public final class PriorityLevelConfigurationReferencePatchArgs extends com.pulu
     public static final PriorityLevelConfigurationReferencePatchArgs Empty = new PriorityLevelConfigurationReferencePatchArgs();
 
     /**
-     * `name` is the name of the priority level configuration being referenced Required.
+     * name is the name of the priority level configuration being referenced Required.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return `name` is the name of the priority level configuration being referenced Required.
+     * @return name is the name of the priority level configuration being referenced Required.
      * 
      */
     public Optional<Output<String>> name() {
@@ -59,7 +59,7 @@ public final class PriorityLevelConfigurationReferencePatchArgs extends com.pulu
         }
 
         /**
-         * @param name `name` is the name of the priority level configuration being referenced Required.
+         * @param name name is the name of the priority level configuration being referenced Required.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class PriorityLevelConfigurationReferencePatchArgs extends com.pulu
         }
 
         /**
-         * @param name `name` is the name of the priority level configuration being referenced Required.
+         * @param name name is the name of the priority level configuration being referenced Required.
          * 
          * @return builder
          * 

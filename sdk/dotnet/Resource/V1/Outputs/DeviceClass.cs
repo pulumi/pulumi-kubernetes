@@ -25,11 +25,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object's metadata.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta Metadata;
         /// <summary>
-        /// Spec defines what can be allocated and how to configure it.
+        /// spec defines what can be allocated and how to configure it.
         /// 
         /// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
         /// 

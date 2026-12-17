@@ -22,7 +22,7 @@ public final class DeviceAllocationResultArgs extends com.pulumi.resources.Resou
     public static final DeviceAllocationResultArgs Empty = new DeviceAllocationResultArgs();
 
     /**
-     * This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+     * config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
      * 
      * This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
      * 
@@ -31,7 +31,7 @@ public final class DeviceAllocationResultArgs extends com.pulumi.resources.Resou
     private @Nullable Output<List<DeviceAllocationConfigurationArgs>> config;
 
     /**
-     * @return This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+     * @return config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
      * 
      * This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
      * 
@@ -41,14 +41,14 @@ public final class DeviceAllocationResultArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Results lists all allocated devices.
+     * results lists all allocated devices.
      * 
      */
     @Import(name="results")
     private @Nullable Output<List<DeviceRequestAllocationResultArgs>> results;
 
     /**
-     * @return Results lists all allocated devices.
+     * @return results lists all allocated devices.
      * 
      */
     public Optional<Output<List<DeviceRequestAllocationResultArgs>>> results() {
@@ -81,7 +81,7 @@ public final class DeviceAllocationResultArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param config This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+         * @param config config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
          * 
          * This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
          * 
@@ -94,7 +94,7 @@ public final class DeviceAllocationResultArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param config This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+         * @param config config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
          * 
          * This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
          * 
@@ -106,7 +106,7 @@ public final class DeviceAllocationResultArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param config This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+         * @param config config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
          * 
          * This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
          * 
@@ -118,7 +118,7 @@ public final class DeviceAllocationResultArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param results Results lists all allocated devices.
+         * @param results results lists all allocated devices.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class DeviceAllocationResultArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param results Results lists all allocated devices.
+         * @param results results lists all allocated devices.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class DeviceAllocationResultArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param results Results lists all allocated devices.
+         * @param results results lists all allocated devices.
          * 
          * @return builder
          * 

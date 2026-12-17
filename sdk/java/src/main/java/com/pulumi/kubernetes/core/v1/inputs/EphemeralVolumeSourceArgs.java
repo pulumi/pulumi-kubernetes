@@ -5,6 +5,7 @@ package com.pulumi.kubernetes.core.v1.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.core.v1.inputs.PersistentVolumeClaimTemplateArgs;
 import java.lang.Boolean;
 import java.util.Objects;
@@ -36,7 +37,7 @@ public final class EphemeralVolumeSourceArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `&lt;pod name&gt;-&lt;volume name&gt;` where `&lt;volume name&gt;` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).
+     * volumeClaimTemplate will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `&lt;pod name&gt;-&lt;volume name&gt;` where `&lt;volume name&gt;` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).
      * 
      * An existing PVC with that name that is not owned by the pod will *not* be used for the pod to avoid using an unrelated volume by mistake. Starting the pod is then blocked until the unrelated PVC is removed. If such a pre-created PVC is meant to be used by the pod, the PVC has to updated with an owner reference to the pod once the pod exists. Normally this should not be necessary, but it may be useful when manually reconstructing a broken cluster.
      * 
@@ -45,11 +46,11 @@ public final class EphemeralVolumeSourceArgs extends com.pulumi.resources.Resour
      * Required, must not be nil.
      * 
      */
-    @Import(name="volumeClaimTemplate")
-    private @Nullable Output<PersistentVolumeClaimTemplateArgs> volumeClaimTemplate;
+    @Import(name="volumeClaimTemplate", required=true)
+    private Output<PersistentVolumeClaimTemplateArgs> volumeClaimTemplate;
 
     /**
-     * @return Will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `&lt;pod name&gt;-&lt;volume name&gt;` where `&lt;volume name&gt;` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).
+     * @return volumeClaimTemplate will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `&lt;pod name&gt;-&lt;volume name&gt;` where `&lt;volume name&gt;` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).
      * 
      * An existing PVC with that name that is not owned by the pod will *not* be used for the pod to avoid using an unrelated volume by mistake. Starting the pod is then blocked until the unrelated PVC is removed. If such a pre-created PVC is meant to be used by the pod, the PVC has to updated with an owner reference to the pod once the pod exists. Normally this should not be necessary, but it may be useful when manually reconstructing a broken cluster.
      * 
@@ -58,8 +59,8 @@ public final class EphemeralVolumeSourceArgs extends com.pulumi.resources.Resour
      * Required, must not be nil.
      * 
      */
-    public Optional<Output<PersistentVolumeClaimTemplateArgs>> volumeClaimTemplate() {
-        return Optional.ofNullable(this.volumeClaimTemplate);
+    public Output<PersistentVolumeClaimTemplateArgs> volumeClaimTemplate() {
+        return this.volumeClaimTemplate;
     }
 
     private EphemeralVolumeSourceArgs() {}
@@ -109,7 +110,7 @@ public final class EphemeralVolumeSourceArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param volumeClaimTemplate Will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `&lt;pod name&gt;-&lt;volume name&gt;` where `&lt;volume name&gt;` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).
+         * @param volumeClaimTemplate volumeClaimTemplate will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `&lt;pod name&gt;-&lt;volume name&gt;` where `&lt;volume name&gt;` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).
          * 
          * An existing PVC with that name that is not owned by the pod will *not* be used for the pod to avoid using an unrelated volume by mistake. Starting the pod is then blocked until the unrelated PVC is removed. If such a pre-created PVC is meant to be used by the pod, the PVC has to updated with an owner reference to the pod once the pod exists. Normally this should not be necessary, but it may be useful when manually reconstructing a broken cluster.
          * 
@@ -120,13 +121,13 @@ public final class EphemeralVolumeSourceArgs extends com.pulumi.resources.Resour
          * @return builder
          * 
          */
-        public Builder volumeClaimTemplate(@Nullable Output<PersistentVolumeClaimTemplateArgs> volumeClaimTemplate) {
+        public Builder volumeClaimTemplate(Output<PersistentVolumeClaimTemplateArgs> volumeClaimTemplate) {
             $.volumeClaimTemplate = volumeClaimTemplate;
             return this;
         }
 
         /**
-         * @param volumeClaimTemplate Will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `&lt;pod name&gt;-&lt;volume name&gt;` where `&lt;volume name&gt;` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).
+         * @param volumeClaimTemplate volumeClaimTemplate will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `&lt;pod name&gt;-&lt;volume name&gt;` where `&lt;volume name&gt;` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).
          * 
          * An existing PVC with that name that is not owned by the pod will *not* be used for the pod to avoid using an unrelated volume by mistake. Starting the pod is then blocked until the unrelated PVC is removed. If such a pre-created PVC is meant to be used by the pod, the PVC has to updated with an owner reference to the pod once the pod exists. Normally this should not be necessary, but it may be useful when manually reconstructing a broken cluster.
          * 
@@ -142,6 +143,9 @@ public final class EphemeralVolumeSourceArgs extends com.pulumi.resources.Resour
         }
 
         public EphemeralVolumeSourceArgs build() {
+            if ($.volumeClaimTemplate == null) {
+                throw new MissingRequiredPropertyException("EphemeralVolumeSourceArgs", "volumeClaimTemplate");
+            }
             return $;
         }
     }

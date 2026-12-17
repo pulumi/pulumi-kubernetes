@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class PreferredSchedulingTermPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A node selector term, associated with the corresponding weight.
+        /// preference is a node selector term, associated with the corresponding weight.
         /// </summary>
         [Input("preference")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSelectorTermPatchArgs>? Preference { get; set; }
 
         /// <summary>
-        /// Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+        /// weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
         /// </summary>
         [Input("weight")]
         public Input<int>? Weight { get; set; }

@@ -11,8 +11,6 @@ namespace Pulumi.Kubernetes.Resource.V1Beta2
 {
     /// <summary>
     /// DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-    /// 
-    /// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
     /// </summary>
     [KubernetesResourceType("kubernetes:resource.k8s.io/v1beta2:DeviceClass")]
     public partial class DeviceClass : KubernetesResource
@@ -30,13 +28,13 @@ namespace Pulumi.Kubernetes.Resource.V1Beta2
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Spec defines what can be allocated and how to configure it.
+        /// spec defines what can be allocated and how to configure it.
         /// 
         /// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
         /// 
@@ -124,13 +122,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// Spec defines what can be allocated and how to configure it.
+        /// spec defines what can be allocated and how to configure it.
         /// 
         /// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
         /// 

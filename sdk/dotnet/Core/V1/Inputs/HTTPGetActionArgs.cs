@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class HTTPGetActionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Host name to connect to, defaults to the pod IP. You probably want to set "Host" in httpHeaders instead.
+        /// host is the host name to connect to, defaults to the pod IP. You probably want to set "Host" in httpHeaders instead.
         /// </summary>
         [Input("host")]
         public Input<string>? Host { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.HTTPHeaderArgs>? _httpHeaders;
 
         /// <summary>
-        /// Custom headers to set in the request. HTTP allows repeated headers.
+        /// httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.HTTPHeaderArgs> HttpHeaders
         {
@@ -34,25 +34,25 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         }
 
         /// <summary>
-        /// Path to access on the HTTP server.
+        /// path is the path to access on the HTTP server.
         /// </summary>
         [Input("path")]
         public Input<string>? Path { get; set; }
 
         /// <summary>
-        /// Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+        /// port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
         /// </summary>
         [Input("port", required: true)]
         public InputUnion<int, string> Port { get; set; } = null!;
 
         /// <summary>
-        /// Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
+        /// protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
 
         /// <summary>
-        /// Scheme to use for connecting to the host. Defaults to HTTP.
+        /// scheme is the scheme to use for connecting to the host. Defaults to HTTP.
         /// </summary>
         [Input("scheme")]
         public Input<string>? Scheme { get; set; }

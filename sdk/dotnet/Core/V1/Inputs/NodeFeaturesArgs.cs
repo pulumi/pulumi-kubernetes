@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class NodeFeaturesArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
+        /// supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
         /// </summary>
         [Input("supplementalGroupsPolicy")]
         public Input<bool>? SupplementalGroupsPolicy { get; set; }

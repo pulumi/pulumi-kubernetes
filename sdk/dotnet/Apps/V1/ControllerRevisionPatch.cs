@@ -28,7 +28,7 @@ namespace Pulumi.Kubernetes.Apps.V1
         public Output<string> ApiVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Data is the serialized representation of the state.
+        /// data is the serialized representation of the state.
         /// </summary>
         [Output("data")]
         public Output<System.Text.Json.JsonElement> Data { get; private set; } = null!;
@@ -40,13 +40,13 @@ namespace Pulumi.Kubernetes.Apps.V1
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMetaPatch> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Revision indicates the revision of the state represented by Data.
+        /// revision indicates the revision of the state represented by Data.
         /// </summary>
         [Output("revision")]
         public Output<int> Revision { get; private set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
         public Input<string>? ApiVersion { get; set; }
 
         /// <summary>
-        /// Data is the serialized representation of the state.
+        /// data is the serialized representation of the state.
         /// </summary>
         [Input("data")]
         public InputJson? Data { get; set; }
@@ -135,13 +135,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaPatchArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// Revision indicates the revision of the state represented by Data.
+        /// revision indicates the revision of the state represented by Data.
         /// </summary>
         [Input("revision")]
         public Input<int>? Revision { get; set; }

@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
     public sealed class ResourceClaimSpecPatch
     {
         /// <summary>
-        /// Devices defines how to request devices.
+        /// devices defines how to request devices.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1.DeviceClaimPatch Devices;
 

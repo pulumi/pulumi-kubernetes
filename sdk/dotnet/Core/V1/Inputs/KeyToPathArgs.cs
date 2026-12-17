@@ -34,7 +34,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<string> Path { get; set; } = null!;
 
         /// <summary>
-        /// user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+        /// user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
         /// </summary>
         [Input("user")]
         public Input<int>? User { get; set; }

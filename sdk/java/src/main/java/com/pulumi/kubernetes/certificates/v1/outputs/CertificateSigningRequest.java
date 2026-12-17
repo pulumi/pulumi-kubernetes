@@ -25,6 +25,10 @@ public final class CertificateSigningRequest {
      * 
      */
     private @Nullable String kind;
+    /**
+     * @return metadata is the standard object&#39;s metadata.
+     * 
+     */
     private @Nullable ObjectMeta metadata;
     /**
      * @return spec contains the certificate request, and is immutable after creation. Only the request, signerName, expirationSeconds, and usages fields can be set on creation. Other fields are derived by Kubernetes and cannot be modified by users.
@@ -52,6 +56,10 @@ public final class CertificateSigningRequest {
     public Optional<String> kind() {
         return Optional.ofNullable(this.kind);
     }
+    /**
+     * @return metadata is the standard object&#39;s metadata.
+     * 
+     */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }

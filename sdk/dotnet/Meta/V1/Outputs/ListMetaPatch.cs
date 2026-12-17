@@ -35,7 +35,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Meta.V1
         /// <summary>
         /// shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
         /// 
-        /// This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+        /// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ShardInfoPatch ShardInfo;
 

@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class PodReadinessGatePatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ConditionType refers to a condition in the pod's condition list with matching type.
+        /// conditionType refers to a condition in the pod's condition list with matching type.
         /// </summary>
         [Input("conditionType")]
         public Input<string>? ConditionType { get; set; }

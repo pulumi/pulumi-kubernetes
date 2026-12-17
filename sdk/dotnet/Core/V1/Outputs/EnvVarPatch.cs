@@ -17,15 +17,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class EnvVarPatch
     {
         /// <summary>
-        /// Name of the environment variable. May consist of any printable ASCII characters except '='.
+        /// name is the name of the environment variable. May consist of any printable ASCII characters except '='.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "".
+        /// value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "".
         /// </summary>
         public readonly string Value;
         /// <summary>
-        /// Source for the environment variable's value. Cannot be used if value is not empty.
+        /// valueFrom is the source for the environment variable's value. Cannot be used if value is not empty.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.EnvVarSourcePatch ValueFrom;
 

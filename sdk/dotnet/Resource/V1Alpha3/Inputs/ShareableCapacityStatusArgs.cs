@@ -16,25 +16,25 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3
     public class ShareableCapacityStatusArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Available is Total minus Consumed, never negative.
+        /// available is Total minus Consumed, never negative.
         /// </summary>
         [Input("available", required: true)]
         public Input<string> Available { get; set; } = null!;
 
         /// <summary>
-        /// Consumed is the amount drawn by current allocations.
+        /// consumed is the amount drawn by current allocations.
         /// </summary>
         [Input("consumed", required: true)]
         public Input<string> Consumed { get; set; } = null!;
 
         /// <summary>
-        /// Name is the capacity name.
+        /// name is the capacity name.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Total is the sum of this capacity across shareable devices in the pool.
+        /// total is the sum of this capacity across shareable devices in the pool.
         /// </summary>
         [Input("total", required: true)]
         public Input<string> Total { get; set; } = null!;

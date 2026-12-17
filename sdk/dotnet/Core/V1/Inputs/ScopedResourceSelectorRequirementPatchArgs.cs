@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ScopedResourceSelectorRequirementPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Represents a scope's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
+        /// operator represents a scope's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
         /// </summary>
         [Input("operator")]
         public Input<string>? Operator { get; set; }
 
         /// <summary>
-        /// The name of the scope that the selector applies to.
+        /// scopeName is the name of the scope that the selector applies to.
         /// </summary>
         [Input("scopeName")]
         public Input<string>? ScopeName { get; set; }
@@ -31,7 +31,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<string>? _values;
 
         /// <summary>
-        /// An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+        /// values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
         /// </summary>
         public InputList<string> Values
         {

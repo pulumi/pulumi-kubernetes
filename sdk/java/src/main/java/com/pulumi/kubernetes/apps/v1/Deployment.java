@@ -198,42 +198,42 @@ public class Deployment extends com.pulumi.resources.CustomResource {
         return this.kind;
     }
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * Specification of the desired behavior of the Deployment.
+     * spec defines the desired behavior of the Deployment.
      * 
      */
     @Export(name="spec", refs={DeploymentSpec.class}, tree="[0]")
     private Output<DeploymentSpec> spec;
 
     /**
-     * @return Specification of the desired behavior of the Deployment.
+     * @return spec defines the desired behavior of the Deployment.
      * 
      */
     public Output<DeploymentSpec> spec() {
         return this.spec;
     }
     /**
-     * Most recently observed status of the Deployment.
+     * status is the most recently observed status of the Deployment.
      * 
      */
     @Export(name="status", refs={DeploymentStatus.class}, tree="[0]")
     private Output</* @Nullable */ DeploymentStatus> status;
 
     /**
-     * @return Most recently observed status of the Deployment.
+     * @return status is the most recently observed status of the Deployment.
      * 
      */
     public Output<Optional<DeploymentStatus>> status() {

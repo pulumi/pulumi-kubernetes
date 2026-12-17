@@ -16,31 +16,31 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class EnvVarSourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Selects a key of a ConfigMap.
+        /// configMapKeyRef selects a key of a ConfigMap.
         /// </summary>
         [Input("configMapKeyRef")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ConfigMapKeySelectorArgs>? ConfigMapKeyRef { get; set; }
 
         /// <summary>
-        /// Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['&lt;KEY&gt;']`, `metadata.annotations['&lt;KEY&gt;']`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
+        /// fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['&lt;KEY&gt;']`, `metadata.annotations['&lt;KEY&gt;']`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
         /// </summary>
         [Input("fieldRef")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ObjectFieldSelectorArgs>? FieldRef { get; set; }
 
         /// <summary>
-        /// FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
+        /// fileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
         /// </summary>
         [Input("fileKeyRef")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.FileKeySelectorArgs>? FileKeyRef { get; set; }
 
         /// <summary>
-        /// Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
+        /// resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
         /// </summary>
         [Input("resourceFieldRef")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ResourceFieldSelectorArgs>? ResourceFieldRef { get; set; }
 
         /// <summary>
-        /// Selects a key of a secret in the pod's namespace
+        /// secretKeyRef selects a key of a secret in the pod's namespace
         /// </summary>
         [Input("secretKeyRef")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.SecretKeySelectorArgs>? SecretKeyRef { get; set; }

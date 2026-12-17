@@ -17,19 +17,19 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class VolumeMountStatus
     {
         /// <summary>
-        /// MountPath corresponds to the original VolumeMount.
+        /// mountPath corresponds to the original VolumeMount.
         /// </summary>
         public readonly string MountPath;
         /// <summary>
-        /// Name corresponds to the name of the original VolumeMount.
+        /// name corresponds to the name of the original VolumeMount.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// ReadOnly corresponds to the original VolumeMount.
+        /// readOnly corresponds to the original VolumeMount.
         /// </summary>
         public readonly bool ReadOnly;
         /// <summary>
-        /// RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
+        /// recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
         /// </summary>
         public readonly string RecursiveReadOnly;
         /// <summary>

@@ -9,8 +9,6 @@ import * as utilities from "../../utilities";
 
 /**
  * DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
- *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
  */
 export class DeviceClass extends pulumi.CustomResource {
     /**
@@ -58,11 +56,11 @@ export class DeviceClass extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"DeviceClass">;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMeta>;
     /**
-     * Spec defines what can be allocated and how to configure it.
+     * spec defines what can be allocated and how to configure it.
      *
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      *
@@ -114,11 +112,11 @@ export interface DeviceClassArgs {
      */
     kind?: pulumi.Input<"DeviceClass" | undefined>;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMeta | undefined>;
     /**
-     * Spec defines what can be allocated and how to configure it.
+     * spec defines what can be allocated and how to configure it.
      *
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      *

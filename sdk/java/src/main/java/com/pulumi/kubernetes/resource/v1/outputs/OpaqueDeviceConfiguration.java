@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class OpaqueDeviceConfiguration {
     /**
-     * @return Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+     * @return driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
      * 
      * An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
      * 
@@ -21,7 +21,7 @@ public final class OpaqueDeviceConfiguration {
      */
     private String driver;
     /**
-     * @return Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version (&#34;kind&#34; + &#34;apiVersion&#34; for Kubernetes types), with conversion between different versions.
+     * @return parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version (&#34;kind&#34; + &#34;apiVersion&#34; for Kubernetes types), with conversion between different versions.
      * 
      * The length of the raw data must be smaller or equal to 10 Ki.
      * 
@@ -30,7 +30,7 @@ public final class OpaqueDeviceConfiguration {
 
     private OpaqueDeviceConfiguration() {}
     /**
-     * @return Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+     * @return driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
      * 
      * An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
      * 
@@ -41,7 +41,7 @@ public final class OpaqueDeviceConfiguration {
         return this.driver;
     }
     /**
-     * @return Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version (&#34;kind&#34; + &#34;apiVersion&#34; for Kubernetes types), with conversion between different versions.
+     * @return parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version (&#34;kind&#34; + &#34;apiVersion&#34; for Kubernetes types), with conversion between different versions.
      * 
      * The length of the raw data must be smaller or equal to 10 Ki.
      * 

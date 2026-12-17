@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeRuntimeHandlerPatch {
     /**
-     * @return Supported features.
+     * @return features is the set of supported features.
      * 
      */
     private @Nullable NodeRuntimeHandlerFeaturesPatch features;
     /**
-     * @return Runtime handler name. Empty for the default runtime handler.
+     * @return name is the runtime handler name. Empty for the default runtime handler.
      * 
      */
     private @Nullable String name;
 
     private NodeRuntimeHandlerPatch() {}
     /**
-     * @return Supported features.
+     * @return features is the set of supported features.
      * 
      */
     public Optional<NodeRuntimeHandlerFeaturesPatch> features() {
         return Optional.ofNullable(this.features);
     }
     /**
-     * @return Runtime handler name. Empty for the default runtime handler.
+     * @return name is the runtime handler name. Empty for the default runtime handler.
      * 
      */
     public Optional<String> name() {

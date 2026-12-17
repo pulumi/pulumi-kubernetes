@@ -8,7 +8,7 @@ import * as enums from "../../types/enums";
 import * as utilities from "../../utilities";
 
 /**
- * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+ * Binding assigns a pod to a node.
  */
 export class Binding extends pulumi.CustomResource {
     /**
@@ -56,11 +56,11 @@ export class Binding extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"Binding">;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMeta>;
     /**
-     * The target object that you want to bind to the standard object.
+     * target is the node that you want to bind the pod to.
      */
     declare public readonly target: pulumi.Output<outputs.core.v1.ObjectReference>;
 
@@ -106,11 +106,11 @@ export interface BindingArgs {
      */
     kind?: pulumi.Input<"Binding" | undefined>;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMeta | undefined>;
     /**
-     * The target object that you want to bind to the standard object.
+     * target is the node that you want to bind the pod to.
      */
     target: pulumi.Input<inputs.core.v1.ObjectReference>;
 }

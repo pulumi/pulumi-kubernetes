@@ -23,14 +23,14 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
     public static final ReplicaSetStatusArgs Empty = new ReplicaSetStatusArgs();
 
     /**
-     * The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+     * availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
      * 
      */
     @Import(name="availableReplicas")
     private @Nullable Output<Integer> availableReplicas;
 
     /**
-     * @return The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+     * @return availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
      * 
      */
     public Optional<Output<Integer>> availableReplicas() {
@@ -38,14 +38,14 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Represents the latest available observations of a replica set&#39;s current state.
+     * conditions lists the latest available observations of a ReplicaSet&#39;s current state.
      * 
      */
     @Import(name="conditions")
     private @Nullable Output<List<ReplicaSetConditionArgs>> conditions;
 
     /**
-     * @return Represents the latest available observations of a replica set&#39;s current state.
+     * @return conditions lists the latest available observations of a ReplicaSet&#39;s current state.
      * 
      */
     public Optional<Output<List<ReplicaSetConditionArgs>>> conditions() {
@@ -53,14 +53,14 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+     * fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
      * 
      */
     @Import(name="fullyLabeledReplicas")
     private @Nullable Output<Integer> fullyLabeledReplicas;
 
     /**
-     * @return The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+     * @return fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
      * 
      */
     public Optional<Output<Integer>> fullyLabeledReplicas() {
@@ -68,14 +68,14 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+     * observedGeneration reflects the generation of the most recently observed ReplicaSet.
      * 
      */
     @Import(name="observedGeneration")
     private @Nullable Output<Integer> observedGeneration;
 
     /**
-     * @return ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+     * @return observedGeneration reflects the generation of the most recently observed ReplicaSet.
      * 
      */
     public Optional<Output<Integer>> observedGeneration() {
@@ -83,14 +83,14 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+     * readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
      * 
      */
     @Import(name="readyReplicas")
     private @Nullable Output<Integer> readyReplicas;
 
     /**
-     * @return The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+     * @return readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
      * 
      */
     public Optional<Output<Integer>> readyReplicas() {
@@ -98,14 +98,14 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+     * replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
      * 
      */
     @Import(name="replicas", required=true)
     private Output<Integer> replicas;
 
     /**
-     * @return Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+     * @return replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
      * 
      */
     public Output<Integer> replicas() {
@@ -113,7 +113,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+     * terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
      * 
      * This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
      * 
@@ -122,7 +122,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
     private @Nullable Output<Integer> terminatingReplicas;
 
     /**
-     * @return The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+     * @return terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
      * 
      * This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
      * 
@@ -162,7 +162,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param availableReplicas The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+         * @param availableReplicas availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param availableReplicas The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+         * @param availableReplicas availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param conditions Represents the latest available observations of a replica set&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a ReplicaSet&#39;s current state.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param conditions Represents the latest available observations of a replica set&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a ReplicaSet&#39;s current state.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param conditions Represents the latest available observations of a replica set&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a ReplicaSet&#39;s current state.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param fullyLabeledReplicas The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+         * @param fullyLabeledReplicas fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param fullyLabeledReplicas The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+         * @param fullyLabeledReplicas fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param observedGeneration ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+         * @param observedGeneration observedGeneration reflects the generation of the most recently observed ReplicaSet.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param observedGeneration ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+         * @param observedGeneration observedGeneration reflects the generation of the most recently observed ReplicaSet.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param readyReplicas The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+         * @param readyReplicas readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param readyReplicas The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+         * @param readyReplicas readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param replicas Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+         * @param replicas replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param replicas Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+         * @param replicas replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param terminatingReplicas The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+         * @param terminatingReplicas terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
          * 
          * This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
          * 
@@ -311,7 +311,7 @@ public final class ReplicaSetStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param terminatingReplicas The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+         * @param terminatingReplicas terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
          * 
          * This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
          * 

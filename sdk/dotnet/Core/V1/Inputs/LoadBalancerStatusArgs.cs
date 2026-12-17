@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.LoadBalancerIngressArgs>? _ingress;
 
         /// <summary>
-        /// Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+        /// ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.LoadBalancerIngressArgs> Ingress
         {

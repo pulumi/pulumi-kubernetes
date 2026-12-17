@@ -11,19 +11,31 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
 {
 
     /// <summary>
-    /// Counter describes a quantity associated with a device.
+    /// Counter describes a quantity that is available in a counter set.
     /// </summary>
     [OutputType]
     public sealed class Counter
     {
         /// <summary>
-        /// Value defines how much of a certain device counter is available.
+        /// consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+        /// 
+        /// If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+        /// 
+        /// Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
+        /// </summary>
+        public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.CapacityRequestPolicy ConsumptionPolicy;
+        /// <summary>
+        /// value defines how much of a certain device counter is available.
         /// </summary>
         public readonly string Value;
 
         [OutputConstructor]
-        private Counter(string value)
+        private Counter(
+            Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.CapacityRequestPolicy consumptionPolicy,
+
+            string value)
         {
+            ConsumptionPolicy = consumptionPolicy;
             Value = value;
         }
     }

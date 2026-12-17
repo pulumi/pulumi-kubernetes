@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class HostIP
     {
         /// <summary>
-        /// IP is the IP address assigned to the host
+        /// ip is the IP address assigned to the host
         /// </summary>
         public readonly string Ip;
 

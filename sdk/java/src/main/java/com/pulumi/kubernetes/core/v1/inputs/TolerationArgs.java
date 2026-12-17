@@ -21,14 +21,14 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
     public static final TolerationArgs Empty = new TolerationArgs();
 
     /**
-     * Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
+     * effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
      * 
      */
     @Import(name="effect")
     private @Nullable Output<String> effect;
 
     /**
-     * @return Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
+     * @return effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
      * 
      */
     public Optional<Output<String>> effect() {
@@ -36,14 +36,14 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.
+     * key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.
      * 
      */
     @Import(name="key")
     private @Nullable Output<String> key;
 
     /**
-     * @return Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.
+     * @return key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.
      * 
      */
     public Optional<Output<String>> key() {
@@ -51,14 +51,14 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Operator represents a key&#39;s relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
+     * operator represents a key&#39;s relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
      * 
      */
     @Import(name="operator")
     private @Nullable Output<String> operator;
 
     /**
-     * @return Operator represents a key&#39;s relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
+     * @return operator represents a key&#39;s relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
      * 
      */
     public Optional<Output<String>> operator() {
@@ -66,14 +66,14 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
+     * tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
      * 
      */
     @Import(name="tolerationSeconds")
     private @Nullable Output<Integer> tolerationSeconds;
 
     /**
-     * @return TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
+     * @return tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
      * 
      */
     public Optional<Output<Integer>> tolerationSeconds() {
@@ -81,14 +81,14 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
+     * value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
+     * @return value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
      * 
      */
     public Optional<Output<String>> value() {
@@ -124,7 +124,7 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param effect Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
+         * @param effect effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param effect Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
+         * @param effect effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param key Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.
+         * @param key key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param key Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.
+         * @param key key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param operator Operator represents a key&#39;s relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
+         * @param operator operator represents a key&#39;s relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param operator Operator represents a key&#39;s relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
+         * @param operator operator represents a key&#39;s relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tolerationSeconds TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
+         * @param tolerationSeconds tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tolerationSeconds TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
+         * @param tolerationSeconds tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
+         * @param value value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class TolerationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
+         * @param value value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
          * 
          * @return builder
          * 
