@@ -10,6 +10,15 @@ import * as utilities from "../../utilities";
 /**
  * CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
  *
+ * ## Import
+ *
+ * An existing CSINode can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:storage.k8s.io/v1beta1:CSINode myCSINode my-csinode
+ * ```
+ *
  * @deprecated storage/v1beta1/CSINode is deprecated by storage.k8s.io/v1/CSINode and not supported by Kubernetes v1.22+ clusters.
  */
 export class CSINode extends pulumi.CustomResource {

@@ -11,6 +11,15 @@ import * as utilities from "../../utilities";
  * PodCertificateRequest encodes a pod requesting a certificate from a given signer.
  *
  * Kubelets use this API to implement podCertificate projected volumes
+ *
+ * ## Import
+ *
+ * An existing PodCertificateRequest can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:certificates.k8s.io/v1beta1:PodCertificateRequest myPodCertificateRequest my-namespace/my-podcertificaterequest
+ * ```
  */
 export class PodCertificateRequest extends pulumi.CustomResource {
     /**

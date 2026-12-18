@@ -19,6 +19,15 @@ import javax.annotation.Nullable;
 /**
  * ValidatingWebhookConfiguration describes the configuration of and admission webhook that accept or reject and object without changing it.
  * 
+ * ## Import
+ * 
+ * An existing ValidatingWebhookConfiguration can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:admissionregistration.k8s.io/v1:ValidatingWebhookConfiguration myValidatingWebhookConfiguration my-validatingwebhookconfiguration
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:admissionregistration.k8s.io/v1:ValidatingWebhookConfiguration")
 public class ValidatingWebhookConfiguration extends com.pulumi.resources.CustomResource {

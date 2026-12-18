@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Scheduling.V1
 {
     /// <summary>
     /// PriorityClass defines mapping from a priority class name to the priority integer value. The value can be any valid integer.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing PriorityClass can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:scheduling.k8s.io/v1:PriorityClass myPriorityClass my-priorityclass
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:scheduling.k8s.io/v1:PriorityClass")]
     public partial class PriorityClass : KubernetesResource

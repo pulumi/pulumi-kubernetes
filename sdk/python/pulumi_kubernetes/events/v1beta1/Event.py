@@ -323,6 +323,15 @@ class Event(pulumi.CustomResource):
         """
         Event is a report of an event somewhere in the cluster. It generally denotes some state change in the system.
 
+        ## Import
+
+        An existing Event can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+
+        ```sh
+        $ pulumi import kubernetes:events.k8s.io/v1beta1:Event myEvent my-namespace/my-event
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] action: What action was taken/failed regarding to the regarding object.
@@ -350,6 +359,15 @@ class Event(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Event is a report of an event somewhere in the cluster. It generally denotes some state change in the system.
+
+        ## Import
+
+        An existing Event can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+
+        ```sh
+        $ pulumi import kubernetes:events.k8s.io/v1beta1:Event myEvent my-namespace/my-event
+        ```
 
         :param str resource_name: The name of the resource.
         :param EventInitArgs args: The arguments to use to populate this resource's properties.

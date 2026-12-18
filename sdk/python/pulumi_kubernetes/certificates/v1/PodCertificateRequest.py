@@ -107,6 +107,15 @@ class PodCertificateRequest(pulumi.CustomResource):
 
         Kubelets use this API to implement podCertificate projected volumes
 
+        ## Import
+
+        An existing PodCertificateRequest can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:certificates.k8s.io/v1:PodCertificateRequest myPodCertificateRequest my-namespace/my-podcertificaterequest
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['certificates.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -124,6 +133,15 @@ class PodCertificateRequest(pulumi.CustomResource):
         PodCertificateRequest encodes a pod requesting a certificate from a given signer.
 
         Kubelets use this API to implement podCertificate projected volumes
+
+        ## Import
+
+        An existing PodCertificateRequest can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:certificates.k8s.io/v1:PodCertificateRequest myPodCertificateRequest my-namespace/my-podcertificaterequest
+        ```
 
         :param str resource_name: The name of the resource.
         :param PodCertificateRequestInitArgs args: The arguments to use to populate this resource's properties.

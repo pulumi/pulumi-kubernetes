@@ -11,6 +11,15 @@ import * as utilities from "../../utilities";
  * PodScheduling objects hold information that is needed to schedule a Pod with ResourceClaims that use "WaitForFirstConsumer" allocation mode.
  *
  * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
+ *
+ * ## Import
+ *
+ * An existing PodScheduling can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:resource.k8s.io/v1alpha1:PodScheduling myPodScheduling my-namespace/my-podscheduling
+ * ```
  */
 export class PodScheduling extends pulumi.CustomResource {
     /**

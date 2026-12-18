@@ -23,6 +23,15 @@ import javax.annotation.Nullable;
  * 
  * StorageClasses are non-namespaced; the name of the storage class according to etcd is in ObjectMeta.Name.
  * 
+ * ## Import
+ * 
+ * An existing StorageClass can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:storage.k8s.io/v1:StorageClass myStorageClass my-storageclass
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:storage.k8s.io/v1:StorageClass")
 public class StorageClass extends com.pulumi.resources.CustomResource {

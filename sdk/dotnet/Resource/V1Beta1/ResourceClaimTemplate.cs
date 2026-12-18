@@ -13,6 +13,15 @@ namespace Pulumi.Kubernetes.Resource.V1Beta1
     /// ResourceClaimTemplate is used to produce ResourceClaim objects.
     /// 
     /// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing ResourceClaimTemplate can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:resource.k8s.io/v1beta1:ResourceClaimTemplate myResourceClaimTemplate my-namespace/my-resourceclaimtemplate
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:resource.k8s.io/v1beta1:ResourceClaimTemplate")]
     public partial class ResourceClaimTemplate : KubernetesResource

@@ -21,6 +21,15 @@ import javax.annotation.Nullable;
 /**
  * PriorityLevelConfiguration represents the configuration of a priority level.
  * 
+ * ## Import
+ * 
+ * An existing PriorityLevelConfiguration can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:flowcontrol.apiserver.k8s.io/v1alpha1:PriorityLevelConfiguration myPriorityLevelConfiguration my-prioritylevelconfiguration
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:flowcontrol.apiserver.k8s.io/v1alpha1:PriorityLevelConfiguration")
 public class PriorityLevelConfiguration extends com.pulumi.resources.CustomResource {

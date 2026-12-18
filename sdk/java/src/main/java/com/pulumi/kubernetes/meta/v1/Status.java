@@ -19,6 +19,15 @@ import javax.annotation.Nullable;
 /**
  * Status is a return value for calls that don&#39;t return other objects.
  * 
+ * ## Import
+ * 
+ * An existing Status can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:meta/v1:Status myStatus my-namespace/my-status
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:meta/v1:Status")
 public class Status extends com.pulumi.resources.CustomResource {

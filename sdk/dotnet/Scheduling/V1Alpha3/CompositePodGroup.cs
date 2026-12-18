@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Scheduling.V1Alpha3
 {
     /// <summary>
     /// CompositePodGroup represents a runtime instance of pod groups grouped together. CompositePodGroups are created by workload controllers (LWS, JobSet, etc...) from Workload.compositePodGroupTemplates. CompositePodGroup API enablement is toggled by the CompositePodGroup feature gate.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing CompositePodGroup can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:scheduling.k8s.io/v1alpha3:CompositePodGroup myCompositePodGroup my-namespace/my-compositepodgroup
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:scheduling.k8s.io/v1alpha3:CompositePodGroup")]
     public partial class CompositePodGroup : KubernetesResource

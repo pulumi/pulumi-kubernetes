@@ -17,6 +17,15 @@ import javax.annotation.Nullable;
 /**
  * PodTemplate describes a template for creating copies of a predefined pod.
  * 
+ * ## Import
+ * 
+ * An existing PodTemplate can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:core/v1:PodTemplate myPodTemplate my-namespace/my-podtemplate
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:core/v1:PodTemplate")
 public class PodTemplate extends com.pulumi.resources.CustomResource {

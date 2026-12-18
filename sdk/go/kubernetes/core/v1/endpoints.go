@@ -29,6 +29,15 @@ import (
 // Endpoints is a legacy API and does not contain information about all Service features. Use discoveryv1.EndpointSlice for complete information about Service endpoints.
 //
 // Deprecated: This API is deprecated in v1.33+. Use discoveryv1.EndpointSlice.
+//
+// ## Import
+//
+// An existing Endpoints can be imported using its type token, a name for the resource in your Pulumi program,
+// and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+//
+// ```sh
+// $ pulumi import kubernetes:core/v1:Endpoints myEndpoints my-namespace/my-endpoints
+// ```
 type Endpoints struct {
 	pulumi.CustomResourceState
 

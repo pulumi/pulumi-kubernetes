@@ -21,6 +21,15 @@ import javax.annotation.Nullable;
 /**
  * ReplicaSet ensures that a specified number of pod replicas are running at any given time.
  * 
+ * ## Import
+ * 
+ * An existing ReplicaSet can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:extensions/v1beta1:ReplicaSet myReplicaSet my-namespace/my-replicaset
+ * ```
+ * 
  * @deprecated extensions/v1beta1/ReplicaSet is deprecated by apps/v1/ReplicaSet and not supported by Kubernetes v1.16+ clusters.
  * 
  */

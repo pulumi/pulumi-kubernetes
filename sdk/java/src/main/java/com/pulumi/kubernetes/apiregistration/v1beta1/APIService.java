@@ -21,6 +21,15 @@ import javax.annotation.Nullable;
 /**
  * APIService represents a server for a particular GroupVersion. Name must be &#34;version.group&#34;.
  * 
+ * ## Import
+ * 
+ * An existing APIService can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:apiregistration.k8s.io/v1beta1:APIService myAPIService my-apiservice
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:apiregistration.k8s.io/v1beta1:APIService")
 public class APIService extends com.pulumi.resources.CustomResource {

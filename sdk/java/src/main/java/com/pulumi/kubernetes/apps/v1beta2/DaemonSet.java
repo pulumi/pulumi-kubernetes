@@ -21,6 +21,15 @@ import javax.annotation.Nullable;
 /**
  * DaemonSet represents the configuration of a daemon set.
  * 
+ * ## Import
+ * 
+ * An existing DaemonSet can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:apps/v1beta2:DaemonSet myDaemonSet my-namespace/my-daemonset
+ * ```
+ * 
  * @deprecated apps/v1beta2/DaemonSet is deprecated by apps/v1/DaemonSet and not supported by Kubernetes v1.16+ clusters.
  * 
  */

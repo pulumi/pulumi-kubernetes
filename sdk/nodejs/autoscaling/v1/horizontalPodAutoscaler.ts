@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * configuration of a horizontal pod autoscaler.
+ *
+ * ## Import
+ *
+ * An existing HorizontalPodAutoscaler can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:autoscaling/v1:HorizontalPodAutoscaler myHorizontalPodAutoscaler my-namespace/my-horizontalpodautoscaler
+ * ```
  */
 export class HorizontalPodAutoscaler extends pulumi.CustomResource {
     /**

@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.FlowControl.V1
 {
     /// <summary>
     /// FlowSchema defines the schema of a group of flows. Note that a flow is made up of a set of inbound API requests with similar attributes and is identified by a pair of strings: the name of the FlowSchema and a "flow distinguisher".
+    /// 
+    /// ## Import
+    /// 
+    /// An existing FlowSchema can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:flowcontrol.apiserver.k8s.io/v1:FlowSchema myFlowSchema my-flowschema
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:flowcontrol.apiserver.k8s.io/v1:FlowSchema")]
     public partial class FlowSchema : KubernetesResource

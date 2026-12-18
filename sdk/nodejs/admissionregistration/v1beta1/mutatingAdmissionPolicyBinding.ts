@@ -13,6 +13,15 @@ import * as utilities from "../../utilities";
  * For a given admission request, each binding will cause its policy to be evaluated N times, where N is 1 for policies/bindings that don't use params, otherwise N is the number of parameters selected by the binding. Each evaluation is constrained by a [runtime cost budget](https://kubernetes.io/docs/reference/using-api/cel/#runtime-cost-budget).
  *
  * Adding/removing policies, bindings, or params can not affect whether a given (policy, binding, param) combination is within its own CEL budget.
+ *
+ * ## Import
+ *
+ * An existing MutatingAdmissionPolicyBinding can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:admissionregistration.k8s.io/v1beta1:MutatingAdmissionPolicyBinding myMutatingAdmissionPolicyBinding my-namespace/my-mutatingadmissionpolicybinding
+ * ```
  */
 export class MutatingAdmissionPolicyBinding extends pulumi.CustomResource {
     /**

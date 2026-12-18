@@ -106,6 +106,15 @@ class MutatingAdmissionPolicy(pulumi.CustomResource):
         """
         MutatingAdmissionPolicy describes the definition of an admission mutation policy that mutates the object coming into admission chain.
 
+        ## Import
+
+        An existing MutatingAdmissionPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:admissionregistration.k8s.io/v1alpha1:MutatingAdmissionPolicy myMutatingAdmissionPolicy my-namespace/my-mutatingadmissionpolicy
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['admissionregistration.k8s.io/v1alpha1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -121,6 +130,15 @@ class MutatingAdmissionPolicy(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         MutatingAdmissionPolicy describes the definition of an admission mutation policy that mutates the object coming into admission chain.
+
+        ## Import
+
+        An existing MutatingAdmissionPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:admissionregistration.k8s.io/v1alpha1:MutatingAdmissionPolicy myMutatingAdmissionPolicy my-namespace/my-mutatingadmissionpolicy
+        ```
 
         :param str resource_name: The name of the resource.
         :param MutatingAdmissionPolicyInitArgs args: The arguments to use to populate this resource's properties.
