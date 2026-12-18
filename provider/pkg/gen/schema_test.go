@@ -15,6 +15,7 @@
 package gen
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -112,4 +113,49 @@ func TestBaseProviderResourcesHaveNoExtensionAlias(t *testing.T) {
 
 	assert.NotContains(t, res.Aliases, pschema.AliasSpec{Type: "kubernetes:gateway/v1:Gateway"},
 		"a resource must not alias its own token when generating the base provider schema")
+}
+
+func TestResourcesHaveImportDocs(t *testing.T) {
+	def := func(group, version, kind string) map[string]any {
+		return map[string]any{
+			"properties": map[string]any{
+				"apiVersion": map[string]any{"type": "string"},
+				"kind":       map[string]any{"type": "string"},
+				"metadata":   map[string]any{"$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"},
+				"spec":       map[string]any{"type": "object"},
+			},
+			"x-kubernetes-group-version-kind": []any{
+				map[string]any{"group": group, "version": version, "kind": kind},
+			},
+		}
+	}
+	swagger := map[string]any{
+		"definitions": map[string]any{
+			"io.k8s.api.apps.v1.Deployment": def("apps", "v1", "Deployment"),
+			"io.k8s.api.core.v1.Namespace":  def("", "v1", "Namespace"),
+		},
+	}
+
+	pkg := PulumiSchema(swagger)
+
+	deployment, ok := pkg.Resources["kubernetes:apps/v1:Deployment"]
+	require.True(t, ok)
+	assert.Contains(t, deployment.Description, "\n\n## Import\n")
+	assert.Contains(t, deployment.Description, "`<namespace>/<name>`")
+	assert.Contains(t, deployment.Description,
+		"$ pulumi import kubernetes:apps/v1:Deployment myDeployment my-namespace/my-deployment\n")
+	// The registry treats everything after "## Import" as the import section, so it must come after the examples.
+	assert.Greater(t, strings.Index(deployment.Description, "## Import"),
+		strings.Index(deployment.Description, "{{% examples %}}"))
+	assert.True(t, strings.HasSuffix(deployment.Description, "```"))
+
+	namespace, ok := pkg.Resources["kubernetes:core/v1:Namespace"]
+	require.True(t, ok)
+	assert.Contains(t, namespace.Description, "`<name>`")
+	assert.Contains(t, namespace.Description,
+		"$ pulumi import kubernetes:core/v1:Namespace myNamespace my-namespace\n")
+
+	patch, ok := pkg.Resources["kubernetes:apps/v1:DeploymentPatch"]
+	require.True(t, ok)
+	assert.NotContains(t, patch.Description, "## Import")
 }
