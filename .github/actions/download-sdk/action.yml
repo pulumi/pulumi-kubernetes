@@ -3,7 +3,7 @@ description: Downloads and extracts SDK artifacts for a specific language
 
 inputs:
   language:
-    description: 'The SDK language to download (nodejs, python, dotnet, java)'
+    description: 'The SDK language to download (nodejs, python, dotnet, java, go)'
     required: true
 
 runs:
