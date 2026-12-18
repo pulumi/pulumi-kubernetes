@@ -90,13 +90,13 @@ jobs:
         sdk: nodejs,python,dotnet
         version: ${{ steps.version.outputs.version }}
         npmTrustedPublishing: true
-        nugetTrustedPublishing: false
-        pypiTrustedPublishing: false
+        nugetTrustedPublishing: true
+        nugetUser: ${{ steps.esc-secrets.outputs.NUGET_USER }}
+        pypiTrustedPublishing: true
       env:
-        PYPI_USERNAME: __token__
-        PYPI_PASSWORD: ${{ steps.esc-secrets.outputs.PYPI_API_TOKEN }}
+        PYPI_PASSWORD: ""
         NODE_AUTH_TOKEN: ""
-        NUGET_PUBLISH_KEY: ${{ steps.esc-secrets.outputs.NUGET_PUBLISH_KEY }}
+        NUGET_PUBLISH_KEY: ""
     - if: failure() && github.event_name == 'push'
       name: Notify Slack
       uses: 8398a7/action-slack@77eaa4f1c608a7d68b38af4e3f739dcd8cba273e # v3.19.0
