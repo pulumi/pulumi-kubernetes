@@ -20,6 +20,15 @@ import javax.annotation.Nullable;
 /**
  * EndpointSlice represents a set of service endpoints. Most EndpointSlices are created by the EndpointSlice controller to represent the Pods selected by Service objects. For a given service there may be multiple EndpointSlice objects which must be joined to produce the full set of endpoints; you can find all of the slices for a given service by listing EndpointSlices in the service&#39;s namespace whose `kubernetes.io/service-name` label contains the service&#39;s name.
  * 
+ * ## Import
+ * 
+ * An existing EndpointSlice can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:discovery.k8s.io/v1:EndpointSlice myEndpointSlice my-namespace/my-endpointslice
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:discovery.k8s.io/v1:EndpointSlice")
 public class EndpointSlice extends com.pulumi.resources.CustomResource {

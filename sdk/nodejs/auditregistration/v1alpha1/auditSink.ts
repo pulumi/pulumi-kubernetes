@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * AuditSink represents a cluster level audit sink
+ *
+ * ## Import
+ *
+ * An existing AuditSink can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:auditregistration.k8s.io/v1alpha1:AuditSink myAuditSink my-namespace/my-auditsink
+ * ```
  */
 export class AuditSink extends pulumi.CustomResource {
     /**

@@ -105,6 +105,15 @@ class CompositePodGroup(pulumi.CustomResource):
         """
         CompositePodGroup represents a runtime instance of pod groups grouped together. CompositePodGroups are created by workload controllers (LWS, JobSet, etc...) from Workload.compositePodGroupTemplates. CompositePodGroup API enablement is toggled by the CompositePodGroup feature gate.
 
+        ## Import
+
+        An existing CompositePodGroup can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:scheduling.k8s.io/v1alpha3:CompositePodGroup myCompositePodGroup my-namespace/my-compositepodgroup
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['scheduling.k8s.io/v1alpha3']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -120,6 +129,15 @@ class CompositePodGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         CompositePodGroup represents a runtime instance of pod groups grouped together. CompositePodGroups are created by workload controllers (LWS, JobSet, etc...) from Workload.compositePodGroupTemplates. CompositePodGroup API enablement is toggled by the CompositePodGroup feature gate.
+
+        ## Import
+
+        An existing CompositePodGroup can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:scheduling.k8s.io/v1alpha3:CompositePodGroup myCompositePodGroup my-namespace/my-compositepodgroup
+        ```
 
         :param str resource_name: The name of the resource.
         :param CompositePodGroupInitArgs args: The arguments to use to populate this resource's properties.

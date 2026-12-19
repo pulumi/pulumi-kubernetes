@@ -21,6 +21,15 @@ namespace Pulumi.Kubernetes.Core.V1
     /// For more information on securing Kubernetes Secrets, see the following links:
     /// https://kubernetes.io/docs/concepts/configuration/secret/#security-properties
     /// https://kubernetes.io/docs/concepts/configuration/secret/#risks
+    /// 
+    /// ## Import
+    /// 
+    /// An existing Secret can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:core/v1:Secret mySecret my-namespace/my-secret
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:core/v1:Secret")]
     public partial class Secret : KubernetesResource

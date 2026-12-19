@@ -19,6 +19,15 @@ namespace Pulumi.Kubernetes.Resource.V1
     /// When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
     /// 
     /// For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing ResourceSlice can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:resource.k8s.io/v1:ResourceSlice myResourceSlice my-namespace/my-resourceslice
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:resource.k8s.io/v1:ResourceSlice")]
     public partial class ResourceSlice : KubernetesResource

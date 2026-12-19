@@ -23,6 +23,15 @@ import javax.annotation.Nullable;
  * 
  * The CEL expressions of a policy must have a computed CEL cost below the maximum CEL budget. Each evaluation of the policy is given an independent CEL cost budget. Adding/removing policies, bindings, or params can not affect whether a given (policy, binding, param) combination is within its own CEL budget.
  * 
+ * ## Import
+ * 
+ * An existing ValidatingAdmissionPolicyBinding can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:admissionregistration.k8s.io/v1beta1:ValidatingAdmissionPolicyBinding myValidatingAdmissionPolicyBinding my-namespace/my-validatingadmissionpolicybinding
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:admissionregistration.k8s.io/v1beta1:ValidatingAdmissionPolicyBinding")
 public class ValidatingAdmissionPolicyBinding extends com.pulumi.resources.CustomResource {

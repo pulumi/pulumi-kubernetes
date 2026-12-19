@@ -13,6 +13,15 @@ import (
 )
 
 // ValidatingWebhookConfiguration describes the configuration of and admission webhook that accept or reject and object without changing it. Deprecated in v1.16, planned for removal in v1.19. Use admissionregistration.k8s.io/v1 ValidatingWebhookConfiguration instead.
+//
+// ## Import
+//
+// An existing ValidatingWebhookConfiguration can be imported using its type token, a name for the resource in your Pulumi program,
+// and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+//
+// ```sh
+// $ pulumi import kubernetes:admissionregistration.k8s.io/v1beta1:ValidatingWebhookConfiguration myValidatingWebhookConfiguration my-validatingwebhookconfiguration
+// ```
 type ValidatingWebhookConfiguration struct {
 	pulumi.CustomResourceState
 

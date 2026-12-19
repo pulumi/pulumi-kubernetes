@@ -19,6 +19,15 @@ import javax.annotation.Nullable;
 /**
  * ReplicationController represents the configuration of a replication controller.
  * 
+ * ## Import
+ * 
+ * An existing ReplicationController can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:core/v1:ReplicationController myReplicationController my-namespace/my-replicationcontroller
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:core/v1:ReplicationController")
 public class ReplicationController extends com.pulumi.resources.CustomResource {

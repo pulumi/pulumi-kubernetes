@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Events.V1
 {
     /// <summary>
     /// Event is a report of an event somewhere in the cluster. It generally denotes some state change in the system. Events have a limited retention time and triggers and messages may evolve with time.  Event consumers should not rely on the timing of an event with a given Reason reflecting a consistent underlying trigger, or the continued existence of events with that Reason.  Events should be treated as informative, best-effort, supplemental data.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing Event can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:events.k8s.io/v1:Event myEvent my-namespace/my-event
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:events.k8s.io/v1:Event")]
     public partial class Event : KubernetesResource

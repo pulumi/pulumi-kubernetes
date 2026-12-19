@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.AuditRegistraion.V1Alpha1
 {
     /// <summary>
     /// AuditSink represents a cluster level audit sink
+    /// 
+    /// ## Import
+    /// 
+    /// An existing AuditSink can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:auditregistration.k8s.io/v1alpha1:AuditSink myAuditSink my-namespace/my-auditsink
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:auditregistration.k8s.io/v1alpha1:AuditSink")]
     public partial class AuditSink : KubernetesResource

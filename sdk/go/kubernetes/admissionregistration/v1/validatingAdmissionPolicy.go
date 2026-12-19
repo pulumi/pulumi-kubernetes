@@ -13,6 +13,15 @@ import (
 )
 
 // ValidatingAdmissionPolicy describes the definition of an admission validation policy that accepts or rejects an object without changing it.
+//
+// ## Import
+//
+// An existing ValidatingAdmissionPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+// and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+//
+// ```sh
+// $ pulumi import kubernetes:admissionregistration.k8s.io/v1:ValidatingAdmissionPolicy myValidatingAdmissionPolicy my-namespace/my-validatingadmissionpolicy
+// ```
 type ValidatingAdmissionPolicy struct {
 	pulumi.CustomResourceState
 

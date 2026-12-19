@@ -106,6 +106,15 @@ class Lease(pulumi.CustomResource):
         """
         Lease defines a lease concept.
 
+        ## Import
+
+        An existing Lease can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+
+        ```sh
+        $ pulumi import kubernetes:coordination.k8s.io/v1beta1:Lease myLease my-namespace/my-lease
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['coordination.k8s.io/v1beta1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -121,6 +130,15 @@ class Lease(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Lease defines a lease concept.
+
+        ## Import
+
+        An existing Lease can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+
+        ```sh
+        $ pulumi import kubernetes:coordination.k8s.io/v1beta1:Lease myLease my-namespace/my-lease
+        ```
 
         :param str resource_name: The name of the resource.
         :param LeaseInitArgs args: The arguments to use to populate this resource's properties.

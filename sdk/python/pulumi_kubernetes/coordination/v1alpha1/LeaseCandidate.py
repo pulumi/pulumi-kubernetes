@@ -106,6 +106,15 @@ class LeaseCandidate(pulumi.CustomResource):
         """
         LeaseCandidate defines a candidate for a Lease object. Candidates are created such that coordinated leader election will pick the best leader from the list of candidates.
 
+        ## Import
+
+        An existing LeaseCandidate can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:coordination.k8s.io/v1alpha1:LeaseCandidate myLeaseCandidate my-namespace/my-leasecandidate
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['coordination.k8s.io/v1alpha1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -121,6 +130,15 @@ class LeaseCandidate(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         LeaseCandidate defines a candidate for a Lease object. Candidates are created such that coordinated leader election will pick the best leader from the list of candidates.
+
+        ## Import
+
+        An existing LeaseCandidate can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:coordination.k8s.io/v1alpha1:LeaseCandidate myLeaseCandidate my-namespace/my-leasecandidate
+        ```
 
         :param str resource_name: The name of the resource.
         :param LeaseCandidateInitArgs args: The arguments to use to populate this resource's properties.

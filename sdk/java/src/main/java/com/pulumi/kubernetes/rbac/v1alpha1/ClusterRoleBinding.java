@@ -20,6 +20,15 @@ import javax.annotation.Nullable;
 /**
  * ClusterRoleBinding references a ClusterRole, but not contain it.  It can reference a ClusterRole in the global namespace, and adds who information via Subject. Deprecated in v1.17 in favor of rbac.authorization.k8s.io/v1 ClusterRoleBinding, and will no longer be served in v1.20.
  * 
+ * ## Import
+ * 
+ * An existing ClusterRoleBinding can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:rbac.authorization.k8s.io/v1alpha1:ClusterRoleBinding myClusterRoleBinding my-clusterrolebinding
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:rbac.authorization.k8s.io/v1alpha1:ClusterRoleBinding")
 public class ClusterRoleBinding extends com.pulumi.resources.CustomResource {

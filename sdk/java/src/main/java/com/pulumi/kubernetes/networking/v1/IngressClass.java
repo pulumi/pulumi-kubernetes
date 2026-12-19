@@ -19,6 +19,15 @@ import javax.annotation.Nullable;
 /**
  * IngressClass represents the class of the Ingress, referenced by the Ingress Spec. The `ingressclass.kubernetes.io/is-default-class` annotation can be used to indicate that an IngressClass should be considered default. When a single IngressClass resource has this annotation set to true, new Ingress resources without a class specified will be assigned this default class.
  * 
+ * ## Import
+ * 
+ * An existing IngressClass can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:networking.k8s.io/v1:IngressClass myIngressClass my-ingressclass
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:networking.k8s.io/v1:IngressClass")
 public class IngressClass extends com.pulumi.resources.CustomResource {

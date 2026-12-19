@@ -430,6 +430,9 @@ func PulumiSchema(swagger map[string]any, opts ...schemaGeneratorOption) pschema
 		"github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/yaml/v2":      "yamlv2",
 	}
 
+	// importDocs holds the "## Import" section for each importable resource, keyed by type token.
+	importDocs := map[string]string{}
+
 	definitions := swagger["definitions"].(map[string]any)
 	groupsSlice := createGroups(definitions, extension)
 
@@ -598,6 +601,10 @@ func PulumiSchema(swagger map[string]any, opts ...schemaGeneratorOption) pschema
 				}
 
 				pkg.Resources[tok] = resourceSpec
+				// *List kinds can't be imported. The section is appended after the examples below.
+				if !kind.isList {
+					importDocs[tok] = ImportComment(tok, kind.kind)
+				}
 
 				// Add "Patch" resources corresponding to all non "List" resource kinds.
 				// All fields except for metadata are made optional by leaving off the requiredInputs schema field.
@@ -672,6 +679,14 @@ additional information about using Server-Side Apply to manage Kubernetes resour
 	for k, v := range examples.APIVersionToExample {
 		if r, ok := pkg.Resources[k]; ok {
 			r.Description += "\n\n" + v
+			pkg.Resources[k] = r
+		}
+	}
+
+	// Add import docs last: the registry treats everything after "## Import" as the import section.
+	for k, v := range importDocs {
+		if r, ok := pkg.Resources[k]; ok {
+			r.Description += v
 			pkg.Resources[k] = r
 		}
 	}

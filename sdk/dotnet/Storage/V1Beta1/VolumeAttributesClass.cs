@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Storage.V1Beta1
 {
     /// <summary>
     /// VolumeAttributesClass represents a specification of mutable volume attributes defined by the CSI driver. The class can be specified during dynamic provisioning of PersistentVolumeClaims, and changed in the PersistentVolumeClaim spec after provisioning.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing VolumeAttributesClass can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:storage.k8s.io/v1beta1:VolumeAttributesClass myVolumeAttributesClass my-namespace/my-volumeattributesclass
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:storage.k8s.io/v1beta1:VolumeAttributesClass")]
     public partial class VolumeAttributesClass : KubernetesResource

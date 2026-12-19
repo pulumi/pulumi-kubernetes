@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.StorageMigration.V1
 {
     /// <summary>
     /// StorageVersionMigration represents a migration of stored data to the latest storage version.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing StorageVersionMigration can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:storagemigration.k8s.io/v1:StorageVersionMigration myStorageVersionMigration my-namespace/my-storageversionmigration
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:storagemigration.k8s.io/v1:StorageVersionMigration")]
     public partial class StorageVersionMigration : KubernetesResource

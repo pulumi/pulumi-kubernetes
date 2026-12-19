@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Apps.V1
 {
     /// <summary>
     /// DaemonSet represents the configuration of a daemon set.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing DaemonSet can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:apps/v1:DaemonSet myDaemonSet my-namespace/my-daemonset
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:apps/v1:DaemonSet")]
     public partial class DaemonSet : KubernetesResource

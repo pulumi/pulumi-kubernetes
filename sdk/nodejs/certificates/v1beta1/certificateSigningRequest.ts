@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * Describes a certificate signing request
+ *
+ * ## Import
+ *
+ * An existing CertificateSigningRequest can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:certificates.k8s.io/v1beta1:CertificateSigningRequest myCertificateSigningRequest my-certificatesigningrequest
+ * ```
  */
 export class CertificateSigningRequest extends pulumi.CustomResource {
     /**
