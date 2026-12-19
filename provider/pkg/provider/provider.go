@@ -1586,18 +1586,19 @@ func (k *kubeProvider) Diff(ctx context.Context, req *pulumirpc.DiffRequest) (*p
 			ignorePaths = append(ignorePaths, ignorePath)
 		}
 		if len(ignorePaths) > 0 {
-			var diffPaths []resource.PropertyPath
+			// Delete by the original key: diffPath.String() can quote a key that convertPatchToDiff did not.
+			diffPaths := map[string]resource.PropertyPath{}
 			for p := range detailedDiff {
 				diffPath, err := resource.ParsePropertyPath(p)
 				if err != nil {
 					return nil, fmt.Errorf("failed to parse diff path: %w", err)
 				}
-				diffPaths = append(diffPaths, diffPath)
+				diffPaths[p] = diffPath
 			}
 			for _, ignorePath := range ignorePaths {
-				for _, diffPath := range diffPaths {
+				for p, diffPath := range diffPaths {
 					if ignorePath.Contains(diffPath) {
-						delete(detailedDiff, diffPath.String())
+						delete(detailedDiff, p)
 					}
 				}
 			}
