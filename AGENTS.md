@@ -1,7 +1,5 @@
 # Agent instructions
 
-## Before you push
+Follow [CONTRIBUTING.md](CONTRIBUTING.md), including its "Before you push" section.
 
-Run `make lint` and fix everything it reports before committing Go changes.
-CI runs the same target, so code that fails it locally fails the `lint` check.
-`make lint.fix` fixes formatting and import order automatically.
+@CONTRIBUTING.md
