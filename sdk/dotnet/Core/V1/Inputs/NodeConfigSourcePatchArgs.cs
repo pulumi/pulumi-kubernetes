@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class NodeConfigSourcePatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ConfigMap is a reference to a Node's ConfigMap
+        /// configMap is a reference to a Node's ConfigMap
         /// </summary>
         [Input("configMap")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ConfigMapNodeConfigSourcePatchArgs>? ConfigMap { get; set; }

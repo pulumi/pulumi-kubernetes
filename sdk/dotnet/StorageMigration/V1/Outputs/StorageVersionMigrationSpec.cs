@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.StorageMigration.V1
     public sealed class StorageVersionMigrationSpec
     {
         /// <summary>
-        /// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+        /// resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.GroupResource Resource;
 

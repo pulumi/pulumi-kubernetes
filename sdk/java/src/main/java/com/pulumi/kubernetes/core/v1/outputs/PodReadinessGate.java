@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class PodReadinessGate {
     /**
-     * @return ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+     * @return conditionType refers to a condition in the pod&#39;s condition list with matching type.
      * 
      */
     private String conditionType;
 
     private PodReadinessGate() {}
     /**
-     * @return ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+     * @return conditionType refers to a condition in the pod&#39;s condition list with matching type.
      * 
      */
     public String conditionType() {

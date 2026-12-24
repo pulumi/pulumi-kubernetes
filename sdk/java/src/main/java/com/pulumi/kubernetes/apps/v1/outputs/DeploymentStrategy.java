@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeploymentStrategy {
     /**
-     * @return Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+     * @return rollingUpdate config params. Present only if type = RollingUpdate.
      * 
      */
     private @Nullable RollingUpdateDeployment rollingUpdate;
     /**
-     * @return Type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
+     * @return type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
      * 
      */
     private @Nullable String type;
 
     private DeploymentStrategy() {}
     /**
-     * @return Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+     * @return rollingUpdate config params. Present only if type = RollingUpdate.
      * 
      */
     public Optional<RollingUpdateDeployment> rollingUpdate() {
         return Optional.ofNullable(this.rollingUpdate);
     }
     /**
-     * @return Type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
+     * @return type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
      * 
      */
     public Optional<String> type() {

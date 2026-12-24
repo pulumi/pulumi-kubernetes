@@ -12,62 +12,62 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NamespaceConditionPatch {
     /**
-     * @return Last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     private @Nullable String lastTransitionTime;
     /**
-     * @return Human-readable message indicating details about last transition.
+     * @return message is a human-readable message indicating details about last transition.
      * 
      */
     private @Nullable String message;
     /**
-     * @return Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * @return reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     private @Nullable String reason;
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status of the condition, one of True, False, Unknown.
      * 
      */
     private @Nullable String status;
     /**
-     * @return Type of namespace controller condition.
+     * @return type of namespace controller condition.
      * 
      */
     private @Nullable String type;
 
     private NamespaceConditionPatch() {}
     /**
-     * @return Last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     public Optional<String> lastTransitionTime() {
         return Optional.ofNullable(this.lastTransitionTime);
     }
     /**
-     * @return Human-readable message indicating details about last transition.
+     * @return message is a human-readable message indicating details about last transition.
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * @return reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     public Optional<String> reason() {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status of the condition, one of True, False, Unknown.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Type of namespace controller condition.
+     * @return type of namespace controller condition.
      * 
      */
     public Optional<String> type() {

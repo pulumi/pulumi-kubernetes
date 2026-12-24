@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ObjectFieldSelector
     {
         /// <summary>
-        /// Version of the schema the FieldPath is written in terms of, defaults to "v1".
+        /// apiVersion is the version of the schema the FieldPath is written in terms of, defaults to "v1".
         /// </summary>
         public readonly string ApiVersion;
         /// <summary>
-        /// Path of the field to select in the specified API version.
+        /// fieldPath is the path of the field to select in the specified API version.
         /// </summary>
         public readonly string FieldPath;
 

@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ResourceHealthArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Health of the resource. can be one of:
+        /// health of the resource. can be one of:
         ///  - Healthy: operates as normal
         ///  - Unhealthy: reported unhealthy. We consider this a temporary health issue
         ///               since we do not have a mechanism today to distinguish
@@ -30,13 +30,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<string>? Health { get; set; }
 
         /// <summary>
-        /// Message provides human-readable context for Health (e.g. "ECC error count exceeded threshold"). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
+        /// message provides human-readable context for Health (e.g. "ECC error count exceeded threshold"). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
+        /// resourceID is the unique identifier of the resource. See the ResourceID type for more information.
         /// </summary>
         [Input("resourceID", required: true)]
         public Input<string> ResourceID { get; set; } = null!;

@@ -162,11 +162,11 @@ type Deployment struct {
 	ApiVersion pulumi.StringOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringOutput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaOutput `pulumi:"metadata"`
-	// Specification of the desired behavior of the Deployment.
+	// spec defines the desired behavior of the Deployment.
 	Spec DeploymentSpecOutput `pulumi:"spec"`
-	// Most recently observed status of the Deployment.
+	// status is the most recently observed status of the Deployment.
 	Status DeploymentStatusPtrOutput `pulumi:"status"`
 }
 
@@ -237,9 +237,9 @@ type deploymentArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Specification of the desired behavior of the Deployment.
+	// spec defines the desired behavior of the Deployment.
 	Spec DeploymentSpec `pulumi:"spec"`
 }
 
@@ -249,9 +249,9 @@ type DeploymentArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput
-	// Specification of the desired behavior of the Deployment.
+	// spec defines the desired behavior of the Deployment.
 	Spec DeploymentSpecInput
 }
 
@@ -352,17 +352,17 @@ func (o DeploymentOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v *Deployment) pulumi.StringOutput { return v.Kind }).(pulumi.StringOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o DeploymentOutput) Metadata() metav1.ObjectMetaOutput {
 	return o.ApplyT(func(v *Deployment) metav1.ObjectMetaOutput { return v.Metadata }).(metav1.ObjectMetaOutput)
 }
 
-// Specification of the desired behavior of the Deployment.
+// spec defines the desired behavior of the Deployment.
 func (o DeploymentOutput) Spec() DeploymentSpecOutput {
 	return o.ApplyT(func(v *Deployment) DeploymentSpecOutput { return v.Spec }).(DeploymentSpecOutput)
 }
 
-// Most recently observed status of the Deployment.
+// status is the most recently observed status of the Deployment.
 func (o DeploymentOutput) Status() DeploymentStatusPtrOutput {
 	return o.ApplyT(func(v *Deployment) DeploymentStatusPtrOutput { return v.Status }).(DeploymentStatusPtrOutput)
 }

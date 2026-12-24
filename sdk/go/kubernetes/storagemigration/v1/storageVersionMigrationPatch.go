@@ -26,11 +26,11 @@ type StorageVersionMigrationPatch struct {
 	ApiVersion pulumi.StringPtrOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
-	// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrOutput `pulumi:"metadata"`
-	// Specification of the migration.
+	// spec is the specification of the migration.
 	Spec StorageVersionMigrationSpecPatchPtrOutput `pulumi:"spec"`
-	// Status of the migration.
+	// status is the status of the migration.
 	Status StorageVersionMigrationStatusPatchPtrOutput `pulumi:"status"`
 }
 
@@ -95,9 +95,9 @@ type storageVersionMigrationPatchArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Specification of the migration.
+	// spec is the specification of the migration.
 	Spec *StorageVersionMigrationSpecPatch `pulumi:"spec"`
 }
 
@@ -107,9 +107,9 @@ type StorageVersionMigrationPatchArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput
-	// Specification of the migration.
+	// spec is the specification of the migration.
 	Spec StorageVersionMigrationSpecPatchPtrInput
 }
 
@@ -210,17 +210,17 @@ func (o StorageVersionMigrationPatchOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StorageVersionMigrationPatch) pulumi.StringPtrOutput { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o StorageVersionMigrationPatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *StorageVersionMigrationPatch) metav1.ObjectMetaPatchPtrOutput { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Specification of the migration.
+// spec is the specification of the migration.
 func (o StorageVersionMigrationPatchOutput) Spec() StorageVersionMigrationSpecPatchPtrOutput {
 	return o.ApplyT(func(v *StorageVersionMigrationPatch) StorageVersionMigrationSpecPatchPtrOutput { return v.Spec }).(StorageVersionMigrationSpecPatchPtrOutput)
 }
 
-// Status of the migration.
+// status is the status of the migration.
 func (o StorageVersionMigrationPatchOutput) Status() StorageVersionMigrationStatusPatchPtrOutput {
 	return o.ApplyT(func(v *StorageVersionMigrationPatch) StorageVersionMigrationStatusPatchPtrOutput { return v.Status }).(StorageVersionMigrationStatusPatchPtrOutput)
 }

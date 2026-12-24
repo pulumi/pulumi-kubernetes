@@ -23,14 +23,14 @@ public final class ShareableSummaryStatusArgs extends com.pulumi.resources.Resou
     public static final ShareableSummaryStatusArgs Empty = new ShareableSummaryStatusArgs();
 
     /**
-     * Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+     * capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
      * 
      */
     @Import(name="capacity")
     private @Nullable Output<List<ShareableCapacityStatusArgs>> capacity;
 
     /**
-     * @return Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+     * @return capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
      * 
      */
     public Optional<Output<List<ShareableCapacityStatusArgs>>> capacity() {
@@ -38,14 +38,14 @@ public final class ShareableSummaryStatusArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+     * fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
      * 
      */
     @Import(name="fullyAvailableDevices", required=true)
     private Output<Integer> fullyAvailableDevices;
 
     /**
-     * @return FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+     * @return fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
      * 
      */
     public Output<Integer> fullyAvailableDevices() {
@@ -53,14 +53,14 @@ public final class ShareableSummaryStatusArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+     * partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
      * 
      */
     @Import(name="partiallyAvailableDevices", required=true)
     private Output<Integer> partiallyAvailableDevices;
 
     /**
-     * @return PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+     * @return partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
      * 
      */
     public Output<Integer> partiallyAvailableDevices() {
@@ -94,7 +94,7 @@ public final class ShareableSummaryStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param capacity Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+         * @param capacity capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
          * 
          * @return builder
          * 
@@ -105,7 +105,7 @@ public final class ShareableSummaryStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param capacity Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+         * @param capacity capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class ShareableSummaryStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param capacity Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+         * @param capacity capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class ShareableSummaryStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param fullyAvailableDevices FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+         * @param fullyAvailableDevices fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class ShareableSummaryStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param fullyAvailableDevices FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+         * @param fullyAvailableDevices fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ShareableSummaryStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param partiallyAvailableDevices PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+         * @param partiallyAvailableDevices partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class ShareableSummaryStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param partiallyAvailableDevices PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+         * @param partiallyAvailableDevices partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
          * 
          * @return builder
          * 

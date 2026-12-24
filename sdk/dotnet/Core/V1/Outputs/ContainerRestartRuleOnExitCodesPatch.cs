@@ -17,14 +17,14 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ContainerRestartRuleOnExitCodesPatch
     {
         /// <summary>
-        /// Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
+        /// operator represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
         ///   set of specified values.
         /// - NotIn: the requirement is satisfied if the container exit code is
         ///   not in the set of specified values.
         /// </summary>
         public readonly string Operator;
         /// <summary>
-        /// Specifies the set of values to check for container exit codes. At most 255 elements are allowed.
+        /// values specifies the set of values to check for container exit codes. At most 255 elements are allowed.
         /// </summary>
         public readonly ImmutableArray<int> Values;
 

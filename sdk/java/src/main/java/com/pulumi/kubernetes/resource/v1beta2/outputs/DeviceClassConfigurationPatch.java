@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceClassConfigurationPatch {
     /**
-     * @return Opaque provides driver-specific configuration parameters.
+     * @return opaque provides driver-specific configuration parameters.
      * 
      */
     private @Nullable OpaqueDeviceConfigurationPatch opaque;
 
     private DeviceClassConfigurationPatch() {}
     /**
-     * @return Opaque provides driver-specific configuration parameters.
+     * @return opaque provides driver-specific configuration parameters.
      * 
      */
     public Optional<OpaqueDeviceConfigurationPatch> opaque() {

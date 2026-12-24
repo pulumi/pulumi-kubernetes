@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Beta1
     public class TopologyConstraintPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+        /// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
         /// </summary>
         [Input("key")]
         public Input<string>? Key { get; set; }

@@ -16,21 +16,21 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceRequest {
     /**
-     * @return Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+     * @return exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
      * 
      * One of Exactly or FirstAvailable must be set.
      * 
      */
     private @Nullable ExactDeviceRequest exactly;
     /**
-     * @return FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+     * @return firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
      * 
      * DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
      * 
      */
     private @Nullable List<DeviceSubRequest> firstAvailable;
     /**
-     * @return Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+     * @return name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
      * 
      * References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
      * 
@@ -41,7 +41,7 @@ public final class DeviceRequest {
 
     private DeviceRequest() {}
     /**
-     * @return Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+     * @return exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
      * 
      * One of Exactly or FirstAvailable must be set.
      * 
@@ -50,7 +50,7 @@ public final class DeviceRequest {
         return Optional.ofNullable(this.exactly);
     }
     /**
-     * @return FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+     * @return firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
      * 
      * DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
      * 
@@ -59,7 +59,7 @@ public final class DeviceRequest {
         return this.firstAvailable == null ? List.of() : this.firstAvailable;
     }
     /**
-     * @return Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+     * @return name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
      * 
      * References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
      * 

@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Batch.V1
     public class PodFailurePolicyRulePatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+        /// action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
         /// 
         /// - FailJob: indicates that the pod's job is marked as Failed and all
         ///   running pods are terminated.
@@ -32,7 +32,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Batch.V1
         public Input<string>? Action { get; set; }
 
         /// <summary>
-        /// Represents the requirement on the container exit codes.
+        /// name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+        /// </summary>
+        [Input("name")]
+        public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// onExitCodes represents the requirement on the container exit codes.
         /// </summary>
         [Input("onExitCodes")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Batch.V1.PodFailurePolicyOnExitCodesRequirementPatchArgs>? OnExitCodes { get; set; }
@@ -41,7 +47,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Batch.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Batch.V1.PodFailurePolicyOnPodConditionsPatternPatchArgs>? _onPodConditions;
 
         /// <summary>
-        /// Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+        /// onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Batch.V1.PodFailurePolicyOnPodConditionsPatternPatchArgs> OnPodConditions
         {

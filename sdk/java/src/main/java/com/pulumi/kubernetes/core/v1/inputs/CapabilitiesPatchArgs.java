@@ -21,14 +21,14 @@ public final class CapabilitiesPatchArgs extends com.pulumi.resources.ResourceAr
     public static final CapabilitiesPatchArgs Empty = new CapabilitiesPatchArgs();
 
     /**
-     * Added capabilities
+     * add lists the capabilities to add to the container.
      * 
      */
     @Import(name="add")
     private @Nullable Output<List<String>> add;
 
     /**
-     * @return Added capabilities
+     * @return add lists the capabilities to add to the container.
      * 
      */
     public Optional<Output<List<String>>> add() {
@@ -36,14 +36,14 @@ public final class CapabilitiesPatchArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Removed capabilities
+     * drop lists the capabilities to remove from the container.
      * 
      */
     @Import(name="drop")
     private @Nullable Output<List<String>> drop;
 
     /**
-     * @return Removed capabilities
+     * @return drop lists the capabilities to remove from the container.
      * 
      */
     public Optional<Output<List<String>>> drop() {
@@ -76,7 +76,7 @@ public final class CapabilitiesPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param add Added capabilities
+         * @param add add lists the capabilities to add to the container.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class CapabilitiesPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param add Added capabilities
+         * @param add add lists the capabilities to add to the container.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class CapabilitiesPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param add Added capabilities
+         * @param add add lists the capabilities to add to the container.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class CapabilitiesPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param drop Removed capabilities
+         * @param drop drop lists the capabilities to remove from the container.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class CapabilitiesPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param drop Removed capabilities
+         * @param drop drop lists the capabilities to remove from the container.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class CapabilitiesPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param drop Removed capabilities
+         * @param drop drop lists the capabilities to remove from the container.
          * 
          * @return builder
          * 

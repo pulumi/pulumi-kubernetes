@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class WeightedPodAffinityTermPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Required. A pod affinity term, associated with the corresponding weight.
+        /// podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
         /// </summary>
         [Input("podAffinityTerm")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.PodAffinityTermPatchArgs>? PodAffinityTerm { get; set; }

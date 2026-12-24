@@ -21,14 +21,14 @@ public final class NamespaceSpecPatchArgs extends com.pulumi.resources.ResourceA
     public static final NamespaceSpecPatchArgs Empty = new NamespaceSpecPatchArgs();
 
     /**
-     * Finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+     * finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
      * 
      */
     @Import(name="finalizers")
     private @Nullable Output<List<String>> finalizers;
 
     /**
-     * @return Finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+     * @return finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
      * 
      */
     public Optional<Output<List<String>>> finalizers() {
@@ -60,7 +60,7 @@ public final class NamespaceSpecPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param finalizers Finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+         * @param finalizers finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
          * 
          * @return builder
          * 
@@ -71,7 +71,7 @@ public final class NamespaceSpecPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param finalizers Finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+         * @param finalizers finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class NamespaceSpecPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param finalizers Finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+         * @param finalizers finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
          * 
          * @return builder
          * 

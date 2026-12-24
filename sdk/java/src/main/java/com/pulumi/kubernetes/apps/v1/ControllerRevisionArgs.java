@@ -36,14 +36,14 @@ public final class ControllerRevisionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Data is the serialized representation of the state.
+     * data is the serialized representation of the state.
      * 
      */
     @Import(name="data", required=true)
     private Output<JsonElement> data;
 
     /**
-     * @return Data is the serialized representation of the state.
+     * @return data is the serialized representation of the state.
      * 
      */
     public Output<JsonElement> data() {
@@ -66,14 +66,14 @@ public final class ControllerRevisionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaArgs> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<Output<ObjectMetaArgs>> metadata() {
@@ -81,14 +81,14 @@ public final class ControllerRevisionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Revision indicates the revision of the state represented by Data.
+     * revision indicates the revision of the state represented by Data.
      * 
      */
     @Import(name="revision")
     private @Nullable Output<Integer> revision;
 
     /**
-     * @return Revision indicates the revision of the state represented by Data.
+     * @return revision indicates the revision of the state represented by Data.
      * 
      */
     public Optional<Output<Integer>> revision() {
@@ -151,7 +151,7 @@ public final class ControllerRevisionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param data Data is the serialized representation of the state.
+         * @param data data is the serialized representation of the state.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class ControllerRevisionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param data Data is the serialized representation of the state.
+         * @param data data is the serialized representation of the state.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class ControllerRevisionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param metadata Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class ControllerRevisionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param metadata Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class ControllerRevisionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param revision Revision indicates the revision of the state represented by Data.
+         * @param revision revision indicates the revision of the state represented by Data.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class ControllerRevisionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param revision Revision indicates the revision of the state represented by Data.
+         * @param revision revision indicates the revision of the state represented by Data.
          * 
          * @return builder
          * 

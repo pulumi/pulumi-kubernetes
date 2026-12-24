@@ -21,7 +21,7 @@ public final class ResourceHealthArgs extends com.pulumi.resources.ResourceArgs 
     public static final ResourceHealthArgs Empty = new ResourceHealthArgs();
 
     /**
-     * Health of the resource. can be one of:
+     * health of the resource. can be one of:
      *  - Healthy: operates as normal
      *  - Unhealthy: reported unhealthy. We consider this a temporary health issue
      *               since we do not have a mechanism today to distinguish
@@ -36,7 +36,7 @@ public final class ResourceHealthArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> health;
 
     /**
-     * @return Health of the resource. can be one of:
+     * @return health of the resource. can be one of:
      *  - Healthy: operates as normal
      *  - Unhealthy: reported unhealthy. We consider this a temporary health issue
      *               since we do not have a mechanism today to distinguish
@@ -52,14 +52,14 @@ public final class ResourceHealthArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
+     * message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return Message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
+     * @return message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
      * 
      */
     public Optional<Output<String>> message() {
@@ -67,14 +67,14 @@ public final class ResourceHealthArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
+     * resourceID is the unique identifier of the resource. See the ResourceID type for more information.
      * 
      */
     @Import(name="resourceID", required=true)
     private Output<String> resourceID;
 
     /**
-     * @return ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
+     * @return resourceID is the unique identifier of the resource. See the ResourceID type for more information.
      * 
      */
     public Output<String> resourceID() {
@@ -108,7 +108,7 @@ public final class ResourceHealthArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param health Health of the resource. can be one of:
+         * @param health health of the resource. can be one of:
          *  - Healthy: operates as normal
          *  - Unhealthy: reported unhealthy. We consider this a temporary health issue
          *               since we do not have a mechanism today to distinguish
@@ -127,7 +127,7 @@ public final class ResourceHealthArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param health Health of the resource. can be one of:
+         * @param health health of the resource. can be one of:
          *  - Healthy: operates as normal
          *  - Unhealthy: reported unhealthy. We consider this a temporary health issue
          *               since we do not have a mechanism today to distinguish
@@ -145,7 +145,7 @@ public final class ResourceHealthArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param message Message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
+         * @param message message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ResourceHealthArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param message Message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
+         * @param message message provides human-readable context for Health (e.g. &#34;ECC error count exceeded threshold&#34;). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class ResourceHealthArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resourceID ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
+         * @param resourceID resourceID is the unique identifier of the resource. See the ResourceID type for more information.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ResourceHealthArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resourceID ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
+         * @param resourceID resourceID is the unique identifier of the resource. See the ResourceID type for more information.
          * 
          * @return builder
          * 

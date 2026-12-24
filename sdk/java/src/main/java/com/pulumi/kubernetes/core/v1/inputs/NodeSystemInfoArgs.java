@@ -23,14 +23,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     public static final NodeSystemInfoArgs Empty = new NodeSystemInfoArgs();
 
     /**
-     * The Architecture reported by the node
+     * architecture reported by the node.
      * 
      */
     @Import(name="architecture", required=true)
     private Output<String> architecture;
 
     /**
-     * @return The Architecture reported by the node
+     * @return architecture reported by the node.
      * 
      */
     public Output<String> architecture() {
@@ -38,14 +38,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Boot ID reported by the node.
+     * bootID reported by the node.
      * 
      */
     @Import(name="bootID", required=true)
     private Output<String> bootID;
 
     /**
-     * @return Boot ID reported by the node.
+     * @return bootID reported by the node.
      * 
      */
     public Output<String> bootID() {
@@ -53,14 +53,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * ContainerRuntime Version reported by the node through runtime remote API (e.g. containerd://1.4.2).
+     * containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).
      * 
      */
     @Import(name="containerRuntimeVersion", required=true)
     private Output<String> containerRuntimeVersion;
 
     /**
-     * @return ContainerRuntime Version reported by the node through runtime remote API (e.g. containerd://1.4.2).
+     * @return containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).
      * 
      */
     public Output<String> containerRuntimeVersion() {
@@ -68,14 +68,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
+     * kernelVersion is kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
      * 
      */
     @Import(name="kernelVersion", required=true)
     private Output<String> kernelVersion;
 
     /**
-     * @return Kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
+     * @return kernelVersion is kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
      * 
      */
     public Output<String> kernelVersion() {
@@ -83,14 +83,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Deprecated: KubeProxy Version reported by the node.
+     * kubeProxyVersion reported by the node, deprecated.
      * 
      */
     @Import(name="kubeProxyVersion", required=true)
     private Output<String> kubeProxyVersion;
 
     /**
-     * @return Deprecated: KubeProxy Version reported by the node.
+     * @return kubeProxyVersion reported by the node, deprecated.
      * 
      */
     public Output<String> kubeProxyVersion() {
@@ -98,14 +98,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Kubelet Version reported by the node.
+     * kubeletVersion reported by the node.
      * 
      */
     @Import(name="kubeletVersion", required=true)
     private Output<String> kubeletVersion;
 
     /**
-     * @return Kubelet Version reported by the node.
+     * @return kubeletVersion reported by the node.
      * 
      */
     public Output<String> kubeletVersion() {
@@ -113,14 +113,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * MachineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
+     * machineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
      * 
      */
     @Import(name="machineID", required=true)
     private Output<String> machineID;
 
     /**
-     * @return MachineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
+     * @return machineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
      * 
      */
     public Output<String> machineID() {
@@ -128,14 +128,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The Operating System reported by the node
+     * operatingSystem reported by the node.
      * 
      */
     @Import(name="operatingSystem", required=true)
     private Output<String> operatingSystem;
 
     /**
-     * @return The Operating System reported by the node
+     * @return operatingSystem reported by the node.
      * 
      */
     public Output<String> operatingSystem() {
@@ -143,14 +143,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
+     * osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
      * 
      */
     @Import(name="osImage", required=true)
     private Output<String> osImage;
 
     /**
-     * @return OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
+     * @return osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
      * 
      */
     public Output<String> osImage() {
@@ -158,14 +158,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether the node is running in a user namespace.
+     * runningInUserNamespace indicates whether the node is running in a user namespace.
      * 
      */
     @Import(name="runningInUserNamespace")
     private @Nullable Output<Boolean> runningInUserNamespace;
 
     /**
-     * @return Whether the node is running in a user namespace.
+     * @return runningInUserNamespace indicates whether the node is running in a user namespace.
      * 
      */
     public Optional<Output<Boolean>> runningInUserNamespace() {
@@ -173,14 +173,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Swap Info reported by the node.
+     * swap reported by the node.
      * 
      */
     @Import(name="swap")
     private @Nullable Output<NodeSwapStatusArgs> swap;
 
     /**
-     * @return Swap Info reported by the node.
+     * @return swap reported by the node.
      * 
      */
     public Optional<Output<NodeSwapStatusArgs>> swap() {
@@ -188,14 +188,14 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * SystemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
+     * systemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
      * 
      */
     @Import(name="systemUUID", required=true)
     private Output<String> systemUUID;
 
     /**
-     * @return SystemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
+     * @return systemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
      * 
      */
     public Output<String> systemUUID() {
@@ -238,7 +238,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param architecture The Architecture reported by the node
+         * @param architecture architecture reported by the node.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param architecture The Architecture reported by the node
+         * @param architecture architecture reported by the node.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param bootID Boot ID reported by the node.
+         * @param bootID bootID reported by the node.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param bootID Boot ID reported by the node.
+         * @param bootID bootID reported by the node.
          * 
          * @return builder
          * 
@@ -280,7 +280,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param containerRuntimeVersion ContainerRuntime Version reported by the node through runtime remote API (e.g. containerd://1.4.2).
+         * @param containerRuntimeVersion containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param containerRuntimeVersion ContainerRuntime Version reported by the node through runtime remote API (e.g. containerd://1.4.2).
+         * @param containerRuntimeVersion containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param kernelVersion Kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
+         * @param kernelVersion kernelVersion is kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param kernelVersion Kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
+         * @param kernelVersion kernelVersion is kernel Version reported by the node from &#39;uname -r&#39; (e.g. 3.16.0-0.bpo.4-amd64).
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param kubeProxyVersion Deprecated: KubeProxy Version reported by the node.
+         * @param kubeProxyVersion kubeProxyVersion reported by the node, deprecated.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param kubeProxyVersion Deprecated: KubeProxy Version reported by the node.
+         * @param kubeProxyVersion kubeProxyVersion reported by the node, deprecated.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param kubeletVersion Kubelet Version reported by the node.
+         * @param kubeletVersion kubeletVersion reported by the node.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param kubeletVersion Kubelet Version reported by the node.
+         * @param kubeletVersion kubeletVersion reported by the node.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param machineID MachineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
+         * @param machineID machineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param machineID MachineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
+         * @param machineID machineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
          * 
          * @return builder
          * 
@@ -385,7 +385,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param operatingSystem The Operating System reported by the node
+         * @param operatingSystem operatingSystem reported by the node.
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param operatingSystem The Operating System reported by the node
+         * @param operatingSystem operatingSystem reported by the node.
          * 
          * @return builder
          * 
@@ -406,7 +406,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param osImage OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
+         * @param osImage osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
          * 
          * @return builder
          * 
@@ -417,7 +417,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param osImage OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
+         * @param osImage osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
          * 
          * @return builder
          * 
@@ -427,7 +427,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param runningInUserNamespace Whether the node is running in a user namespace.
+         * @param runningInUserNamespace runningInUserNamespace indicates whether the node is running in a user namespace.
          * 
          * @return builder
          * 
@@ -438,7 +438,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param runningInUserNamespace Whether the node is running in a user namespace.
+         * @param runningInUserNamespace runningInUserNamespace indicates whether the node is running in a user namespace.
          * 
          * @return builder
          * 
@@ -448,7 +448,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param swap Swap Info reported by the node.
+         * @param swap swap reported by the node.
          * 
          * @return builder
          * 
@@ -459,7 +459,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param swap Swap Info reported by the node.
+         * @param swap swap reported by the node.
          * 
          * @return builder
          * 
@@ -469,7 +469,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param systemUUID SystemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
+         * @param systemUUID systemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class NodeSystemInfoArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param systemUUID SystemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
+         * @param systemUUID systemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
          * 
          * @return builder
          * 

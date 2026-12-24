@@ -49,9 +49,17 @@ public final class CertificateSigningRequestArgs extends com.pulumi.resources.Re
         return Optional.ofNullable(this.kind);
     }
 
+    /**
+     * metadata is the standard object&#39;s metadata.
+     * 
+     */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaArgs> metadata;
 
+    /**
+     * @return metadata is the standard object&#39;s metadata.
+     * 
+     */
     public Optional<Output<ObjectMetaArgs>> metadata() {
         return Optional.ofNullable(this.metadata);
     }
@@ -152,11 +160,23 @@ public final class CertificateSigningRequestArgs extends com.pulumi.resources.Re
             return kind(Output.of(kind));
         }
 
+        /**
+         * @param metadata metadata is the standard object&#39;s metadata.
+         * 
+         * @return builder
+         * 
+         */
         public Builder metadata(@Nullable Output<ObjectMetaArgs> metadata) {
             $.metadata = metadata;
             return this;
         }
 
+        /**
+         * @param metadata metadata is the standard object&#39;s metadata.
+         * 
+         * @return builder
+         * 
+         */
         public Builder metadata(ObjectMetaArgs metadata) {
             return metadata(Output.of(metadata));
         }

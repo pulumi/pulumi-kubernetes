@@ -87,14 +87,14 @@ public final class CompositePodGroupTemplateArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
      * 
      */
     @Import(name="preemptionPolicy")
     private @Nullable Output<String> preemptionPolicy;
 
     /**
-     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
      * 
      */
     public Optional<Output<String>> preemptionPolicy() {
@@ -102,14 +102,14 @@ public final class CompositePodGroupTemplateArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+     * priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
      * 
      */
     @Import(name="priority")
     private @Nullable Output<Integer> priority;
 
     /**
-     * @return priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+     * @return priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
      * 
      */
     public Optional<Output<Integer>> priority() {
@@ -117,14 +117,14 @@ public final class CompositePodGroupTemplateArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+     * priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
      * 
      */
     @Import(name="priorityClassName")
     private @Nullable Output<String> priorityClassName;
 
     /**
-     * @return priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+     * @return priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
      * 
      */
     public Optional<Output<String>> priorityClassName() {
@@ -298,7 +298,7 @@ public final class CompositePodGroupTemplateArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param preemptionPolicy preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+         * @param preemptionPolicy preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class CompositePodGroupTemplateArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param preemptionPolicy preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+         * @param preemptionPolicy preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
          * 
          * @return builder
          * 
@@ -319,7 +319,7 @@ public final class CompositePodGroupTemplateArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param priority priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+         * @param priority priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class CompositePodGroupTemplateArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param priority priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+         * @param priority priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class CompositePodGroupTemplateArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param priorityClassName priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+         * @param priorityClassName priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
          * 
          * @return builder
          * 
@@ -351,7 +351,7 @@ public final class CompositePodGroupTemplateArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param priorityClassName priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+         * @param priorityClassName priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
          * 
          * @return builder
          * 

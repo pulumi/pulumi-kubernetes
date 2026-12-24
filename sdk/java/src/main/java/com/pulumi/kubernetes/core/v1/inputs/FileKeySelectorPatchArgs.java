@@ -21,14 +21,14 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
     public static final FileKeySelectorPatchArgs Empty = new FileKeySelectorPatchArgs();
 
     /**
-     * The key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
+     * key is the key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
      * 
      */
     @Import(name="key")
     private @Nullable Output<String> key;
 
     /**
-     * @return The key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
+     * @return key is the key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
      * 
      */
     public Optional<Output<String>> key() {
@@ -36,7 +36,7 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
+     * optional specifies whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
      * 
      * If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
      * 
@@ -45,7 +45,7 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<Boolean> optional;
 
     /**
-     * @return Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
+     * @return optional specifies whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
      * 
      * If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
      * 
@@ -55,14 +55,14 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
+     * path is the path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
      * 
      */
     @Import(name="path")
     private @Nullable Output<String> path;
 
     /**
-     * @return The path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
+     * @return path is the path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
      * 
      */
     public Optional<Output<String>> path() {
@@ -70,14 +70,14 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The name of the volume mount containing the env file.
+     * volumeName is the name of the volume mount containing the env file.
      * 
      */
     @Import(name="volumeName")
     private @Nullable Output<String> volumeName;
 
     /**
-     * @return The name of the volume mount containing the env file.
+     * @return volumeName is the name of the volume mount containing the env file.
      * 
      */
     public Optional<Output<String>> volumeName() {
@@ -112,7 +112,7 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param key The key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
+         * @param key key is the key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
          * 
          * @return builder
          * 
@@ -123,7 +123,7 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param key The key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
+         * @param key key is the key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
          * 
          * @return builder
          * 
@@ -133,7 +133,7 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param optional Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
+         * @param optional optional specifies whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
          * 
          * If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
          * 
@@ -146,7 +146,7 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param optional Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
+         * @param optional optional specifies whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
          * 
          * If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
          * 
@@ -158,7 +158,7 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param path The path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
+         * @param path path is the path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param path The path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
+         * @param path path is the path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param volumeName The name of the volume mount containing the env file.
+         * @param volumeName volumeName is the name of the volume mount containing the env file.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class FileKeySelectorPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param volumeName The name of the volume mount containing the env file.
+         * @param volumeName volumeName is the name of the volume mount containing the env file.
          * 
          * @return builder
          * 

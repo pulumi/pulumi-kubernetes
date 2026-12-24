@@ -21,14 +21,14 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
     public static final PriorityLevelConfigurationConditionArgs Empty = new PriorityLevelConfigurationConditionArgs();
 
     /**
-     * `lastTransitionTime` is the last time the condition transitioned from one status to another.
+     * lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     @Import(name="lastTransitionTime")
     private @Nullable Output<String> lastTransitionTime;
 
     /**
-     * @return `lastTransitionTime` is the last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     public Optional<Output<String>> lastTransitionTime() {
@@ -36,14 +36,14 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
     }
 
     /**
-     * `message` is a human-readable message indicating details about last transition.
+     * message is a human-readable message indicating details about last transition.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return `message` is a human-readable message indicating details about last transition.
+     * @return message is a human-readable message indicating details about last transition.
      * 
      */
     public Optional<Output<String>> message() {
@@ -51,14 +51,14 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
     }
 
     /**
-     * `reason` is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * reason is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return `reason` is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * @return reason is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     public Optional<Output<String>> reason() {
@@ -66,14 +66,14 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
     }
 
     /**
-     * `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+     * status is the status of the condition. Should be specified and set to one of True, False, Unknown.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+     * @return status is the status of the condition. Should be specified and set to one of True, False, Unknown.
      * 
      */
     public Optional<Output<String>> status() {
@@ -81,14 +81,14 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
     }
 
     /**
-     * `type` is the type of the condition. Required.
+     * type is the type of the condition. Required.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return `type` is the type of the condition. Required.
+     * @return type is the type of the condition. Required.
      * 
      */
     public Output<String> type() {
@@ -124,7 +124,7 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
         }
 
         /**
-         * @param lastTransitionTime `lastTransitionTime` is the last time the condition transitioned from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transitioned from one status to another.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
         }
 
         /**
-         * @param lastTransitionTime `lastTransitionTime` is the last time the condition transitioned from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transitioned from one status to another.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
         }
 
         /**
-         * @param message `message` is a human-readable message indicating details about last transition.
+         * @param message message is a human-readable message indicating details about last transition.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
         }
 
         /**
-         * @param message `message` is a human-readable message indicating details about last transition.
+         * @param message message is a human-readable message indicating details about last transition.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
         }
 
         /**
-         * @param reason `reason` is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
+         * @param reason reason is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
         }
 
         /**
-         * @param reason `reason` is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
+         * @param reason reason is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
         }
 
         /**
-         * @param status `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+         * @param status status is the status of the condition. Should be specified and set to one of True, False, Unknown.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
         }
 
         /**
-         * @param status `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+         * @param status status is the status of the condition. Should be specified and set to one of True, False, Unknown.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
         }
 
         /**
-         * @param type `type` is the type of the condition. Required.
+         * @param type type is the type of the condition. Required.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class PriorityLevelConfigurationConditionArgs extends com.pulumi.re
         }
 
         /**
-         * @param type `type` is the type of the condition. Required.
+         * @param type type is the type of the condition. Required.
          * 
          * @return builder
          * 

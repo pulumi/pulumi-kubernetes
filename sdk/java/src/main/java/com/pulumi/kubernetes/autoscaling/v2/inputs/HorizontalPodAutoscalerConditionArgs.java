@@ -82,14 +82,14 @@ public final class HorizontalPodAutoscalerConditionArgs extends com.pulumi.resou
     }
 
     /**
-     * status is the status of the condition (True, False, Unknown)
+     * status is the status of the condition, should be one of True, False, Unknown
      * 
      */
     @Import(name="status", required=true)
     private Output<String> status;
 
     /**
-     * @return status is the status of the condition (True, False, Unknown)
+     * @return status is the status of the condition, should be one of True, False, Unknown
      * 
      */
     public Output<String> status() {
@@ -225,7 +225,7 @@ public final class HorizontalPodAutoscalerConditionArgs extends com.pulumi.resou
         }
 
         /**
-         * @param status status is the status of the condition (True, False, Unknown)
+         * @param status status is the status of the condition, should be one of True, False, Unknown
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class HorizontalPodAutoscalerConditionArgs extends com.pulumi.resou
         }
 
         /**
-         * @param status status is the status of the condition (True, False, Unknown)
+         * @param status status is the status of the condition, should be one of True, False, Unknown
          * 
          * @return builder
          * 

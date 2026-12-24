@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class PodResourceClaimStatusArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
+        /// name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+        /// resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
         /// 
         /// When the DRAWorkloadResourceClaims feature is enabled and the corresponding PodResourceClaim matches a PodGroupResourceClaim made by the Pod's PodGroup, then this is the name of the ResourceClaim generated and reserved for the PodGroup.
         /// 

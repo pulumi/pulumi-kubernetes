@@ -36,14 +36,14 @@ public final class DeploymentListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Items is the list of Deployments.
+     * items is the list of Deployments.
      * 
      */
     @Import(name="items", required=true)
     private Output<List<DeploymentArgs>> items;
 
     /**
-     * @return Items is the list of Deployments.
+     * @return items is the list of Deployments.
      * 
      */
     public Output<List<DeploymentArgs>> items() {
@@ -66,14 +66,14 @@ public final class DeploymentListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Standard list metadata.
+     * metadata is the standard list metadata.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ListMetaArgs> metadata;
 
     /**
-     * @return Standard list metadata.
+     * @return metadata is the standard list metadata.
      * 
      */
     public Optional<Output<ListMetaArgs>> metadata() {
@@ -135,7 +135,7 @@ public final class DeploymentListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param items Items is the list of Deployments.
+         * @param items items is the list of Deployments.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class DeploymentListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param items Items is the list of Deployments.
+         * @param items items is the list of Deployments.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class DeploymentListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param items Items is the list of Deployments.
+         * @param items items is the list of Deployments.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class DeploymentListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param metadata Standard list metadata.
+         * @param metadata metadata is the standard list metadata.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class DeploymentListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param metadata Standard list metadata.
+         * @param metadata metadata is the standard list metadata.
          * 
          * @return builder
          * 

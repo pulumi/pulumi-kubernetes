@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Batch.V1
     public class PodFailurePolicyOnExitCodesRequirementPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+        /// containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
         /// </summary>
         [Input("containerName")]
         public Input<string>? ContainerName { get; set; }
 
         /// <summary>
-        /// Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+        /// operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
         /// 
         /// - In: the requirement is satisfied if at least one container exit code
         ///   (might be multiple if there are multiple containers not restricted
@@ -39,7 +39,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Batch.V1
         private InputList<int>? _values;
 
         /// <summary>
-        /// Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+        /// values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
         /// </summary>
         public InputList<int> Values
         {

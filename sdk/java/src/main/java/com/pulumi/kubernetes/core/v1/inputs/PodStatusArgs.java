@@ -6,13 +6,14 @@ package com.pulumi.kubernetes.core.v1.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.kubernetes.core.v1.inputs.ContainerStatusArgs;
+import com.pulumi.kubernetes.core.v1.inputs.ExtraNodeAllocatableResourceArgs;
 import com.pulumi.kubernetes.core.v1.inputs.HostIPArgs;
 import com.pulumi.kubernetes.core.v1.inputs.NodeAllocatableResourceClaimStatusArgs;
 import com.pulumi.kubernetes.core.v1.inputs.PodConditionArgs;
 import com.pulumi.kubernetes.core.v1.inputs.PodExtendedResourceClaimStatusArgs;
 import com.pulumi.kubernetes.core.v1.inputs.PodIPArgs;
 import com.pulumi.kubernetes.core.v1.inputs.PodResourceClaimStatusArgs;
-import com.pulumi.kubernetes.core.v1.inputs.PodVolumeHealthArgs;
+import com.pulumi.kubernetes.core.v1.inputs.PodVolumeStatusArgs;
 import com.pulumi.kubernetes.core.v1.inputs.ResourceRequirementsArgs;
 import java.lang.Integer;
 import java.lang.String;
@@ -32,14 +33,14 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
     public static final PodStatusArgs Empty = new PodStatusArgs();
 
     /**
-     * AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.
+     * AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod, plus pod.spec.overhead if specified.
      * 
      */
     @Import(name="allocatedResources")
     private @Nullable Output<Map<String,String>> allocatedResources;
 
     /**
-     * @return AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.
+     * @return AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod, plus pod.spec.overhead if specified.
      * 
      */
     public Optional<Output<Map<String,String>>> allocatedResources() {
@@ -104,6 +105,25 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<PodExtendedResourceClaimStatusArgs>> extendedResourceClaimStatus() {
         return Optional.ofNullable(this.extendedResourceClaimStatus);
+    }
+
+    /**
+     * extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod&#39;s DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and &#34;hugepages-&lt;size&gt;&#34;.
+     * 
+     * The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod&#39;s total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.
+     * 
+     */
+    @Import(name="extraNodeAllocatableResources")
+    private @Nullable Output<List<ExtraNodeAllocatableResourceArgs>> extraNodeAllocatableResources;
+
+    /**
+     * @return extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod&#39;s DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and &#34;hugepages-&lt;size&gt;&#34;.
+     * 
+     * The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod&#39;s total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.
+     * 
+     */
+    public Optional<Output<List<ExtraNodeAllocatableResourceArgs>>> extraNodeAllocatableResources() {
+        return Optional.ofNullable(this.extraNodeAllocatableResources);
     }
 
     /**
@@ -295,14 +315,18 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34; Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
+     * Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34;
+     * 
+     * Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
      * 
      */
     @Import(name="resize")
     private @Nullable Output<String> resize;
 
     /**
-     * @return Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34; Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
+     * @return Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34;
+     * 
+     * Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
      * 
      */
     public Optional<Output<String>> resize() {
@@ -325,14 +349,14 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources
+     * Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources, plus pod.spec.overhead if specified (for limits, only added to non-zero limits; kubelets prior to v1.38 may omit overhead from memory and hugepages requests when set in PodSpec.Resources).
      * 
      */
     @Import(name="resources")
     private @Nullable Output<ResourceRequirementsArgs> resources;
 
     /**
-     * @return Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources
+     * @return Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources, plus pod.spec.overhead if specified (for limits, only added to non-zero limits; kubelets prior to v1.38 may omit overhead from memory and hugepages requests when set in PodSpec.Resources).
      * 
      */
     public Optional<Output<ResourceRequirementsArgs>> resources() {
@@ -355,18 +379,18 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod&#39;s node.
+     * VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
      * 
      */
-    @Import(name="volumeHealth")
-    private @Nullable Output<List<PodVolumeHealthArgs>> volumeHealth;
+    @Import(name="volumeStatuses")
+    private @Nullable Output<List<PodVolumeStatusArgs>> volumeStatuses;
 
     /**
-     * @return volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod&#39;s node.
+     * @return VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
      * 
      */
-    public Optional<Output<List<PodVolumeHealthArgs>>> volumeHealth() {
-        return Optional.ofNullable(this.volumeHealth);
+    public Optional<Output<List<PodVolumeStatusArgs>>> volumeStatuses() {
+        return Optional.ofNullable(this.volumeStatuses);
     }
 
     private PodStatusArgs() {}
@@ -377,6 +401,7 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
         this.containerStatuses = $.containerStatuses;
         this.ephemeralContainerStatuses = $.ephemeralContainerStatuses;
         this.extendedResourceClaimStatus = $.extendedResourceClaimStatus;
+        this.extraNodeAllocatableResources = $.extraNodeAllocatableResources;
         this.hostIP = $.hostIP;
         this.hostIPs = $.hostIPs;
         this.initContainerStatuses = $.initContainerStatuses;
@@ -393,7 +418,7 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
         this.resourceClaimStatuses = $.resourceClaimStatuses;
         this.resources = $.resources;
         this.startTime = $.startTime;
-        this.volumeHealth = $.volumeHealth;
+        this.volumeStatuses = $.volumeStatuses;
     }
 
     public static Builder builder() {
@@ -415,7 +440,7 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allocatedResources AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.
+         * @param allocatedResources AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod, plus pod.spec.overhead if specified.
          * 
          * @return builder
          * 
@@ -426,7 +451,7 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allocatedResources AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.
+         * @param allocatedResources AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod, plus pod.spec.overhead if specified.
          * 
          * @return builder
          * 
@@ -547,6 +572,43 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder extendedResourceClaimStatus(PodExtendedResourceClaimStatusArgs extendedResourceClaimStatus) {
             return extendedResourceClaimStatus(Output.of(extendedResourceClaimStatus));
+        }
+
+        /**
+         * @param extraNodeAllocatableResources extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod&#39;s DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and &#34;hugepages-&lt;size&gt;&#34;.
+         * 
+         * The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod&#39;s total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder extraNodeAllocatableResources(@Nullable Output<List<ExtraNodeAllocatableResourceArgs>> extraNodeAllocatableResources) {
+            $.extraNodeAllocatableResources = extraNodeAllocatableResources;
+            return this;
+        }
+
+        /**
+         * @param extraNodeAllocatableResources extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod&#39;s DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and &#34;hugepages-&lt;size&gt;&#34;.
+         * 
+         * The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod&#39;s total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder extraNodeAllocatableResources(List<ExtraNodeAllocatableResourceArgs> extraNodeAllocatableResources) {
+            return extraNodeAllocatableResources(Output.of(extraNodeAllocatableResources));
+        }
+
+        /**
+         * @param extraNodeAllocatableResources extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod&#39;s DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and &#34;hugepages-&lt;size&gt;&#34;.
+         * 
+         * The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod&#39;s total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder extraNodeAllocatableResources(ExtraNodeAllocatableResourceArgs... extraNodeAllocatableResources) {
+            return extraNodeAllocatableResources(List.of(extraNodeAllocatableResources));
         }
 
         /**
@@ -850,7 +912,9 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resize Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34; Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
+         * @param resize Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34;
+         * 
+         * Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
          * 
          * @return builder
          * 
@@ -861,7 +925,9 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resize Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34; Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
+         * @param resize Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34;
+         * 
+         * Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
          * 
          * @return builder
          * 
@@ -902,7 +968,7 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resources Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources
+         * @param resources Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources, plus pod.spec.overhead if specified (for limits, only added to non-zero limits; kubelets prior to v1.38 may omit overhead from memory and hugepages requests when set in PodSpec.Resources).
          * 
          * @return builder
          * 
@@ -913,7 +979,7 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resources Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources
+         * @param resources Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources, plus pod.spec.overhead if specified (for limits, only added to non-zero limits; kubelets prior to v1.38 may omit overhead from memory and hugepages requests when set in PodSpec.Resources).
          * 
          * @return builder
          * 
@@ -944,34 +1010,34 @@ public final class PodStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param volumeHealth volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod&#39;s node.
+         * @param volumeStatuses VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
          * 
          * @return builder
          * 
          */
-        public Builder volumeHealth(@Nullable Output<List<PodVolumeHealthArgs>> volumeHealth) {
-            $.volumeHealth = volumeHealth;
+        public Builder volumeStatuses(@Nullable Output<List<PodVolumeStatusArgs>> volumeStatuses) {
+            $.volumeStatuses = volumeStatuses;
             return this;
         }
 
         /**
-         * @param volumeHealth volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod&#39;s node.
+         * @param volumeStatuses VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
          * 
          * @return builder
          * 
          */
-        public Builder volumeHealth(List<PodVolumeHealthArgs> volumeHealth) {
-            return volumeHealth(Output.of(volumeHealth));
+        public Builder volumeStatuses(List<PodVolumeStatusArgs> volumeStatuses) {
+            return volumeStatuses(Output.of(volumeStatuses));
         }
 
         /**
-         * @param volumeHealth volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod&#39;s node.
+         * @param volumeStatuses VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
          * 
          * @return builder
          * 
          */
-        public Builder volumeHealth(PodVolumeHealthArgs... volumeHealth) {
-            return volumeHealth(List.of(volumeHealth));
+        public Builder volumeStatuses(PodVolumeStatusArgs... volumeStatuses) {
+            return volumeStatuses(List.of(volumeStatuses));
         }
 
         public PodStatusArgs build() {

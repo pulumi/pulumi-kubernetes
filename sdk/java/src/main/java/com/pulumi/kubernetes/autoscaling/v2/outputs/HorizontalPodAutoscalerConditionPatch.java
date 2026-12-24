@@ -33,7 +33,7 @@ public final class HorizontalPodAutoscalerConditionPatch {
      */
     private @Nullable String reason;
     /**
-     * @return status is the status of the condition (True, False, Unknown)
+     * @return status is the status of the condition, should be one of True, False, Unknown
      * 
      */
     private @Nullable String status;
@@ -73,7 +73,7 @@ public final class HorizontalPodAutoscalerConditionPatch {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return status is the status of the condition (True, False, Unknown)
+     * @return status is the status of the condition, should be one of True, False, Unknown
      * 
      */
     public Optional<String> status() {

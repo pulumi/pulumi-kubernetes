@@ -14,26 +14,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class VolumeHealthStatus {
     /**
-     * @return conditions is the set of adverse conditions reported by the CSI controller plugin. An empty list means no adverse condition. At most 16 conditions may be reported.
+     * @return healthConditions is the set of health conditions reported by a CSI plugin. At most 16 conditions may be reported. An empty list means the CSI driver either does not support volume health or has not reported it yet. If the driver supports volume health and the volume is healthy, a Healthy condition is reported.
      * 
      */
     private @Nullable List<VolumeHealthCondition> healthConditions;
     /**
-     * @return lastTransitionTime is when the current set of conditions first appeared.
+     * @return lastTransitionTime is when the current set of (status, reason) pairs first appeared. lastTransitionTime remains unchanged when only message associated with healthConditions change.
      * 
      */
     private @Nullable String lastTransitionTime;
 
     private VolumeHealthStatus() {}
     /**
-     * @return conditions is the set of adverse conditions reported by the CSI controller plugin. An empty list means no adverse condition. At most 16 conditions may be reported.
+     * @return healthConditions is the set of health conditions reported by a CSI plugin. At most 16 conditions may be reported. An empty list means the CSI driver either does not support volume health or has not reported it yet. If the driver supports volume health and the volume is healthy, a Healthy condition is reported.
      * 
      */
     public List<VolumeHealthCondition> healthConditions() {
         return this.healthConditions == null ? List.of() : this.healthConditions;
     }
     /**
-     * @return lastTransitionTime is when the current set of conditions first appeared.
+     * @return lastTransitionTime is when the current set of (status, reason) pairs first appeared. lastTransitionTime remains unchanged when only message associated with healthConditions change.
      * 
      */
     public Optional<String> lastTransitionTime() {

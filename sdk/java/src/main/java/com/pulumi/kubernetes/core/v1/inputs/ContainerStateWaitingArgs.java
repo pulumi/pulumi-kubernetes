@@ -20,14 +20,14 @@ public final class ContainerStateWaitingArgs extends com.pulumi.resources.Resour
     public static final ContainerStateWaitingArgs Empty = new ContainerStateWaitingArgs();
 
     /**
-     * Message regarding why the container is not yet running.
+     * message regarding why the container is not yet running.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return Message regarding why the container is not yet running.
+     * @return message regarding why the container is not yet running.
      * 
      */
     public Optional<Output<String>> message() {
@@ -35,14 +35,14 @@ public final class ContainerStateWaitingArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * (brief) reason the container is not yet running.
+     * reason the container is not yet running.
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return (brief) reason the container is not yet running.
+     * @return reason the container is not yet running.
      * 
      */
     public Optional<Output<String>> reason() {
@@ -75,7 +75,7 @@ public final class ContainerStateWaitingArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param message Message regarding why the container is not yet running.
+         * @param message message regarding why the container is not yet running.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class ContainerStateWaitingArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param message Message regarding why the container is not yet running.
+         * @param message message regarding why the container is not yet running.
          * 
          * @return builder
          * 
@@ -96,7 +96,7 @@ public final class ContainerStateWaitingArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param reason (brief) reason the container is not yet running.
+         * @param reason reason the container is not yet running.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class ContainerStateWaitingArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param reason (brief) reason the container is not yet running.
+         * @param reason reason the container is not yet running.
          * 
          * @return builder
          * 

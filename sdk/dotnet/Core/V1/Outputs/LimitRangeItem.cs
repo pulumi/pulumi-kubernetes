@@ -17,27 +17,27 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class LimitRangeItem
     {
         /// <summary>
-        /// Default resource requirement limit value by resource name if resource limit is omitted.
+        /// default specifies resource limit values by resource name. These are applied to containers which do not specify their own limits for those resources.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Default;
         /// <summary>
-        /// DefaultRequest is the default resource requirement request value by resource name if resource request is omitted.
+        /// defaultRequest specifies resource request values by resource name. These are applied to containers which do not specify their own requests for those resources.
         /// </summary>
         public readonly ImmutableDictionary<string, string> DefaultRequest;
         /// <summary>
-        /// Max usage constraints on this kind by resource name.
+        /// max usage constraints on this kind by resource name.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Max;
         /// <summary>
-        /// MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
+        /// maxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> MaxLimitRequestRatio;
         /// <summary>
-        /// Min usage constraints on this kind by resource name.
+        /// min usage constraints on this kind by resource name.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Min;
         /// <summary>
-        /// Type of resource that this limit applies to.
+        /// type of resource that this limit applies to.
         /// </summary>
         public readonly string Type;
 

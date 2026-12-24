@@ -1216,7 +1216,7 @@ class HorizontalPodAutoscalerConditionArgsDict(TypedDict):
     """
     status: pulumi.Input[_builtins.str]
     """
-    status is the status of the condition (True, False, Unknown)
+    status is the status of the condition, should be one of True, False, Unknown
     """
     type: pulumi.Input[_builtins.str]
     """
@@ -1251,7 +1251,7 @@ class HorizontalPodAutoscalerConditionArgs:
         """
         HorizontalPodAutoscalerCondition describes the state of a HorizontalPodAutoscaler at a certain point.
 
-        :param pulumi.Input[_builtins.str] status: status is the status of the condition (True, False, Unknown)
+        :param pulumi.Input[_builtins.str] status: status is the status of the condition, should be one of True, False, Unknown
         :param pulumi.Input[_builtins.str] type: type describes the current condition
         :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is the last time the condition transitioned from one status to another
         :param pulumi.Input[_builtins.str] message: message is a human-readable explanation containing details about the transition
@@ -1273,7 +1273,7 @@ class HorizontalPodAutoscalerConditionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[_builtins.str]:
         """
-        status is the status of the condition (True, False, Unknown)
+        status is the status of the condition, should be one of True, False, Unknown
         """
         return pulumi.get(self, "status")
 

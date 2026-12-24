@@ -13,86 +13,86 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodConditionPatch {
     /**
-     * @return Last time we probed the condition.
+     * @return lastProbeTime is the last time we probed the condition.
      * 
      */
     private @Nullable String lastProbeTime;
     /**
-     * @return Last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     private @Nullable String lastTransitionTime;
     /**
-     * @return Human-readable message indicating details about last transition.
+     * @return message is a human-readable message indicating details about last transition.
      * 
      */
     private @Nullable String message;
     /**
-     * @return If set, this represents the .metadata.generation that the pod condition was set based upon.
+     * @return observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
      * 
      */
     private @Nullable Integer observedGeneration;
     /**
-     * @return Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * @return reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     private @Nullable String reason;
     /**
-     * @return Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * @return status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      * 
      */
     private @Nullable String status;
     /**
-     * @return Type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * @return type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      * 
      */
     private @Nullable String type;
 
     private PodConditionPatch() {}
     /**
-     * @return Last time we probed the condition.
+     * @return lastProbeTime is the last time we probed the condition.
      * 
      */
     public Optional<String> lastProbeTime() {
         return Optional.ofNullable(this.lastProbeTime);
     }
     /**
-     * @return Last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     public Optional<String> lastTransitionTime() {
         return Optional.ofNullable(this.lastTransitionTime);
     }
     /**
-     * @return Human-readable message indicating details about last transition.
+     * @return message is a human-readable message indicating details about last transition.
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return If set, this represents the .metadata.generation that the pod condition was set based upon.
+     * @return observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
      * 
      */
     public Optional<Integer> observedGeneration() {
         return Optional.ofNullable(this.observedGeneration);
     }
     /**
-     * @return Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * @return reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     public Optional<String> reason() {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * @return status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * @return type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      * 
      */
     public Optional<String> type() {

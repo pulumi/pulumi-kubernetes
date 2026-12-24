@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeSwapStatusPatch {
     /**
-     * @return Total amount of swap memory in bytes.
+     * @return capacity is the total amount of swap memory in bytes.
      * 
      */
     private @Nullable Integer capacity;
 
     private NodeSwapStatusPatch() {}
     /**
-     * @return Total amount of swap memory in bytes.
+     * @return capacity is the total amount of swap memory in bytes.
      * 
      */
     public Optional<Integer> capacity() {

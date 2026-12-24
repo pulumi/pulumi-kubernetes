@@ -14,38 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AffinityPatch {
     /**
-     * @return Describes node affinity scheduling rules for the pod.
+     * @return nodeAffinity describes node affinity scheduling rules for the pod.
      * 
      */
     private @Nullable NodeAffinityPatch nodeAffinity;
     /**
-     * @return Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
+     * @return podAffinity describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
      * 
      */
     private @Nullable PodAffinityPatch podAffinity;
     /**
-     * @return Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
+     * @return podAntiAffinity describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
      * 
      */
     private @Nullable PodAntiAffinityPatch podAntiAffinity;
 
     private AffinityPatch() {}
     /**
-     * @return Describes node affinity scheduling rules for the pod.
+     * @return nodeAffinity describes node affinity scheduling rules for the pod.
      * 
      */
     public Optional<NodeAffinityPatch> nodeAffinity() {
         return Optional.ofNullable(this.nodeAffinity);
     }
     /**
-     * @return Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
+     * @return podAffinity describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
      * 
      */
     public Optional<PodAffinityPatch> podAffinity() {
         return Optional.ofNullable(this.podAffinity);
     }
     /**
-     * @return Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
+     * @return podAntiAffinity describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
      * 
      */
     public Optional<PodAntiAffinityPatch> podAntiAffinity() {

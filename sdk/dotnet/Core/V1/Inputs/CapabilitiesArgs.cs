@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<string>? _add;
 
         /// <summary>
-        /// Added capabilities
+        /// add lists the capabilities to add to the container.
         /// </summary>
         public InputList<string> Add
         {
@@ -31,7 +31,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<string>? _drop;
 
         /// <summary>
-        /// Removed capabilities
+        /// drop lists the capabilities to remove from the container.
         /// </summary>
         public InputList<string> Drop
         {

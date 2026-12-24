@@ -21,14 +21,14 @@ public final class ResourceQuotaStatusArgs extends com.pulumi.resources.Resource
     public static final ResourceQuotaStatusArgs Empty = new ResourceQuotaStatusArgs();
 
     /**
-     * Hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+     * hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
      * 
      */
     @Import(name="hard")
     private @Nullable Output<Map<String,String>> hard;
 
     /**
-     * @return Hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+     * @return hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
      * 
      */
     public Optional<Output<Map<String,String>>> hard() {
@@ -36,14 +36,14 @@ public final class ResourceQuotaStatusArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Used is the current observed total usage of the resource in the namespace.
+     * used is the current observed total usage of the resource in the namespace.
      * 
      */
     @Import(name="used")
     private @Nullable Output<Map<String,String>> used;
 
     /**
-     * @return Used is the current observed total usage of the resource in the namespace.
+     * @return used is the current observed total usage of the resource in the namespace.
      * 
      */
     public Optional<Output<Map<String,String>>> used() {
@@ -76,7 +76,7 @@ public final class ResourceQuotaStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param hard Hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+         * @param hard hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class ResourceQuotaStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param hard Hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+         * @param hard hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class ResourceQuotaStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param used Used is the current observed total usage of the resource in the namespace.
+         * @param used used is the current observed total usage of the resource in the namespace.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class ResourceQuotaStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param used Used is the current observed total usage of the resource in the namespace.
+         * @param used used is the current observed total usage of the resource in the namespace.
          * 
          * @return builder
          * 

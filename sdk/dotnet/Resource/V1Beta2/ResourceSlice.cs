@@ -19,8 +19,6 @@ namespace Pulumi.Kubernetes.Resource.V1Beta2
     /// When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
     /// 
     /// For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-    /// 
-    /// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
     /// </summary>
     [KubernetesResourceType("kubernetes:resource.k8s.io/v1beta2:ResourceSlice")]
     public partial class ResourceSlice : KubernetesResource
@@ -38,13 +36,13 @@ namespace Pulumi.Kubernetes.Resource.V1Beta2
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Contains the information published by the driver.
+        /// spec contains the information published by the driver.
         /// 
         /// Changing the spec automatically increments the metadata.generation number.
         /// </summary>
@@ -131,13 +129,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// Contains the information published by the driver.
+        /// spec contains the information published by the driver.
         /// 
         /// Changing the spec automatically increments the metadata.generation number.
         /// </summary>

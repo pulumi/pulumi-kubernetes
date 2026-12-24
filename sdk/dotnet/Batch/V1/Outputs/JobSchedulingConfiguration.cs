@@ -17,31 +17,31 @@ namespace Pulumi.Kubernetes.Types.Outputs.Batch.V1
     public sealed class JobSchedulingConfiguration
     {
         /// <summary>
-        /// DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+        /// disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
         /// </summary>
-        public readonly Pulumi.Kubernetes.Types.Outputs.Scheduling.V1Alpha3.WorkloadPodGroupDisruptionMode DisruptionMode;
+        public readonly Pulumi.Kubernetes.Types.Outputs.Scheduling.V1.WorkloadPodGroupDisruptionMode DisruptionMode;
         /// <summary>
-        /// ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+        /// resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
         /// </summary>
-        public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Scheduling.V1Alpha3.WorkloadPodGroupResourceClaim> ResourceClaims;
+        public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Scheduling.V1.WorkloadPodGroupResourceClaim> ResourceClaims;
         /// <summary>
-        /// SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+        /// schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
         /// </summary>
-        public readonly Pulumi.Kubernetes.Types.Outputs.Scheduling.V1Alpha3.WorkloadPodGroupSchedulingConstraints SchedulingConstraints;
+        public readonly Pulumi.Kubernetes.Types.Outputs.Scheduling.V1.WorkloadPodGroupSchedulingConstraints SchedulingConstraints;
         /// <summary>
-        /// SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+        /// schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
         /// </summary>
-        public readonly Pulumi.Kubernetes.Types.Outputs.Scheduling.V1Alpha3.WorkloadPodGroupSchedulingPolicy SchedulingPolicy;
+        public readonly Pulumi.Kubernetes.Types.Outputs.Scheduling.V1.WorkloadPodGroupSchedulingPolicy SchedulingPolicy;
 
         [OutputConstructor]
         private JobSchedulingConfiguration(
-            Pulumi.Kubernetes.Types.Outputs.Scheduling.V1Alpha3.WorkloadPodGroupDisruptionMode disruptionMode,
+            Pulumi.Kubernetes.Types.Outputs.Scheduling.V1.WorkloadPodGroupDisruptionMode disruptionMode,
 
-            ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Scheduling.V1Alpha3.WorkloadPodGroupResourceClaim> resourceClaims,
+            ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Scheduling.V1.WorkloadPodGroupResourceClaim> resourceClaims,
 
-            Pulumi.Kubernetes.Types.Outputs.Scheduling.V1Alpha3.WorkloadPodGroupSchedulingConstraints schedulingConstraints,
+            Pulumi.Kubernetes.Types.Outputs.Scheduling.V1.WorkloadPodGroupSchedulingConstraints schedulingConstraints,
 
-            Pulumi.Kubernetes.Types.Outputs.Scheduling.V1Alpha3.WorkloadPodGroupSchedulingPolicy schedulingPolicy)
+            Pulumi.Kubernetes.Types.Outputs.Scheduling.V1.WorkloadPodGroupSchedulingPolicy schedulingPolicy)
         {
             DisruptionMode = disruptionMode;
             ResourceClaims = resourceClaims;

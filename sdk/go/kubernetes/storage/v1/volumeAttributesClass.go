@@ -41,6 +41,9 @@ func NewVolumeAttributesClass(ctx *pulumi.Context,
 	if args.DriverName == nil {
 		return nil, errors.New("invalid value for required argument 'DriverName'")
 	}
+	if args.Parameters == nil {
+		return nil, errors.New("invalid value for required argument 'Parameters'")
+	}
 	args.ApiVersion = pulumi.StringPtr("storage.k8s.io/v1")
 	args.Kind = pulumi.StringPtr("VolumeAttributesClass")
 	aliases := pulumi.Aliases([]pulumi.Alias{

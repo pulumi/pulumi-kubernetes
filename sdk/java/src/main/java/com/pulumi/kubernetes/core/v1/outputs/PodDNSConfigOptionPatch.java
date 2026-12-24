@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodDNSConfigOptionPatch {
     /**
-     * @return Name is this DNS resolver option&#39;s name. Required.
+     * @return name is this DNS resolver option&#39;s name. Required.
      * 
      */
     private @Nullable String name;
     /**
-     * @return Value is this DNS resolver option&#39;s value.
+     * @return value is this DNS resolver option&#39;s value.
      * 
      */
     private @Nullable String value;
 
     private PodDNSConfigOptionPatch() {}
     /**
-     * @return Name is this DNS resolver option&#39;s name. Required.
+     * @return name is this DNS resolver option&#39;s name. Required.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Value is this DNS resolver option&#39;s value.
+     * @return value is this DNS resolver option&#39;s value.
      * 
      */
     public Optional<String> value() {

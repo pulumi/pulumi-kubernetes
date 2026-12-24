@@ -13,38 +13,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ConfigMapKeySelectorPatch {
     /**
-     * @return The key to select from the ConfigMap&#39;s Data field. Keys in the BinaryData field are not currently propagated to container env vars.
+     * @return key is the key to select from the ConfigMap&#39;s Data field. Keys in the BinaryData field are not currently propagated to container env vars.
      * 
      */
     private @Nullable String key;
     /**
-     * @return Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * @return name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      * 
      */
     private @Nullable String name;
     /**
-     * @return Specify whether the ConfigMap or its key must be defined
+     * @return optional specifies whether the ConfigMap or its key must be defined
      * 
      */
     private @Nullable Boolean optional;
 
     private ConfigMapKeySelectorPatch() {}
     /**
-     * @return The key to select from the ConfigMap&#39;s Data field. Keys in the BinaryData field are not currently propagated to container env vars.
+     * @return key is the key to select from the ConfigMap&#39;s Data field. Keys in the BinaryData field are not currently propagated to container env vars.
      * 
      */
     public Optional<String> key() {
         return Optional.ofNullable(this.key);
     }
     /**
-     * @return Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * @return name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Specify whether the ConfigMap or its key must be defined
+     * @return optional specifies whether the ConfigMap or its key must be defined
      * 
      */
     public Optional<Boolean> optional() {

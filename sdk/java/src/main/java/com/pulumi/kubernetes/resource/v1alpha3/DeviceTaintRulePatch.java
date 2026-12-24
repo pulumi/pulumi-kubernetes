@@ -59,21 +59,21 @@ public class DeviceTaintRulePatch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Spec specifies the selector and one taint.
+     * spec specifies the selector and one taint.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -82,7 +82,7 @@ public class DeviceTaintRulePatch extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ DeviceTaintRuleSpecPatch> spec;
 
     /**
-     * @return Spec specifies the selector and one taint.
+     * @return spec specifies the selector and one taint.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -91,14 +91,14 @@ public class DeviceTaintRulePatch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.spec);
     }
     /**
-     * Status provides information about what was requested in the spec.
+     * status provides information about what was requested in the spec.
      * 
      */
     @Export(name="status", refs={DeviceTaintRuleStatusPatch.class}, tree="[0]")
     private Output</* @Nullable */ DeviceTaintRuleStatusPatch> status;
 
     /**
-     * @return Status provides information about what was requested in the spec.
+     * @return status provides information about what was requested in the spec.
      * 
      */
     public Output<Optional<DeviceTaintRuleStatusPatch>> status() {

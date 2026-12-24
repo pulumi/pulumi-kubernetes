@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class AttachedVolume
     {
         /// <summary>
-        /// DevicePath represents the device path where the volume should be available
+        /// devicePath represents the path where the attached volume is available on the node. On Linux nodes, this is the host block-device node (e.g. /dev/xvdX) that the kubelet uses to mount and format the volume. On Windows nodes there is no /dev device tree, so this carries the CSI VolumeID (the attach identity reported by the CSI driver) instead of a device path.
         /// </summary>
         public readonly string DevicePath;
         /// <summary>
-        /// Name of the attached volume
+        /// name of the attached volume
         /// </summary>
         public readonly string Name;
 

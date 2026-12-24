@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
     public class DeviceTaintRuleSpecPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+        /// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
         /// </summary>
         [Input("deviceSelector")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.DeviceTaintSelectorPatchArgs>? DeviceSelector { get; set; }
 
         /// <summary>
-        /// The taint that gets applied to matching devices.
+        /// taint is the taint that gets applied to matching devices.
         /// </summary>
         [Input("taint")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.DeviceTaintPatchArgs>? Taint { get; set; }

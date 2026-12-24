@@ -25,17 +25,17 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta Metadata;
         /// <summary>
-        /// Spec specifies the selector and one taint.
+        /// spec specifies the selector and one taint.
         /// 
         /// Changing the spec automatically increments the metadata.generation number.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.DeviceTaintRuleSpec Spec;
         /// <summary>
-        /// Status provides information about what was requested in the spec.
+        /// status provides information about what was requested in the spec.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.DeviceTaintRuleStatus Status;
 

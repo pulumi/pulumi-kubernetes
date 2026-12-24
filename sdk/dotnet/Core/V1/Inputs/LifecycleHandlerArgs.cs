@@ -16,25 +16,25 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class LifecycleHandlerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Exec specifies a command to execute in the container.
+        /// exec specifies a command to execute in the container.
         /// </summary>
         [Input("exec")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ExecActionArgs>? Exec { get; set; }
 
         /// <summary>
-        /// HTTPGet specifies an HTTP GET request to perform.
+        /// httpGet specifies an HTTP GET request to perform.
         /// </summary>
         [Input("httpGet")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.HTTPGetActionArgs>? HttpGet { get; set; }
 
         /// <summary>
-        /// Sleep represents a duration that the container should sleep.
+        /// sleep represents a duration that the container should sleep.
         /// </summary>
         [Input("sleep")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.SleepActionArgs>? Sleep { get; set; }
 
         /// <summary>
-        /// Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified.
+        /// tcpSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified. Deprecated.
         /// </summary>
         [Input("tcpSocket")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.TCPSocketActionArgs>? TcpSocket { get; set; }

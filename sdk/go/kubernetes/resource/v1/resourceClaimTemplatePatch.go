@@ -26,9 +26,9 @@ type ResourceClaimTemplatePatch struct {
 	ApiVersion pulumi.StringPtrOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object's metadata.
 	Metadata metav1.ObjectMetaPatchPtrOutput `pulumi:"metadata"`
-	// Describes the ResourceClaim that is to be generated.
+	// spec describes the ResourceClaim that is to be generated.
 	//
 	// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 	Spec ResourceClaimTemplateSpecPatchPtrOutput `pulumi:"spec"`
@@ -104,9 +104,9 @@ type resourceClaimTemplatePatchArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object's metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Describes the ResourceClaim that is to be generated.
+	// spec describes the ResourceClaim that is to be generated.
 	//
 	// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 	Spec *ResourceClaimTemplateSpecPatch `pulumi:"spec"`
@@ -118,9 +118,9 @@ type ResourceClaimTemplatePatchArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata
+	// metadata is the standard object's metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput
-	// Describes the ResourceClaim that is to be generated.
+	// spec describes the ResourceClaim that is to be generated.
 	//
 	// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 	Spec ResourceClaimTemplateSpecPatchPtrInput
@@ -223,12 +223,12 @@ func (o ResourceClaimTemplatePatchOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimTemplatePatch) pulumi.StringPtrOutput { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object's metadata.
 func (o ResourceClaimTemplatePatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimTemplatePatch) metav1.ObjectMetaPatchPtrOutput { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Describes the ResourceClaim that is to be generated.
+// spec describes the ResourceClaim that is to be generated.
 //
 // This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 func (o ResourceClaimTemplatePatchOutput) Spec() ResourceClaimTemplateSpecPatchPtrOutput {

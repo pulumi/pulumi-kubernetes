@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class Event {
     /**
-     * @return What action was taken/failed regarding to the Regarding object.
+     * @return action is what action was taken/failed regarding to the Regarding object.
      * 
      */
     private @Nullable String action;
@@ -28,22 +28,22 @@ public final class Event {
      */
     private @Nullable String apiVersion;
     /**
-     * @return The number of times this event has occurred.
+     * @return count is the number of times this event has occurred.
      * 
      */
     private @Nullable Integer count;
     /**
-     * @return Time when this Event was first observed.
+     * @return eventTime is the time when this Event was first observed.
      * 
      */
     private @Nullable String eventTime;
     /**
-     * @return The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+     * @return firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
      * 
      */
     private @Nullable String firstTimestamp;
     /**
-     * @return The object that this event is about.
+     * @return involvedObject is the object that this event is about.
      * 
      */
     private ObjectReference involvedObject;
@@ -53,59 +53,59 @@ public final class Event {
      */
     private @Nullable String kind;
     /**
-     * @return The time at which the most recent occurrence of this event was recorded.
+     * @return lastTimestamp is the time at which the most recent occurrence of this event was recorded.
      * 
      */
     private @Nullable String lastTimestamp;
     /**
-     * @return A human-readable description of the status of this operation.
+     * @return message is a human-readable description of the status of this operation.
      * 
      */
     private @Nullable String message;
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     private ObjectMeta metadata;
     /**
-     * @return This should be a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
+     * @return reason is a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
      * 
      */
     private @Nullable String reason;
     /**
-     * @return Optional secondary object for more complex actions.
+     * @return related is an optional secondary object for more complex actions.
      * 
      */
     private @Nullable ObjectReference related;
     /**
-     * @return Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * @return reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      * 
      */
     private @Nullable String reportingComponent;
     /**
-     * @return ID of the controller instance, e.g. `kubelet-xyzf`.
+     * @return reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      * 
      */
     private @Nullable String reportingInstance;
     /**
-     * @return Data about the Event series this event represents or nil if it&#39;s a singleton Event.
+     * @return series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
      * 
      */
     private @Nullable EventSeries series;
     /**
-     * @return The component reporting this event. Should be a short machine understandable string.
+     * @return source is the component reporting this event. Should be a short machine understandable string.
      * 
      */
     private @Nullable EventSource source;
     /**
-     * @return Type of this event (Normal, Warning), new types could be added in the future
+     * @return type is the type of this event (Normal, Warning), new types could be added in the future
      * 
      */
     private @Nullable String type;
 
     private Event() {}
     /**
-     * @return What action was taken/failed regarding to the Regarding object.
+     * @return action is what action was taken/failed regarding to the Regarding object.
      * 
      */
     public Optional<String> action() {
@@ -119,28 +119,28 @@ public final class Event {
         return Optional.ofNullable(this.apiVersion);
     }
     /**
-     * @return The number of times this event has occurred.
+     * @return count is the number of times this event has occurred.
      * 
      */
     public Optional<Integer> count() {
         return Optional.ofNullable(this.count);
     }
     /**
-     * @return Time when this Event was first observed.
+     * @return eventTime is the time when this Event was first observed.
      * 
      */
     public Optional<String> eventTime() {
         return Optional.ofNullable(this.eventTime);
     }
     /**
-     * @return The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+     * @return firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
      * 
      */
     public Optional<String> firstTimestamp() {
         return Optional.ofNullable(this.firstTimestamp);
     }
     /**
-     * @return The object that this event is about.
+     * @return involvedObject is the object that this event is about.
      * 
      */
     public ObjectReference involvedObject() {
@@ -154,70 +154,70 @@ public final class Event {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return The time at which the most recent occurrence of this event was recorded.
+     * @return lastTimestamp is the time at which the most recent occurrence of this event was recorded.
      * 
      */
     public Optional<String> lastTimestamp() {
         return Optional.ofNullable(this.lastTimestamp);
     }
     /**
-     * @return A human-readable description of the status of this operation.
+     * @return message is a human-readable description of the status of this operation.
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public ObjectMeta metadata() {
         return this.metadata;
     }
     /**
-     * @return This should be a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
+     * @return reason is a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
      * 
      */
     public Optional<String> reason() {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return Optional secondary object for more complex actions.
+     * @return related is an optional secondary object for more complex actions.
      * 
      */
     public Optional<ObjectReference> related() {
         return Optional.ofNullable(this.related);
     }
     /**
-     * @return Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * @return reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      * 
      */
     public Optional<String> reportingComponent() {
         return Optional.ofNullable(this.reportingComponent);
     }
     /**
-     * @return ID of the controller instance, e.g. `kubelet-xyzf`.
+     * @return reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      * 
      */
     public Optional<String> reportingInstance() {
         return Optional.ofNullable(this.reportingInstance);
     }
     /**
-     * @return Data about the Event series this event represents or nil if it&#39;s a singleton Event.
+     * @return series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
      * 
      */
     public Optional<EventSeries> series() {
         return Optional.ofNullable(this.series);
     }
     /**
-     * @return The component reporting this event. Should be a short machine understandable string.
+     * @return source is the component reporting this event. Should be a short machine understandable string.
      * 
      */
     public Optional<EventSource> source() {
         return Optional.ofNullable(this.source);
     }
     /**
-     * @return Type of this event (Normal, Warning), new types could be added in the future
+     * @return type is the type of this event (Normal, Warning), new types could be added in the future
      * 
      */
     public Optional<String> type() {

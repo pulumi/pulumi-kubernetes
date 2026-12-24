@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ResourceQuotaStatusPatch
     {
         /// <summary>
-        /// Hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+        /// hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
         /// </summary>
         public readonly ImmutableDictionary<string, string> Hard;
         /// <summary>
-        /// Used is the current observed total usage of the resource in the namespace.
+        /// used is the current observed total usage of the resource in the namespace.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Used;
 

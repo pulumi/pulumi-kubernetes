@@ -8,7 +8,7 @@ import * as enums from "../../types/enums";
 import * as utilities from "../../utilities";
 
 /**
- * EndpointsList is a list of endpoints. Deprecated: This API is deprecated in v1.33+.
+ * EndpointsList is a list of endpoints.
  */
 export class EndpointsList extends pulumi.CustomResource {
     /**

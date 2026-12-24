@@ -21,14 +21,14 @@ public final class NodeSelectorPatchArgs extends com.pulumi.resources.ResourceAr
     public static final NodeSelectorPatchArgs Empty = new NodeSelectorPatchArgs();
 
     /**
-     * Required. A list of node selector terms. The terms are ORed.
+     * nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
      * 
      */
     @Import(name="nodeSelectorTerms")
     private @Nullable Output<List<NodeSelectorTermPatchArgs>> nodeSelectorTerms;
 
     /**
-     * @return Required. A list of node selector terms. The terms are ORed.
+     * @return nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
      * 
      */
     public Optional<Output<List<NodeSelectorTermPatchArgs>>> nodeSelectorTerms() {
@@ -60,7 +60,7 @@ public final class NodeSelectorPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param nodeSelectorTerms Required. A list of node selector terms. The terms are ORed.
+         * @param nodeSelectorTerms nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
          * 
          * @return builder
          * 
@@ -71,7 +71,7 @@ public final class NodeSelectorPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param nodeSelectorTerms Required. A list of node selector terms. The terms are ORed.
+         * @param nodeSelectorTerms nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class NodeSelectorPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param nodeSelectorTerms Required. A list of node selector terms. The terms are ORed.
+         * @param nodeSelectorTerms nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
          * 
          * @return builder
          * 

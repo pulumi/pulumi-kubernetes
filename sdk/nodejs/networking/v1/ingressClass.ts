@@ -75,6 +75,9 @@ export class IngressClass extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
+            if (args?.spec === undefined && !opts.urn) {
+                throw new Error("Missing required property 'spec'");
+            }
             resourceInputs["apiVersion"] = "networking.k8s.io/v1";
             resourceInputs["kind"] = "IngressClass";
             resourceInputs["metadata"] = args?.metadata;
@@ -111,5 +114,5 @@ export interface IngressClassArgs {
     /**
      * spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
      */
-    spec?: pulumi.Input<inputs.networking.v1.IngressClassSpec | undefined>;
+    spec: pulumi.Input<inputs.networking.v1.IngressClassSpec>;
 }

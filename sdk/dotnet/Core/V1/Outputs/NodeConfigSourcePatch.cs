@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class NodeConfigSourcePatch
     {
         /// <summary>
-        /// ConfigMap is a reference to a Node's ConfigMap
+        /// configMap is a reference to a Node's ConfigMap
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ConfigMapNodeConfigSourcePatch ConfigMap;
 

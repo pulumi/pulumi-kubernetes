@@ -23,14 +23,14 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
     public static final DeviceAllocationConfigurationArgs Empty = new DeviceAllocationConfigurationArgs();
 
     /**
-     * Opaque provides driver-specific configuration parameters.
+     * opaque provides driver-specific configuration parameters.
      * 
      */
     @Import(name="opaque")
     private @Nullable Output<OpaqueDeviceConfigurationArgs> opaque;
 
     /**
-     * @return Opaque provides driver-specific configuration parameters.
+     * @return opaque provides driver-specific configuration parameters.
      * 
      */
     public Optional<Output<OpaqueDeviceConfigurationArgs>> opaque() {
@@ -38,7 +38,7 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
     }
 
     /**
-     * Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+     * requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
      * 
      * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
      * 
@@ -47,7 +47,7 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
     private @Nullable Output<List<String>> requests;
 
     /**
-     * @return Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+     * @return requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
      * 
      * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
      * 
@@ -57,14 +57,14 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
     }
 
     /**
-     * Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+     * source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
      * 
      */
     @Import(name="source", required=true)
     private Output<String> source;
 
     /**
-     * @return Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+     * @return source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
      * 
      */
     public Output<String> source() {
@@ -98,7 +98,7 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param opaque Opaque provides driver-specific configuration parameters.
+         * @param opaque opaque provides driver-specific configuration parameters.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param opaque Opaque provides driver-specific configuration parameters.
+         * @param opaque opaque provides driver-specific configuration parameters.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param requests Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+         * @param requests requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
          * 
          * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
          * 
@@ -132,7 +132,7 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param requests Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+         * @param requests requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
          * 
          * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
          * 
@@ -144,7 +144,7 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param requests Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+         * @param requests requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
          * 
          * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
          * 
@@ -156,7 +156,7 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param source Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+         * @param source source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class DeviceAllocationConfigurationArgs extends com.pulumi.resource
         }
 
         /**
-         * @param source Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+         * @param source source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
          * 
          * @return builder
          * 

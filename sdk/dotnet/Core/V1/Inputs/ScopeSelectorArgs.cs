@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.ScopedResourceSelectorRequirementArgs>? _matchExpressions;
 
         /// <summary>
-        /// A list of scope selector requirements by scope of the resources.
+        /// matchExpressions is a list of scope selector requirements by scope of the resources.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.ScopedResourceSelectorRequirementArgs> MatchExpressions
         {

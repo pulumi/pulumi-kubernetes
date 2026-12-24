@@ -56,15 +56,15 @@ export class StorageVersionMigration extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"StorageVersionMigration">;
     /**
-     * Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMeta>;
     /**
-     * Specification of the migration.
+     * spec is the specification of the migration.
      */
     declare public readonly spec: pulumi.Output<outputs.storagemigration.v1.StorageVersionMigrationSpec>;
     /**
-     * Status of the migration.
+     * status is the status of the migration.
      */
     declare public /*out*/ readonly status: pulumi.Output<outputs.storagemigration.v1.StorageVersionMigrationStatus>;
 
@@ -79,6 +79,9 @@ export class StorageVersionMigration extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
+            if (args?.spec === undefined && !opts.urn) {
+                throw new Error("Missing required property 'spec'");
+            }
             resourceInputs["apiVersion"] = "storagemigration.k8s.io/v1";
             resourceInputs["kind"] = "StorageVersionMigration";
             resourceInputs["metadata"] = args?.metadata;
@@ -111,11 +114,11 @@ export interface StorageVersionMigrationArgs {
      */
     kind?: pulumi.Input<"StorageVersionMigration" | undefined>;
     /**
-     * Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMeta | undefined>;
     /**
-     * Specification of the migration.
+     * spec is the specification of the migration.
      */
-    spec?: pulumi.Input<inputs.storagemigration.v1.StorageVersionMigrationSpec | undefined>;
+    spec: pulumi.Input<inputs.storagemigration.v1.StorageVersionMigrationSpec>;
 }

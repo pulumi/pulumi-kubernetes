@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceSelectorPatch {
     /**
-     * @return CEL contains a CEL expression for selecting a device.
+     * @return cel contains a CEL expression for selecting a device.
      * 
      */
     private @Nullable CELDeviceSelectorPatch cel;
 
     private DeviceSelectorPatch() {}
     /**
-     * @return CEL contains a CEL expression for selecting a device.
+     * @return cel contains a CEL expression for selecting a device.
      * 
      */
     public Optional<CELDeviceSelectorPatch> cel() {

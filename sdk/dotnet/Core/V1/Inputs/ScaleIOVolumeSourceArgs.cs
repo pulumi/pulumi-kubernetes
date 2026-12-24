@@ -42,8 +42,8 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         /// <summary>
         /// secretRef references to the secret for ScaleIO user and other sensitive information. If this is not provided, Login operation will fail.
         /// </summary>
-        [Input("secretRef", required: true)]
-        public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.LocalObjectReferenceArgs> SecretRef { get; set; } = null!;
+        [Input("secretRef")]
+        public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.LocalObjectReferenceArgs>? SecretRef { get; set; }
 
         /// <summary>
         /// sslEnabled Flag enable/disable SSL communication with Gateway, default false
@@ -72,8 +72,8 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         /// <summary>
         /// volumeName is the name of a volume already created in the ScaleIO system that is associated with this volume source.
         /// </summary>
-        [Input("volumeName")]
-        public Input<string>? VolumeName { get; set; }
+        [Input("volumeName", required: true)]
+        public Input<string> VolumeName { get; set; } = null!;
 
         public ScaleIOVolumeSourceArgs()
         {

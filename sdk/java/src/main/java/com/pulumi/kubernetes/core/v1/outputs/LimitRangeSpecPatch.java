@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class LimitRangeSpecPatch {
     /**
-     * @return Limits is the list of LimitRangeItem objects that are enforced.
+     * @return limits is the list of LimitRangeItem objects that are enforced.
      * 
      */
     private @Nullable List<LimitRangeItemPatch> limits;
 
     private LimitRangeSpecPatch() {}
     /**
-     * @return Limits is the list of LimitRangeItem objects that are enforced.
+     * @return limits is the list of LimitRangeItem objects that are enforced.
      * 
      */
     public List<LimitRangeItemPatch> limits() {

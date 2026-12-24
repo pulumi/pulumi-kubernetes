@@ -7,7 +7,6 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.resource.v1beta1.inputs.CapacityRequirementsArgs;
-import com.pulumi.kubernetes.resource.v1beta1.inputs.DeviceDerivedAttributeArgs;
 import com.pulumi.kubernetes.resource.v1beta1.inputs.DeviceSelectorArgs;
 import com.pulumi.kubernetes.resource.v1beta1.inputs.DeviceSubRequestArgs;
 import com.pulumi.kubernetes.resource.v1beta1.inputs.DeviceTolerationArgs;
@@ -139,37 +138,6 @@ public final class DeviceRequestArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
-     * 
-     * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
-     * 
-     * Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.
-     * 
-     * The maximum number of derived attributes is 32.
-     * 
-     * This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-     * 
-     */
-    @Import(name="derivedAttributes")
-    private @Nullable Output<List<DeviceDerivedAttributeArgs>> derivedAttributes;
-
-    /**
-     * @return DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
-     * 
-     * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
-     * 
-     * Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.
-     * 
-     * The maximum number of derived attributes is 32.
-     * 
-     * This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-     * 
-     */
-    public Optional<Output<List<DeviceDerivedAttributeArgs>>> derivedAttributes() {
-        return Optional.ofNullable(this.derivedAttributes);
-    }
-
-    /**
      * DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
      * 
      * A class is required if no subrequests are specified in the firstAvailable list and no class can be set if subrequests are specified in the firstAvailable list. Which classes are available depends on the cluster.
@@ -264,7 +232,7 @@ public final class DeviceRequestArgs extends com.pulumi.resources.ResourceArgs {
      * 
      * This field can only be set when deviceClassName is set and no subrequests are specified in the firstAvailable list.
      * 
-     * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+     * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
      * 
      */
     @Import(name="tolerations")
@@ -281,7 +249,7 @@ public final class DeviceRequestArgs extends com.pulumi.resources.ResourceArgs {
      * 
      * This field can only be set when deviceClassName is set and no subrequests are specified in the firstAvailable list.
      * 
-     * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+     * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
      * 
      */
     public Optional<Output<List<DeviceTolerationArgs>>> tolerations() {
@@ -295,7 +263,6 @@ public final class DeviceRequestArgs extends com.pulumi.resources.ResourceArgs {
         this.allocationMode = $.allocationMode;
         this.capacity = $.capacity;
         this.count = $.count;
-        this.derivedAttributes = $.derivedAttributes;
         this.deviceClassName = $.deviceClassName;
         this.firstAvailable = $.firstAvailable;
         this.name = $.name;
@@ -456,61 +423,6 @@ public final class DeviceRequestArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param derivedAttributes DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
-         * 
-         * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
-         * 
-         * Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.
-         * 
-         * The maximum number of derived attributes is 32.
-         * 
-         * This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder derivedAttributes(@Nullable Output<List<DeviceDerivedAttributeArgs>> derivedAttributes) {
-            $.derivedAttributes = derivedAttributes;
-            return this;
-        }
-
-        /**
-         * @param derivedAttributes DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
-         * 
-         * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
-         * 
-         * Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.
-         * 
-         * The maximum number of derived attributes is 32.
-         * 
-         * This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder derivedAttributes(List<DeviceDerivedAttributeArgs> derivedAttributes) {
-            return derivedAttributes(Output.of(derivedAttributes));
-        }
-
-        /**
-         * @param derivedAttributes DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
-         * 
-         * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
-         * 
-         * Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.
-         * 
-         * The maximum number of derived attributes is 32.
-         * 
-         * This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder derivedAttributes(DeviceDerivedAttributeArgs... derivedAttributes) {
-            return derivedAttributes(List.of(derivedAttributes));
-        }
-
-        /**
          * @param deviceClassName DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
          * 
          * A class is required if no subrequests are specified in the firstAvailable list and no class can be set if subrequests are specified in the firstAvailable list. Which classes are available depends on the cluster.
@@ -655,7 +567,7 @@ public final class DeviceRequestArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * This field can only be set when deviceClassName is set and no subrequests are specified in the firstAvailable list.
          * 
-         * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+         * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
          * 
          * @return builder
          * 
@@ -676,7 +588,7 @@ public final class DeviceRequestArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * This field can only be set when deviceClassName is set and no subrequests are specified in the firstAvailable list.
          * 
-         * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+         * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
          * 
          * @return builder
          * 
@@ -696,7 +608,7 @@ public final class DeviceRequestArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * This field can only be set when deviceClassName is set and no subrequests are specified in the firstAvailable list.
          * 
-         * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+         * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
          * 
          * @return builder
          * 

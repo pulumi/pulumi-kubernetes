@@ -13,74 +13,74 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeCondition {
     /**
-     * @return Last time we got an update on a given condition.
+     * @return lastHeartbeatTime is the last time we got an update on a given condition.
      * 
      */
     private @Nullable String lastHeartbeatTime;
     /**
-     * @return Last time the condition transit from one status to another.
+     * @return lastTransitionTime is the last time the condition transit from one status to another.
      * 
      */
     private @Nullable String lastTransitionTime;
     /**
-     * @return Human readable message indicating details about last transition.
+     * @return message is a human readable message indicating details about last transition.
      * 
      */
     private @Nullable String message;
     /**
-     * @return (brief) reason for the condition&#39;s last transition.
+     * @return reason is the (brief) reason for the condition&#39;s last transition.
      * 
      */
     private @Nullable String reason;
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status is the status of the condition, one of True, False, Unknown.
      * 
      */
     private String status;
     /**
-     * @return Type of node condition.
+     * @return type is the type of node condition.
      * 
      */
     private String type;
 
     private NodeCondition() {}
     /**
-     * @return Last time we got an update on a given condition.
+     * @return lastHeartbeatTime is the last time we got an update on a given condition.
      * 
      */
     public Optional<String> lastHeartbeatTime() {
         return Optional.ofNullable(this.lastHeartbeatTime);
     }
     /**
-     * @return Last time the condition transit from one status to another.
+     * @return lastTransitionTime is the last time the condition transit from one status to another.
      * 
      */
     public Optional<String> lastTransitionTime() {
         return Optional.ofNullable(this.lastTransitionTime);
     }
     /**
-     * @return Human readable message indicating details about last transition.
+     * @return message is a human readable message indicating details about last transition.
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return (brief) reason for the condition&#39;s last transition.
+     * @return reason is the (brief) reason for the condition&#39;s last transition.
      * 
      */
     public Optional<String> reason() {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status is the status of the condition, one of True, False, Unknown.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Type of node condition.
+     * @return type is the type of node condition.
      * 
      */
     public String type() {

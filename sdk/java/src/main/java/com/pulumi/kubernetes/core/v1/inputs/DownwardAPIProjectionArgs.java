@@ -21,14 +21,14 @@ public final class DownwardAPIProjectionArgs extends com.pulumi.resources.Resour
     public static final DownwardAPIProjectionArgs Empty = new DownwardAPIProjectionArgs();
 
     /**
-     * Items is a list of DownwardAPIVolume file
+     * items is a list of DownwardAPIVolume file
      * 
      */
     @Import(name="items")
     private @Nullable Output<List<DownwardAPIVolumeFileArgs>> items;
 
     /**
-     * @return Items is a list of DownwardAPIVolume file
+     * @return items is a list of DownwardAPIVolume file
      * 
      */
     public Optional<Output<List<DownwardAPIVolumeFileArgs>>> items() {
@@ -60,7 +60,7 @@ public final class DownwardAPIProjectionArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param items Items is a list of DownwardAPIVolume file
+         * @param items items is a list of DownwardAPIVolume file
          * 
          * @return builder
          * 
@@ -71,7 +71,7 @@ public final class DownwardAPIProjectionArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param items Items is a list of DownwardAPIVolume file
+         * @param items items is a list of DownwardAPIVolume file
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class DownwardAPIProjectionArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param items Items is a list of DownwardAPIVolume file
+         * @param items items is a list of DownwardAPIVolume file
          * 
          * @return builder
          * 

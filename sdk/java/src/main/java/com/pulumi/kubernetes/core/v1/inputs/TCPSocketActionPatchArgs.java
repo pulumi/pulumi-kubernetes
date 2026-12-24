@@ -22,14 +22,14 @@ public final class TCPSocketActionPatchArgs extends com.pulumi.resources.Resourc
     public static final TCPSocketActionPatchArgs Empty = new TCPSocketActionPatchArgs();
 
     /**
-     * Optional: Host name to connect to, defaults to the pod IP.
+     * host is the optional host name to connect to, defaults to the pod IP.
      * 
      */
     @Import(name="host")
     private @Nullable Output<String> host;
 
     /**
-     * @return Optional: Host name to connect to, defaults to the pod IP.
+     * @return host is the optional host name to connect to, defaults to the pod IP.
      * 
      */
     public Optional<Output<String>> host() {
@@ -37,14 +37,14 @@ public final class TCPSocketActionPatchArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+     * port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Either<Integer,String>> port;
 
     /**
-     * @return Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+     * @return port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
      * 
      */
     public Optional<Output<Either<Integer,String>>> port() {
@@ -77,7 +77,7 @@ public final class TCPSocketActionPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param host Optional: Host name to connect to, defaults to the pod IP.
+         * @param host host is the optional host name to connect to, defaults to the pod IP.
          * 
          * @return builder
          * 
@@ -88,7 +88,7 @@ public final class TCPSocketActionPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param host Optional: Host name to connect to, defaults to the pod IP.
+         * @param host host is the optional host name to connect to, defaults to the pod IP.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class TCPSocketActionPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param port Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class TCPSocketActionPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param port Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class TCPSocketActionPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param port Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class TCPSocketActionPatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param port Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 

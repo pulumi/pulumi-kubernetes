@@ -23,14 +23,14 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
     public static final DownwardAPIVolumeFilePatchArgs Empty = new DownwardAPIVolumeFilePatchArgs();
 
     /**
-     * Required: Selects a field of the pod: only annotations, labels, name, namespace and uid are supported.
+     * fieldRef selects a field of the pod: only annotations, labels, name, namespace and uid are supported. Required.
      * 
      */
     @Import(name="fieldRef")
     private @Nullable Output<ObjectFieldSelectorPatchArgs> fieldRef;
 
     /**
-     * @return Required: Selects a field of the pod: only annotations, labels, name, namespace and uid are supported.
+     * @return fieldRef selects a field of the pod: only annotations, labels, name, namespace and uid are supported. Required.
      * 
      */
     public Optional<Output<ObjectFieldSelectorPatchArgs>> fieldRef() {
@@ -38,14 +38,14 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
+     * mode is optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
      * 
      */
     @Import(name="mode")
     private @Nullable Output<Integer> mode;
 
     /**
-     * @return Optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
+     * @return mode is optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
      * 
      */
     public Optional<Output<Integer>> mode() {
@@ -53,14 +53,14 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the &#39;..&#39; path. Must be utf-8 encoded. The first item of the relative path must not start with &#39;..&#39;
+     * path is  the relative path name of the file to be created. Must not be absolute or contain the &#39;..&#39; path. Must be utf-8 encoded. The first item of the relative path must not start with &#39;..&#39;
      * 
      */
     @Import(name="path")
     private @Nullable Output<String> path;
 
     /**
-     * @return Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the &#39;..&#39; path. Must be utf-8 encoded. The first item of the relative path must not start with &#39;..&#39;
+     * @return path is  the relative path name of the file to be created. Must not be absolute or contain the &#39;..&#39; path. Must be utf-8 encoded. The first item of the relative path must not start with &#39;..&#39;
      * 
      */
     public Optional<Output<String>> path() {
@@ -68,14 +68,14 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
+     * resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
      * 
      */
     @Import(name="resourceFieldRef")
     private @Nullable Output<ResourceFieldSelectorPatchArgs> resourceFieldRef;
 
     /**
-     * @return Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
+     * @return resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
      * 
      */
     public Optional<Output<ResourceFieldSelectorPatchArgs>> resourceFieldRef() {
@@ -83,14 +83,14 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
     }
 
     /**
-     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     @Import(name="user")
     private @Nullable Output<Integer> user;
 
     /**
-     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     public Optional<Output<Integer>> user() {
@@ -126,7 +126,7 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param fieldRef Required: Selects a field of the pod: only annotations, labels, name, namespace and uid are supported.
+         * @param fieldRef fieldRef selects a field of the pod: only annotations, labels, name, namespace and uid are supported. Required.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param fieldRef Required: Selects a field of the pod: only annotations, labels, name, namespace and uid are supported.
+         * @param fieldRef fieldRef selects a field of the pod: only annotations, labels, name, namespace and uid are supported. Required.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param mode Optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
+         * @param mode mode is optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param mode Optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
+         * @param mode mode is optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param path Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the &#39;..&#39; path. Must be utf-8 encoded. The first item of the relative path must not start with &#39;..&#39;
+         * @param path path is  the relative path name of the file to be created. Must not be absolute or contain the &#39;..&#39; path. Must be utf-8 encoded. The first item of the relative path must not start with &#39;..&#39;
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param path Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the &#39;..&#39; path. Must be utf-8 encoded. The first item of the relative path must not start with &#39;..&#39;
+         * @param path path is  the relative path name of the file to be created. Must not be absolute or contain the &#39;..&#39; path. Must be utf-8 encoded. The first item of the relative path must not start with &#39;..&#39;
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param resourceFieldRef Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
+         * @param resourceFieldRef resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param resourceFieldRef Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
+         * @param resourceFieldRef resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class DownwardAPIVolumeFilePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
          * 
          * @return builder
          * 

@@ -23,14 +23,14 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
     public static final DaemonSetStatusArgs Empty = new DaemonSetStatusArgs();
 
     /**
-     * Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+     * collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
      * 
      */
     @Import(name="collisionCount")
     private @Nullable Output<Integer> collisionCount;
 
     /**
-     * @return Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+     * @return collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
      * 
      */
     public Optional<Output<Integer>> collisionCount() {
@@ -38,14 +38,14 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Represents the latest available observations of a DaemonSet&#39;s current state.
+     * conditions lists the latest available observations of a DaemonSet&#39;s current state.
      * 
      */
     @Import(name="conditions")
     private @Nullable Output<List<DaemonSetConditionArgs>> conditions;
 
     /**
-     * @return Represents the latest available observations of a DaemonSet&#39;s current state.
+     * @return conditions lists the latest available observations of a DaemonSet&#39;s current state.
      * 
      */
     public Optional<Output<List<DaemonSetConditionArgs>>> conditions() {
@@ -53,14 +53,14 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     @Import(name="currentNumberScheduled", required=true)
     private Output<Integer> currentNumberScheduled;
 
     /**
-     * @return The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * @return currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     public Output<Integer> currentNumberScheduled() {
@@ -68,14 +68,14 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     @Import(name="desiredNumberScheduled", required=true)
     private Output<Integer> desiredNumberScheduled;
 
     /**
-     * @return The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * @return desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     public Output<Integer> desiredNumberScheduled() {
@@ -83,14 +83,14 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
      * 
      */
     @Import(name="numberAvailable")
     private @Nullable Output<Integer> numberAvailable;
 
     /**
-     * @return The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * @return numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
      * 
      */
     public Optional<Output<Integer>> numberAvailable() {
@@ -98,14 +98,14 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     @Import(name="numberMisscheduled", required=true)
     private Output<Integer> numberMisscheduled;
 
     /**
-     * @return The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * @return numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     public Output<Integer> numberMisscheduled() {
@@ -128,14 +128,14 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
      * 
      */
     @Import(name="numberUnavailable")
     private @Nullable Output<Integer> numberUnavailable;
 
     /**
-     * @return The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * @return numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
      * 
      */
     public Optional<Output<Integer>> numberUnavailable() {
@@ -143,14 +143,14 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The most recent generation observed by the daemon set controller.
+     * observedGeneration is the most recent generation observed by the daemon set controller.
      * 
      */
     @Import(name="observedGeneration")
     private @Nullable Output<Integer> observedGeneration;
 
     /**
-     * @return The most recent generation observed by the daemon set controller.
+     * @return observedGeneration is the most recent generation observed by the daemon set controller.
      * 
      */
     public Optional<Output<Integer>> observedGeneration() {
@@ -158,14 +158,14 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The total number of nodes that are running updated daemon pod
+     * updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
      * 
      */
     @Import(name="updatedNumberScheduled")
     private @Nullable Output<Integer> updatedNumberScheduled;
 
     /**
-     * @return The total number of nodes that are running updated daemon pod
+     * @return updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
      * 
      */
     public Optional<Output<Integer>> updatedNumberScheduled() {
@@ -206,7 +206,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param collisionCount Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+         * @param collisionCount collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param collisionCount Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+         * @param collisionCount collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param conditions Represents the latest available observations of a DaemonSet&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a DaemonSet&#39;s current state.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param conditions Represents the latest available observations of a DaemonSet&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a DaemonSet&#39;s current state.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param conditions Represents the latest available observations of a DaemonSet&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a DaemonSet&#39;s current state.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param currentNumberScheduled The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+         * @param currentNumberScheduled currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param currentNumberScheduled The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+         * @param currentNumberScheduled currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param desiredNumberScheduled The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+         * @param desiredNumberScheduled desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param desiredNumberScheduled The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+         * @param desiredNumberScheduled desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param numberAvailable The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+         * @param numberAvailable numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param numberAvailable The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+         * @param numberAvailable numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param numberMisscheduled The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+         * @param numberMisscheduled numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
          * 
          * @return builder
          * 
@@ -332,7 +332,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param numberMisscheduled The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+         * @param numberMisscheduled numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
          * 
          * @return builder
          * 
@@ -363,7 +363,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param numberUnavailable The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+         * @param numberUnavailable numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
          * 
          * @return builder
          * 
@@ -374,7 +374,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param numberUnavailable The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+         * @param numberUnavailable numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
          * 
          * @return builder
          * 
@@ -384,7 +384,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param observedGeneration The most recent generation observed by the daemon set controller.
+         * @param observedGeneration observedGeneration is the most recent generation observed by the daemon set controller.
          * 
          * @return builder
          * 
@@ -395,7 +395,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param observedGeneration The most recent generation observed by the daemon set controller.
+         * @param observedGeneration observedGeneration is the most recent generation observed by the daemon set controller.
          * 
          * @return builder
          * 
@@ -405,7 +405,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param updatedNumberScheduled The total number of nodes that are running updated daemon pod
+         * @param updatedNumberScheduled updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
          * 
          * @return builder
          * 
@@ -416,7 +416,7 @@ public final class DaemonSetStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param updatedNumberScheduled The total number of nodes that are running updated daemon pod
+         * @param updatedNumberScheduled updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
          * 
          * @return builder
          * 

@@ -6180,7 +6180,7 @@ type ParamRef struct {
 	// Allowed values are `Allow` or `Deny`
 	//
 	// Required
-	ParameterNotFoundAction *string `pulumi:"parameterNotFoundAction"`
+	ParameterNotFoundAction string `pulumi:"parameterNotFoundAction"`
 	// selector can be used to match multiple param objects based on their labels. Supply selector: {} to match all resources of the ParamKind.
 	//
 	// If multiple params are found, they are all evaluated with the policy expressions and the results are ANDed together.
@@ -6221,7 +6221,7 @@ type ParamRefArgs struct {
 	// Allowed values are `Allow` or `Deny`
 	//
 	// Required
-	ParameterNotFoundAction pulumi.StringPtrInput `pulumi:"parameterNotFoundAction"`
+	ParameterNotFoundAction pulumi.StringInput `pulumi:"parameterNotFoundAction"`
 	// selector can be used to match multiple param objects based on their labels. Supply selector: {} to match all resources of the ParamKind.
 	//
 	// If multiple params are found, they are all evaluated with the policy expressions and the results are ANDed together.
@@ -6333,8 +6333,8 @@ func (o ParamRefOutput) Namespace() pulumi.StringPtrOutput {
 // Allowed values are `Allow` or `Deny`
 //
 // Required
-func (o ParamRefOutput) ParameterNotFoundAction() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ParamRef) *string { return v.ParameterNotFoundAction }).(pulumi.StringPtrOutput)
+func (o ParamRefOutput) ParameterNotFoundAction() pulumi.StringOutput {
+	return o.ApplyT(func(v ParamRef) string { return v.ParameterNotFoundAction }).(pulumi.StringOutput)
 }
 
 // selector can be used to match multiple param objects based on their labels. Supply selector: {} to match all resources of the ParamKind.
@@ -6410,7 +6410,7 @@ func (o ParamRefPtrOutput) ParameterNotFoundAction() pulumi.StringPtrOutput {
 		if v == nil {
 			return nil
 		}
-		return v.ParameterNotFoundAction
+		return &v.ParameterNotFoundAction
 	}).(pulumi.StringPtrOutput)
 }
 

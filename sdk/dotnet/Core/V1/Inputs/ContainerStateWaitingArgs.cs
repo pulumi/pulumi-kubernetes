@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ContainerStateWaitingArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Message regarding why the container is not yet running.
+        /// message regarding why the container is not yet running.
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// (brief) reason the container is not yet running.
+        /// reason the container is not yet running.
         /// </summary>
         [Input("reason")]
         public Input<string>? Reason { get; set; }

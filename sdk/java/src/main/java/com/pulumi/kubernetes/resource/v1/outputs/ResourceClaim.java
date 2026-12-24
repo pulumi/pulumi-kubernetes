@@ -26,17 +26,17 @@ public final class ResourceClaim {
      */
     private @Nullable String kind;
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     private @Nullable ObjectMeta metadata;
     /**
-     * @return Spec describes what is being requested and how to configure it. The spec is immutable.
+     * @return spec describes what is being requested and how to configure it. The spec is immutable.
      * 
      */
     private ResourceClaimSpec spec;
     /**
-     * @return Status describes whether the claim is ready to use and what has been allocated.
+     * @return status describes whether the claim is ready to use and what has been allocated.
      * 
      */
     private @Nullable ResourceClaimStatus status;
@@ -57,21 +57,21 @@ public final class ResourceClaim {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }
     /**
-     * @return Spec describes what is being requested and how to configure it. The spec is immutable.
+     * @return spec describes what is being requested and how to configure it. The spec is immutable.
      * 
      */
     public ResourceClaimSpec spec() {
         return this.spec;
     }
     /**
-     * @return Status describes whether the claim is ready to use and what has been allocated.
+     * @return status describes whether the claim is ready to use and what has been allocated.
      * 
      */
     public Optional<ResourceClaimStatus> status() {

@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class VolumeProjection {
     /**
-     * @return ClusterTrustBundle allows a pod to access the `.spec.trustBundle` field of ClusterTrustBundle objects in an auto-updating file.
+     * @return clusterTrustBundle allows a pod to access the `.spec.trustBundle` field of ClusterTrustBundle objects in an auto-updating file.
      * 
      * Alpha, gated by the ClusterTrustBundleProjection feature gate.
      * 
@@ -38,7 +38,7 @@ public final class VolumeProjection {
      */
     private @Nullable DownwardAPIProjection downwardAPI;
     /**
-     * @return Projects an auto-rotating credential bundle (private key and certificate chain) that the pod can use either as a TLS client or server.
+     * @return podCertificate projects an auto-rotating credential bundle (private key and certificate chain) that the pod can use either as a TLS client or server.
      * 
      * Kubelet generates a private key and uses it to send a PodCertificateRequest to the named signer.  Once the signer approves the request and issues a certificate chain, Kubelet writes the key and certificate chain to the pod filesystem.  The pod does not start until certificates have been issued for each podCertificate projected volume source in its spec.
      * 
@@ -67,7 +67,7 @@ public final class VolumeProjection {
 
     private VolumeProjection() {}
     /**
-     * @return ClusterTrustBundle allows a pod to access the `.spec.trustBundle` field of ClusterTrustBundle objects in an auto-updating file.
+     * @return clusterTrustBundle allows a pod to access the `.spec.trustBundle` field of ClusterTrustBundle objects in an auto-updating file.
      * 
      * Alpha, gated by the ClusterTrustBundleProjection feature gate.
      * 
@@ -94,7 +94,7 @@ public final class VolumeProjection {
         return Optional.ofNullable(this.downwardAPI);
     }
     /**
-     * @return Projects an auto-rotating credential bundle (private key and certificate chain) that the pod can use either as a TLS client or server.
+     * @return podCertificate projects an auto-rotating credential bundle (private key and certificate chain) that the pod can use either as a TLS client or server.
      * 
      * Kubelet generates a private key and uses it to send a PodCertificateRequest to the named signer.  Once the signer approves the request and issues a certificate chain, Kubelet writes the key and certificate chain to the pod filesystem.  The pod does not start until certificates have been issued for each podCertificate projected volume source in its spec.
      * 

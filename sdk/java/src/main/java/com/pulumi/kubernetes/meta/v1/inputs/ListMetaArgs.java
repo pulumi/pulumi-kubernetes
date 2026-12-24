@@ -84,7 +84,7 @@ public final class ListMetaArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
      * 
-     * This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+     * This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
      * 
      */
     @Import(name="shardInfo")
@@ -93,7 +93,7 @@ public final class ListMetaArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
      * 
-     * This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+     * This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
      * 
      */
     public Optional<Output<ShardInfoArgs>> shardInfo() {
@@ -215,7 +215,7 @@ public final class ListMetaArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param shardInfo shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
          * 
-         * This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+         * This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class ListMetaArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param shardInfo shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
          * 
-         * This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+         * This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
          * 
          * @return builder
          * 

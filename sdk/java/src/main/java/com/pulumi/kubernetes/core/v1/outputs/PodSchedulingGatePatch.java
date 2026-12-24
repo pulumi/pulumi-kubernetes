@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodSchedulingGatePatch {
     /**
-     * @return Name of the scheduling gate. Each scheduling gate must have a unique name field.
+     * @return name of the scheduling gate. Each scheduling gate must have a unique name field.
      * 
      */
     private @Nullable String name;
 
     private PodSchedulingGatePatch() {}
     /**
-     * @return Name of the scheduling gate. Each scheduling gate must have a unique name field.
+     * @return name of the scheduling gate. Each scheduling gate must have a unique name field.
      * 
      */
     public Optional<String> name() {

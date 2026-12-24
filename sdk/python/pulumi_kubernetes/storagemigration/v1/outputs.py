@@ -47,30 +47,37 @@ class StorageVersionMigration(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 spec: 'outputs.StorageVersionMigrationSpec',
                  api_version: Optional[Literal['storagemigration.k8s.io/v1']] = None,
                  kind: Optional[Literal['StorageVersionMigration']] = None,
                  metadata: Optional['_meta.v1.outputs.ObjectMeta'] = None,
-                 spec: Optional['outputs.StorageVersionMigrationSpec'] = None,
                  status: Optional['outputs.StorageVersionMigrationStatus'] = None):
         """
         StorageVersionMigration represents a migration of stored data to the latest storage version.
 
+        :param 'StorageVersionMigrationSpecArgs' spec: spec is the specification of the migration.
         :param Literal['storagemigration.k8s.io/v1'] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param Literal['StorageVersionMigration'] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param '_meta.v1.ObjectMetaArgs' metadata: Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param 'StorageVersionMigrationSpecArgs' spec: Specification of the migration.
-        :param 'StorageVersionMigrationStatusArgs' status: Status of the migration.
+        :param '_meta.v1.ObjectMetaArgs' metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param 'StorageVersionMigrationStatusArgs' status: status is the status of the migration.
         """
+        pulumi.set(__self__, "spec", spec)
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'storagemigration.k8s.io/v1')
         if kind is not None:
             pulumi.set(__self__, "kind", 'StorageVersionMigration')
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
-        if spec is not None:
-            pulumi.set(__self__, "spec", spec)
         if status is not None:
             pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> 'outputs.StorageVersionMigrationSpec':
+        """
+        spec is the specification of the migration.
+        """
+        return pulumi.get(self, "spec")
 
     @_builtins.property
     @pulumi.getter(name="apiVersion")
@@ -92,23 +99,15 @@ class StorageVersionMigration(dict):
     @pulumi.getter
     def metadata(self) -> Optional['_meta.v1.outputs.ObjectMeta']:
         """
-        Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional['outputs.StorageVersionMigrationSpec']:
-        """
-        Specification of the migration.
-        """
-        return pulumi.get(self, "spec")
-
-    @_builtins.property
-    @pulumi.getter
     def status(self) -> Optional['outputs.StorageVersionMigrationStatus']:
         """
-        Status of the migration.
+        status is the status of the migration.
         """
         return pulumi.get(self, "status")
 
@@ -123,7 +122,7 @@ class StorageVersionMigrationSpec(dict):
         """
         Spec of the storage version migration.
 
-        :param '_meta.v1.GroupResourceArgs' resource: The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+        :param '_meta.v1.GroupResourceArgs' resource: resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
         """
         pulumi.set(__self__, "resource", resource)
 
@@ -131,7 +130,7 @@ class StorageVersionMigrationSpec(dict):
     @pulumi.getter
     def resource(self) -> '_meta.v1.outputs.GroupResource':
         """
-        The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+        resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
         """
         return pulumi.get(self, "resource")
 
@@ -146,7 +145,7 @@ class StorageVersionMigrationSpecPatch(dict):
         """
         Spec of the storage version migration.
 
-        :param '_meta.v1.GroupResourcePatchArgs' resource: The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+        :param '_meta.v1.GroupResourcePatchArgs' resource: resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
         """
         if resource is not None:
             pulumi.set(__self__, "resource", resource)
@@ -155,7 +154,7 @@ class StorageVersionMigrationSpecPatch(dict):
     @pulumi.getter
     def resource(self) -> Optional['_meta.v1.outputs.GroupResourcePatch']:
         """
-        The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+        resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
         """
         return pulumi.get(self, "resource")
 
@@ -188,8 +187,8 @@ class StorageVersionMigrationStatus(dict):
         """
         Status of the storage version migration.
 
-        :param Sequence['_meta.v1.ConditionArgs'] conditions: The latest available observations of the migration's current state.
-        :param _builtins.str resource_version: ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+        :param Sequence['_meta.v1.ConditionArgs'] conditions: conditions is the latest available observations of the migration's current state.
+        :param _builtins.str resource_version: resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
         """
         if conditions is not None:
             pulumi.set(__self__, "conditions", conditions)
@@ -200,7 +199,7 @@ class StorageVersionMigrationStatus(dict):
     @pulumi.getter
     def conditions(self) -> Optional[Sequence['_meta.v1.outputs.Condition']]:
         """
-        The latest available observations of the migration's current state.
+        conditions is the latest available observations of the migration's current state.
         """
         return pulumi.get(self, "conditions")
 
@@ -208,7 +207,7 @@ class StorageVersionMigrationStatus(dict):
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> Optional[_builtins.str]:
         """
-        ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+        resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
         """
         return pulumi.get(self, "resource_version")
 
@@ -241,8 +240,8 @@ class StorageVersionMigrationStatusPatch(dict):
         """
         Status of the storage version migration.
 
-        :param Sequence['_meta.v1.ConditionPatchArgs'] conditions: The latest available observations of the migration's current state.
-        :param _builtins.str resource_version: ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+        :param Sequence['_meta.v1.ConditionPatchArgs'] conditions: conditions is the latest available observations of the migration's current state.
+        :param _builtins.str resource_version: resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
         """
         if conditions is not None:
             pulumi.set(__self__, "conditions", conditions)
@@ -253,7 +252,7 @@ class StorageVersionMigrationStatusPatch(dict):
     @pulumi.getter
     def conditions(self) -> Optional[Sequence['_meta.v1.outputs.ConditionPatch']]:
         """
-        The latest available observations of the migration's current state.
+        conditions is the latest available observations of the migration's current state.
         """
         return pulumi.get(self, "conditions")
 
@@ -261,7 +260,7 @@ class StorageVersionMigrationStatusPatch(dict):
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> Optional[_builtins.str]:
         """
-        ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+        resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
         """
         return pulumi.get(self, "resource_version")
 

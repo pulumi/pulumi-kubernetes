@@ -21,14 +21,14 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
     public static final TaintArgs Empty = new TaintArgs();
 
     /**
-     * Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+     * effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
      * 
      */
     @Import(name="effect", required=true)
     private Output<String> effect;
 
     /**
-     * @return Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+     * @return effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
      * 
      */
     public Output<String> effect() {
@@ -36,14 +36,14 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Required. The taint key to be applied to a node.
+     * key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
      * 
      */
     @Import(name="key", required=true)
     private Output<String> key;
 
     /**
-     * @return Required. The taint key to be applied to a node.
+     * @return key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
      * 
      */
     public Output<String> key() {
@@ -51,14 +51,14 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * TimeAdded represents the time at which the taint was added.
+     * timeAdded represents the time at which the taint was added.
      * 
      */
     @Import(name="timeAdded")
     private @Nullable Output<String> timeAdded;
 
     /**
-     * @return TimeAdded represents the time at which the taint was added.
+     * @return timeAdded represents the time at which the taint was added.
      * 
      */
     public Optional<Output<String>> timeAdded() {
@@ -66,14 +66,14 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The taint value corresponding to the taint key.
+     * value is the taint value corresponding to the taint key.
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return The taint value corresponding to the taint key.
+     * @return value is the taint value corresponding to the taint key.
      * 
      */
     public Optional<Output<String>> value() {
@@ -108,7 +108,7 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param effect Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+         * @param effect effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param effect Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+         * @param effect effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param key Required. The taint key to be applied to a node.
+         * @param key key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param key Required. The taint key to be applied to a node.
+         * @param key key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeAdded TimeAdded represents the time at which the taint was added.
+         * @param timeAdded timeAdded represents the time at which the taint was added.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeAdded TimeAdded represents the time at which the taint was added.
+         * @param timeAdded timeAdded represents the time at which the taint was added.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The taint value corresponding to the taint key.
+         * @param value value is the taint value corresponding to the taint key.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class TaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The taint value corresponding to the taint key.
+         * @param value value is the taint value corresponding to the taint key.
          * 
          * @return builder
          * 

@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class PodStatus
     {
         /// <summary>
-        /// AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.
+        /// AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod, plus pod.spec.overhead if specified.
         /// </summary>
         public readonly ImmutableDictionary<string, string> AllocatedResources;
         /// <summary>
@@ -36,6 +36,12 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// Status of extended resource claim backed by DRA.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.PodExtendedResourceClaimStatus ExtendedResourceClaimStatus;
+        /// <summary>
+        /// extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod's DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as "cpu", "memory", "ephemeral-storage", and "hugepages-&lt;size&gt;".
+        /// 
+        /// The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod's total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.
+        /// </summary>
+        public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.ExtraNodeAllocatableResource> ExtraNodeAllocatableResources;
         /// <summary>
         /// hostIP holds the IP address of the host to which the pod is assigned. Empty if the pod has not started yet. A pod can be assigned to a node that has a problem in kubelet which in turns mean that HostIP will not be updated even if there is a node is assigned to pod
         /// </summary>
@@ -89,7 +95,9 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// Status of resources resize desired for pod's containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to "Proposed" Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
+        /// Status of resources resize desired for pod's containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to "Proposed"
+        /// 
+        /// Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
         /// </summary>
         public readonly string Resize;
         /// <summary>
@@ -97,7 +105,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.PodResourceClaimStatus> ResourceClaimStatuses;
         /// <summary>
-        /// Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources
+        /// Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources, plus pod.spec.overhead if specified (for limits, only added to non-zero limits; kubelets prior to v1.38 may omit overhead from memory and hugepages requests when set in PodSpec.Resources).
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ResourceRequirements Resources;
         /// <summary>
@@ -105,9 +113,9 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod's node.
+        /// VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
         /// </summary>
-        public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.PodVolumeHealth> VolumeHealth;
+        public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.PodVolumeStatus> VolumeStatuses;
 
         [OutputConstructor]
         private PodStatus(
@@ -120,6 +128,8 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
             ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.ContainerStatus> ephemeralContainerStatuses,
 
             Pulumi.Kubernetes.Types.Outputs.Core.V1.PodExtendedResourceClaimStatus extendedResourceClaimStatus,
+
+            ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.ExtraNodeAllocatableResource> extraNodeAllocatableResources,
 
             string hostIP,
 
@@ -153,13 +163,14 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
 
             string startTime,
 
-            ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.PodVolumeHealth> volumeHealth)
+            ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.PodVolumeStatus> volumeStatuses)
         {
             AllocatedResources = allocatedResources;
             Conditions = conditions;
             ContainerStatuses = containerStatuses;
             EphemeralContainerStatuses = ephemeralContainerStatuses;
             ExtendedResourceClaimStatus = extendedResourceClaimStatus;
+            ExtraNodeAllocatableResources = extraNodeAllocatableResources;
             HostIP = hostIP;
             HostIPs = hostIPs;
             InitContainerStatuses = initContainerStatuses;
@@ -176,7 +187,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
             ResourceClaimStatuses = resourceClaimStatuses;
             Resources = resources;
             StartTime = startTime;
-            VolumeHealth = volumeHealth;
+            VolumeStatuses = volumeStatuses;
         }
     }
 }

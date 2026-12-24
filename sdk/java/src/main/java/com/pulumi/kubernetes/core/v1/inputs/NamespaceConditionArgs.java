@@ -21,14 +21,14 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
     public static final NamespaceConditionArgs Empty = new NamespaceConditionArgs();
 
     /**
-     * Last time the condition transitioned from one status to another.
+     * lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     @Import(name="lastTransitionTime")
     private @Nullable Output<String> lastTransitionTime;
 
     /**
-     * @return Last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     public Optional<Output<String>> lastTransitionTime() {
@@ -36,14 +36,14 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Human-readable message indicating details about last transition.
+     * message is a human-readable message indicating details about last transition.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return Human-readable message indicating details about last transition.
+     * @return message is a human-readable message indicating details about last transition.
      * 
      */
     public Optional<Output<String>> message() {
@@ -51,14 +51,14 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * @return reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     public Optional<Output<String>> reason() {
@@ -66,14 +66,14 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      * 
      */
     @Import(name="status", required=true)
     private Output<String> status;
 
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status of the condition, one of True, False, Unknown.
      * 
      */
     public Output<String> status() {
@@ -81,14 +81,14 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Type of namespace controller condition.
+     * type of namespace controller condition.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Type of namespace controller condition.
+     * @return type of namespace controller condition.
      * 
      */
     public Output<String> type() {
@@ -124,7 +124,7 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param lastTransitionTime Last time the condition transitioned from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transitioned from one status to another.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param lastTransitionTime Last time the condition transitioned from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transitioned from one status to another.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param message Human-readable message indicating details about last transition.
+         * @param message message is a human-readable message indicating details about last transition.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param message Human-readable message indicating details about last transition.
+         * @param message message is a human-readable message indicating details about last transition.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param reason Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+         * @param reason reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param reason Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+         * @param reason reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status Status of the condition, one of True, False, Unknown.
+         * @param status status of the condition, one of True, False, Unknown.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status Status of the condition, one of True, False, Unknown.
+         * @param status status of the condition, one of True, False, Unknown.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param type Type of namespace controller condition.
+         * @param type type of namespace controller condition.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class NamespaceConditionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param type Type of namespace controller condition.
+         * @param type type of namespace controller condition.
          * 
          * @return builder
          * 

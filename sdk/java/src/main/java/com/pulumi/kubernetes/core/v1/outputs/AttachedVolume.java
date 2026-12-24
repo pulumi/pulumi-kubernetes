@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class AttachedVolume {
     /**
-     * @return DevicePath represents the device path where the volume should be available
+     * @return devicePath represents the path where the attached volume is available on the node. On Linux nodes, this is the host block-device node (e.g. /dev/xvdX) that the kubelet uses to mount and format the volume. On Windows nodes there is no /dev device tree, so this carries the CSI VolumeID (the attach identity reported by the CSI driver) instead of a device path.
      * 
      */
     private String devicePath;
     /**
-     * @return Name of the attached volume
+     * @return name of the attached volume
      * 
      */
     private String name;
 
     private AttachedVolume() {}
     /**
-     * @return DevicePath represents the device path where the volume should be available
+     * @return devicePath represents the path where the attached volume is available on the node. On Linux nodes, this is the host block-device node (e.g. /dev/xvdX) that the kubelet uses to mount and format the volume. On Windows nodes there is no /dev device tree, so this carries the CSI VolumeID (the attach identity reported by the CSI driver) instead of a device path.
      * 
      */
     public String devicePath() {
         return this.devicePath;
     }
     /**
-     * @return Name of the attached volume
+     * @return name of the attached volume
      * 
      */
     public String name() {

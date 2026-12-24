@@ -136,7 +136,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Storage.V1
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaArgs>? Metadata { get; set; }
 
-        [Input("parameters")]
+        [Input("parameters", required: true)]
         private InputMap<string>? _parameters;
 
         /// <summary>

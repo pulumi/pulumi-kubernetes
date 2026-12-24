@@ -27,7 +27,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     public static final ResourceSliceSpecArgs Empty = new ResourceSliceSpecArgs();
 
     /**
-     * AllNodes indicates that all nodes have access to the resources in the pool.
+     * allNodes indicates that all nodes have access to the resources in the pool.
      * 
      * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      * 
@@ -36,7 +36,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<Boolean> allNodes;
 
     /**
-     * @return AllNodes indicates that all nodes have access to the resources in the pool.
+     * @return allNodes indicates that all nodes have access to the resources in the pool.
      * 
      * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      * 
@@ -46,7 +46,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Devices lists some or all of the devices in this pool.
+     * devices lists some or all of the devices in this pool.
      * 
      * Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
      * 
@@ -57,7 +57,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<List<DeviceArgs>> devices;
 
     /**
-     * @return Devices lists some or all of the devices in this pool.
+     * @return devices lists some or all of the devices in this pool.
      * 
      * Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
      * 
@@ -69,7 +69,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+     * driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
      * 
      * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
      * 
@@ -78,7 +78,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     private Output<String> driver;
 
     /**
-     * @return Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+     * @return driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
      * 
      * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
      * 
@@ -88,7 +88,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+     * nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
      * 
      * This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
      * 
@@ -99,7 +99,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<String> nodeName;
 
     /**
-     * @return NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+     * @return nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
      * 
      * This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
      * 
@@ -111,7 +111,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+     * nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
      * 
      * Must use exactly one term.
      * 
@@ -122,7 +122,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<NodeSelectorArgs> nodeSelector;
 
     /**
-     * @return NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+     * @return nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
      * 
      * Must use exactly one term.
      * 
@@ -134,7 +134,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
+     * partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
      * 
      * When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
      * 
@@ -143,7 +143,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<String> partitionTypeAttribute;
 
     /**
-     * @return PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
+     * @return partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
      * 
      * When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
      * 
@@ -153,7 +153,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+     * perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
      * 
      * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      * 
@@ -162,7 +162,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<Boolean> perDeviceNodeSelection;
 
     /**
-     * @return PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+     * @return perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
      * 
      * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      * 
@@ -172,14 +172,14 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Pool describes the pool that this ResourceSlice belongs to.
+     * pool describes the pool that this ResourceSlice belongs to.
      * 
      */
     @Import(name="pool", required=true)
     private Output<ResourcePoolArgs> pool;
 
     /**
-     * @return Pool describes the pool that this ResourceSlice belongs to.
+     * @return pool describes the pool that this ResourceSlice belongs to.
      * 
      */
     public Output<ResourcePoolArgs> pool() {
@@ -187,7 +187,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+     * sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
      * 
      * The names of the counter sets must be unique in the ResourcePool.
      * 
@@ -200,7 +200,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<List<CounterSetArgs>> sharedCounters;
 
     /**
-     * @return SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+     * @return sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
      * 
      * The names of the counter sets must be unique in the ResourcePool.
      * 
@@ -214,7 +214,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+     * skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
      * 
      * - &#34;NodePrepareResources&#34;: NodePrepareResources gRPC calls are skipped. This
      *   value cannot be specified unless &#34;NodeUnprepareResources&#34; is also listed
@@ -228,7 +228,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
     private @Nullable Output<List<String>> skipNodeOperations;
 
     /**
-     * @return SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+     * @return skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
      * 
      * - &#34;NodePrepareResources&#34;: NodePrepareResources gRPC calls are skipped. This
      *   value cannot be specified unless &#34;NodeUnprepareResources&#34; is also listed
@@ -276,7 +276,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param allNodes AllNodes indicates that all nodes have access to the resources in the pool.
+         * @param allNodes allNodes indicates that all nodes have access to the resources in the pool.
          * 
          * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
          * 
@@ -289,7 +289,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param allNodes AllNodes indicates that all nodes have access to the resources in the pool.
+         * @param allNodes allNodes indicates that all nodes have access to the resources in the pool.
          * 
          * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
          * 
@@ -301,7 +301,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param devices Devices lists some or all of the devices in this pool.
+         * @param devices devices lists some or all of the devices in this pool.
          * 
          * Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
          * 
@@ -316,7 +316,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param devices Devices lists some or all of the devices in this pool.
+         * @param devices devices lists some or all of the devices in this pool.
          * 
          * Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
          * 
@@ -330,7 +330,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param devices Devices lists some or all of the devices in this pool.
+         * @param devices devices lists some or all of the devices in this pool.
          * 
          * Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
          * 
@@ -344,7 +344,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param driver Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+         * @param driver driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
          * 
          * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
          * 
@@ -357,7 +357,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param driver Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+         * @param driver driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
          * 
          * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
          * 
@@ -369,7 +369,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param nodeName NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+         * @param nodeName nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
          * 
          * This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
          * 
@@ -384,7 +384,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param nodeName NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+         * @param nodeName nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
          * 
          * This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
          * 
@@ -398,7 +398,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param nodeSelector NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+         * @param nodeSelector nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
          * 
          * Must use exactly one term.
          * 
@@ -413,7 +413,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param nodeSelector NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+         * @param nodeSelector nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
          * 
          * Must use exactly one term.
          * 
@@ -427,7 +427,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param partitionTypeAttribute PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
+         * @param partitionTypeAttribute partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
          * 
          * When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
          * 
@@ -440,7 +440,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param partitionTypeAttribute PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
+         * @param partitionTypeAttribute partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
          * 
          * When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
          * 
@@ -452,7 +452,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param perDeviceNodeSelection PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+         * @param perDeviceNodeSelection perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
          * 
          * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
          * 
@@ -465,7 +465,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param perDeviceNodeSelection PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+         * @param perDeviceNodeSelection perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
          * 
          * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
          * 
@@ -477,7 +477,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param pool Pool describes the pool that this ResourceSlice belongs to.
+         * @param pool pool describes the pool that this ResourceSlice belongs to.
          * 
          * @return builder
          * 
@@ -488,7 +488,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param pool Pool describes the pool that this ResourceSlice belongs to.
+         * @param pool pool describes the pool that this ResourceSlice belongs to.
          * 
          * @return builder
          * 
@@ -498,7 +498,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param sharedCounters SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+         * @param sharedCounters sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
          * 
          * The names of the counter sets must be unique in the ResourcePool.
          * 
@@ -515,7 +515,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param sharedCounters SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+         * @param sharedCounters sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
          * 
          * The names of the counter sets must be unique in the ResourcePool.
          * 
@@ -531,7 +531,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param sharedCounters SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+         * @param sharedCounters sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
          * 
          * The names of the counter sets must be unique in the ResourcePool.
          * 
@@ -547,7 +547,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param skipNodeOperations SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+         * @param skipNodeOperations skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
          * 
          * - &#34;NodePrepareResources&#34;: NodePrepareResources gRPC calls are skipped. This
          *   value cannot be specified unless &#34;NodeUnprepareResources&#34; is also listed
@@ -565,7 +565,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param skipNodeOperations SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+         * @param skipNodeOperations skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
          * 
          * - &#34;NodePrepareResources&#34;: NodePrepareResources gRPC calls are skipped. This
          *   value cannot be specified unless &#34;NodeUnprepareResources&#34; is also listed
@@ -582,7 +582,7 @@ public final class ResourceSliceSpecArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param skipNodeOperations SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+         * @param skipNodeOperations skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
          * 
          * - &#34;NodePrepareResources&#34;: NodePrepareResources gRPC calls are skipped. This
          *   value cannot be specified unless &#34;NodeUnprepareResources&#34; is also listed

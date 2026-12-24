@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
     public sealed class DeviceSubRequestPatch
     {
         /// <summary>
-        /// AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+        /// allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
         /// 
         /// - ExactCount: This request is for a specific number of devices.
         ///   This is the default. The exact number is provided in the
@@ -35,7 +35,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
         /// </summary>
         public readonly string AllocationMode;
         /// <summary>
-        /// Capacity define resource requirements against each capacity.
+        /// capacity define resource requirements against each capacity.
         /// 
         /// If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
         /// 
@@ -43,11 +43,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1.CapacityRequirementsPatch Capacity;
         /// <summary>
-        /// Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+        /// count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
         /// </summary>
         public readonly int Count;
         /// <summary>
-        /// DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+        /// derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
         /// 
         /// Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
         /// 
@@ -59,7 +59,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Resource.V1.DeviceDerivedAttributePatch> DerivedAttributes;
         /// <summary>
-        /// DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+        /// deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
         /// 
         /// A class is required. Which classes are available depends on the cluster.
         /// 
@@ -67,17 +67,17 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
         /// </summary>
         public readonly string DeviceClassName;
         /// <summary>
-        /// Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format &lt;main request&gt;/&lt;subrequest&gt;.
+        /// name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format &lt;main request&gt;/&lt;subrequest&gt;.
         /// 
         /// Must be a DNS label.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+        /// selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Resource.V1.DeviceSelectorPatch> Selectors;
         /// <summary>
-        /// If specified, the request's tolerations.
+        /// tolerations if specified, the request's tolerations.
         /// 
         /// Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
         /// 

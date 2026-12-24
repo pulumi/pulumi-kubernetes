@@ -4,10 +4,10 @@
 package com.pulumi.kubernetes.batch.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
-import com.pulumi.kubernetes.scheduling.v1alpha3.outputs.WorkloadPodGroupDisruptionMode;
-import com.pulumi.kubernetes.scheduling.v1alpha3.outputs.WorkloadPodGroupResourceClaim;
-import com.pulumi.kubernetes.scheduling.v1alpha3.outputs.WorkloadPodGroupSchedulingConstraints;
-import com.pulumi.kubernetes.scheduling.v1alpha3.outputs.WorkloadPodGroupSchedulingPolicy;
+import com.pulumi.kubernetes.scheduling.v1.outputs.WorkloadPodGroupDisruptionMode;
+import com.pulumi.kubernetes.scheduling.v1.outputs.WorkloadPodGroupResourceClaim;
+import com.pulumi.kubernetes.scheduling.v1.outputs.WorkloadPodGroupSchedulingConstraints;
+import com.pulumi.kubernetes.scheduling.v1.outputs.WorkloadPodGroupSchedulingPolicy;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -16,50 +16,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class JobSchedulingConfiguration {
     /**
-     * @return DisruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+     * @return disruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
      * 
      */
     private @Nullable WorkloadPodGroupDisruptionMode disruptionMode;
     /**
-     * @return ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+     * @return resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
      * 
      */
     private @Nullable List<WorkloadPodGroupResourceClaim> resourceClaims;
     /**
-     * @return SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
+     * @return schedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
      * 
      */
     private @Nullable WorkloadPodGroupSchedulingConstraints schedulingConstraints;
     /**
-     * @return SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+     * @return schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
      * 
      */
     private @Nullable WorkloadPodGroupSchedulingPolicy schedulingPolicy;
 
     private JobSchedulingConfiguration() {}
     /**
-     * @return DisruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+     * @return disruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
      * 
      */
     public Optional<WorkloadPodGroupDisruptionMode> disruptionMode() {
         return Optional.ofNullable(this.disruptionMode);
     }
     /**
-     * @return ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+     * @return resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
      * 
      */
     public List<WorkloadPodGroupResourceClaim> resourceClaims() {
         return this.resourceClaims == null ? List.of() : this.resourceClaims;
     }
     /**
-     * @return SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
+     * @return schedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
      * 
      */
     public Optional<WorkloadPodGroupSchedulingConstraints> schedulingConstraints() {
         return Optional.ofNullable(this.schedulingConstraints);
     }
     /**
-     * @return SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+     * @return schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
      * 
      */
     public Optional<WorkloadPodGroupSchedulingPolicy> schedulingPolicy() {

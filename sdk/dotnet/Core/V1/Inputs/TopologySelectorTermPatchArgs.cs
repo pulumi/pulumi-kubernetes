@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.TopologySelectorLabelRequirementPatchArgs>? _matchLabelExpressions;
 
         /// <summary>
-        /// A list of topology selector requirements by labels.
+        /// matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.TopologySelectorLabelRequirementPatchArgs> MatchLabelExpressions
         {

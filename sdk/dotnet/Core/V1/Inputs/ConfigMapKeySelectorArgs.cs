@@ -16,19 +16,19 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ConfigMapKeySelectorArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
+        /// key is the key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
         /// </summary>
         [Input("key", required: true)]
         public Input<string> Key { get; set; } = null!;
 
         /// <summary>
-        /// Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+        /// name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Specify whether the ConfigMap or its key must be defined
+        /// optional specifies whether the ConfigMap or its key must be defined
         /// </summary>
         [Input("optional")]
         public Input<bool>? Optional { get; set; }

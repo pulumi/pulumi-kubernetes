@@ -16,25 +16,25 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class TaintArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+        /// effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
         /// </summary>
         [Input("effect", required: true)]
         public Input<string> Effect { get; set; } = null!;
 
         /// <summary>
-        /// Required. The taint key to be applied to a node.
+        /// key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
         /// </summary>
         [Input("key", required: true)]
         public Input<string> Key { get; set; } = null!;
 
         /// <summary>
-        /// TimeAdded represents the time at which the taint was added.
+        /// timeAdded represents the time at which the taint was added.
         /// </summary>
         [Input("timeAdded")]
         public Input<string>? TimeAdded { get; set; }
 
         /// <summary>
-        /// The taint value corresponding to the taint key.
+        /// value is the taint value corresponding to the taint key.
         /// </summary>
         [Input("value")]
         public Input<string>? Value { get; set; }

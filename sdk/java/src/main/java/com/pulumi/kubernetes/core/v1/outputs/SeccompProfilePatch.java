@@ -4,6 +4,7 @@
 package com.pulumi.kubernetes.core.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.kubernetes.core.v1.outputs.SecurityProfileOCIPatch;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -17,9 +18,14 @@ public final class SeccompProfilePatch {
      */
     private @Nullable String localhostProfile;
     /**
+     * @return oci specifies a seccomp profile stored as an artifact in an OCI registry. The container runtime merges the profile with a base profile, so the effective profile permits an operation only if both permit it. Must be set if type is &#34;OCI&#34;. Must NOT be set for any other type. This is an alpha field and requires enabling the SecurityProfileOCI feature gate.
+     * 
+     */
+    private @Nullable SecurityProfileOCIPatch oci;
+    /**
      * @return type indicates which kind of seccomp profile will be applied. Valid options are:
      * 
-     * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.
+     * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.
      * 
      */
     private @Nullable String type;
@@ -33,9 +39,16 @@ public final class SeccompProfilePatch {
         return Optional.ofNullable(this.localhostProfile);
     }
     /**
+     * @return oci specifies a seccomp profile stored as an artifact in an OCI registry. The container runtime merges the profile with a base profile, so the effective profile permits an operation only if both permit it. Must be set if type is &#34;OCI&#34;. Must NOT be set for any other type. This is an alpha field and requires enabling the SecurityProfileOCI feature gate.
+     * 
+     */
+    public Optional<SecurityProfileOCIPatch> oci() {
+        return Optional.ofNullable(this.oci);
+    }
+    /**
      * @return type indicates which kind of seccomp profile will be applied. Valid options are:
      * 
-     * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.
+     * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.
      * 
      */
     public Optional<String> type() {
@@ -52,11 +65,13 @@ public final class SeccompProfilePatch {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String localhostProfile;
+        private @Nullable SecurityProfileOCIPatch oci;
         private @Nullable String type;
         public Builder() {}
         public Builder(SeccompProfilePatch defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.localhostProfile = defaults.localhostProfile;
+    	      this.oci = defaults.oci;
     	      this.type = defaults.type;
         }
 
@@ -64,6 +79,12 @@ public final class SeccompProfilePatch {
         public Builder localhostProfile(@Nullable String localhostProfile) {
 
             this.localhostProfile = localhostProfile;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder oci(@Nullable SecurityProfileOCIPatch oci) {
+
+            this.oci = oci;
             return this;
         }
         @CustomType.Setter
@@ -75,6 +96,7 @@ public final class SeccompProfilePatch {
         public SeccompProfilePatch build() {
             final var _resultValue = new SeccompProfilePatch();
             _resultValue.localhostProfile = localhostProfile;
+            _resultValue.oci = oci;
             _resultValue.type = type;
             return _resultValue;
         }

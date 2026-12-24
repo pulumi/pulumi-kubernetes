@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.FlowControl.V1
     public sealed class NonResourcePolicyRulePatch
     {
         /// <summary>
-        /// `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+        /// nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
         ///   - "/healthz" is legal
         ///   - "/hea*" is illegal
         ///   - "/hea" is legal but matches nothing
@@ -27,7 +27,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.FlowControl.V1
         /// </summary>
         public readonly ImmutableArray<string> NonResourceURLs;
         /// <summary>
-        /// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+        /// verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
         /// </summary>
         public readonly ImmutableArray<string> Verbs;
 

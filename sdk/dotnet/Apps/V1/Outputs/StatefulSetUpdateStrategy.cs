@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
     public sealed class StatefulSetUpdateStrategy
     {
         /// <summary>
-        /// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+        /// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Apps.V1.RollingUpdateStatefulSetStrategy RollingUpdate;
         /// <summary>
-        /// Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+        /// type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
         /// </summary>
         public readonly string Type;
 

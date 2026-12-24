@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class LinuxContainerUserArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// GID is the primary gid initially attached to the first process in the container
+        /// gid is the primary gid initially attached to the first process in the container
         /// </summary>
         [Input("gid", required: true)]
         public Input<int> Gid { get; set; } = null!;
@@ -25,7 +25,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<int>? _supplementalGroups;
 
         /// <summary>
-        /// SupplementalGroups are the supplemental groups initially attached to the first process in the container
+        /// supplementalGroups are the supplemental groups initially attached to the first process in the container
         /// </summary>
         public InputList<int> SupplementalGroups
         {
@@ -34,7 +34,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         }
 
         /// <summary>
-        /// UID is the primary uid initially attached to the first process in the container
+        /// uid is the primary uid initially attached to the first process in the container
         /// </summary>
         [Input("uid", required: true)]
         public Input<int> Uid { get; set; } = null!;

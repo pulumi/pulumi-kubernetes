@@ -17,31 +17,31 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ContainerStateTerminatedPatch
     {
         /// <summary>
-        /// Container's ID in the format '&lt;type&gt;://&lt;container_id&gt;'
+        /// containerID is the container's ID in the format '&lt;type&gt;://&lt;container_id&gt;'
         /// </summary>
         public readonly string ContainerID;
         /// <summary>
-        /// Exit status from the last termination of the container
+        /// exitCode is the exit status from the last termination of the container
         /// </summary>
         public readonly int ExitCode;
         /// <summary>
-        /// Time at which the container last terminated
+        /// finishedAt is the time at which the container last terminated
         /// </summary>
         public readonly string FinishedAt;
         /// <summary>
-        /// Message regarding the last termination of the container
+        /// message regarding the last termination of the container
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// (brief) reason from the last termination of the container
+        /// reason from the last termination of the container
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// Signal from the last termination of the container
+        /// signal from the last termination of the container
         /// </summary>
         public readonly int Signal;
         /// <summary>
-        /// Time at which previous execution of the container started
+        /// startedAt is the time at which previous execution of the container started
         /// </summary>
         public readonly string StartedAt;
 

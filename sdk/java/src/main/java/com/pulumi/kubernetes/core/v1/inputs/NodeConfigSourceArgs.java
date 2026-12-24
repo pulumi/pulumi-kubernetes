@@ -20,14 +20,14 @@ public final class NodeConfigSourceArgs extends com.pulumi.resources.ResourceArg
     public static final NodeConfigSourceArgs Empty = new NodeConfigSourceArgs();
 
     /**
-     * ConfigMap is a reference to a Node&#39;s ConfigMap
+     * configMap is a reference to a Node&#39;s ConfigMap
      * 
      */
     @Import(name="configMap")
     private @Nullable Output<ConfigMapNodeConfigSourceArgs> configMap;
 
     /**
-     * @return ConfigMap is a reference to a Node&#39;s ConfigMap
+     * @return configMap is a reference to a Node&#39;s ConfigMap
      * 
      */
     public Optional<Output<ConfigMapNodeConfigSourceArgs>> configMap() {
@@ -59,7 +59,7 @@ public final class NodeConfigSourceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param configMap ConfigMap is a reference to a Node&#39;s ConfigMap
+         * @param configMap configMap is a reference to a Node&#39;s ConfigMap
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class NodeConfigSourceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param configMap ConfigMap is a reference to a Node&#39;s ConfigMap
+         * @param configMap configMap is a reference to a Node&#39;s ConfigMap
          * 
          * @return builder
          * 

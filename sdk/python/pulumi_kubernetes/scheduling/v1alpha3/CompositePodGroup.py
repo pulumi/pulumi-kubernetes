@@ -156,6 +156,8 @@ class CompositePodGroup(pulumi.CustomResource):
                 raise TypeError("Missing required property 'spec'")
             __props__.__dict__["spec"] = spec
             __props__.__dict__["status"] = None
+        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroup")])
+        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(CompositePodGroup, __self__).__init__(
             'kubernetes:scheduling.k8s.io/v1alpha3:CompositePodGroup',
             resource_name,

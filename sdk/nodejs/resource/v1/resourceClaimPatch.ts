@@ -62,15 +62,15 @@ export class ResourceClaimPatch extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"ResourceClaim">;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMetaPatch>;
     /**
-     * Spec describes what is being requested and how to configure it. The spec is immutable.
+     * spec describes what is being requested and how to configure it. The spec is immutable.
      */
     declare public readonly spec: pulumi.Output<outputs.resource.v1.ResourceClaimSpecPatch>;
     /**
-     * Status describes whether the claim is ready to use and what has been allocated.
+     * status describes whether the claim is ready to use and what has been allocated.
      */
     declare public /*out*/ readonly status: pulumi.Output<outputs.resource.v1.ResourceClaimStatusPatch>;
 
@@ -117,11 +117,11 @@ export interface ResourceClaimPatchArgs {
      */
     kind?: pulumi.Input<"ResourceClaim" | undefined>;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMetaPatch | undefined>;
     /**
-     * Spec describes what is being requested and how to configure it. The spec is immutable.
+     * spec describes what is being requested and how to configure it. The spec is immutable.
      */
     spec?: pulumi.Input<inputs.resource.v1.ResourceClaimSpecPatch | undefined>;
 }

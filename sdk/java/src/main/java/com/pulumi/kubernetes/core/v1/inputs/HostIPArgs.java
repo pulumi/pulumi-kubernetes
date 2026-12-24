@@ -19,14 +19,14 @@ public final class HostIPArgs extends com.pulumi.resources.ResourceArgs {
     public static final HostIPArgs Empty = new HostIPArgs();
 
     /**
-     * IP is the IP address assigned to the host
+     * ip is the IP address assigned to the host
      * 
      */
     @Import(name="ip", required=true)
     private Output<String> ip;
 
     /**
-     * @return IP is the IP address assigned to the host
+     * @return ip is the IP address assigned to the host
      * 
      */
     public Output<String> ip() {
@@ -58,7 +58,7 @@ public final class HostIPArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ip IP is the IP address assigned to the host
+         * @param ip ip is the IP address assigned to the host
          * 
          * @return builder
          * 
@@ -69,7 +69,7 @@ public final class HostIPArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ip IP is the IP address assigned to the host
+         * @param ip ip is the IP address assigned to the host
          * 
          * @return builder
          * 

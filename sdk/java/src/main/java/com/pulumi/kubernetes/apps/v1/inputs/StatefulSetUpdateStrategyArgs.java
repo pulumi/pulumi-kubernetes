@@ -21,14 +21,14 @@ public final class StatefulSetUpdateStrategyArgs extends com.pulumi.resources.Re
     public static final StatefulSetUpdateStrategyArgs Empty = new StatefulSetUpdateStrategyArgs();
 
     /**
-     * RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+     * rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
      * 
      */
     @Import(name="rollingUpdate")
     private @Nullable Output<RollingUpdateStatefulSetStrategyArgs> rollingUpdate;
 
     /**
-     * @return RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+     * @return rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
      * 
      */
     public Optional<Output<RollingUpdateStatefulSetStrategyArgs>> rollingUpdate() {
@@ -36,14 +36,14 @@ public final class StatefulSetUpdateStrategyArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+     * type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+     * @return type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
      * 
      */
     public Optional<Output<String>> type() {
@@ -76,7 +76,7 @@ public final class StatefulSetUpdateStrategyArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param rollingUpdate RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+         * @param rollingUpdate rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class StatefulSetUpdateStrategyArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param rollingUpdate RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+         * @param rollingUpdate rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class StatefulSetUpdateStrategyArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+         * @param type type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class StatefulSetUpdateStrategyArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+         * @param type type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
          * 
          * @return builder
          * 

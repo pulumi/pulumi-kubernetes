@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class NodeSwapStatusArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Total amount of swap memory in bytes.
+        /// capacity is the total amount of swap memory in bytes.
         /// </summary>
         [Input("capacity")]
         public Input<int>? Capacity { get; set; }

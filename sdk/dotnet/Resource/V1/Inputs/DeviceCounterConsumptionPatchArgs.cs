@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputList<string>? _compatibilityGroups;
 
         /// <summary>
-        /// CompatibilityGroups is a list of opaque group names for this counter set consumption.
+        /// compatibilityGroups is a list of opaque group names for this counter set consumption.
         /// 
         /// Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
         /// 
@@ -36,22 +36,22 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         }
 
         /// <summary>
-        /// CounterSet is the name of the set from which the counters defined will be consumed.
+        /// counterSet is the name of the set from which the counters defined will be consumed.
         /// </summary>
         [Input("counterSet")]
         public Input<string>? CounterSet { get; set; }
 
         [Input("counters")]
-        private InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1.CounterArgs>? _counters;
+        private InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1.CounterRequirementArgs>? _counters;
 
         /// <summary>
-        /// Counters defines the counters that will be consumed by the device.
+        /// counters defines the counters that will be consumed by the device.
         /// 
         /// The maximum number of counters is 32.
         /// </summary>
-        public InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1.CounterArgs> Counters
+        public InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1.CounterRequirementArgs> Counters
         {
-            get => _counters ?? (_counters = new InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1.CounterArgs>());
+            get => _counters ?? (_counters = new InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1.CounterRequirementArgs>());
             set => _counters = value;
         }
 

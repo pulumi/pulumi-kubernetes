@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ContainerResizePolicy
     {
         /// <summary>
-        /// Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+        /// resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
         /// </summary>
         public readonly string ResourceName;
         /// <summary>
-        /// Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+        /// restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
         /// </summary>
         public readonly string RestartPolicy;
 

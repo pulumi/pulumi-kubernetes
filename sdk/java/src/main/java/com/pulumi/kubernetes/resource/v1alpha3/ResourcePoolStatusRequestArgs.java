@@ -50,14 +50,14 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Import(name="metadata", required=true)
     private Output<ObjectMetaArgs> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Output<ObjectMetaArgs> metadata() {
@@ -65,14 +65,14 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * spec defines the filters for which pools to include in the status. The spec is immutable once created.
      * 
      */
     @Import(name="spec", required=true)
     private Output<ResourcePoolStatusRequestSpecArgs> spec;
 
     /**
-     * @return Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * @return spec defines the filters for which pools to include in the status. The spec is immutable once created.
      * 
      */
     public Output<ResourcePoolStatusRequestSpecArgs> spec() {
@@ -161,7 +161,7 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param spec Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+         * @param spec spec defines the filters for which pools to include in the status. The spec is immutable once created.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param spec Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+         * @param spec spec defines the filters for which pools to include in the status. The spec is immutable once created.
          * 
          * @return builder
          * 

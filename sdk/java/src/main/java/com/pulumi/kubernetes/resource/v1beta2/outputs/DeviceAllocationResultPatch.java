@@ -13,21 +13,21 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceAllocationResultPatch {
     /**
-     * @return This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+     * @return config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
      * 
      * This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
      * 
      */
     private @Nullable List<DeviceAllocationConfigurationPatch> config;
     /**
-     * @return Results lists all allocated devices.
+     * @return results lists all allocated devices.
      * 
      */
     private @Nullable List<DeviceRequestAllocationResultPatch> results;
 
     private DeviceAllocationResultPatch() {}
     /**
-     * @return This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+     * @return config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
      * 
      * This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
      * 
@@ -36,7 +36,7 @@ public final class DeviceAllocationResultPatch {
         return this.config == null ? List.of() : this.config;
     }
     /**
-     * @return Results lists all allocated devices.
+     * @return results lists all allocated devices.
      * 
      */
     public List<DeviceRequestAllocationResultPatch> results() {

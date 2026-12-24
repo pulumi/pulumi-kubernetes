@@ -40,7 +40,7 @@ public final class VolumeAttributesClass {
      * This field is required and must contain at least one key/value pair. The keys cannot be empty, and the maximum number of parameters is 512, with a cumulative max size of 256K. If the CSI driver rejects invalid parameters, the target PersistentVolumeClaim will be set to an &#34;Infeasible&#34; state in the modifyVolumeStatus field.
      * 
      */
-    private @Nullable Map<String,String> parameters;
+    private Map<String,String> parameters;
 
     private VolumeAttributesClass() {}
     /**
@@ -78,7 +78,7 @@ public final class VolumeAttributesClass {
      * 
      */
     public Map<String,String> parameters() {
-        return this.parameters == null ? Map.of() : this.parameters;
+        return this.parameters;
     }
 
     public static Builder builder() {
@@ -94,7 +94,7 @@ public final class VolumeAttributesClass {
         private String driverName;
         private @Nullable String kind;
         private @Nullable ObjectMeta metadata;
-        private @Nullable Map<String,String> parameters;
+        private Map<String,String> parameters;
         public Builder() {}
         public Builder(VolumeAttributesClass defaults) {
     	      Objects.requireNonNull(defaults);
@@ -132,8 +132,10 @@ public final class VolumeAttributesClass {
             return this;
         }
         @CustomType.Setter
-        public Builder parameters(@Nullable Map<String,String> parameters) {
-
+        public Builder parameters(Map<String,String> parameters) {
+            if (parameters == null) {
+              throw new MissingRequiredPropertyException("VolumeAttributesClass", "parameters");
+            }
             this.parameters = parameters;
             return this;
         }

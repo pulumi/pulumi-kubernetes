@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class HTTPHeaderPatch {
     /**
-     * @return The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+     * @return name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
      * 
      */
     private @Nullable String name;
     /**
-     * @return The header field value
+     * @return value is the header field value
      * 
      */
     private @Nullable String value;
 
     private HTTPHeaderPatch() {}
     /**
-     * @return The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+     * @return name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return The header field value
+     * @return value is the header field value
      * 
      */
     public Optional<String> value() {

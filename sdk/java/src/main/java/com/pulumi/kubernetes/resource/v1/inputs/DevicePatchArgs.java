@@ -30,7 +30,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     public static final DevicePatchArgs Empty = new DevicePatchArgs();
 
     /**
-     * AllNodes indicates that all nodes have access to the device.
+     * allNodes indicates that all nodes have access to the device.
      * 
      * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
      * 
@@ -39,7 +39,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Boolean> allNodes;
 
     /**
-     * @return AllNodes indicates that all nodes have access to the device.
+     * @return allNodes indicates that all nodes have access to the device.
      * 
      * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
      * 
@@ -49,7 +49,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+     * allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
      * 
      * If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
      * 
@@ -58,7 +58,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Boolean> allowMultipleAllocations;
 
     /**
-     * @return AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+     * @return allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
      * 
      * If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
      * 
@@ -68,7 +68,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+     * attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
      * 
      * The maximum number of attributes and capacities combined is 32.
      * 
@@ -77,7 +77,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Map<String,DeviceAttributeArgs>> attributes;
 
     /**
-     * @return Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+     * @return attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
      * 
      * The maximum number of attributes and capacities combined is 32.
      * 
@@ -87,26 +87,22 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+     * bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
      * 
      * The maximum number of binding conditions is 4.
      * 
      * The conditions must be a valid condition type string.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     @Import(name="bindingConditions")
     private @Nullable Output<List<String>> bindingConditions;
 
     /**
-     * @return BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+     * @return bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
      * 
      * The maximum number of binding conditions is 4.
      * 
      * The conditions must be a valid condition type string.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     public Optional<Output<List<String>>> bindingConditions() {
@@ -114,26 +110,22 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
+     * bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
      * 
      * The maximum number of binding failure conditions is 4.
      * 
      * The conditions must be a valid condition type string.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     @Import(name="bindingFailureConditions")
     private @Nullable Output<List<String>> bindingFailureConditions;
 
     /**
-     * @return BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
+     * @return bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
      * 
      * The maximum number of binding failure conditions is 4.
      * 
      * The conditions must be a valid condition type string.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     public Optional<Output<List<String>>> bindingFailureConditions() {
@@ -141,18 +133,14 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
      * 
      */
     @Import(name="bindsToNode")
     private @Nullable Output<Boolean> bindsToNode;
 
     /**
-     * @return BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * @return bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
      * 
      */
     public Optional<Output<Boolean>> bindsToNode() {
@@ -160,7 +148,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+     * capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
      * 
      * The maximum number of attributes and capacities combined is 32.
      * 
@@ -169,7 +157,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Map<String,DeviceCapacityArgs>> capacity;
 
     /**
-     * @return Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+     * @return capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
      * 
      * The maximum number of attributes and capacities combined is 32.
      * 
@@ -179,7 +167,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+     * consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
      * 
      * There can only be a single entry per counterSet.
      * 
@@ -190,7 +178,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<DeviceCounterConsumptionPatchArgs>> consumesCounters;
 
     /**
-     * @return ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+     * @return consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
      * 
      * There can only be a single entry per counterSet.
      * 
@@ -202,14 +190,14 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+     * name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+     * @return name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
      * 
      */
     public Optional<Output<String>> name() {
@@ -232,14 +220,14 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
+     * nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod&#39;s claim, the scheduler records these resources in the pod&#39;s `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
      * 
      */
     @Import(name="nodeAllocatableResources")
     private @Nullable Output<Map<String,NodeAllocatableResourceArgs>> nodeAllocatableResources;
 
     /**
-     * @return NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
+     * @return nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod&#39;s claim, the scheduler records these resources in the pod&#39;s `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
      * 
      */
     public Optional<Output<Map<String,NodeAllocatableResourceArgs>>> nodeAllocatableResources() {
@@ -247,7 +235,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * NodeName identifies the node where the device is available.
+     * nodeName identifies the node where the device is available.
      * 
      * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
      * 
@@ -256,7 +244,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> nodeName;
 
     /**
-     * @return NodeName identifies the node where the device is available.
+     * @return nodeName identifies the node where the device is available.
      * 
      * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
      * 
@@ -266,7 +254,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * NodeSelector defines the nodes where the device is available.
+     * nodeSelector defines the nodes where the device is available.
      * 
      * Must use exactly one term.
      * 
@@ -277,7 +265,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<NodeSelectorPatchArgs> nodeSelector;
 
     /**
-     * @return NodeSelector defines the nodes where the device is available.
+     * @return nodeSelector defines the nodes where the device is available.
      * 
      * Must use exactly one term.
      * 
@@ -289,7 +277,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If specified, these are the driver-defined taints.
+     * taints if specified, these are the driver-defined taints.
      * 
      * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
      * 
@@ -300,7 +288,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<DeviceTaintPatchArgs>> taints;
 
     /**
-     * @return If specified, these are the driver-defined taints.
+     * @return taints if specified, these are the driver-defined taints.
      * 
      * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
      * 
@@ -349,7 +337,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allNodes AllNodes indicates that all nodes have access to the device.
+         * @param allNodes allNodes indicates that all nodes have access to the device.
          * 
          * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
          * 
@@ -362,7 +350,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allNodes AllNodes indicates that all nodes have access to the device.
+         * @param allNodes allNodes indicates that all nodes have access to the device.
          * 
          * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
          * 
@@ -374,7 +362,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowMultipleAllocations AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+         * @param allowMultipleAllocations allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
          * 
          * If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
          * 
@@ -387,7 +375,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowMultipleAllocations AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+         * @param allowMultipleAllocations allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
          * 
          * If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
          * 
@@ -399,7 +387,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param attributes Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+         * @param attributes attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
          * 
          * The maximum number of attributes and capacities combined is 32.
          * 
@@ -412,7 +400,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param attributes Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+         * @param attributes attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
          * 
          * The maximum number of attributes and capacities combined is 32.
          * 
@@ -424,13 +412,11 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindingConditions BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+         * @param bindingConditions bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
          * 
          * The maximum number of binding conditions is 4.
          * 
          * The conditions must be a valid condition type string.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -441,13 +427,11 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindingConditions BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+         * @param bindingConditions bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
          * 
          * The maximum number of binding conditions is 4.
          * 
          * The conditions must be a valid condition type string.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -457,13 +441,11 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindingConditions BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+         * @param bindingConditions bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
          * 
          * The maximum number of binding conditions is 4.
          * 
          * The conditions must be a valid condition type string.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -473,13 +455,11 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindingFailureConditions BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
+         * @param bindingFailureConditions bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
          * 
          * The maximum number of binding failure conditions is 4.
          * 
          * The conditions must be a valid condition type string.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -490,13 +470,11 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindingFailureConditions BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
+         * @param bindingFailureConditions bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
          * 
          * The maximum number of binding failure conditions is 4.
          * 
          * The conditions must be a valid condition type string.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -506,13 +484,11 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindingFailureConditions BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
+         * @param bindingFailureConditions bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
          * 
          * The maximum number of binding failure conditions is 4.
          * 
          * The conditions must be a valid condition type string.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -522,9 +498,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindsToNode BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * @param bindsToNode bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
          * 
          * @return builder
          * 
@@ -535,9 +509,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param bindsToNode BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * @param bindsToNode bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
          * 
          * @return builder
          * 
@@ -547,7 +519,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacity Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+         * @param capacity capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
          * 
          * The maximum number of attributes and capacities combined is 32.
          * 
@@ -560,7 +532,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacity Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+         * @param capacity capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
          * 
          * The maximum number of attributes and capacities combined is 32.
          * 
@@ -572,7 +544,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param consumesCounters ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+         * @param consumesCounters consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
          * 
          * There can only be a single entry per counterSet.
          * 
@@ -587,7 +559,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param consumesCounters ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+         * @param consumesCounters consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
          * 
          * There can only be a single entry per counterSet.
          * 
@@ -601,7 +573,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param consumesCounters ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+         * @param consumesCounters consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
          * 
          * There can only be a single entry per counterSet.
          * 
@@ -615,7 +587,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+         * @param name name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
          * 
          * @return builder
          * 
@@ -626,7 +598,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+         * @param name name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
          * 
          * @return builder
          * 
@@ -657,7 +629,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeAllocatableResources NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
+         * @param nodeAllocatableResources nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod&#39;s claim, the scheduler records these resources in the pod&#39;s `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
          * 
          * @return builder
          * 
@@ -668,7 +640,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeAllocatableResources NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
+         * @param nodeAllocatableResources nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod&#39;s claim, the scheduler records these resources in the pod&#39;s `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
          * 
          * @return builder
          * 
@@ -678,7 +650,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeName NodeName identifies the node where the device is available.
+         * @param nodeName nodeName identifies the node where the device is available.
          * 
          * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
          * 
@@ -691,7 +663,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeName NodeName identifies the node where the device is available.
+         * @param nodeName nodeName identifies the node where the device is available.
          * 
          * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
          * 
@@ -703,7 +675,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeSelector NodeSelector defines the nodes where the device is available.
+         * @param nodeSelector nodeSelector defines the nodes where the device is available.
          * 
          * Must use exactly one term.
          * 
@@ -718,7 +690,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeSelector NodeSelector defines the nodes where the device is available.
+         * @param nodeSelector nodeSelector defines the nodes where the device is available.
          * 
          * Must use exactly one term.
          * 
@@ -732,7 +704,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taints If specified, these are the driver-defined taints.
+         * @param taints taints if specified, these are the driver-defined taints.
          * 
          * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
          * 
@@ -747,7 +719,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taints If specified, these are the driver-defined taints.
+         * @param taints taints if specified, these are the driver-defined taints.
          * 
          * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
          * 
@@ -761,7 +733,7 @@ public final class DevicePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taints If specified, these are the driver-defined taints.
+         * @param taints taints if specified, these are the driver-defined taints.
          * 
          * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
          * 

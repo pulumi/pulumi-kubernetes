@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class PodCertificateProjectionPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Write the certificate chain at this path in the projected volume.
+        /// certificateChainPath is the path to write the certificate chain at this path in the projected volume.
         /// 
         /// Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
         /// </summary>
@@ -24,7 +24,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<string>? CertificateChainPath { get; set; }
 
         /// <summary>
-        /// Write the credential bundle at this path in the projected volume.
+        /// credentialBundlePath is the path to write the credential bundle at in the projected volume.
         /// 
         /// The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.
         /// 
@@ -36,7 +36,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<string>? CredentialBundlePath { get; set; }
 
         /// <summary>
-        /// Write the key at this path in the projected volume.
+        /// keyPath is the path to write the key at in the projected volume.
         /// 
         /// Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
         /// </summary>
@@ -44,9 +44,11 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<string>? KeyPath { get; set; }
 
         /// <summary>
-        /// The type of keypair Kubelet will generate for the pod.
+        /// keyType is the type of keypair Kubelet will generate for the pod.
         /// 
-        /// Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", and "ED25519".
+        /// Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", "ED25519", "MLDSA44", "MLDSA65", and "MLDSA87".
+        /// 
+        /// MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
         /// </summary>
         [Input("keyType")]
         public Input<string>? KeyType { get; set; }
@@ -64,13 +66,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<int>? MaxExpirationSeconds { get; set; }
 
         /// <summary>
-        /// Kubelet's generated CSRs will be addressed to this signer.
+        /// signerName is the name of the signer. Kubelet's generated CSRs will be addressed to this signer.
         /// </summary>
         [Input("signerName")]
         public Input<string>? SignerName { get; set; }
 
         /// <summary>
-        /// user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+        /// user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
         /// </summary>
         [Input("user")]
         public Input<int>? User { get; set; }

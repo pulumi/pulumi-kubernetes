@@ -21,7 +21,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
     public static final DeviceConstraintPatchArgs Empty = new DeviceConstraintPatchArgs();
 
     /**
-     * DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+     * distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
      * 
      * When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
      * 
@@ -36,7 +36,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
     private @Nullable Output<String> distinctAttribute;
 
     /**
-     * @return DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+     * @return distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
      * 
      * When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
      * 
@@ -52,7 +52,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+     * matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
      * 
      * For example, if you specified &#34;dra.example.com/numa&#34; (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn&#39;t, then it also will not be chosen.
      * 
@@ -65,7 +65,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
     private @Nullable Output<String> matchAttribute;
 
     /**
-     * @return MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+     * @return matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
      * 
      * For example, if you specified &#34;dra.example.com/numa&#34; (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn&#39;t, then it also will not be chosen.
      * 
@@ -79,7 +79,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+     * requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
      * 
      * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the constraint applies to all subrequests.
      * 
@@ -88,7 +88,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
     private @Nullable Output<List<String>> requests;
 
     /**
-     * @return Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+     * @return requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
      * 
      * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the constraint applies to all subrequests.
      * 
@@ -124,7 +124,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param distinctAttribute DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+         * @param distinctAttribute distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
          * 
          * When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
          * 
@@ -143,7 +143,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param distinctAttribute DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+         * @param distinctAttribute distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
          * 
          * When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
          * 
@@ -161,7 +161,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param matchAttribute MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+         * @param matchAttribute matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
          * 
          * For example, if you specified &#34;dra.example.com/numa&#34; (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn&#39;t, then it also will not be chosen.
          * 
@@ -178,7 +178,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param matchAttribute MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+         * @param matchAttribute matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
          * 
          * For example, if you specified &#34;dra.example.com/numa&#34; (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn&#39;t, then it also will not be chosen.
          * 
@@ -194,7 +194,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param requests Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+         * @param requests requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
          * 
          * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the constraint applies to all subrequests.
          * 
@@ -207,7 +207,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param requests Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+         * @param requests requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
          * 
          * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the constraint applies to all subrequests.
          * 
@@ -219,7 +219,7 @@ public final class DeviceConstraintPatchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param requests Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+         * @param requests requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
          * 
          * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the constraint applies to all subrequests.
          * 

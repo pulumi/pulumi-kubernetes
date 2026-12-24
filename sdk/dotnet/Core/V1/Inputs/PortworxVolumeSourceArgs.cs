@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class PortworxVolumeSourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// fSType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
+        /// fsType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
         /// </summary>
         [Input("fsType")]
         public Input<string>? FsType { get; set; }

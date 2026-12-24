@@ -38,7 +38,7 @@ public final class ScaleIOVolumeSource {
      * @return secretRef references to the secret for ScaleIO user and other sensitive information. If this is not provided, Login operation will fail.
      * 
      */
-    private LocalObjectReference secretRef;
+    private @Nullable LocalObjectReference secretRef;
     /**
      * @return sslEnabled Flag enable/disable SSL communication with Gateway, default false
      * 
@@ -63,7 +63,7 @@ public final class ScaleIOVolumeSource {
      * @return volumeName is the name of a volume already created in the ScaleIO system that is associated with this volume source.
      * 
      */
-    private @Nullable String volumeName;
+    private String volumeName;
 
     private ScaleIOVolumeSource() {}
     /**
@@ -98,8 +98,8 @@ public final class ScaleIOVolumeSource {
      * @return secretRef references to the secret for ScaleIO user and other sensitive information. If this is not provided, Login operation will fail.
      * 
      */
-    public LocalObjectReference secretRef() {
-        return this.secretRef;
+    public Optional<LocalObjectReference> secretRef() {
+        return Optional.ofNullable(this.secretRef);
     }
     /**
      * @return sslEnabled Flag enable/disable SSL communication with Gateway, default false
@@ -133,8 +133,8 @@ public final class ScaleIOVolumeSource {
      * @return volumeName is the name of a volume already created in the ScaleIO system that is associated with this volume source.
      * 
      */
-    public Optional<String> volumeName() {
-        return Optional.ofNullable(this.volumeName);
+    public String volumeName() {
+        return this.volumeName;
     }
 
     public static Builder builder() {
@@ -150,12 +150,12 @@ public final class ScaleIOVolumeSource {
         private String gateway;
         private @Nullable String protectionDomain;
         private @Nullable Boolean readOnly;
-        private LocalObjectReference secretRef;
+        private @Nullable LocalObjectReference secretRef;
         private @Nullable Boolean sslEnabled;
         private @Nullable String storageMode;
         private @Nullable String storagePool;
         private String system;
-        private @Nullable String volumeName;
+        private String volumeName;
         public Builder() {}
         public Builder(ScaleIOVolumeSource defaults) {
     	      Objects.requireNonNull(defaults);
@@ -198,10 +198,8 @@ public final class ScaleIOVolumeSource {
             return this;
         }
         @CustomType.Setter
-        public Builder secretRef(LocalObjectReference secretRef) {
-            if (secretRef == null) {
-              throw new MissingRequiredPropertyException("ScaleIOVolumeSource", "secretRef");
-            }
+        public Builder secretRef(@Nullable LocalObjectReference secretRef) {
+
             this.secretRef = secretRef;
             return this;
         }
@@ -232,8 +230,10 @@ public final class ScaleIOVolumeSource {
             return this;
         }
         @CustomType.Setter
-        public Builder volumeName(@Nullable String volumeName) {
-
+        public Builder volumeName(String volumeName) {
+            if (volumeName == null) {
+              throw new MissingRequiredPropertyException("ScaleIOVolumeSource", "volumeName");
+            }
             this.volumeName = volumeName;
             return this;
         }

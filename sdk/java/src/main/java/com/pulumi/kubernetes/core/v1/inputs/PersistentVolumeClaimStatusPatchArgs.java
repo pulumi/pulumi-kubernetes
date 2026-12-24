@@ -185,14 +185,14 @@ public final class PersistentVolumeClaimStatusPatchArgs extends com.pulumi.resou
     }
 
     /**
-     * healthStatus contains the latest controller-reported health information for the volume bound to this claim.
+     * healthStatus contains the latest controller-reported health information for the volume bound to this claim. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
      * 
      */
     @Import(name="healthStatus")
     private @Nullable Output<VolumeHealthStatusPatchArgs> healthStatus;
 
     /**
-     * @return healthStatus contains the latest controller-reported health information for the volume bound to this claim.
+     * @return healthStatus contains the latest controller-reported health information for the volume bound to this claim. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
      * 
      */
     public Optional<Output<VolumeHealthStatusPatchArgs>> healthStatus() {
@@ -494,7 +494,7 @@ public final class PersistentVolumeClaimStatusPatchArgs extends com.pulumi.resou
         }
 
         /**
-         * @param healthStatus healthStatus contains the latest controller-reported health information for the volume bound to this claim.
+         * @param healthStatus healthStatus contains the latest controller-reported health information for the volume bound to this claim. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
          * 
          * @return builder
          * 
@@ -505,7 +505,7 @@ public final class PersistentVolumeClaimStatusPatchArgs extends com.pulumi.resou
         }
 
         /**
-         * @param healthStatus healthStatus contains the latest controller-reported health information for the volume bound to this claim.
+         * @param healthStatus healthStatus contains the latest controller-reported health information for the volume bound to this claim. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
          * 
          * @return builder
          * 

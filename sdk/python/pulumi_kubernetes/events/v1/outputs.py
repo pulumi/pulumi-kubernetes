@@ -33,6 +33,10 @@ class Event(dict):
         suggest = None
         if key == "eventTime":
             suggest = "event_time"
+        elif key == "reportingController":
+            suggest = "reporting_controller"
+        elif key == "reportingInstance":
+            suggest = "reporting_instance"
         elif key == "apiVersion":
             suggest = "api_version"
         elif key == "deprecatedCount":
@@ -43,10 +47,6 @@ class Event(dict):
             suggest = "deprecated_last_timestamp"
         elif key == "deprecatedSource":
             suggest = "deprecated_source"
-        elif key == "reportingController":
-            suggest = "reporting_controller"
-        elif key == "reportingInstance":
-            suggest = "reporting_instance"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in Event. Access the value via the '{suggest}' property getter instead.")
@@ -60,8 +60,12 @@ class Event(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 action: _builtins.str,
                  event_time: _builtins.str,
-                 action: Optional[_builtins.str] = None,
+                 reason: _builtins.str,
+                 reporting_controller: _builtins.str,
+                 reporting_instance: _builtins.str,
+                 type: _builtins.str,
                  api_version: Optional[Literal['events.k8s.io/v1']] = None,
                  deprecated_count: Optional[_builtins.int] = None,
                  deprecated_first_timestamp: Optional[_builtins.str] = None,
@@ -70,18 +74,18 @@ class Event(dict):
                  kind: Optional[Literal['Event']] = None,
                  metadata: Optional['_meta.v1.outputs.ObjectMeta'] = None,
                  note: Optional[_builtins.str] = None,
-                 reason: Optional[_builtins.str] = None,
                  regarding: Optional['_core.v1.outputs.ObjectReference'] = None,
                  related: Optional['_core.v1.outputs.ObjectReference'] = None,
-                 reporting_controller: Optional[_builtins.str] = None,
-                 reporting_instance: Optional[_builtins.str] = None,
-                 series: Optional['outputs.EventSeries'] = None,
-                 type: Optional[_builtins.str] = None):
+                 series: Optional['outputs.EventSeries'] = None):
         """
         Event is a report of an event somewhere in the cluster. It generally denotes some state change in the system. Events have a limited retention time and triggers and messages may evolve with time.  Event consumers should not rely on the timing of an event with a given Reason reflecting a consistent underlying trigger, or the continued existence of events with that Reason.  Events should be treated as informative, best-effort, supplemental data.
 
-        :param _builtins.str event_time: eventTime is the time when this Event was first observed. It is required.
         :param _builtins.str action: action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
+        :param _builtins.str event_time: eventTime is the time when this Event was first observed. It is required.
+        :param _builtins.str reason: reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
+        :param _builtins.str reporting_controller: reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
+        :param _builtins.str reporting_instance: reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
+        :param _builtins.str type: type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
         :param Literal['events.k8s.io/v1'] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param _builtins.int deprecated_count: deprecatedCount is the deprecated field assuring backward compatibility with core.v1 Event type.
         :param _builtins.str deprecated_first_timestamp: deprecatedFirstTimestamp is the deprecated field assuring backward compatibility with core.v1 Event type.
@@ -90,17 +94,16 @@ class Event(dict):
         :param Literal['Event'] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
         :param '_meta.v1.ObjectMetaArgs' metadata: metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         :param _builtins.str note: note is a human-readable description of the status of this operation. Maximal length of the note is 1kB, but libraries should be prepared to handle values up to 64kB.
-        :param _builtins.str reason: reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
         :param '_core.v1.ObjectReferenceArgs' regarding: regarding contains the object this Event is about. In most cases it's an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object.
         :param '_core.v1.ObjectReferenceArgs' related: related is the optional secondary object for more complex actions. E.g. when regarding object triggers a creation or deletion of related object.
-        :param _builtins.str reporting_controller: reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
-        :param _builtins.str reporting_instance: reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
         :param 'EventSeriesArgs' series: series is data about the Event series this event represents or nil if it's a singleton Event.
-        :param _builtins.str type: type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
         """
+        pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "event_time", event_time)
-        if action is not None:
-            pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "reason", reason)
+        pulumi.set(__self__, "reporting_controller", reporting_controller)
+        pulumi.set(__self__, "reporting_instance", reporting_instance)
+        pulumi.set(__self__, "type", type)
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'events.k8s.io/v1')
         if deprecated_count is not None:
@@ -117,20 +120,20 @@ class Event(dict):
             pulumi.set(__self__, "metadata", metadata)
         if note is not None:
             pulumi.set(__self__, "note", note)
-        if reason is not None:
-            pulumi.set(__self__, "reason", reason)
         if regarding is not None:
             pulumi.set(__self__, "regarding", regarding)
         if related is not None:
             pulumi.set(__self__, "related", related)
-        if reporting_controller is not None:
-            pulumi.set(__self__, "reporting_controller", reporting_controller)
-        if reporting_instance is not None:
-            pulumi.set(__self__, "reporting_instance", reporting_instance)
         if series is not None:
             pulumi.set(__self__, "series", series)
-        if type is not None:
-            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        """
+        action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
+        """
+        return pulumi.get(self, "action")
 
     @_builtins.property
     @pulumi.getter(name="eventTime")
@@ -142,11 +145,35 @@ class Event(dict):
 
     @_builtins.property
     @pulumi.getter
-    def action(self) -> Optional[_builtins.str]:
+    def reason(self) -> _builtins.str:
         """
-        action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
+        reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
         """
-        return pulumi.get(self, "action")
+        return pulumi.get(self, "reason")
+
+    @_builtins.property
+    @pulumi.getter(name="reportingController")
+    def reporting_controller(self) -> _builtins.str:
+        """
+        reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
+        """
+        return pulumi.get(self, "reporting_controller")
+
+    @_builtins.property
+    @pulumi.getter(name="reportingInstance")
+    def reporting_instance(self) -> _builtins.str:
+        """
+        reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
+        """
+        return pulumi.get(self, "reporting_instance")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
+        """
+        return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter(name="apiVersion")
@@ -214,14 +241,6 @@ class Event(dict):
 
     @_builtins.property
     @pulumi.getter
-    def reason(self) -> Optional[_builtins.str]:
-        """
-        reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
-        """
-        return pulumi.get(self, "reason")
-
-    @_builtins.property
-    @pulumi.getter
     def regarding(self) -> Optional['_core.v1.outputs.ObjectReference']:
         """
         regarding contains the object this Event is about. In most cases it's an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object.
@@ -237,36 +256,12 @@ class Event(dict):
         return pulumi.get(self, "related")
 
     @_builtins.property
-    @pulumi.getter(name="reportingController")
-    def reporting_controller(self) -> Optional[_builtins.str]:
-        """
-        reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
-        """
-        return pulumi.get(self, "reporting_controller")
-
-    @_builtins.property
-    @pulumi.getter(name="reportingInstance")
-    def reporting_instance(self) -> Optional[_builtins.str]:
-        """
-        reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
-        """
-        return pulumi.get(self, "reporting_instance")
-
-    @_builtins.property
     @pulumi.getter
     def series(self) -> Optional['outputs.EventSeries']:
         """
         series is data about the Event series this event represents or nil if it's a singleton Event.
         """
         return pulumi.get(self, "series")
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
-        """
-        type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
-        """
-        return pulumi.get(self, "type")
 
 
 @pulumi.output_type

@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 
 
 /**
- * StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+ * StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
  * 
  */
 public final class StorageHealthConditionArgs extends com.pulumi.resources.ResourceArgs {
@@ -36,14 +36,14 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * lastTransitionTime is when this condition first appeared at its current state.
+     * lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
      * 
      */
     @Import(name="lastTransitionTime")
     private @Nullable Output<String> lastTransitionTime;
 
     /**
-     * @return lastTransitionTime is when this condition first appeared at its current state.
+     * @return lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
      * 
      */
     public Optional<Output<String>> lastTransitionTime() {
@@ -51,14 +51,14 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+     * message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+     * @return message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
      * 
      */
     public Optional<Output<String>> message() {
@@ -66,14 +66,14 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+     * reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
      * 
      */
     @Import(name="reason", required=true)
     private Output<String> reason;
 
     /**
-     * @return reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+     * @return reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
      * 
      */
     public Output<String> reason() {
@@ -81,14 +81,18 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * status is the health status category. One of &#34;StorageUnreachable&#34;, &#34;StorageDegraded&#34;.
+     * status is the health status category. Possible values are: - &#34;StorageHealthUnknown&#34;: the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - &#34;StorageUnreachable&#34;: the storage backend is unreachable. - &#34;StorageDegraded&#34;: the storage backend is functioning with reduced capability. - &#34;StorageHealthy&#34;: the storage backend is healthy as seen from this node.
+     * 
+     * Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
      * 
      */
     @Import(name="status", required=true)
     private Output<String> status;
 
     /**
-     * @return status is the health status category. One of &#34;StorageUnreachable&#34;, &#34;StorageDegraded&#34;.
+     * @return status is the health status category. Possible values are: - &#34;StorageHealthUnknown&#34;: the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - &#34;StorageUnreachable&#34;: the storage backend is unreachable. - &#34;StorageDegraded&#34;: the storage backend is functioning with reduced capability. - &#34;StorageHealthy&#34;: the storage backend is healthy as seen from this node.
+     * 
+     * Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
      * 
      */
     public Output<String> status() {
@@ -161,7 +165,7 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param lastTransitionTime lastTransitionTime is when this condition first appeared at its current state.
+         * @param lastTransitionTime lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
          * 
          * @return builder
          * 
@@ -172,7 +176,7 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param lastTransitionTime lastTransitionTime is when this condition first appeared at its current state.
+         * @param lastTransitionTime lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
          * 
          * @return builder
          * 
@@ -182,7 +186,7 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param message message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+         * @param message message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
          * 
          * @return builder
          * 
@@ -193,7 +197,7 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param message message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+         * @param message message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
          * 
          * @return builder
          * 
@@ -203,7 +207,7 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param reason reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+         * @param reason reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
          * 
          * @return builder
          * 
@@ -214,7 +218,7 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param reason reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+         * @param reason reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
          * 
          * @return builder
          * 
@@ -224,7 +228,9 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status status is the health status category. One of &#34;StorageUnreachable&#34;, &#34;StorageDegraded&#34;.
+         * @param status status is the health status category. Possible values are: - &#34;StorageHealthUnknown&#34;: the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - &#34;StorageUnreachable&#34;: the storage backend is unreachable. - &#34;StorageDegraded&#34;: the storage backend is functioning with reduced capability. - &#34;StorageHealthy&#34;: the storage backend is healthy as seen from this node.
+         * 
+         * Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
          * 
          * @return builder
          * 
@@ -235,7 +241,9 @@ public final class StorageHealthConditionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status status is the health status category. One of &#34;StorageUnreachable&#34;, &#34;StorageDegraded&#34;.
+         * @param status status is the health status category. Possible values are: - &#34;StorageHealthUnknown&#34;: the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - &#34;StorageUnreachable&#34;: the storage backend is unreachable. - &#34;StorageDegraded&#34;: the storage backend is functioning with reduced capability. - &#34;StorageHealthy&#34;: the storage backend is healthy as seen from this node.
+         * 
+         * Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
          * 
          * @return builder
          * 

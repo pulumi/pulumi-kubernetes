@@ -5,6 +5,7 @@ package com.pulumi.kubernetes.resource.v1alpha3.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -20,7 +21,26 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
     public static final DeviceTaintSelectorPatchArgs Empty = new DeviceTaintSelectorPatchArgs();
 
     /**
-     * If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+     * all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+     * 
+     * Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+     * 
+     */
+    @Import(name="all")
+    private @Nullable Output<Boolean> all;
+
+    /**
+     * @return all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+     * 
+     * Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+     * 
+     */
+    public Optional<Output<Boolean>> all() {
+        return Optional.ofNullable(this.all);
+    }
+
+    /**
+     * device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
      * 
      * Setting also driver and pool may be required to avoid ambiguity, but is not required.
      * 
@@ -29,7 +49,7 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
     private @Nullable Output<String> device;
 
     /**
-     * @return If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+     * @return device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
      * 
      * Setting also driver and pool may be required to avoid ambiguity, but is not required.
      * 
@@ -39,14 +59,14 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+     * driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
      * 
      */
     @Import(name="driver")
     private @Nullable Output<String> driver;
 
     /**
-     * @return If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+     * @return driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
      * 
      */
     public Optional<Output<String>> driver() {
@@ -54,7 +74,7 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * If pool is set, only devices in that pool are selected.
+     * pool is the pool name. If pool is set, only devices in that pool are selected.
      * 
      * Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
      * 
@@ -63,7 +83,7 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
     private @Nullable Output<String> pool;
 
     /**
-     * @return If pool is set, only devices in that pool are selected.
+     * @return pool is the pool name. If pool is set, only devices in that pool are selected.
      * 
      * Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
      * 
@@ -75,6 +95,7 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
     private DeviceTaintSelectorPatchArgs() {}
 
     private DeviceTaintSelectorPatchArgs(DeviceTaintSelectorPatchArgs $) {
+        this.all = $.all;
         this.device = $.device;
         this.driver = $.driver;
         this.pool = $.pool;
@@ -99,7 +120,32 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param device If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+         * @param all all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+         * 
+         * Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder all(@Nullable Output<Boolean> all) {
+            $.all = all;
+            return this;
+        }
+
+        /**
+         * @param all all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+         * 
+         * Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder all(Boolean all) {
+            return all(Output.of(all));
+        }
+
+        /**
+         * @param device device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
          * 
          * Setting also driver and pool may be required to avoid ambiguity, but is not required.
          * 
@@ -112,7 +158,7 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param device If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+         * @param device device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
          * 
          * Setting also driver and pool may be required to avoid ambiguity, but is not required.
          * 
@@ -124,7 +170,7 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param driver If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+         * @param driver driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
          * 
          * @return builder
          * 
@@ -135,7 +181,7 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param driver If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+         * @param driver driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
          * 
          * @return builder
          * 
@@ -145,7 +191,7 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param pool If pool is set, only devices in that pool are selected.
+         * @param pool pool is the pool name. If pool is set, only devices in that pool are selected.
          * 
          * Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
          * 
@@ -158,7 +204,7 @@ public final class DeviceTaintSelectorPatchArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param pool If pool is set, only devices in that pool are selected.
+         * @param pool pool is the pool name. If pool is set, only devices in that pool are selected.
          * 
          * Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
          * 

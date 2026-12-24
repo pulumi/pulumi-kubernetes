@@ -22,7 +22,7 @@ public final class ContainerRestartRuleOnExitCodesPatchArgs extends com.pulumi.r
     public static final ContainerRestartRuleOnExitCodesPatchArgs Empty = new ContainerRestartRuleOnExitCodesPatchArgs();
 
     /**
-     * Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
+     * operator represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
      *   set of specified values.
      * - NotIn: the requirement is satisfied if the container exit code is
      *   not in the set of specified values.
@@ -32,7 +32,7 @@ public final class ContainerRestartRuleOnExitCodesPatchArgs extends com.pulumi.r
     private @Nullable Output<String> operator;
 
     /**
-     * @return Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
+     * @return operator represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
      *   set of specified values.
      * - NotIn: the requirement is satisfied if the container exit code is
      *   not in the set of specified values.
@@ -43,14 +43,14 @@ public final class ContainerRestartRuleOnExitCodesPatchArgs extends com.pulumi.r
     }
 
     /**
-     * Specifies the set of values to check for container exit codes. At most 255 elements are allowed.
+     * values specifies the set of values to check for container exit codes. At most 255 elements are allowed.
      * 
      */
     @Import(name="values")
     private @Nullable Output<List<Integer>> values;
 
     /**
-     * @return Specifies the set of values to check for container exit codes. At most 255 elements are allowed.
+     * @return values specifies the set of values to check for container exit codes. At most 255 elements are allowed.
      * 
      */
     public Optional<Output<List<Integer>>> values() {
@@ -83,7 +83,7 @@ public final class ContainerRestartRuleOnExitCodesPatchArgs extends com.pulumi.r
         }
 
         /**
-         * @param operator Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
+         * @param operator operator represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
          *   set of specified values.
          * - NotIn: the requirement is satisfied if the container exit code is
          *   not in the set of specified values.
@@ -97,7 +97,7 @@ public final class ContainerRestartRuleOnExitCodesPatchArgs extends com.pulumi.r
         }
 
         /**
-         * @param operator Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
+         * @param operator operator represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
          *   set of specified values.
          * - NotIn: the requirement is satisfied if the container exit code is
          *   not in the set of specified values.
@@ -110,7 +110,7 @@ public final class ContainerRestartRuleOnExitCodesPatchArgs extends com.pulumi.r
         }
 
         /**
-         * @param values Specifies the set of values to check for container exit codes. At most 255 elements are allowed.
+         * @param values values specifies the set of values to check for container exit codes. At most 255 elements are allowed.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class ContainerRestartRuleOnExitCodesPatchArgs extends com.pulumi.r
         }
 
         /**
-         * @param values Specifies the set of values to check for container exit codes. At most 255 elements are allowed.
+         * @param values values specifies the set of values to check for container exit codes. At most 255 elements are allowed.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class ContainerRestartRuleOnExitCodesPatchArgs extends com.pulumi.r
         }
 
         /**
-         * @param values Specifies the set of values to check for container exit codes. At most 255 elements are allowed.
+         * @param values values specifies the set of values to check for container exit codes. At most 255 elements are allowed.
          * 
          * @return builder
          * 

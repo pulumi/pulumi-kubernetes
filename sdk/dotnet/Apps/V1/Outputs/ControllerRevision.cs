@@ -21,7 +21,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
         /// </summary>
         public readonly string ApiVersion;
         /// <summary>
-        /// Data is the serialized representation of the state.
+        /// data is the serialized representation of the state.
         /// </summary>
         public readonly System.Text.Json.JsonElement Data;
         /// <summary>
@@ -29,11 +29,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta Metadata;
         /// <summary>
-        /// Revision indicates the revision of the state represented by Data.
+        /// revision indicates the revision of the state represented by Data.
         /// </summary>
         public readonly int Revision;
 

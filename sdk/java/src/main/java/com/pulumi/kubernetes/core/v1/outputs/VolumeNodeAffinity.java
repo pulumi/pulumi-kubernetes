@@ -4,10 +4,9 @@
 package com.pulumi.kubernetes.core.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.core.v1.outputs.NodeSelector;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class VolumeNodeAffinity {
@@ -15,15 +14,15 @@ public final class VolumeNodeAffinity {
      * @return required specifies hard node constraints that must be met.
      * 
      */
-    private @Nullable NodeSelector required;
+    private NodeSelector required;
 
     private VolumeNodeAffinity() {}
     /**
      * @return required specifies hard node constraints that must be met.
      * 
      */
-    public Optional<NodeSelector> required() {
-        return Optional.ofNullable(this.required);
+    public NodeSelector required() {
+        return this.required;
     }
 
     public static Builder builder() {
@@ -35,7 +34,7 @@ public final class VolumeNodeAffinity {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable NodeSelector required;
+        private NodeSelector required;
         public Builder() {}
         public Builder(VolumeNodeAffinity defaults) {
     	      Objects.requireNonNull(defaults);
@@ -43,8 +42,10 @@ public final class VolumeNodeAffinity {
         }
 
         @CustomType.Setter
-        public Builder required(@Nullable NodeSelector required) {
-
+        public Builder required(NodeSelector required) {
+            if (required == null) {
+              throw new MissingRequiredPropertyException("VolumeNodeAffinity", "required");
+            }
             this.required = required;
             return this;
         }

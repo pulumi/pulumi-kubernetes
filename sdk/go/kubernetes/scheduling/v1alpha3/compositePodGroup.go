@@ -41,6 +41,12 @@ func NewCompositePodGroup(ctx *pulumi.Context,
 	}
 	args.ApiVersion = pulumi.StringPtr("scheduling.k8s.io/v1alpha3")
 	args.Kind = pulumi.StringPtr("CompositePodGroup")
+	aliases := pulumi.Aliases([]pulumi.Alias{
+		{
+			Type: pulumi.String("kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroup"),
+		},
+	})
+	opts = append(opts, aliases)
 	opts = utilities.PkgResourceDefaultOpts(opts)
 	var resource CompositePodGroup
 	err := ctx.RegisterResource("kubernetes:scheduling.k8s.io/v1alpha3:CompositePodGroup", name, args, &resource, opts...)

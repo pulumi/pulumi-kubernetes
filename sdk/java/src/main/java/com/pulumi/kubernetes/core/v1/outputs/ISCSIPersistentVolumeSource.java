@@ -50,7 +50,7 @@ public final class ISCSIPersistentVolumeSource {
      * @return lun is iSCSI Target Lun number.
      * 
      */
-    private Integer lun;
+    private @Nullable Integer lun;
     /**
      * @return portals is the iSCSI Target Portal List. The Portal is either an IP or ip_addr:port if the port is other than default (typically TCP ports 860 and 3260).
      * 
@@ -119,8 +119,8 @@ public final class ISCSIPersistentVolumeSource {
      * @return lun is iSCSI Target Lun number.
      * 
      */
-    public Integer lun() {
-        return this.lun;
+    public Optional<Integer> lun() {
+        return Optional.ofNullable(this.lun);
     }
     /**
      * @return portals is the iSCSI Target Portal List. The Portal is either an IP or ip_addr:port if the port is other than default (typically TCP ports 860 and 3260).
@@ -166,7 +166,7 @@ public final class ISCSIPersistentVolumeSource {
         private @Nullable String initiatorName;
         private String iqn;
         private @Nullable String iscsiInterface;
-        private Integer lun;
+        private @Nullable Integer lun;
         private @Nullable List<String> portals;
         private @Nullable Boolean readOnly;
         private @Nullable SecretReference secretRef;
@@ -226,10 +226,8 @@ public final class ISCSIPersistentVolumeSource {
             return this;
         }
         @CustomType.Setter
-        public Builder lun(Integer lun) {
-            if (lun == null) {
-              throw new MissingRequiredPropertyException("ISCSIPersistentVolumeSource", "lun");
-            }
+        public Builder lun(@Nullable Integer lun) {
+
             this.lun = lun;
             return this;
         }

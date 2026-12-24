@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerUserPatch {
     /**
-     * @return Linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
+     * @return linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
      * 
      */
     private @Nullable LinuxContainerUserPatch linux;
 
     private ContainerUserPatch() {}
     /**
-     * @return Linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
+     * @return linux holds user identity information initially attached to the first process of the containers in Linux. Note that the actual running identity can be changed if the process has enough privilege to do so.
      * 
      */
     public Optional<LinuxContainerUserPatch> linux() {

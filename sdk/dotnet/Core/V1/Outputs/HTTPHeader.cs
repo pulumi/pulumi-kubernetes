@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class HTTPHeader
     {
         /// <summary>
-        /// The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+        /// name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The header field value
+        /// value is the header field value
         /// </summary>
         public readonly string Value;
 

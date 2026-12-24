@@ -51,21 +51,21 @@ public class ResourceClaimTemplate extends com.pulumi.resources.CustomResource {
         return this.kind;
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object&#39;s metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * Describes the ResourceClaim that is to be generated.
+     * spec describes the ResourceClaim that is to be generated.
      * 
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      * 
@@ -74,7 +74,7 @@ public class ResourceClaimTemplate extends com.pulumi.resources.CustomResource {
     private Output<ResourceClaimTemplateSpec> spec;
 
     /**
-     * @return Describes the ResourceClaim that is to be generated.
+     * @return spec describes the ResourceClaim that is to be generated.
      * 
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      * 

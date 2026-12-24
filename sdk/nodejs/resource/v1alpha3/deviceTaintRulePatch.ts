@@ -62,17 +62,17 @@ export class DeviceTaintRulePatch extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"DeviceTaintRule">;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMetaPatch>;
     /**
-     * Spec specifies the selector and one taint.
+     * spec specifies the selector and one taint.
      *
      * Changing the spec automatically increments the metadata.generation number.
      */
     declare public readonly spec: pulumi.Output<outputs.resource.v1alpha3.DeviceTaintRuleSpecPatch>;
     /**
-     * Status provides information about what was requested in the spec.
+     * status provides information about what was requested in the spec.
      */
     declare public /*out*/ readonly status: pulumi.Output<outputs.resource.v1alpha3.DeviceTaintRuleStatusPatch>;
 
@@ -119,11 +119,11 @@ export interface DeviceTaintRulePatchArgs {
      */
     kind?: pulumi.Input<"DeviceTaintRule" | undefined>;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMetaPatch | undefined>;
     /**
-     * Spec specifies the selector and one taint.
+     * spec specifies the selector and one taint.
      *
      * Changing the spec automatically increments the metadata.generation number.
      */

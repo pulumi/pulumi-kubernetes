@@ -32,8 +32,8 @@ class StatefulSetPatchArgs:
 
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['StatefulSet']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['StatefulSetSpecPatchArgs'] spec: Spec defines the desired identities of pods in this set.
+        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['StatefulSetSpecPatchArgs'] spec: spec defines the desired identities of pods in this set.
         """
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'apps/v1')
@@ -72,7 +72,7 @@ class StatefulSetPatchArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaPatchArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -84,7 +84,7 @@ class StatefulSetPatchArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional['StatefulSetSpecPatchArgs']]:
         """
-        Spec defines the desired identities of pods in this set.
+        spec defines the desired identities of pods in this set.
         """
         return pulumi.get(self, "spec")
 
@@ -134,8 +134,8 @@ class StatefulSetPatch(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['StatefulSet']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input[Union['StatefulSetSpecPatchArgs', 'StatefulSetSpecPatchArgsDict', 'outputs.StatefulSetSpecPatch']] spec: Spec defines the desired identities of pods in this set.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input[Union['StatefulSetSpecPatchArgs', 'StatefulSetSpecPatchArgsDict', 'outputs.StatefulSetSpecPatch']] spec: spec defines the desired identities of pods in this set.
         """
         ...
     @overload
@@ -259,7 +259,7 @@ class StatefulSetPatch(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Optional['_meta.v1.outputs.ObjectMetaPatch']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -267,7 +267,7 @@ class StatefulSetPatch(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output[Optional['outputs.StatefulSetSpecPatch']]:
         """
-        Spec defines the desired identities of pods in this set.
+        spec defines the desired identities of pods in this set.
         """
         return pulumi.get(self, "spec")
 
@@ -275,7 +275,7 @@ class StatefulSetPatch(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[Optional['outputs.StatefulSetStatusPatch']]:
         """
-        Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+        status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
         """
         return pulumi.get(self, "status")
 

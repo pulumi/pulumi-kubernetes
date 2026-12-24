@@ -26,17 +26,17 @@ public final class Deployment {
      */
     private @Nullable String kind;
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     private @Nullable ObjectMeta metadata;
     /**
-     * @return Specification of the desired behavior of the Deployment.
+     * @return spec defines the desired behavior of the Deployment.
      * 
      */
     private DeploymentSpec spec;
     /**
-     * @return Most recently observed status of the Deployment.
+     * @return status is the most recently observed status of the Deployment.
      * 
      */
     private @Nullable DeploymentStatus status;
@@ -57,21 +57,21 @@ public final class Deployment {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }
     /**
-     * @return Specification of the desired behavior of the Deployment.
+     * @return spec defines the desired behavior of the Deployment.
      * 
      */
     public DeploymentSpec spec() {
         return this.spec;
     }
     /**
-     * @return Most recently observed status of the Deployment.
+     * @return status is the most recently observed status of the Deployment.
      * 
      */
     public Optional<DeploymentStatus> status() {

@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class NodeSelector {
     /**
-     * @return Required. A list of node selector terms. The terms are ORed.
+     * @return nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
      * 
      */
     private List<NodeSelectorTerm> nodeSelectorTerms;
 
     private NodeSelector() {}
     /**
-     * @return Required. A list of node selector terms. The terms are ORed.
+     * @return nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
      * 
      */
     public List<NodeSelectorTerm> nodeSelectorTerms() {

@@ -21,14 +21,14 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
     public static final JobConditionArgs Empty = new JobConditionArgs();
 
     /**
-     * Last time the condition was checked.
+     * lastProbeTime is the last time the condition was checked.
      * 
      */
     @Import(name="lastProbeTime")
     private @Nullable Output<String> lastProbeTime;
 
     /**
-     * @return Last time the condition was checked.
+     * @return lastProbeTime is the last time the condition was checked.
      * 
      */
     public Optional<Output<String>> lastProbeTime() {
@@ -36,14 +36,14 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Last time the condition transit from one status to another.
+     * lastTransitionTime is the last time the condition transit from one status to another.
      * 
      */
     @Import(name="lastTransitionTime")
     private @Nullable Output<String> lastTransitionTime;
 
     /**
-     * @return Last time the condition transit from one status to another.
+     * @return lastTransitionTime is the last time the condition transit from one status to another.
      * 
      */
     public Optional<Output<String>> lastTransitionTime() {
@@ -51,14 +51,14 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Human readable message indicating details about last transition.
+     * message is human readable message indicating details about last transition.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return Human readable message indicating details about last transition.
+     * @return message is human readable message indicating details about last transition.
      * 
      */
     public Optional<Output<String>> message() {
@@ -66,14 +66,14 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (brief) reason for the condition&#39;s last transition.
+     * reason is the brief reason for the condition&#39;s last transition.
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return (brief) reason for the condition&#39;s last transition.
+     * @return reason is the brief reason for the condition&#39;s last transition.
      * 
      */
     public Optional<Output<String>> reason() {
@@ -81,14 +81,14 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status is the status of the condition, one of True, False, Unknown.
      * 
      */
     @Import(name="status", required=true)
     private Output<String> status;
 
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status is the status of the condition, one of True, False, Unknown.
      * 
      */
     public Output<String> status() {
@@ -96,14 +96,14 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of job condition, Complete or Failed.
+     * type is the type of job condition, Complete or Failed.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Type of job condition, Complete or Failed.
+     * @return type is the type of job condition, Complete or Failed.
      * 
      */
     public Output<String> type() {
@@ -140,7 +140,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastProbeTime Last time the condition was checked.
+         * @param lastProbeTime lastProbeTime is the last time the condition was checked.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastProbeTime Last time the condition was checked.
+         * @param lastProbeTime lastProbeTime is the last time the condition was checked.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastTransitionTime Last time the condition transit from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transit from one status to another.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastTransitionTime Last time the condition transit from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transit from one status to another.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param message Human readable message indicating details about last transition.
+         * @param message message is human readable message indicating details about last transition.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param message Human readable message indicating details about last transition.
+         * @param message message is human readable message indicating details about last transition.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reason (brief) reason for the condition&#39;s last transition.
+         * @param reason reason is the brief reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reason (brief) reason for the condition&#39;s last transition.
+         * @param reason reason is the brief reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status of the condition, one of True, False, Unknown.
+         * @param status status is the status of the condition, one of True, False, Unknown.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status of the condition, one of True, False, Unknown.
+         * @param status status is the status of the condition, one of True, False, Unknown.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type of job condition, Complete or Failed.
+         * @param type type is the type of job condition, Complete or Failed.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class JobConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type of job condition, Complete or Failed.
+         * @param type type is the type of job condition, Complete or Failed.
          * 
          * @return builder
          * 

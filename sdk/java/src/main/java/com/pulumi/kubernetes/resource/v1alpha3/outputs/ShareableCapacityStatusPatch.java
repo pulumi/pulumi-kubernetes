@@ -12,50 +12,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ShareableCapacityStatusPatch {
     /**
-     * @return Available is Total minus Consumed, never negative.
+     * @return available is Total minus Consumed, never negative.
      * 
      */
     private @Nullable String available;
     /**
-     * @return Consumed is the amount drawn by current allocations.
+     * @return consumed is the amount drawn by current allocations.
      * 
      */
     private @Nullable String consumed;
     /**
-     * @return Name is the capacity name.
+     * @return name is the capacity name.
      * 
      */
     private @Nullable String name;
     /**
-     * @return Total is the sum of this capacity across shareable devices in the pool.
+     * @return total is the sum of this capacity across shareable devices in the pool.
      * 
      */
     private @Nullable String total;
 
     private ShareableCapacityStatusPatch() {}
     /**
-     * @return Available is Total minus Consumed, never negative.
+     * @return available is Total minus Consumed, never negative.
      * 
      */
     public Optional<String> available() {
         return Optional.ofNullable(this.available);
     }
     /**
-     * @return Consumed is the amount drawn by current allocations.
+     * @return consumed is the amount drawn by current allocations.
      * 
      */
     public Optional<String> consumed() {
         return Optional.ofNullable(this.consumed);
     }
     /**
-     * @return Name is the capacity name.
+     * @return name is the capacity name.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Total is the sum of this capacity across shareable devices in the pool.
+     * @return total is the sum of this capacity across shareable devices in the pool.
      * 
      */
     public Optional<String> total() {

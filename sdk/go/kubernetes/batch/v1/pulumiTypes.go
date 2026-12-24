@@ -9,7 +9,7 @@ import (
 
 	corev1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/core/v1"
 	metav1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/meta/v1"
-	schedulingv1alpha3 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/scheduling/v1alpha3"
+	schedulingv1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/scheduling/v1"
 	"github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/utilities"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -22,11 +22,11 @@ type CronJobType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec CronJobSpec `pulumi:"spec"`
-	// Current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *CronJobStatus `pulumi:"status"`
 }
 
@@ -47,11 +47,11 @@ type CronJobTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec CronJobSpecInput `pulumi:"spec"`
-	// Current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status CronJobStatusPtrInput `pulumi:"status"`
 }
 
@@ -117,17 +117,17 @@ func (o CronJobTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CronJobType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o CronJobTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v CronJobType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec is the specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o CronJobTypeOutput) Spec() CronJobSpecOutput {
 	return o.ApplyT(func(v CronJobType) CronJobSpec { return v.Spec }).(CronJobSpecOutput)
 }
 
-// Current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o CronJobTypeOutput) Status() CronJobStatusPtrOutput {
 	return o.ApplyT(func(v CronJobType) *CronJobStatus { return v.Status }).(CronJobStatusPtrOutput)
 }
@@ -240,11 +240,11 @@ type CronJobPatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec *CronJobSpecPatch `pulumi:"spec"`
-	// Current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *CronJobStatusPatch `pulumi:"status"`
 }
 
@@ -265,11 +265,11 @@ type CronJobPatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec CronJobSpecPatchPtrInput `pulumi:"spec"`
-	// Current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status CronJobStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -310,40 +310,40 @@ func (o CronJobPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CronJobPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o CronJobPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v CronJobPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec is the specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o CronJobPatchTypeOutput) Spec() CronJobSpecPatchPtrOutput {
 	return o.ApplyT(func(v CronJobPatchType) *CronJobSpecPatch { return v.Spec }).(CronJobSpecPatchPtrOutput)
 }
 
-// Current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o CronJobPatchTypeOutput) Status() CronJobStatusPatchPtrOutput {
 	return o.ApplyT(func(v CronJobPatchType) *CronJobStatusPatch { return v.Status }).(CronJobStatusPatchPtrOutput)
 }
 
 // CronJobSpec describes how the job execution will look like and when it will actually run.
 type CronJobSpec struct {
-	// Specifies how to treat concurrent executions of a Job. Valid values are:
+	// concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 	//
 	// - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
 	ConcurrencyPolicy *string `pulumi:"concurrencyPolicy"`
-	// The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+	// failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
 	FailedJobsHistoryLimit *int `pulumi:"failedJobsHistoryLimit"`
-	// Specifies the job that will be created when executing a CronJob.
+	// jobTemplate specifies the job that will be created when executing a CronJob.
 	JobTemplate JobTemplateSpec `pulumi:"jobTemplate"`
-	// The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+	// schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
 	Schedule string `pulumi:"schedule"`
-	// Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+	// startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
 	StartingDeadlineSeconds *int `pulumi:"startingDeadlineSeconds"`
-	// The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+	// successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
 	SuccessfulJobsHistoryLimit *int `pulumi:"successfulJobsHistoryLimit"`
-	// This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+	// suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
 	Suspend *bool `pulumi:"suspend"`
-	// The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+	// timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
 	TimeZone *string `pulumi:"timeZone"`
 }
 
@@ -360,23 +360,23 @@ type CronJobSpecInput interface {
 
 // CronJobSpec describes how the job execution will look like and when it will actually run.
 type CronJobSpecArgs struct {
-	// Specifies how to treat concurrent executions of a Job. Valid values are:
+	// concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 	//
 	// - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
 	ConcurrencyPolicy pulumi.StringPtrInput `pulumi:"concurrencyPolicy"`
-	// The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+	// failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
 	FailedJobsHistoryLimit pulumi.IntPtrInput `pulumi:"failedJobsHistoryLimit"`
-	// Specifies the job that will be created when executing a CronJob.
+	// jobTemplate specifies the job that will be created when executing a CronJob.
 	JobTemplate JobTemplateSpecInput `pulumi:"jobTemplate"`
-	// The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+	// schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
 	Schedule pulumi.StringInput `pulumi:"schedule"`
-	// Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+	// startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
 	StartingDeadlineSeconds pulumi.IntPtrInput `pulumi:"startingDeadlineSeconds"`
-	// The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+	// successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
 	SuccessfulJobsHistoryLimit pulumi.IntPtrInput `pulumi:"successfulJobsHistoryLimit"`
-	// This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+	// suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
 	Suspend pulumi.BoolPtrInput `pulumi:"suspend"`
-	// The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+	// timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
 	TimeZone pulumi.StringPtrInput `pulumi:"timeZone"`
 }
 
@@ -407,67 +407,67 @@ func (o CronJobSpecOutput) ToCronJobSpecOutputWithContext(ctx context.Context) C
 	return o
 }
 
-// Specifies how to treat concurrent executions of a Job. Valid values are:
+// concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 //
 // - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
 func (o CronJobSpecOutput) ConcurrencyPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CronJobSpec) *string { return v.ConcurrencyPolicy }).(pulumi.StringPtrOutput)
 }
 
-// The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+// failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
 func (o CronJobSpecOutput) FailedJobsHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CronJobSpec) *int { return v.FailedJobsHistoryLimit }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the job that will be created when executing a CronJob.
+// jobTemplate specifies the job that will be created when executing a CronJob.
 func (o CronJobSpecOutput) JobTemplate() JobTemplateSpecOutput {
 	return o.ApplyT(func(v CronJobSpec) JobTemplateSpec { return v.JobTemplate }).(JobTemplateSpecOutput)
 }
 
-// The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+// schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
 func (o CronJobSpecOutput) Schedule() pulumi.StringOutput {
 	return o.ApplyT(func(v CronJobSpec) string { return v.Schedule }).(pulumi.StringOutput)
 }
 
-// Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+// startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
 func (o CronJobSpecOutput) StartingDeadlineSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CronJobSpec) *int { return v.StartingDeadlineSeconds }).(pulumi.IntPtrOutput)
 }
 
-// The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+// successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
 func (o CronJobSpecOutput) SuccessfulJobsHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CronJobSpec) *int { return v.SuccessfulJobsHistoryLimit }).(pulumi.IntPtrOutput)
 }
 
-// This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+// suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
 func (o CronJobSpecOutput) Suspend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CronJobSpec) *bool { return v.Suspend }).(pulumi.BoolPtrOutput)
 }
 
-// The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+// timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
 func (o CronJobSpecOutput) TimeZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CronJobSpec) *string { return v.TimeZone }).(pulumi.StringPtrOutput)
 }
 
 // CronJobSpec describes how the job execution will look like and when it will actually run.
 type CronJobSpecPatch struct {
-	// Specifies how to treat concurrent executions of a Job. Valid values are:
+	// concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 	//
 	// - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
 	ConcurrencyPolicy *string `pulumi:"concurrencyPolicy"`
-	// The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+	// failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
 	FailedJobsHistoryLimit *int `pulumi:"failedJobsHistoryLimit"`
-	// Specifies the job that will be created when executing a CronJob.
+	// jobTemplate specifies the job that will be created when executing a CronJob.
 	JobTemplate *JobTemplateSpecPatch `pulumi:"jobTemplate"`
-	// The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+	// schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
 	Schedule *string `pulumi:"schedule"`
-	// Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+	// startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
 	StartingDeadlineSeconds *int `pulumi:"startingDeadlineSeconds"`
-	// The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+	// successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
 	SuccessfulJobsHistoryLimit *int `pulumi:"successfulJobsHistoryLimit"`
-	// This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+	// suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
 	Suspend *bool `pulumi:"suspend"`
-	// The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+	// timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
 	TimeZone *string `pulumi:"timeZone"`
 }
 
@@ -484,23 +484,23 @@ type CronJobSpecPatchInput interface {
 
 // CronJobSpec describes how the job execution will look like and when it will actually run.
 type CronJobSpecPatchArgs struct {
-	// Specifies how to treat concurrent executions of a Job. Valid values are:
+	// concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 	//
 	// - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
 	ConcurrencyPolicy pulumi.StringPtrInput `pulumi:"concurrencyPolicy"`
-	// The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+	// failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
 	FailedJobsHistoryLimit pulumi.IntPtrInput `pulumi:"failedJobsHistoryLimit"`
-	// Specifies the job that will be created when executing a CronJob.
+	// jobTemplate specifies the job that will be created when executing a CronJob.
 	JobTemplate JobTemplateSpecPatchPtrInput `pulumi:"jobTemplate"`
-	// The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+	// schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
 	Schedule pulumi.StringPtrInput `pulumi:"schedule"`
-	// Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+	// startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
 	StartingDeadlineSeconds pulumi.IntPtrInput `pulumi:"startingDeadlineSeconds"`
-	// The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+	// successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
 	SuccessfulJobsHistoryLimit pulumi.IntPtrInput `pulumi:"successfulJobsHistoryLimit"`
-	// This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+	// suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
 	Suspend pulumi.BoolPtrInput `pulumi:"suspend"`
-	// The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+	// timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
 	TimeZone pulumi.StringPtrInput `pulumi:"timeZone"`
 }
 
@@ -582,44 +582,44 @@ func (o CronJobSpecPatchOutput) ToCronJobSpecPatchPtrOutputWithContext(ctx conte
 	}).(CronJobSpecPatchPtrOutput)
 }
 
-// Specifies how to treat concurrent executions of a Job. Valid values are:
+// concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 //
 // - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
 func (o CronJobSpecPatchOutput) ConcurrencyPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CronJobSpecPatch) *string { return v.ConcurrencyPolicy }).(pulumi.StringPtrOutput)
 }
 
-// The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+// failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
 func (o CronJobSpecPatchOutput) FailedJobsHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CronJobSpecPatch) *int { return v.FailedJobsHistoryLimit }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the job that will be created when executing a CronJob.
+// jobTemplate specifies the job that will be created when executing a CronJob.
 func (o CronJobSpecPatchOutput) JobTemplate() JobTemplateSpecPatchPtrOutput {
 	return o.ApplyT(func(v CronJobSpecPatch) *JobTemplateSpecPatch { return v.JobTemplate }).(JobTemplateSpecPatchPtrOutput)
 }
 
-// The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+// schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
 func (o CronJobSpecPatchOutput) Schedule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CronJobSpecPatch) *string { return v.Schedule }).(pulumi.StringPtrOutput)
 }
 
-// Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+// startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
 func (o CronJobSpecPatchOutput) StartingDeadlineSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CronJobSpecPatch) *int { return v.StartingDeadlineSeconds }).(pulumi.IntPtrOutput)
 }
 
-// The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+// successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
 func (o CronJobSpecPatchOutput) SuccessfulJobsHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CronJobSpecPatch) *int { return v.SuccessfulJobsHistoryLimit }).(pulumi.IntPtrOutput)
 }
 
-// This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+// suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
 func (o CronJobSpecPatchOutput) Suspend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CronJobSpecPatch) *bool { return v.Suspend }).(pulumi.BoolPtrOutput)
 }
 
-// The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+// timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
 func (o CronJobSpecPatchOutput) TimeZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CronJobSpecPatch) *string { return v.TimeZone }).(pulumi.StringPtrOutput)
 }
@@ -648,7 +648,7 @@ func (o CronJobSpecPatchPtrOutput) Elem() CronJobSpecPatchOutput {
 	}).(CronJobSpecPatchOutput)
 }
 
-// Specifies how to treat concurrent executions of a Job. Valid values are:
+// concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 //
 // - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
 func (o CronJobSpecPatchPtrOutput) ConcurrencyPolicy() pulumi.StringPtrOutput {
@@ -660,7 +660,7 @@ func (o CronJobSpecPatchPtrOutput) ConcurrencyPolicy() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+// failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
 func (o CronJobSpecPatchPtrOutput) FailedJobsHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CronJobSpecPatch) *int {
 		if v == nil {
@@ -670,7 +670,7 @@ func (o CronJobSpecPatchPtrOutput) FailedJobsHistoryLimit() pulumi.IntPtrOutput 
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the job that will be created when executing a CronJob.
+// jobTemplate specifies the job that will be created when executing a CronJob.
 func (o CronJobSpecPatchPtrOutput) JobTemplate() JobTemplateSpecPatchPtrOutput {
 	return o.ApplyT(func(v *CronJobSpecPatch) *JobTemplateSpecPatch {
 		if v == nil {
@@ -680,7 +680,7 @@ func (o CronJobSpecPatchPtrOutput) JobTemplate() JobTemplateSpecPatchPtrOutput {
 	}).(JobTemplateSpecPatchPtrOutput)
 }
 
-// The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+// schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
 func (o CronJobSpecPatchPtrOutput) Schedule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CronJobSpecPatch) *string {
 		if v == nil {
@@ -690,7 +690,7 @@ func (o CronJobSpecPatchPtrOutput) Schedule() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+// startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
 func (o CronJobSpecPatchPtrOutput) StartingDeadlineSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CronJobSpecPatch) *int {
 		if v == nil {
@@ -700,7 +700,7 @@ func (o CronJobSpecPatchPtrOutput) StartingDeadlineSeconds() pulumi.IntPtrOutput
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+// successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
 func (o CronJobSpecPatchPtrOutput) SuccessfulJobsHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CronJobSpecPatch) *int {
 		if v == nil {
@@ -710,7 +710,7 @@ func (o CronJobSpecPatchPtrOutput) SuccessfulJobsHistoryLimit() pulumi.IntPtrOut
 	}).(pulumi.IntPtrOutput)
 }
 
-// This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+// suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
 func (o CronJobSpecPatchPtrOutput) Suspend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CronJobSpecPatch) *bool {
 		if v == nil {
@@ -720,7 +720,7 @@ func (o CronJobSpecPatchPtrOutput) Suspend() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+// timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
 func (o CronJobSpecPatchPtrOutput) TimeZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CronJobSpecPatch) *string {
 		if v == nil {
@@ -1112,11 +1112,11 @@ type JobType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	Spec *JobSpec `pulumi:"spec"`
-	// Current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	Spec JobSpec `pulumi:"spec"`
+	// status is the current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *JobStatus `pulumi:"status"`
 }
 
@@ -1157,11 +1157,11 @@ type JobTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	Spec JobSpecPtrInput `pulumi:"spec"`
-	// Current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	Spec JobSpecInput `pulumi:"spec"`
+	// status is the current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status JobStatusPtrInput `pulumi:"status"`
 }
 
@@ -1247,17 +1247,17 @@ func (o JobTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o JobTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v JobType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-func (o JobTypeOutput) Spec() JobSpecPtrOutput {
-	return o.ApplyT(func(v JobType) *JobSpec { return v.Spec }).(JobSpecPtrOutput)
+// spec is the specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+func (o JobTypeOutput) Spec() JobSpecOutput {
+	return o.ApplyT(func(v JobType) JobSpec { return v.Spec }).(JobSpecOutput)
 }
 
-// Current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o JobTypeOutput) Status() JobStatusPtrOutput {
 	return o.ApplyT(func(v JobType) *JobStatus { return v.Status }).(JobStatusPtrOutput)
 }
@@ -1284,17 +1284,17 @@ func (o JobTypeArrayOutput) Index(i pulumi.IntInput) JobTypeOutput {
 
 // JobCondition describes current state of a job.
 type JobCondition struct {
-	// Last time the condition was checked.
+	// lastProbeTime is the last time the condition was checked.
 	LastProbeTime *string `pulumi:"lastProbeTime"`
-	// Last time the condition transit from one status to another.
+	// lastTransitionTime is the last time the condition transit from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// Human readable message indicating details about last transition.
+	// message is human readable message indicating details about last transition.
 	Message *string `pulumi:"message"`
-	// (brief) reason for the condition's last transition.
+	// reason is the brief reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status is the status of the condition, one of True, False, Unknown.
 	Status string `pulumi:"status"`
-	// Type of job condition, Complete or Failed.
+	// type is the type of job condition, Complete or Failed.
 	Type string `pulumi:"type"`
 }
 
@@ -1311,17 +1311,17 @@ type JobConditionInput interface {
 
 // JobCondition describes current state of a job.
 type JobConditionArgs struct {
-	// Last time the condition was checked.
+	// lastProbeTime is the last time the condition was checked.
 	LastProbeTime pulumi.StringPtrInput `pulumi:"lastProbeTime"`
-	// Last time the condition transit from one status to another.
+	// lastTransitionTime is the last time the condition transit from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// Human readable message indicating details about last transition.
+	// message is human readable message indicating details about last transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// (brief) reason for the condition's last transition.
+	// reason is the brief reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status is the status of the condition, one of True, False, Unknown.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Type of job condition, Complete or Failed.
+	// type is the type of job condition, Complete or Failed.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1377,32 +1377,32 @@ func (o JobConditionOutput) ToJobConditionOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Last time the condition was checked.
+// lastProbeTime is the last time the condition was checked.
 func (o JobConditionOutput) LastProbeTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobCondition) *string { return v.LastProbeTime }).(pulumi.StringPtrOutput)
 }
 
-// Last time the condition transit from one status to another.
+// lastTransitionTime is the last time the condition transit from one status to another.
 func (o JobConditionOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobCondition) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// Human readable message indicating details about last transition.
+// message is human readable message indicating details about last transition.
 func (o JobConditionOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobCondition) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// (brief) reason for the condition's last transition.
+// reason is the brief reason for the condition's last transition.
 func (o JobConditionOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobCondition) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Status of the condition, one of True, False, Unknown.
+// status is the status of the condition, one of True, False, Unknown.
 func (o JobConditionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v JobCondition) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Type of job condition, Complete or Failed.
+// type is the type of job condition, Complete or Failed.
 func (o JobConditionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v JobCondition) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1429,17 +1429,17 @@ func (o JobConditionArrayOutput) Index(i pulumi.IntInput) JobConditionOutput {
 
 // JobCondition describes current state of a job.
 type JobConditionPatch struct {
-	// Last time the condition was checked.
+	// lastProbeTime is the last time the condition was checked.
 	LastProbeTime *string `pulumi:"lastProbeTime"`
-	// Last time the condition transit from one status to another.
+	// lastTransitionTime is the last time the condition transit from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// Human readable message indicating details about last transition.
+	// message is human readable message indicating details about last transition.
 	Message *string `pulumi:"message"`
-	// (brief) reason for the condition's last transition.
+	// reason is the brief reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status is the status of the condition, one of True, False, Unknown.
 	Status *string `pulumi:"status"`
-	// Type of job condition, Complete or Failed.
+	// type is the type of job condition, Complete or Failed.
 	Type *string `pulumi:"type"`
 }
 
@@ -1456,17 +1456,17 @@ type JobConditionPatchInput interface {
 
 // JobCondition describes current state of a job.
 type JobConditionPatchArgs struct {
-	// Last time the condition was checked.
+	// lastProbeTime is the last time the condition was checked.
 	LastProbeTime pulumi.StringPtrInput `pulumi:"lastProbeTime"`
-	// Last time the condition transit from one status to another.
+	// lastTransitionTime is the last time the condition transit from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// Human readable message indicating details about last transition.
+	// message is human readable message indicating details about last transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// (brief) reason for the condition's last transition.
+	// reason is the brief reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status is the status of the condition, one of True, False, Unknown.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Type of job condition, Complete or Failed.
+	// type is the type of job condition, Complete or Failed.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -1522,32 +1522,32 @@ func (o JobConditionPatchOutput) ToJobConditionPatchOutputWithContext(ctx contex
 	return o
 }
 
-// Last time the condition was checked.
+// lastProbeTime is the last time the condition was checked.
 func (o JobConditionPatchOutput) LastProbeTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobConditionPatch) *string { return v.LastProbeTime }).(pulumi.StringPtrOutput)
 }
 
-// Last time the condition transit from one status to another.
+// lastTransitionTime is the last time the condition transit from one status to another.
 func (o JobConditionPatchOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobConditionPatch) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// Human readable message indicating details about last transition.
+// message is human readable message indicating details about last transition.
 func (o JobConditionPatchOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobConditionPatch) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// (brief) reason for the condition's last transition.
+// reason is the brief reason for the condition's last transition.
 func (o JobConditionPatchOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobConditionPatch) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Status of the condition, one of True, False, Unknown.
+// status is the status of the condition, one of True, False, Unknown.
 func (o JobConditionPatchOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobConditionPatch) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Type of job condition, Complete or Failed.
+// type is the type of job condition, Complete or Failed.
 func (o JobConditionPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobConditionPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -1680,11 +1680,11 @@ type JobPatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec *JobSpecPatch `pulumi:"spec"`
-	// Current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *JobStatusPatch `pulumi:"status"`
 }
 
@@ -1725,11 +1725,11 @@ type JobPatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec JobSpecPatchPtrInput `pulumi:"spec"`
-	// Current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status JobStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -1790,31 +1790,31 @@ func (o JobPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o JobPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v JobPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec is the specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o JobPatchTypeOutput) Spec() JobSpecPatchPtrOutput {
 	return o.ApplyT(func(v JobPatchType) *JobSpecPatch { return v.Spec }).(JobSpecPatchPtrOutput)
 }
 
-// Current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o JobPatchTypeOutput) Status() JobStatusPatchPtrOutput {
 	return o.ApplyT(func(v JobPatchType) *JobStatusPatch { return v.Status }).(JobStatusPatchPtrOutput)
 }
 
 // JobSchedulingConfiguration composes the reusable workload-aware scheduling building blocks.
 type JobSchedulingConfiguration struct {
-	// DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
-	DisruptionMode *schedulingv1alpha3.WorkloadPodGroupDisruptionMode `pulumi:"disruptionMode"`
-	// ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
-	ResourceClaims []schedulingv1alpha3.WorkloadPodGroupResourceClaim `pulumi:"resourceClaims"`
-	// SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
-	SchedulingConstraints *schedulingv1alpha3.WorkloadPodGroupSchedulingConstraints `pulumi:"schedulingConstraints"`
-	// SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
-	SchedulingPolicy *schedulingv1alpha3.WorkloadPodGroupSchedulingPolicy `pulumi:"schedulingPolicy"`
+	// disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+	DisruptionMode *schedulingv1.WorkloadPodGroupDisruptionMode `pulumi:"disruptionMode"`
+	// resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+	ResourceClaims []schedulingv1.WorkloadPodGroupResourceClaim `pulumi:"resourceClaims"`
+	// schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+	SchedulingConstraints *schedulingv1.WorkloadPodGroupSchedulingConstraints `pulumi:"schedulingConstraints"`
+	// schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+	SchedulingPolicy *schedulingv1.WorkloadPodGroupSchedulingPolicy `pulumi:"schedulingPolicy"`
 }
 
 // JobSchedulingConfigurationInput is an input type that accepts JobSchedulingConfigurationArgs and JobSchedulingConfigurationOutput values.
@@ -1830,14 +1830,14 @@ type JobSchedulingConfigurationInput interface {
 
 // JobSchedulingConfiguration composes the reusable workload-aware scheduling building blocks.
 type JobSchedulingConfigurationArgs struct {
-	// DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
-	DisruptionMode schedulingv1alpha3.WorkloadPodGroupDisruptionModePtrInput `pulumi:"disruptionMode"`
-	// ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
-	ResourceClaims schedulingv1alpha3.WorkloadPodGroupResourceClaimArrayInput `pulumi:"resourceClaims"`
-	// SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
-	SchedulingConstraints schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPtrInput `pulumi:"schedulingConstraints"`
-	// SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
-	SchedulingPolicy schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPtrInput `pulumi:"schedulingPolicy"`
+	// disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+	DisruptionMode schedulingv1.WorkloadPodGroupDisruptionModePtrInput `pulumi:"disruptionMode"`
+	// resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+	ResourceClaims schedulingv1.WorkloadPodGroupResourceClaimArrayInput `pulumi:"resourceClaims"`
+	// schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+	SchedulingConstraints schedulingv1.WorkloadPodGroupSchedulingConstraintsPtrInput `pulumi:"schedulingConstraints"`
+	// schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+	SchedulingPolicy schedulingv1.WorkloadPodGroupSchedulingPolicyPtrInput `pulumi:"schedulingPolicy"`
 }
 
 func (JobSchedulingConfigurationArgs) ElementType() reflect.Type {
@@ -1918,32 +1918,32 @@ func (o JobSchedulingConfigurationOutput) ToJobSchedulingConfigurationPtrOutputW
 	}).(JobSchedulingConfigurationPtrOutput)
 }
 
-// DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
-func (o JobSchedulingConfigurationOutput) DisruptionMode() schedulingv1alpha3.WorkloadPodGroupDisruptionModePtrOutput {
-	return o.ApplyT(func(v JobSchedulingConfiguration) *schedulingv1alpha3.WorkloadPodGroupDisruptionMode {
+// disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+func (o JobSchedulingConfigurationOutput) DisruptionMode() schedulingv1.WorkloadPodGroupDisruptionModePtrOutput {
+	return o.ApplyT(func(v JobSchedulingConfiguration) *schedulingv1.WorkloadPodGroupDisruptionMode {
 		return v.DisruptionMode
-	}).(schedulingv1alpha3.WorkloadPodGroupDisruptionModePtrOutput)
+	}).(schedulingv1.WorkloadPodGroupDisruptionModePtrOutput)
 }
 
-// ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
-func (o JobSchedulingConfigurationOutput) ResourceClaims() schedulingv1alpha3.WorkloadPodGroupResourceClaimArrayOutput {
-	return o.ApplyT(func(v JobSchedulingConfiguration) []schedulingv1alpha3.WorkloadPodGroupResourceClaim {
+// resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+func (o JobSchedulingConfigurationOutput) ResourceClaims() schedulingv1.WorkloadPodGroupResourceClaimArrayOutput {
+	return o.ApplyT(func(v JobSchedulingConfiguration) []schedulingv1.WorkloadPodGroupResourceClaim {
 		return v.ResourceClaims
-	}).(schedulingv1alpha3.WorkloadPodGroupResourceClaimArrayOutput)
+	}).(schedulingv1.WorkloadPodGroupResourceClaimArrayOutput)
 }
 
-// SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
-func (o JobSchedulingConfigurationOutput) SchedulingConstraints() schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPtrOutput {
-	return o.ApplyT(func(v JobSchedulingConfiguration) *schedulingv1alpha3.WorkloadPodGroupSchedulingConstraints {
+// schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+func (o JobSchedulingConfigurationOutput) SchedulingConstraints() schedulingv1.WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return o.ApplyT(func(v JobSchedulingConfiguration) *schedulingv1.WorkloadPodGroupSchedulingConstraints {
 		return v.SchedulingConstraints
-	}).(schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPtrOutput)
+	}).(schedulingv1.WorkloadPodGroupSchedulingConstraintsPtrOutput)
 }
 
-// SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
-func (o JobSchedulingConfigurationOutput) SchedulingPolicy() schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPtrOutput {
-	return o.ApplyT(func(v JobSchedulingConfiguration) *schedulingv1alpha3.WorkloadPodGroupSchedulingPolicy {
+// schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+func (o JobSchedulingConfigurationOutput) SchedulingPolicy() schedulingv1.WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return o.ApplyT(func(v JobSchedulingConfiguration) *schedulingv1.WorkloadPodGroupSchedulingPolicy {
 		return v.SchedulingPolicy
-	}).(schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPtrOutput)
+	}).(schedulingv1.WorkloadPodGroupSchedulingPolicyPtrOutput)
 }
 
 type JobSchedulingConfigurationPtrOutput struct{ *pulumi.OutputState }
@@ -1970,56 +1970,56 @@ func (o JobSchedulingConfigurationPtrOutput) Elem() JobSchedulingConfigurationOu
 	}).(JobSchedulingConfigurationOutput)
 }
 
-// DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
-func (o JobSchedulingConfigurationPtrOutput) DisruptionMode() schedulingv1alpha3.WorkloadPodGroupDisruptionModePtrOutput {
-	return o.ApplyT(func(v *JobSchedulingConfiguration) *schedulingv1alpha3.WorkloadPodGroupDisruptionMode {
+// disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+func (o JobSchedulingConfigurationPtrOutput) DisruptionMode() schedulingv1.WorkloadPodGroupDisruptionModePtrOutput {
+	return o.ApplyT(func(v *JobSchedulingConfiguration) *schedulingv1.WorkloadPodGroupDisruptionMode {
 		if v == nil {
 			return nil
 		}
 		return v.DisruptionMode
-	}).(schedulingv1alpha3.WorkloadPodGroupDisruptionModePtrOutput)
+	}).(schedulingv1.WorkloadPodGroupDisruptionModePtrOutput)
 }
 
-// ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
-func (o JobSchedulingConfigurationPtrOutput) ResourceClaims() schedulingv1alpha3.WorkloadPodGroupResourceClaimArrayOutput {
-	return o.ApplyT(func(v *JobSchedulingConfiguration) []schedulingv1alpha3.WorkloadPodGroupResourceClaim {
+// resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+func (o JobSchedulingConfigurationPtrOutput) ResourceClaims() schedulingv1.WorkloadPodGroupResourceClaimArrayOutput {
+	return o.ApplyT(func(v *JobSchedulingConfiguration) []schedulingv1.WorkloadPodGroupResourceClaim {
 		if v == nil {
 			return nil
 		}
 		return v.ResourceClaims
-	}).(schedulingv1alpha3.WorkloadPodGroupResourceClaimArrayOutput)
+	}).(schedulingv1.WorkloadPodGroupResourceClaimArrayOutput)
 }
 
-// SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
-func (o JobSchedulingConfigurationPtrOutput) SchedulingConstraints() schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPtrOutput {
-	return o.ApplyT(func(v *JobSchedulingConfiguration) *schedulingv1alpha3.WorkloadPodGroupSchedulingConstraints {
+// schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+func (o JobSchedulingConfigurationPtrOutput) SchedulingConstraints() schedulingv1.WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return o.ApplyT(func(v *JobSchedulingConfiguration) *schedulingv1.WorkloadPodGroupSchedulingConstraints {
 		if v == nil {
 			return nil
 		}
 		return v.SchedulingConstraints
-	}).(schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPtrOutput)
+	}).(schedulingv1.WorkloadPodGroupSchedulingConstraintsPtrOutput)
 }
 
-// SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
-func (o JobSchedulingConfigurationPtrOutput) SchedulingPolicy() schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPtrOutput {
-	return o.ApplyT(func(v *JobSchedulingConfiguration) *schedulingv1alpha3.WorkloadPodGroupSchedulingPolicy {
+// schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+func (o JobSchedulingConfigurationPtrOutput) SchedulingPolicy() schedulingv1.WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return o.ApplyT(func(v *JobSchedulingConfiguration) *schedulingv1.WorkloadPodGroupSchedulingPolicy {
 		if v == nil {
 			return nil
 		}
 		return v.SchedulingPolicy
-	}).(schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPtrOutput)
+	}).(schedulingv1.WorkloadPodGroupSchedulingPolicyPtrOutput)
 }
 
 // JobSchedulingConfiguration composes the reusable workload-aware scheduling building blocks.
 type JobSchedulingConfigurationPatch struct {
-	// DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
-	DisruptionMode *schedulingv1alpha3.WorkloadPodGroupDisruptionModePatch `pulumi:"disruptionMode"`
-	// ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
-	ResourceClaims []schedulingv1alpha3.WorkloadPodGroupResourceClaimPatch `pulumi:"resourceClaims"`
-	// SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
-	SchedulingConstraints *schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPatch `pulumi:"schedulingConstraints"`
-	// SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
-	SchedulingPolicy *schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPatch `pulumi:"schedulingPolicy"`
+	// disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+	DisruptionMode *schedulingv1.WorkloadPodGroupDisruptionModePatch `pulumi:"disruptionMode"`
+	// resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+	ResourceClaims []schedulingv1.WorkloadPodGroupResourceClaimPatch `pulumi:"resourceClaims"`
+	// schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+	SchedulingConstraints *schedulingv1.WorkloadPodGroupSchedulingConstraintsPatch `pulumi:"schedulingConstraints"`
+	// schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+	SchedulingPolicy *schedulingv1.WorkloadPodGroupSchedulingPolicyPatch `pulumi:"schedulingPolicy"`
 }
 
 // JobSchedulingConfigurationPatchInput is an input type that accepts JobSchedulingConfigurationPatchArgs and JobSchedulingConfigurationPatchOutput values.
@@ -2035,14 +2035,14 @@ type JobSchedulingConfigurationPatchInput interface {
 
 // JobSchedulingConfiguration composes the reusable workload-aware scheduling building blocks.
 type JobSchedulingConfigurationPatchArgs struct {
-	// DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
-	DisruptionMode schedulingv1alpha3.WorkloadPodGroupDisruptionModePatchPtrInput `pulumi:"disruptionMode"`
-	// ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
-	ResourceClaims schedulingv1alpha3.WorkloadPodGroupResourceClaimPatchArrayInput `pulumi:"resourceClaims"`
-	// SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
-	SchedulingConstraints schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPatchPtrInput `pulumi:"schedulingConstraints"`
-	// SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
-	SchedulingPolicy schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPatchPtrInput `pulumi:"schedulingPolicy"`
+	// disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+	DisruptionMode schedulingv1.WorkloadPodGroupDisruptionModePatchPtrInput `pulumi:"disruptionMode"`
+	// resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+	ResourceClaims schedulingv1.WorkloadPodGroupResourceClaimPatchArrayInput `pulumi:"resourceClaims"`
+	// schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+	SchedulingConstraints schedulingv1.WorkloadPodGroupSchedulingConstraintsPatchPtrInput `pulumi:"schedulingConstraints"`
+	// schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+	SchedulingPolicy schedulingv1.WorkloadPodGroupSchedulingPolicyPatchPtrInput `pulumi:"schedulingPolicy"`
 }
 
 func (JobSchedulingConfigurationPatchArgs) ElementType() reflect.Type {
@@ -2123,32 +2123,32 @@ func (o JobSchedulingConfigurationPatchOutput) ToJobSchedulingConfigurationPatch
 	}).(JobSchedulingConfigurationPatchPtrOutput)
 }
 
-// DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
-func (o JobSchedulingConfigurationPatchOutput) DisruptionMode() schedulingv1alpha3.WorkloadPodGroupDisruptionModePatchPtrOutput {
-	return o.ApplyT(func(v JobSchedulingConfigurationPatch) *schedulingv1alpha3.WorkloadPodGroupDisruptionModePatch {
+// disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+func (o JobSchedulingConfigurationPatchOutput) DisruptionMode() schedulingv1.WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return o.ApplyT(func(v JobSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupDisruptionModePatch {
 		return v.DisruptionMode
-	}).(schedulingv1alpha3.WorkloadPodGroupDisruptionModePatchPtrOutput)
+	}).(schedulingv1.WorkloadPodGroupDisruptionModePatchPtrOutput)
 }
 
-// ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
-func (o JobSchedulingConfigurationPatchOutput) ResourceClaims() schedulingv1alpha3.WorkloadPodGroupResourceClaimPatchArrayOutput {
-	return o.ApplyT(func(v JobSchedulingConfigurationPatch) []schedulingv1alpha3.WorkloadPodGroupResourceClaimPatch {
+// resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+func (o JobSchedulingConfigurationPatchOutput) ResourceClaims() schedulingv1.WorkloadPodGroupResourceClaimPatchArrayOutput {
+	return o.ApplyT(func(v JobSchedulingConfigurationPatch) []schedulingv1.WorkloadPodGroupResourceClaimPatch {
 		return v.ResourceClaims
-	}).(schedulingv1alpha3.WorkloadPodGroupResourceClaimPatchArrayOutput)
+	}).(schedulingv1.WorkloadPodGroupResourceClaimPatchArrayOutput)
 }
 
-// SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
-func (o JobSchedulingConfigurationPatchOutput) SchedulingConstraints() schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
-	return o.ApplyT(func(v JobSchedulingConfigurationPatch) *schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPatch {
+// schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+func (o JobSchedulingConfigurationPatchOutput) SchedulingConstraints() schedulingv1.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return o.ApplyT(func(v JobSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupSchedulingConstraintsPatch {
 		return v.SchedulingConstraints
-	}).(schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput)
+	}).(schedulingv1.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput)
 }
 
-// SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
-func (o JobSchedulingConfigurationPatchOutput) SchedulingPolicy() schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
-	return o.ApplyT(func(v JobSchedulingConfigurationPatch) *schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPatch {
+// schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+func (o JobSchedulingConfigurationPatchOutput) SchedulingPolicy() schedulingv1.WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return o.ApplyT(func(v JobSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupSchedulingPolicyPatch {
 		return v.SchedulingPolicy
-	}).(schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPatchPtrOutput)
+	}).(schedulingv1.WorkloadPodGroupSchedulingPolicyPatchPtrOutput)
 }
 
 type JobSchedulingConfigurationPatchPtrOutput struct{ *pulumi.OutputState }
@@ -2175,53 +2175,53 @@ func (o JobSchedulingConfigurationPatchPtrOutput) Elem() JobSchedulingConfigurat
 	}).(JobSchedulingConfigurationPatchOutput)
 }
 
-// DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
-func (o JobSchedulingConfigurationPatchPtrOutput) DisruptionMode() schedulingv1alpha3.WorkloadPodGroupDisruptionModePatchPtrOutput {
-	return o.ApplyT(func(v *JobSchedulingConfigurationPatch) *schedulingv1alpha3.WorkloadPodGroupDisruptionModePatch {
+// disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+func (o JobSchedulingConfigurationPatchPtrOutput) DisruptionMode() schedulingv1.WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return o.ApplyT(func(v *JobSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupDisruptionModePatch {
 		if v == nil {
 			return nil
 		}
 		return v.DisruptionMode
-	}).(schedulingv1alpha3.WorkloadPodGroupDisruptionModePatchPtrOutput)
+	}).(schedulingv1.WorkloadPodGroupDisruptionModePatchPtrOutput)
 }
 
-// ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
-func (o JobSchedulingConfigurationPatchPtrOutput) ResourceClaims() schedulingv1alpha3.WorkloadPodGroupResourceClaimPatchArrayOutput {
-	return o.ApplyT(func(v *JobSchedulingConfigurationPatch) []schedulingv1alpha3.WorkloadPodGroupResourceClaimPatch {
+// resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+func (o JobSchedulingConfigurationPatchPtrOutput) ResourceClaims() schedulingv1.WorkloadPodGroupResourceClaimPatchArrayOutput {
+	return o.ApplyT(func(v *JobSchedulingConfigurationPatch) []schedulingv1.WorkloadPodGroupResourceClaimPatch {
 		if v == nil {
 			return nil
 		}
 		return v.ResourceClaims
-	}).(schedulingv1alpha3.WorkloadPodGroupResourceClaimPatchArrayOutput)
+	}).(schedulingv1.WorkloadPodGroupResourceClaimPatchArrayOutput)
 }
 
-// SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
-func (o JobSchedulingConfigurationPatchPtrOutput) SchedulingConstraints() schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
-	return o.ApplyT(func(v *JobSchedulingConfigurationPatch) *schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPatch {
+// schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+func (o JobSchedulingConfigurationPatchPtrOutput) SchedulingConstraints() schedulingv1.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return o.ApplyT(func(v *JobSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupSchedulingConstraintsPatch {
 		if v == nil {
 			return nil
 		}
 		return v.SchedulingConstraints
-	}).(schedulingv1alpha3.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput)
+	}).(schedulingv1.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput)
 }
 
-// SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
-func (o JobSchedulingConfigurationPatchPtrOutput) SchedulingPolicy() schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
-	return o.ApplyT(func(v *JobSchedulingConfigurationPatch) *schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPatch {
+// schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+func (o JobSchedulingConfigurationPatchPtrOutput) SchedulingPolicy() schedulingv1.WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return o.ApplyT(func(v *JobSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupSchedulingPolicyPatch {
 		if v == nil {
 			return nil
 		}
 		return v.SchedulingPolicy
-	}).(schedulingv1alpha3.WorkloadPodGroupSchedulingPolicyPatchPtrOutput)
+	}).(schedulingv1.WorkloadPodGroupSchedulingPolicyPatchPtrOutput)
 }
 
 // JobSpec describes how the job execution will look like.
 type JobSpec struct {
-	// Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+	// activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
 	ActiveDeadlineSeconds *int `pulumi:"activeDeadlineSeconds"`
-	// Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+	// backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
 	BackoffLimit *int `pulumi:"backoffLimit"`
-	// Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+	// backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
 	BackoffLimitPerIndex *int `pulumi:"backoffLimitPerIndex"`
 	// completionMode specifies how Pod completions are tracked. It can be `NonIndexed` (default) or `Indexed`.
 	//
@@ -2231,17 +2231,17 @@ type JobSpec struct {
 	//
 	// More completion modes can be added in the future. If the Job controller observes a mode that it doesn't recognize, which is possible during upgrades due to version skew, the controller skips updates for the Job.
 	CompletionMode *string `pulumi:"completionMode"`
-	// Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Completions *int `pulumi:"completions"`
-	// ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+	// managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
 	ManagedBy *string `pulumi:"managedBy"`
 	// manualSelector controls generation of pod labels and pod selectors. Leave `manualSelector` unset unless you are certain what you are doing. When false or unset, the system pick labels unique to this job and appends those labels to the pod template.  When true, the user is responsible for picking unique labels and specifying the selector.  Failure to pick a unique label may cause this and other jobs to not function correctly.  However, You may see `manualSelector=true` in jobs that were created with the old `extensions/v1beta1` API. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/#specifying-your-own-pod-selector
 	ManualSelector *bool `pulumi:"manualSelector"`
-	// Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+	// maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
 	MaxFailedIndexes *int `pulumi:"maxFailedIndexes"`
-	// Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Parallelism *int `pulumi:"parallelism"`
-	// Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+	// podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
 	PodFailurePolicy *PodFailurePolicy `pulumi:"podFailurePolicy"`
 	// podReplacementPolicy specifies when to create replacement Pods. Possible values are: - TerminatingOrFailed means that we recreate pods
 	//   when they are terminating (has a metadata.deletionTimestamp) or failed.
@@ -2250,15 +2250,17 @@ type JobSpec struct {
 	//
 	// When using podFailurePolicy, Failed is the the only allowed value. TerminatingOrFailed and Failed are allowed values when podFailurePolicy is not in use.
 	PodReplacementPolicy *string `pulumi:"podReplacementPolicy"`
-	// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+	// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+	//
+	// This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
 	Scheduling *JobSchedulingConfiguration `pulumi:"scheduling"`
-	// A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector *metav1.LabelSelector `pulumi:"selector"`
 	// successPolicy specifies the policy when the Job can be declared as succeeded. If empty, the default behavior applies - the Job is declared as succeeded only when the number of succeeded pods equals to the completions. When the field is specified, it must be immutable and works only for the Indexed Jobs. Once the Job meets the SuccessPolicy, the lingering pods are terminated.
 	SuccessPolicy *SuccessPolicy `pulumi:"successPolicy"`
 	// suspend specifies whether the Job controller should create Pods or not. If a Job is created with suspend set to true, no Pods are created by the Job controller. If a Job is suspended after creation (i.e. the flag goes from false to true), the Job controller will delete all active Pods associated with this Job. Users must design their workload to gracefully handle this. Suspending a Job will reset the StartTime field of the Job, effectively resetting the ActiveDeadlineSeconds timer too. Defaults to false.
 	Suspend *bool `pulumi:"suspend"`
-	// Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Template corev1.PodTemplateSpec `pulumi:"template"`
 	// ttlSecondsAfterFinished limits the lifetime of a Job that has finished execution (either Complete or Failed). If this field is set, ttlSecondsAfterFinished after the Job finishes, it is eligible to be automatically deleted. When the Job is being deleted, its lifecycle guarantees (e.g. finalizers) will be honored. If this field is unset, the Job won't be automatically deleted. If this field is set to zero, the Job becomes eligible to be deleted immediately after it finishes.
 	TtlSecondsAfterFinished *int `pulumi:"ttlSecondsAfterFinished"`
@@ -2277,11 +2279,11 @@ type JobSpecInput interface {
 
 // JobSpec describes how the job execution will look like.
 type JobSpecArgs struct {
-	// Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+	// activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
 	ActiveDeadlineSeconds pulumi.IntPtrInput `pulumi:"activeDeadlineSeconds"`
-	// Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+	// backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
 	BackoffLimit pulumi.IntPtrInput `pulumi:"backoffLimit"`
-	// Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+	// backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
 	BackoffLimitPerIndex pulumi.IntPtrInput `pulumi:"backoffLimitPerIndex"`
 	// completionMode specifies how Pod completions are tracked. It can be `NonIndexed` (default) or `Indexed`.
 	//
@@ -2291,17 +2293,17 @@ type JobSpecArgs struct {
 	//
 	// More completion modes can be added in the future. If the Job controller observes a mode that it doesn't recognize, which is possible during upgrades due to version skew, the controller skips updates for the Job.
 	CompletionMode pulumi.StringPtrInput `pulumi:"completionMode"`
-	// Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Completions pulumi.IntPtrInput `pulumi:"completions"`
-	// ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+	// managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
 	ManagedBy pulumi.StringPtrInput `pulumi:"managedBy"`
 	// manualSelector controls generation of pod labels and pod selectors. Leave `manualSelector` unset unless you are certain what you are doing. When false or unset, the system pick labels unique to this job and appends those labels to the pod template.  When true, the user is responsible for picking unique labels and specifying the selector.  Failure to pick a unique label may cause this and other jobs to not function correctly.  However, You may see `manualSelector=true` in jobs that were created with the old `extensions/v1beta1` API. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/#specifying-your-own-pod-selector
 	ManualSelector pulumi.BoolPtrInput `pulumi:"manualSelector"`
-	// Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+	// maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
 	MaxFailedIndexes pulumi.IntPtrInput `pulumi:"maxFailedIndexes"`
-	// Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Parallelism pulumi.IntPtrInput `pulumi:"parallelism"`
-	// Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+	// podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
 	PodFailurePolicy PodFailurePolicyPtrInput `pulumi:"podFailurePolicy"`
 	// podReplacementPolicy specifies when to create replacement Pods. Possible values are: - TerminatingOrFailed means that we recreate pods
 	//   when they are terminating (has a metadata.deletionTimestamp) or failed.
@@ -2310,15 +2312,17 @@ type JobSpecArgs struct {
 	//
 	// When using podFailurePolicy, Failed is the the only allowed value. TerminatingOrFailed and Failed are allowed values when podFailurePolicy is not in use.
 	PodReplacementPolicy pulumi.StringPtrInput `pulumi:"podReplacementPolicy"`
-	// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+	// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+	//
+	// This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
 	Scheduling JobSchedulingConfigurationPtrInput `pulumi:"scheduling"`
-	// A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector metav1.LabelSelectorPtrInput `pulumi:"selector"`
 	// successPolicy specifies the policy when the Job can be declared as succeeded. If empty, the default behavior applies - the Job is declared as succeeded only when the number of succeeded pods equals to the completions. When the field is specified, it must be immutable and works only for the Indexed Jobs. Once the Job meets the SuccessPolicy, the lingering pods are terminated.
 	SuccessPolicy SuccessPolicyPtrInput `pulumi:"successPolicy"`
 	// suspend specifies whether the Job controller should create Pods or not. If a Job is created with suspend set to true, no Pods are created by the Job controller. If a Job is suspended after creation (i.e. the flag goes from false to true), the Job controller will delete all active Pods associated with this Job. Users must design their workload to gracefully handle this. Suspending a Job will reset the StartTime field of the Job, effectively resetting the ActiveDeadlineSeconds timer too. Defaults to false.
 	Suspend pulumi.BoolPtrInput `pulumi:"suspend"`
-	// Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Template corev1.PodTemplateSpecInput `pulumi:"template"`
 	// ttlSecondsAfterFinished limits the lifetime of a Job that has finished execution (either Complete or Failed). If this field is set, ttlSecondsAfterFinished after the Job finishes, it is eligible to be automatically deleted. When the Job is being deleted, its lifecycle guarantees (e.g. finalizers) will be honored. If this field is unset, the Job won't be automatically deleted. If this field is set to zero, the Job becomes eligible to be deleted immediately after it finishes.
 	TtlSecondsAfterFinished pulumi.IntPtrInput `pulumi:"ttlSecondsAfterFinished"`
@@ -2402,17 +2406,17 @@ func (o JobSpecOutput) ToJobSpecPtrOutputWithContext(ctx context.Context) JobSpe
 	}).(JobSpecPtrOutput)
 }
 
-// Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+// activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
 func (o JobSpecOutput) ActiveDeadlineSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpec) *int { return v.ActiveDeadlineSeconds }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+// backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
 func (o JobSpecOutput) BackoffLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpec) *int { return v.BackoffLimit }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+// backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
 func (o JobSpecOutput) BackoffLimitPerIndex() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpec) *int { return v.BackoffLimitPerIndex }).(pulumi.IntPtrOutput)
 }
@@ -2428,12 +2432,12 @@ func (o JobSpecOutput) CompletionMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobSpec) *string { return v.CompletionMode }).(pulumi.StringPtrOutput)
 }
 
-// Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecOutput) Completions() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpec) *int { return v.Completions }).(pulumi.IntPtrOutput)
 }
 
-// ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+// managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
 func (o JobSpecOutput) ManagedBy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobSpec) *string { return v.ManagedBy }).(pulumi.StringPtrOutput)
 }
@@ -2443,17 +2447,17 @@ func (o JobSpecOutput) ManualSelector() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v JobSpec) *bool { return v.ManualSelector }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+// maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
 func (o JobSpecOutput) MaxFailedIndexes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpec) *int { return v.MaxFailedIndexes }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecOutput) Parallelism() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpec) *int { return v.Parallelism }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+// podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
 func (o JobSpecOutput) PodFailurePolicy() PodFailurePolicyPtrOutput {
 	return o.ApplyT(func(v JobSpec) *PodFailurePolicy { return v.PodFailurePolicy }).(PodFailurePolicyPtrOutput)
 }
@@ -2469,12 +2473,14 @@ func (o JobSpecOutput) PodReplacementPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobSpec) *string { return v.PodReplacementPolicy }).(pulumi.StringPtrOutput)
 }
 
-// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+//
+// This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
 func (o JobSpecOutput) Scheduling() JobSchedulingConfigurationPtrOutput {
 	return o.ApplyT(func(v JobSpec) *JobSchedulingConfiguration { return v.Scheduling }).(JobSchedulingConfigurationPtrOutput)
 }
 
-// A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+// selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 func (o JobSpecOutput) Selector() metav1.LabelSelectorPtrOutput {
 	return o.ApplyT(func(v JobSpec) *metav1.LabelSelector { return v.Selector }).(metav1.LabelSelectorPtrOutput)
 }
@@ -2489,7 +2495,7 @@ func (o JobSpecOutput) Suspend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v JobSpec) *bool { return v.Suspend }).(pulumi.BoolPtrOutput)
 }
 
-// Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecOutput) Template() corev1.PodTemplateSpecOutput {
 	return o.ApplyT(func(v JobSpec) corev1.PodTemplateSpec { return v.Template }).(corev1.PodTemplateSpecOutput)
 }
@@ -2523,7 +2529,7 @@ func (o JobSpecPtrOutput) Elem() JobSpecOutput {
 	}).(JobSpecOutput)
 }
 
-// Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+// activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
 func (o JobSpecPtrOutput) ActiveDeadlineSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *int {
 		if v == nil {
@@ -2533,7 +2539,7 @@ func (o JobSpecPtrOutput) ActiveDeadlineSeconds() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+// backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
 func (o JobSpecPtrOutput) BackoffLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *int {
 		if v == nil {
@@ -2543,7 +2549,7 @@ func (o JobSpecPtrOutput) BackoffLimit() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+// backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
 func (o JobSpecPtrOutput) BackoffLimitPerIndex() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *int {
 		if v == nil {
@@ -2569,7 +2575,7 @@ func (o JobSpecPtrOutput) CompletionMode() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecPtrOutput) Completions() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *int {
 		if v == nil {
@@ -2579,7 +2585,7 @@ func (o JobSpecPtrOutput) Completions() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+// managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
 func (o JobSpecPtrOutput) ManagedBy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *string {
 		if v == nil {
@@ -2599,7 +2605,7 @@ func (o JobSpecPtrOutput) ManualSelector() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+// maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
 func (o JobSpecPtrOutput) MaxFailedIndexes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *int {
 		if v == nil {
@@ -2609,7 +2615,7 @@ func (o JobSpecPtrOutput) MaxFailedIndexes() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecPtrOutput) Parallelism() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *int {
 		if v == nil {
@@ -2619,7 +2625,7 @@ func (o JobSpecPtrOutput) Parallelism() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+// podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
 func (o JobSpecPtrOutput) PodFailurePolicy() PodFailurePolicyPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *PodFailurePolicy {
 		if v == nil {
@@ -2645,7 +2651,9 @@ func (o JobSpecPtrOutput) PodReplacementPolicy() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+//
+// This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
 func (o JobSpecPtrOutput) Scheduling() JobSchedulingConfigurationPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *JobSchedulingConfiguration {
 		if v == nil {
@@ -2655,7 +2663,7 @@ func (o JobSpecPtrOutput) Scheduling() JobSchedulingConfigurationPtrOutput {
 	}).(JobSchedulingConfigurationPtrOutput)
 }
 
-// A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+// selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 func (o JobSpecPtrOutput) Selector() metav1.LabelSelectorPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *metav1.LabelSelector {
 		if v == nil {
@@ -2685,7 +2693,7 @@ func (o JobSpecPtrOutput) Suspend() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecPtrOutput) Template() corev1.PodTemplateSpecPtrOutput {
 	return o.ApplyT(func(v *JobSpec) *corev1.PodTemplateSpec {
 		if v == nil {
@@ -2707,11 +2715,11 @@ func (o JobSpecPtrOutput) TtlSecondsAfterFinished() pulumi.IntPtrOutput {
 
 // JobSpec describes how the job execution will look like.
 type JobSpecPatch struct {
-	// Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+	// activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
 	ActiveDeadlineSeconds *int `pulumi:"activeDeadlineSeconds"`
-	// Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+	// backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
 	BackoffLimit *int `pulumi:"backoffLimit"`
-	// Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+	// backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
 	BackoffLimitPerIndex *int `pulumi:"backoffLimitPerIndex"`
 	// completionMode specifies how Pod completions are tracked. It can be `NonIndexed` (default) or `Indexed`.
 	//
@@ -2721,17 +2729,17 @@ type JobSpecPatch struct {
 	//
 	// More completion modes can be added in the future. If the Job controller observes a mode that it doesn't recognize, which is possible during upgrades due to version skew, the controller skips updates for the Job.
 	CompletionMode *string `pulumi:"completionMode"`
-	// Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Completions *int `pulumi:"completions"`
-	// ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+	// managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
 	ManagedBy *string `pulumi:"managedBy"`
 	// manualSelector controls generation of pod labels and pod selectors. Leave `manualSelector` unset unless you are certain what you are doing. When false or unset, the system pick labels unique to this job and appends those labels to the pod template.  When true, the user is responsible for picking unique labels and specifying the selector.  Failure to pick a unique label may cause this and other jobs to not function correctly.  However, You may see `manualSelector=true` in jobs that were created with the old `extensions/v1beta1` API. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/#specifying-your-own-pod-selector
 	ManualSelector *bool `pulumi:"manualSelector"`
-	// Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+	// maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
 	MaxFailedIndexes *int `pulumi:"maxFailedIndexes"`
-	// Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Parallelism *int `pulumi:"parallelism"`
-	// Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+	// podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
 	PodFailurePolicy *PodFailurePolicyPatch `pulumi:"podFailurePolicy"`
 	// podReplacementPolicy specifies when to create replacement Pods. Possible values are: - TerminatingOrFailed means that we recreate pods
 	//   when they are terminating (has a metadata.deletionTimestamp) or failed.
@@ -2740,15 +2748,17 @@ type JobSpecPatch struct {
 	//
 	// When using podFailurePolicy, Failed is the the only allowed value. TerminatingOrFailed and Failed are allowed values when podFailurePolicy is not in use.
 	PodReplacementPolicy *string `pulumi:"podReplacementPolicy"`
-	// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+	// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+	//
+	// This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
 	Scheduling *JobSchedulingConfigurationPatch `pulumi:"scheduling"`
-	// A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector *metav1.LabelSelectorPatch `pulumi:"selector"`
 	// successPolicy specifies the policy when the Job can be declared as succeeded. If empty, the default behavior applies - the Job is declared as succeeded only when the number of succeeded pods equals to the completions. When the field is specified, it must be immutable and works only for the Indexed Jobs. Once the Job meets the SuccessPolicy, the lingering pods are terminated.
 	SuccessPolicy *SuccessPolicyPatch `pulumi:"successPolicy"`
 	// suspend specifies whether the Job controller should create Pods or not. If a Job is created with suspend set to true, no Pods are created by the Job controller. If a Job is suspended after creation (i.e. the flag goes from false to true), the Job controller will delete all active Pods associated with this Job. Users must design their workload to gracefully handle this. Suspending a Job will reset the StartTime field of the Job, effectively resetting the ActiveDeadlineSeconds timer too. Defaults to false.
 	Suspend *bool `pulumi:"suspend"`
-	// Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Template *corev1.PodTemplateSpecPatch `pulumi:"template"`
 	// ttlSecondsAfterFinished limits the lifetime of a Job that has finished execution (either Complete or Failed). If this field is set, ttlSecondsAfterFinished after the Job finishes, it is eligible to be automatically deleted. When the Job is being deleted, its lifecycle guarantees (e.g. finalizers) will be honored. If this field is unset, the Job won't be automatically deleted. If this field is set to zero, the Job becomes eligible to be deleted immediately after it finishes.
 	TtlSecondsAfterFinished *int `pulumi:"ttlSecondsAfterFinished"`
@@ -2767,11 +2777,11 @@ type JobSpecPatchInput interface {
 
 // JobSpec describes how the job execution will look like.
 type JobSpecPatchArgs struct {
-	// Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+	// activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
 	ActiveDeadlineSeconds pulumi.IntPtrInput `pulumi:"activeDeadlineSeconds"`
-	// Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+	// backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
 	BackoffLimit pulumi.IntPtrInput `pulumi:"backoffLimit"`
-	// Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+	// backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
 	BackoffLimitPerIndex pulumi.IntPtrInput `pulumi:"backoffLimitPerIndex"`
 	// completionMode specifies how Pod completions are tracked. It can be `NonIndexed` (default) or `Indexed`.
 	//
@@ -2781,17 +2791,17 @@ type JobSpecPatchArgs struct {
 	//
 	// More completion modes can be added in the future. If the Job controller observes a mode that it doesn't recognize, which is possible during upgrades due to version skew, the controller skips updates for the Job.
 	CompletionMode pulumi.StringPtrInput `pulumi:"completionMode"`
-	// Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Completions pulumi.IntPtrInput `pulumi:"completions"`
-	// ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+	// managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
 	ManagedBy pulumi.StringPtrInput `pulumi:"managedBy"`
 	// manualSelector controls generation of pod labels and pod selectors. Leave `manualSelector` unset unless you are certain what you are doing. When false or unset, the system pick labels unique to this job and appends those labels to the pod template.  When true, the user is responsible for picking unique labels and specifying the selector.  Failure to pick a unique label may cause this and other jobs to not function correctly.  However, You may see `manualSelector=true` in jobs that were created with the old `extensions/v1beta1` API. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/#specifying-your-own-pod-selector
 	ManualSelector pulumi.BoolPtrInput `pulumi:"manualSelector"`
-	// Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+	// maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
 	MaxFailedIndexes pulumi.IntPtrInput `pulumi:"maxFailedIndexes"`
-	// Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Parallelism pulumi.IntPtrInput `pulumi:"parallelism"`
-	// Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+	// podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
 	PodFailurePolicy PodFailurePolicyPatchPtrInput `pulumi:"podFailurePolicy"`
 	// podReplacementPolicy specifies when to create replacement Pods. Possible values are: - TerminatingOrFailed means that we recreate pods
 	//   when they are terminating (has a metadata.deletionTimestamp) or failed.
@@ -2800,15 +2810,17 @@ type JobSpecPatchArgs struct {
 	//
 	// When using podFailurePolicy, Failed is the the only allowed value. TerminatingOrFailed and Failed are allowed values when podFailurePolicy is not in use.
 	PodReplacementPolicy pulumi.StringPtrInput `pulumi:"podReplacementPolicy"`
-	// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+	// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+	//
+	// This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
 	Scheduling JobSchedulingConfigurationPatchPtrInput `pulumi:"scheduling"`
-	// A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector metav1.LabelSelectorPatchPtrInput `pulumi:"selector"`
 	// successPolicy specifies the policy when the Job can be declared as succeeded. If empty, the default behavior applies - the Job is declared as succeeded only when the number of succeeded pods equals to the completions. When the field is specified, it must be immutable and works only for the Indexed Jobs. Once the Job meets the SuccessPolicy, the lingering pods are terminated.
 	SuccessPolicy SuccessPolicyPatchPtrInput `pulumi:"successPolicy"`
 	// suspend specifies whether the Job controller should create Pods or not. If a Job is created with suspend set to true, no Pods are created by the Job controller. If a Job is suspended after creation (i.e. the flag goes from false to true), the Job controller will delete all active Pods associated with this Job. Users must design their workload to gracefully handle this. Suspending a Job will reset the StartTime field of the Job, effectively resetting the ActiveDeadlineSeconds timer too. Defaults to false.
 	Suspend pulumi.BoolPtrInput `pulumi:"suspend"`
-	// Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	Template corev1.PodTemplateSpecPatchPtrInput `pulumi:"template"`
 	// ttlSecondsAfterFinished limits the lifetime of a Job that has finished execution (either Complete or Failed). If this field is set, ttlSecondsAfterFinished after the Job finishes, it is eligible to be automatically deleted. When the Job is being deleted, its lifecycle guarantees (e.g. finalizers) will be honored. If this field is unset, the Job won't be automatically deleted. If this field is set to zero, the Job becomes eligible to be deleted immediately after it finishes.
 	TtlSecondsAfterFinished pulumi.IntPtrInput `pulumi:"ttlSecondsAfterFinished"`
@@ -2892,17 +2904,17 @@ func (o JobSpecPatchOutput) ToJobSpecPatchPtrOutputWithContext(ctx context.Conte
 	}).(JobSpecPatchPtrOutput)
 }
 
-// Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+// activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
 func (o JobSpecPatchOutput) ActiveDeadlineSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *int { return v.ActiveDeadlineSeconds }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+// backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
 func (o JobSpecPatchOutput) BackoffLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *int { return v.BackoffLimit }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+// backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
 func (o JobSpecPatchOutput) BackoffLimitPerIndex() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *int { return v.BackoffLimitPerIndex }).(pulumi.IntPtrOutput)
 }
@@ -2918,12 +2930,12 @@ func (o JobSpecPatchOutput) CompletionMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *string { return v.CompletionMode }).(pulumi.StringPtrOutput)
 }
 
-// Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecPatchOutput) Completions() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *int { return v.Completions }).(pulumi.IntPtrOutput)
 }
 
-// ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+// managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
 func (o JobSpecPatchOutput) ManagedBy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *string { return v.ManagedBy }).(pulumi.StringPtrOutput)
 }
@@ -2933,17 +2945,17 @@ func (o JobSpecPatchOutput) ManualSelector() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *bool { return v.ManualSelector }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+// maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
 func (o JobSpecPatchOutput) MaxFailedIndexes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *int { return v.MaxFailedIndexes }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecPatchOutput) Parallelism() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *int { return v.Parallelism }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+// podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
 func (o JobSpecPatchOutput) PodFailurePolicy() PodFailurePolicyPatchPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *PodFailurePolicyPatch { return v.PodFailurePolicy }).(PodFailurePolicyPatchPtrOutput)
 }
@@ -2959,12 +2971,14 @@ func (o JobSpecPatchOutput) PodReplacementPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *string { return v.PodReplacementPolicy }).(pulumi.StringPtrOutput)
 }
 
-// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+//
+// This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
 func (o JobSpecPatchOutput) Scheduling() JobSchedulingConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *JobSchedulingConfigurationPatch { return v.Scheduling }).(JobSchedulingConfigurationPatchPtrOutput)
 }
 
-// A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+// selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 func (o JobSpecPatchOutput) Selector() metav1.LabelSelectorPatchPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *metav1.LabelSelectorPatch { return v.Selector }).(metav1.LabelSelectorPatchPtrOutput)
 }
@@ -2979,7 +2993,7 @@ func (o JobSpecPatchOutput) Suspend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *bool { return v.Suspend }).(pulumi.BoolPtrOutput)
 }
 
-// Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecPatchOutput) Template() corev1.PodTemplateSpecPatchPtrOutput {
 	return o.ApplyT(func(v JobSpecPatch) *corev1.PodTemplateSpecPatch { return v.Template }).(corev1.PodTemplateSpecPatchPtrOutput)
 }
@@ -3013,7 +3027,7 @@ func (o JobSpecPatchPtrOutput) Elem() JobSpecPatchOutput {
 	}).(JobSpecPatchOutput)
 }
 
-// Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+// activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
 func (o JobSpecPatchPtrOutput) ActiveDeadlineSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *int {
 		if v == nil {
@@ -3023,7 +3037,7 @@ func (o JobSpecPatchPtrOutput) ActiveDeadlineSeconds() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+// backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
 func (o JobSpecPatchPtrOutput) BackoffLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *int {
 		if v == nil {
@@ -3033,7 +3047,7 @@ func (o JobSpecPatchPtrOutput) BackoffLimit() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+// backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
 func (o JobSpecPatchPtrOutput) BackoffLimitPerIndex() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *int {
 		if v == nil {
@@ -3059,7 +3073,7 @@ func (o JobSpecPatchPtrOutput) CompletionMode() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecPatchPtrOutput) Completions() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *int {
 		if v == nil {
@@ -3069,7 +3083,7 @@ func (o JobSpecPatchPtrOutput) Completions() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+// managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
 func (o JobSpecPatchPtrOutput) ManagedBy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *string {
 		if v == nil {
@@ -3089,7 +3103,7 @@ func (o JobSpecPatchPtrOutput) ManualSelector() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+// maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
 func (o JobSpecPatchPtrOutput) MaxFailedIndexes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *int {
 		if v == nil {
@@ -3099,7 +3113,7 @@ func (o JobSpecPatchPtrOutput) MaxFailedIndexes() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecPatchPtrOutput) Parallelism() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *int {
 		if v == nil {
@@ -3109,7 +3123,7 @@ func (o JobSpecPatchPtrOutput) Parallelism() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+// podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
 func (o JobSpecPatchPtrOutput) PodFailurePolicy() PodFailurePolicyPatchPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *PodFailurePolicyPatch {
 		if v == nil {
@@ -3135,7 +3149,9 @@ func (o JobSpecPatchPtrOutput) PodReplacementPolicy() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+// scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+//
+// This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
 func (o JobSpecPatchPtrOutput) Scheduling() JobSchedulingConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *JobSchedulingConfigurationPatch {
 		if v == nil {
@@ -3145,7 +3161,7 @@ func (o JobSpecPatchPtrOutput) Scheduling() JobSchedulingConfigurationPatchPtrOu
 	}).(JobSchedulingConfigurationPatchPtrOutput)
 }
 
-// A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+// selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 func (o JobSpecPatchPtrOutput) Selector() metav1.LabelSelectorPatchPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *metav1.LabelSelectorPatch {
 		if v == nil {
@@ -3175,7 +3191,7 @@ func (o JobSpecPatchPtrOutput) Suspend() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+// template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 func (o JobSpecPatchPtrOutput) Template() corev1.PodTemplateSpecPatchPtrOutput {
 	return o.ApplyT(func(v *JobSpecPatch) *corev1.PodTemplateSpecPatch {
 		if v == nil {
@@ -3961,10 +3977,10 @@ func (o JobStatusPatchPtrOutput) UncountedTerminatedPods() UncountedTerminatedPo
 
 // JobTemplateSpec describes the data a Job should have when created from a template
 type JobTemplateSpec struct {
-	// Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	Spec *JobSpec `pulumi:"spec"`
+	// spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	Spec JobSpec `pulumi:"spec"`
 }
 
 // JobTemplateSpecInput is an input type that accepts JobTemplateSpecArgs and JobTemplateSpecOutput values.
@@ -3980,10 +3996,10 @@ type JobTemplateSpecInput interface {
 
 // JobTemplateSpec describes the data a Job should have when created from a template
 type JobTemplateSpecArgs struct {
-	// Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	Spec JobSpecPtrInput `pulumi:"spec"`
+	// spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	Spec JobSpecInput `pulumi:"spec"`
 }
 
 func (JobTemplateSpecArgs) ElementType() reflect.Type {
@@ -4013,21 +4029,21 @@ func (o JobTemplateSpecOutput) ToJobTemplateSpecOutputWithContext(ctx context.Co
 	return o
 }
 
-// Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o JobTemplateSpecOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v JobTemplateSpec) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-func (o JobTemplateSpecOutput) Spec() JobSpecPtrOutput {
-	return o.ApplyT(func(v JobTemplateSpec) *JobSpec { return v.Spec }).(JobSpecPtrOutput)
+// spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+func (o JobTemplateSpecOutput) Spec() JobSpecOutput {
+	return o.ApplyT(func(v JobTemplateSpec) JobSpec { return v.Spec }).(JobSpecOutput)
 }
 
 // JobTemplateSpec describes the data a Job should have when created from a template
 type JobTemplateSpecPatch struct {
-	// Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec *JobSpecPatch `pulumi:"spec"`
 }
 
@@ -4044,9 +4060,9 @@ type JobTemplateSpecPatchInput interface {
 
 // JobTemplateSpec describes the data a Job should have when created from a template
 type JobTemplateSpecPatchArgs struct {
-	// Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec JobSpecPatchPtrInput `pulumi:"spec"`
 }
 
@@ -4128,12 +4144,12 @@ func (o JobTemplateSpecPatchOutput) ToJobTemplateSpecPatchPtrOutputWithContext(c
 	}).(JobTemplateSpecPatchPtrOutput)
 }
 
-// Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o JobTemplateSpecPatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v JobTemplateSpecPatch) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o JobTemplateSpecPatchOutput) Spec() JobSpecPatchPtrOutput {
 	return o.ApplyT(func(v JobTemplateSpecPatch) *JobSpecPatch { return v.Spec }).(JobSpecPatchPtrOutput)
 }
@@ -4162,7 +4178,7 @@ func (o JobTemplateSpecPatchPtrOutput) Elem() JobTemplateSpecPatchOutput {
 	}).(JobTemplateSpecPatchOutput)
 }
 
-// Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o JobTemplateSpecPatchPtrOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *JobTemplateSpecPatch) *metav1.ObjectMetaPatch {
 		if v == nil {
@@ -4172,7 +4188,7 @@ func (o JobTemplateSpecPatchPtrOutput) Metadata() metav1.ObjectMetaPatchPtrOutpu
 	}).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o JobTemplateSpecPatchPtrOutput) Spec() JobSpecPatchPtrOutput {
 	return o.ApplyT(func(v *JobTemplateSpecPatch) *JobSpecPatch {
 		if v == nil {
@@ -4184,7 +4200,7 @@ func (o JobTemplateSpecPatchPtrOutput) Spec() JobSpecPatchPtrOutput {
 
 // PodFailurePolicy describes how failed pods influence the backoffLimit.
 type PodFailurePolicy struct {
-	// A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+	// rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
 	Rules []PodFailurePolicyRule `pulumi:"rules"`
 }
 
@@ -4201,7 +4217,7 @@ type PodFailurePolicyInput interface {
 
 // PodFailurePolicy describes how failed pods influence the backoffLimit.
 type PodFailurePolicyArgs struct {
-	// A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+	// rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
 	Rules PodFailurePolicyRuleArrayInput `pulumi:"rules"`
 }
 
@@ -4283,7 +4299,7 @@ func (o PodFailurePolicyOutput) ToPodFailurePolicyPtrOutputWithContext(ctx conte
 	}).(PodFailurePolicyPtrOutput)
 }
 
-// A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+// rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
 func (o PodFailurePolicyOutput) Rules() PodFailurePolicyRuleArrayOutput {
 	return o.ApplyT(func(v PodFailurePolicy) []PodFailurePolicyRule { return v.Rules }).(PodFailurePolicyRuleArrayOutput)
 }
@@ -4312,7 +4328,7 @@ func (o PodFailurePolicyPtrOutput) Elem() PodFailurePolicyOutput {
 	}).(PodFailurePolicyOutput)
 }
 
-// A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+// rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
 func (o PodFailurePolicyPtrOutput) Rules() PodFailurePolicyRuleArrayOutput {
 	return o.ApplyT(func(v *PodFailurePolicy) []PodFailurePolicyRule {
 		if v == nil {
@@ -4324,9 +4340,9 @@ func (o PodFailurePolicyPtrOutput) Rules() PodFailurePolicyRuleArrayOutput {
 
 // PodFailurePolicyOnExitCodesRequirement describes the requirement for handling a failed pod based on its container exit codes. In particular, it lookups the .state.terminated.exitCode for each app container and init container status, represented by the .status.containerStatuses and .status.initContainerStatuses fields in the Pod status, respectively. Containers completed with success (exit code 0) are excluded from the requirement check.
 type PodFailurePolicyOnExitCodesRequirement struct {
-	// Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+	// containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
 	ContainerName *string `pulumi:"containerName"`
-	// Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+	// operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 	//
 	// - In: the requirement is satisfied if at least one container exit code
 	//   (might be multiple if there are multiple containers not restricted
@@ -4336,7 +4352,7 @@ type PodFailurePolicyOnExitCodesRequirement struct {
 	//   by the 'containerName' field) is not in the set of specified values.
 	//   Additional values are considered to be added in the future. Clients should react to an unknown operator by assuming the requirement is not satisfied.
 	Operator string `pulumi:"operator"`
-	// Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+	// values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
 	Values []int `pulumi:"values"`
 }
 
@@ -4353,9 +4369,9 @@ type PodFailurePolicyOnExitCodesRequirementInput interface {
 
 // PodFailurePolicyOnExitCodesRequirement describes the requirement for handling a failed pod based on its container exit codes. In particular, it lookups the .state.terminated.exitCode for each app container and init container status, represented by the .status.containerStatuses and .status.initContainerStatuses fields in the Pod status, respectively. Containers completed with success (exit code 0) are excluded from the requirement check.
 type PodFailurePolicyOnExitCodesRequirementArgs struct {
-	// Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+	// containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
 	ContainerName pulumi.StringPtrInput `pulumi:"containerName"`
-	// Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+	// operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 	//
 	// - In: the requirement is satisfied if at least one container exit code
 	//   (might be multiple if there are multiple containers not restricted
@@ -4365,7 +4381,7 @@ type PodFailurePolicyOnExitCodesRequirementArgs struct {
 	//   by the 'containerName' field) is not in the set of specified values.
 	//   Additional values are considered to be added in the future. Clients should react to an unknown operator by assuming the requirement is not satisfied.
 	Operator pulumi.StringInput `pulumi:"operator"`
-	// Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+	// values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
 	Values pulumi.IntArrayInput `pulumi:"values"`
 }
 
@@ -4447,12 +4463,12 @@ func (o PodFailurePolicyOnExitCodesRequirementOutput) ToPodFailurePolicyOnExitCo
 	}).(PodFailurePolicyOnExitCodesRequirementPtrOutput)
 }
 
-// Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+// containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
 func (o PodFailurePolicyOnExitCodesRequirementOutput) ContainerName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodFailurePolicyOnExitCodesRequirement) *string { return v.ContainerName }).(pulumi.StringPtrOutput)
 }
 
-// Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+// operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 //
 //   - In: the requirement is satisfied if at least one container exit code
 //     (might be multiple if there are multiple containers not restricted
@@ -4465,7 +4481,7 @@ func (o PodFailurePolicyOnExitCodesRequirementOutput) Operator() pulumi.StringOu
 	return o.ApplyT(func(v PodFailurePolicyOnExitCodesRequirement) string { return v.Operator }).(pulumi.StringOutput)
 }
 
-// Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+// values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
 func (o PodFailurePolicyOnExitCodesRequirementOutput) Values() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v PodFailurePolicyOnExitCodesRequirement) []int { return v.Values }).(pulumi.IntArrayOutput)
 }
@@ -4494,7 +4510,7 @@ func (o PodFailurePolicyOnExitCodesRequirementPtrOutput) Elem() PodFailurePolicy
 	}).(PodFailurePolicyOnExitCodesRequirementOutput)
 }
 
-// Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+// containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
 func (o PodFailurePolicyOnExitCodesRequirementPtrOutput) ContainerName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PodFailurePolicyOnExitCodesRequirement) *string {
 		if v == nil {
@@ -4504,7 +4520,7 @@ func (o PodFailurePolicyOnExitCodesRequirementPtrOutput) ContainerName() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+// operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 //
 //   - In: the requirement is satisfied if at least one container exit code
 //     (might be multiple if there are multiple containers not restricted
@@ -4522,7 +4538,7 @@ func (o PodFailurePolicyOnExitCodesRequirementPtrOutput) Operator() pulumi.Strin
 	}).(pulumi.StringPtrOutput)
 }
 
-// Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+// values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
 func (o PodFailurePolicyOnExitCodesRequirementPtrOutput) Values() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *PodFailurePolicyOnExitCodesRequirement) []int {
 		if v == nil {
@@ -4534,9 +4550,9 @@ func (o PodFailurePolicyOnExitCodesRequirementPtrOutput) Values() pulumi.IntArra
 
 // PodFailurePolicyOnExitCodesRequirement describes the requirement for handling a failed pod based on its container exit codes. In particular, it lookups the .state.terminated.exitCode for each app container and init container status, represented by the .status.containerStatuses and .status.initContainerStatuses fields in the Pod status, respectively. Containers completed with success (exit code 0) are excluded from the requirement check.
 type PodFailurePolicyOnExitCodesRequirementPatch struct {
-	// Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+	// containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
 	ContainerName *string `pulumi:"containerName"`
-	// Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+	// operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 	//
 	// - In: the requirement is satisfied if at least one container exit code
 	//   (might be multiple if there are multiple containers not restricted
@@ -4546,7 +4562,7 @@ type PodFailurePolicyOnExitCodesRequirementPatch struct {
 	//   by the 'containerName' field) is not in the set of specified values.
 	//   Additional values are considered to be added in the future. Clients should react to an unknown operator by assuming the requirement is not satisfied.
 	Operator *string `pulumi:"operator"`
-	// Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+	// values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
 	Values []int `pulumi:"values"`
 }
 
@@ -4563,9 +4579,9 @@ type PodFailurePolicyOnExitCodesRequirementPatchInput interface {
 
 // PodFailurePolicyOnExitCodesRequirement describes the requirement for handling a failed pod based on its container exit codes. In particular, it lookups the .state.terminated.exitCode for each app container and init container status, represented by the .status.containerStatuses and .status.initContainerStatuses fields in the Pod status, respectively. Containers completed with success (exit code 0) are excluded from the requirement check.
 type PodFailurePolicyOnExitCodesRequirementPatchArgs struct {
-	// Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+	// containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
 	ContainerName pulumi.StringPtrInput `pulumi:"containerName"`
-	// Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+	// operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 	//
 	// - In: the requirement is satisfied if at least one container exit code
 	//   (might be multiple if there are multiple containers not restricted
@@ -4575,7 +4591,7 @@ type PodFailurePolicyOnExitCodesRequirementPatchArgs struct {
 	//   by the 'containerName' field) is not in the set of specified values.
 	//   Additional values are considered to be added in the future. Clients should react to an unknown operator by assuming the requirement is not satisfied.
 	Operator pulumi.StringPtrInput `pulumi:"operator"`
-	// Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+	// values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
 	Values pulumi.IntArrayInput `pulumi:"values"`
 }
 
@@ -4657,12 +4673,12 @@ func (o PodFailurePolicyOnExitCodesRequirementPatchOutput) ToPodFailurePolicyOnE
 	}).(PodFailurePolicyOnExitCodesRequirementPatchPtrOutput)
 }
 
-// Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+// containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
 func (o PodFailurePolicyOnExitCodesRequirementPatchOutput) ContainerName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodFailurePolicyOnExitCodesRequirementPatch) *string { return v.ContainerName }).(pulumi.StringPtrOutput)
 }
 
-// Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+// operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 //
 //   - In: the requirement is satisfied if at least one container exit code
 //     (might be multiple if there are multiple containers not restricted
@@ -4675,7 +4691,7 @@ func (o PodFailurePolicyOnExitCodesRequirementPatchOutput) Operator() pulumi.Str
 	return o.ApplyT(func(v PodFailurePolicyOnExitCodesRequirementPatch) *string { return v.Operator }).(pulumi.StringPtrOutput)
 }
 
-// Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+// values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
 func (o PodFailurePolicyOnExitCodesRequirementPatchOutput) Values() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v PodFailurePolicyOnExitCodesRequirementPatch) []int { return v.Values }).(pulumi.IntArrayOutput)
 }
@@ -4704,7 +4720,7 @@ func (o PodFailurePolicyOnExitCodesRequirementPatchPtrOutput) Elem() PodFailureP
 	}).(PodFailurePolicyOnExitCodesRequirementPatchOutput)
 }
 
-// Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+// containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
 func (o PodFailurePolicyOnExitCodesRequirementPatchPtrOutput) ContainerName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PodFailurePolicyOnExitCodesRequirementPatch) *string {
 		if v == nil {
@@ -4714,7 +4730,7 @@ func (o PodFailurePolicyOnExitCodesRequirementPatchPtrOutput) ContainerName() pu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+// operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 //
 //   - In: the requirement is satisfied if at least one container exit code
 //     (might be multiple if there are multiple containers not restricted
@@ -4732,7 +4748,7 @@ func (o PodFailurePolicyOnExitCodesRequirementPatchPtrOutput) Operator() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+// values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
 func (o PodFailurePolicyOnExitCodesRequirementPatchPtrOutput) Values() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v *PodFailurePolicyOnExitCodesRequirementPatch) []int {
 		if v == nil {
@@ -4744,9 +4760,9 @@ func (o PodFailurePolicyOnExitCodesRequirementPatchPtrOutput) Values() pulumi.In
 
 // PodFailurePolicyOnPodConditionsPattern describes a pattern for matching an actual pod condition type.
 type PodFailurePolicyOnPodConditionsPattern struct {
-	// Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+	// status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
 	Status *string `pulumi:"status"`
-	// Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+	// type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
 	Type string `pulumi:"type"`
 }
 
@@ -4763,9 +4779,9 @@ type PodFailurePolicyOnPodConditionsPatternInput interface {
 
 // PodFailurePolicyOnPodConditionsPattern describes a pattern for matching an actual pod condition type.
 type PodFailurePolicyOnPodConditionsPatternArgs struct {
-	// Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+	// status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+	// type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -4821,12 +4837,12 @@ func (o PodFailurePolicyOnPodConditionsPatternOutput) ToPodFailurePolicyOnPodCon
 	return o
 }
 
-// Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+// status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
 func (o PodFailurePolicyOnPodConditionsPatternOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodFailurePolicyOnPodConditionsPattern) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+// type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
 func (o PodFailurePolicyOnPodConditionsPatternOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v PodFailurePolicyOnPodConditionsPattern) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -4853,9 +4869,9 @@ func (o PodFailurePolicyOnPodConditionsPatternArrayOutput) Index(i pulumi.IntInp
 
 // PodFailurePolicyOnPodConditionsPattern describes a pattern for matching an actual pod condition type.
 type PodFailurePolicyOnPodConditionsPatternPatch struct {
-	// Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+	// status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
 	Status *string `pulumi:"status"`
-	// Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+	// type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
 	Type *string `pulumi:"type"`
 }
 
@@ -4872,9 +4888,9 @@ type PodFailurePolicyOnPodConditionsPatternPatchInput interface {
 
 // PodFailurePolicyOnPodConditionsPattern describes a pattern for matching an actual pod condition type.
 type PodFailurePolicyOnPodConditionsPatternPatchArgs struct {
-	// Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+	// status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+	// type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -4930,12 +4946,12 @@ func (o PodFailurePolicyOnPodConditionsPatternPatchOutput) ToPodFailurePolicyOnP
 	return o
 }
 
-// Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+// status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
 func (o PodFailurePolicyOnPodConditionsPatternPatchOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodFailurePolicyOnPodConditionsPatternPatch) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+// type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
 func (o PodFailurePolicyOnPodConditionsPatternPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodFailurePolicyOnPodConditionsPatternPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -4962,7 +4978,7 @@ func (o PodFailurePolicyOnPodConditionsPatternPatchArrayOutput) Index(i pulumi.I
 
 // PodFailurePolicy describes how failed pods influence the backoffLimit.
 type PodFailurePolicyPatch struct {
-	// A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+	// rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
 	Rules []PodFailurePolicyRulePatch `pulumi:"rules"`
 }
 
@@ -4979,7 +4995,7 @@ type PodFailurePolicyPatchInput interface {
 
 // PodFailurePolicy describes how failed pods influence the backoffLimit.
 type PodFailurePolicyPatchArgs struct {
-	// A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+	// rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
 	Rules PodFailurePolicyRulePatchArrayInput `pulumi:"rules"`
 }
 
@@ -5061,7 +5077,7 @@ func (o PodFailurePolicyPatchOutput) ToPodFailurePolicyPatchPtrOutputWithContext
 	}).(PodFailurePolicyPatchPtrOutput)
 }
 
-// A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+// rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
 func (o PodFailurePolicyPatchOutput) Rules() PodFailurePolicyRulePatchArrayOutput {
 	return o.ApplyT(func(v PodFailurePolicyPatch) []PodFailurePolicyRulePatch { return v.Rules }).(PodFailurePolicyRulePatchArrayOutput)
 }
@@ -5090,7 +5106,7 @@ func (o PodFailurePolicyPatchPtrOutput) Elem() PodFailurePolicyPatchOutput {
 	}).(PodFailurePolicyPatchOutput)
 }
 
-// A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+// rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
 func (o PodFailurePolicyPatchPtrOutput) Rules() PodFailurePolicyRulePatchArrayOutput {
 	return o.ApplyT(func(v *PodFailurePolicyPatch) []PodFailurePolicyRulePatch {
 		if v == nil {
@@ -5102,7 +5118,7 @@ func (o PodFailurePolicyPatchPtrOutput) Rules() PodFailurePolicyRulePatchArrayOu
 
 // PodFailurePolicyRule describes how a pod failure is handled when the requirements are met. One of onExitCodes and onPodConditions, but not both, can be used in each rule.
 type PodFailurePolicyRule struct {
-	// Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+	// action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
 	//
 	// - FailJob: indicates that the pod's job is marked as Failed and all
 	//   running pods are terminated.
@@ -5114,9 +5130,11 @@ type PodFailurePolicyRule struct {
 	//   counter towards the .backoffLimit is incremented.
 	//   Additional values are considered to be added in the future. Clients should react to an unknown action by skipping the rule.
 	Action string `pulumi:"action"`
-	// Represents the requirement on the container exit codes.
+	// name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+	Name *string `pulumi:"name"`
+	// onExitCodes represents the requirement on the container exit codes.
 	OnExitCodes *PodFailurePolicyOnExitCodesRequirement `pulumi:"onExitCodes"`
-	// Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+	// onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
 	OnPodConditions []PodFailurePolicyOnPodConditionsPattern `pulumi:"onPodConditions"`
 }
 
@@ -5133,7 +5151,7 @@ type PodFailurePolicyRuleInput interface {
 
 // PodFailurePolicyRule describes how a pod failure is handled when the requirements are met. One of onExitCodes and onPodConditions, but not both, can be used in each rule.
 type PodFailurePolicyRuleArgs struct {
-	// Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+	// action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
 	//
 	// - FailJob: indicates that the pod's job is marked as Failed and all
 	//   running pods are terminated.
@@ -5145,9 +5163,11 @@ type PodFailurePolicyRuleArgs struct {
 	//   counter towards the .backoffLimit is incremented.
 	//   Additional values are considered to be added in the future. Clients should react to an unknown action by skipping the rule.
 	Action pulumi.StringInput `pulumi:"action"`
-	// Represents the requirement on the container exit codes.
+	// name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// onExitCodes represents the requirement on the container exit codes.
 	OnExitCodes PodFailurePolicyOnExitCodesRequirementPtrInput `pulumi:"onExitCodes"`
-	// Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+	// onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
 	OnPodConditions PodFailurePolicyOnPodConditionsPatternArrayInput `pulumi:"onPodConditions"`
 }
 
@@ -5203,7 +5223,7 @@ func (o PodFailurePolicyRuleOutput) ToPodFailurePolicyRuleOutputWithContext(ctx 
 	return o
 }
 
-// Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+// action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
 //
 //   - FailJob: indicates that the pod's job is marked as Failed and all
 //     running pods are terminated.
@@ -5218,12 +5238,17 @@ func (o PodFailurePolicyRuleOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v PodFailurePolicyRule) string { return v.Action }).(pulumi.StringOutput)
 }
 
-// Represents the requirement on the container exit codes.
+// name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+func (o PodFailurePolicyRuleOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PodFailurePolicyRule) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// onExitCodes represents the requirement on the container exit codes.
 func (o PodFailurePolicyRuleOutput) OnExitCodes() PodFailurePolicyOnExitCodesRequirementPtrOutput {
 	return o.ApplyT(func(v PodFailurePolicyRule) *PodFailurePolicyOnExitCodesRequirement { return v.OnExitCodes }).(PodFailurePolicyOnExitCodesRequirementPtrOutput)
 }
 
-// Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+// onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
 func (o PodFailurePolicyRuleOutput) OnPodConditions() PodFailurePolicyOnPodConditionsPatternArrayOutput {
 	return o.ApplyT(func(v PodFailurePolicyRule) []PodFailurePolicyOnPodConditionsPattern { return v.OnPodConditions }).(PodFailurePolicyOnPodConditionsPatternArrayOutput)
 }
@@ -5250,7 +5275,7 @@ func (o PodFailurePolicyRuleArrayOutput) Index(i pulumi.IntInput) PodFailurePoli
 
 // PodFailurePolicyRule describes how a pod failure is handled when the requirements are met. One of onExitCodes and onPodConditions, but not both, can be used in each rule.
 type PodFailurePolicyRulePatch struct {
-	// Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+	// action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
 	//
 	// - FailJob: indicates that the pod's job is marked as Failed and all
 	//   running pods are terminated.
@@ -5262,9 +5287,11 @@ type PodFailurePolicyRulePatch struct {
 	//   counter towards the .backoffLimit is incremented.
 	//   Additional values are considered to be added in the future. Clients should react to an unknown action by skipping the rule.
 	Action *string `pulumi:"action"`
-	// Represents the requirement on the container exit codes.
+	// name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+	Name *string `pulumi:"name"`
+	// onExitCodes represents the requirement on the container exit codes.
 	OnExitCodes *PodFailurePolicyOnExitCodesRequirementPatch `pulumi:"onExitCodes"`
-	// Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+	// onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
 	OnPodConditions []PodFailurePolicyOnPodConditionsPatternPatch `pulumi:"onPodConditions"`
 }
 
@@ -5281,7 +5308,7 @@ type PodFailurePolicyRulePatchInput interface {
 
 // PodFailurePolicyRule describes how a pod failure is handled when the requirements are met. One of onExitCodes and onPodConditions, but not both, can be used in each rule.
 type PodFailurePolicyRulePatchArgs struct {
-	// Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+	// action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
 	//
 	// - FailJob: indicates that the pod's job is marked as Failed and all
 	//   running pods are terminated.
@@ -5293,9 +5320,11 @@ type PodFailurePolicyRulePatchArgs struct {
 	//   counter towards the .backoffLimit is incremented.
 	//   Additional values are considered to be added in the future. Clients should react to an unknown action by skipping the rule.
 	Action pulumi.StringPtrInput `pulumi:"action"`
-	// Represents the requirement on the container exit codes.
+	// name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// onExitCodes represents the requirement on the container exit codes.
 	OnExitCodes PodFailurePolicyOnExitCodesRequirementPatchPtrInput `pulumi:"onExitCodes"`
-	// Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+	// onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
 	OnPodConditions PodFailurePolicyOnPodConditionsPatternPatchArrayInput `pulumi:"onPodConditions"`
 }
 
@@ -5351,7 +5380,7 @@ func (o PodFailurePolicyRulePatchOutput) ToPodFailurePolicyRulePatchOutputWithCo
 	return o
 }
 
-// Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+// action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
 //
 //   - FailJob: indicates that the pod's job is marked as Failed and all
 //     running pods are terminated.
@@ -5366,12 +5395,17 @@ func (o PodFailurePolicyRulePatchOutput) Action() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodFailurePolicyRulePatch) *string { return v.Action }).(pulumi.StringPtrOutput)
 }
 
-// Represents the requirement on the container exit codes.
+// name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+func (o PodFailurePolicyRulePatchOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PodFailurePolicyRulePatch) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// onExitCodes represents the requirement on the container exit codes.
 func (o PodFailurePolicyRulePatchOutput) OnExitCodes() PodFailurePolicyOnExitCodesRequirementPatchPtrOutput {
 	return o.ApplyT(func(v PodFailurePolicyRulePatch) *PodFailurePolicyOnExitCodesRequirementPatch { return v.OnExitCodes }).(PodFailurePolicyOnExitCodesRequirementPatchPtrOutput)
 }
 
-// Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+// onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
 func (o PodFailurePolicyRulePatchOutput) OnPodConditions() PodFailurePolicyOnPodConditionsPatternPatchArrayOutput {
 	return o.ApplyT(func(v PodFailurePolicyRulePatch) []PodFailurePolicyOnPodConditionsPatternPatch {
 		return v.OnPodConditions

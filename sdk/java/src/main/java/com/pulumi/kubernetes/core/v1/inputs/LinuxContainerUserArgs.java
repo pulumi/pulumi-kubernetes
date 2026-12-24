@@ -22,14 +22,14 @@ public final class LinuxContainerUserArgs extends com.pulumi.resources.ResourceA
     public static final LinuxContainerUserArgs Empty = new LinuxContainerUserArgs();
 
     /**
-     * GID is the primary gid initially attached to the first process in the container
+     * gid is the primary gid initially attached to the first process in the container
      * 
      */
     @Import(name="gid", required=true)
     private Output<Integer> gid;
 
     /**
-     * @return GID is the primary gid initially attached to the first process in the container
+     * @return gid is the primary gid initially attached to the first process in the container
      * 
      */
     public Output<Integer> gid() {
@@ -37,14 +37,14 @@ public final class LinuxContainerUserArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * SupplementalGroups are the supplemental groups initially attached to the first process in the container
+     * supplementalGroups are the supplemental groups initially attached to the first process in the container
      * 
      */
     @Import(name="supplementalGroups")
     private @Nullable Output<List<Integer>> supplementalGroups;
 
     /**
-     * @return SupplementalGroups are the supplemental groups initially attached to the first process in the container
+     * @return supplementalGroups are the supplemental groups initially attached to the first process in the container
      * 
      */
     public Optional<Output<List<Integer>>> supplementalGroups() {
@@ -52,14 +52,14 @@ public final class LinuxContainerUserArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * UID is the primary uid initially attached to the first process in the container
+     * uid is the primary uid initially attached to the first process in the container
      * 
      */
     @Import(name="uid", required=true)
     private Output<Integer> uid;
 
     /**
-     * @return UID is the primary uid initially attached to the first process in the container
+     * @return uid is the primary uid initially attached to the first process in the container
      * 
      */
     public Output<Integer> uid() {
@@ -93,7 +93,7 @@ public final class LinuxContainerUserArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param gid GID is the primary gid initially attached to the first process in the container
+         * @param gid gid is the primary gid initially attached to the first process in the container
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class LinuxContainerUserArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param gid GID is the primary gid initially attached to the first process in the container
+         * @param gid gid is the primary gid initially attached to the first process in the container
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class LinuxContainerUserArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param supplementalGroups SupplementalGroups are the supplemental groups initially attached to the first process in the container
+         * @param supplementalGroups supplementalGroups are the supplemental groups initially attached to the first process in the container
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class LinuxContainerUserArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param supplementalGroups SupplementalGroups are the supplemental groups initially attached to the first process in the container
+         * @param supplementalGroups supplementalGroups are the supplemental groups initially attached to the first process in the container
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class LinuxContainerUserArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param supplementalGroups SupplementalGroups are the supplemental groups initially attached to the first process in the container
+         * @param supplementalGroups supplementalGroups are the supplemental groups initially attached to the first process in the container
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class LinuxContainerUserArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param uid UID is the primary uid initially attached to the first process in the container
+         * @param uid uid is the primary uid initially attached to the first process in the container
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class LinuxContainerUserArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param uid UID is the primary uid initially attached to the first process in the container
+         * @param uid uid is the primary uid initially attached to the first process in the container
          * 
          * @return builder
          * 

@@ -15,22 +15,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class VolumeMountStatus {
     /**
-     * @return MountPath corresponds to the original VolumeMount.
+     * @return mountPath corresponds to the original VolumeMount.
      * 
      */
     private String mountPath;
     /**
-     * @return Name corresponds to the name of the original VolumeMount.
+     * @return name corresponds to the name of the original VolumeMount.
      * 
      */
     private String name;
     /**
-     * @return ReadOnly corresponds to the original VolumeMount.
+     * @return readOnly corresponds to the original VolumeMount.
      * 
      */
     private @Nullable Boolean readOnly;
     /**
-     * @return RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
+     * @return recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
      * 
      */
     private @Nullable String recursiveReadOnly;
@@ -42,28 +42,28 @@ public final class VolumeMountStatus {
 
     private VolumeMountStatus() {}
     /**
-     * @return MountPath corresponds to the original VolumeMount.
+     * @return mountPath corresponds to the original VolumeMount.
      * 
      */
     public String mountPath() {
         return this.mountPath;
     }
     /**
-     * @return Name corresponds to the name of the original VolumeMount.
+     * @return name corresponds to the name of the original VolumeMount.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return ReadOnly corresponds to the original VolumeMount.
+     * @return readOnly corresponds to the original VolumeMount.
      * 
      */
     public Optional<Boolean> readOnly() {
         return Optional.ofNullable(this.readOnly);
     }
     /**
-     * @return RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
+     * @return recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
      * 
      */
     public Optional<String> recursiveReadOnly() {

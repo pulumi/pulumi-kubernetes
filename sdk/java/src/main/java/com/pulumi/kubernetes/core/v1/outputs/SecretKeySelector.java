@@ -14,38 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SecretKeySelector {
     /**
-     * @return The key of the secret to select from.  Must be a valid secret key.
+     * @return key is the key of the secret to select from.  Must be a valid secret key.
      * 
      */
     private String key;
     /**
-     * @return Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * @return name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      * 
      */
     private @Nullable String name;
     /**
-     * @return Specify whether the Secret or its key must be defined
+     * @return optional specifies whether the Secret or its key must be defined
      * 
      */
     private @Nullable Boolean optional;
 
     private SecretKeySelector() {}
     /**
-     * @return The key of the secret to select from.  Must be a valid secret key.
+     * @return key is the key of the secret to select from.  Must be a valid secret key.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * @return name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Specify whether the Secret or its key must be defined
+     * @return optional specifies whether the Secret or its key must be defined
      * 
      */
     public Optional<Boolean> optional() {

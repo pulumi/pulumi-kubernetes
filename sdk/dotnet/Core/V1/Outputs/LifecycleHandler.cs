@@ -17,19 +17,19 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class LifecycleHandler
     {
         /// <summary>
-        /// Exec specifies a command to execute in the container.
+        /// exec specifies a command to execute in the container.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ExecAction Exec;
         /// <summary>
-        /// HTTPGet specifies an HTTP GET request to perform.
+        /// httpGet specifies an HTTP GET request to perform.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.HTTPGetAction HttpGet;
         /// <summary>
-        /// Sleep represents a duration that the container should sleep.
+        /// sleep represents a duration that the container should sleep.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.SleepAction Sleep;
         /// <summary>
-        /// Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified.
+        /// tcpSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified. Deprecated.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.TCPSocketAction TcpSocket;
 

@@ -49,14 +49,14 @@ public final class StorageVersionMigrationPatchArgs extends com.pulumi.resources
     }
 
     /**
-     * Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaPatchArgs> metadata;
 
     /**
-     * @return Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<Output<ObjectMetaPatchArgs>> metadata() {
@@ -64,14 +64,14 @@ public final class StorageVersionMigrationPatchArgs extends com.pulumi.resources
     }
 
     /**
-     * Specification of the migration.
+     * spec is the specification of the migration.
      * 
      */
     @Import(name="spec")
     private @Nullable Output<StorageVersionMigrationSpecPatchArgs> spec;
 
     /**
-     * @return Specification of the migration.
+     * @return spec is the specification of the migration.
      * 
      */
     public Optional<Output<StorageVersionMigrationSpecPatchArgs>> spec() {
@@ -160,7 +160,7 @@ public final class StorageVersionMigrationPatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param metadata Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class StorageVersionMigrationPatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param metadata Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class StorageVersionMigrationPatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param spec Specification of the migration.
+         * @param spec spec is the specification of the migration.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class StorageVersionMigrationPatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param spec Specification of the migration.
+         * @param spec spec is the specification of the migration.
          * 
          * @return builder
          * 

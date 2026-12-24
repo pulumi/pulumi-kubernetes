@@ -23,14 +23,14 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
     public static final DeviceAttributeArgs Empty = new DeviceAttributeArgs();
 
     /**
-     * BoolValue is a true/false value.
+     * bool is a true/false value.
      * 
      */
     @Import(name="bool")
     private @Nullable Output<Boolean> bool;
 
     /**
-     * @return BoolValue is a true/false value.
+     * @return bool is a true/false value.
      * 
      */
     public Optional<Output<Boolean>> bool() {
@@ -38,14 +38,18 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * BoolValues is a non-empty list of true/false values.
+     * bools is a non-empty list of true/false values.
+     * 
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     @Import(name="bools")
     private @Nullable Output<List<Boolean>> bools;
 
     /**
-     * @return BoolValues is a non-empty list of true/false values.
+     * @return bools is a non-empty list of true/false values.
+     * 
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     public Optional<Output<List<Boolean>>> bools() {
@@ -53,14 +57,14 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * IntValue is a number.
+     * int is a number.
      * 
      */
     @Import(name="int")
     private @Nullable Output<Integer> int_;
 
     /**
-     * @return IntValue is a number.
+     * @return int is a number.
      * 
      */
     public Optional<Output<Integer>> int_() {
@@ -68,18 +72,18 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * IntValues is a non-empty list of numbers.
+     * ints is a non-empty list of numbers.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     @Import(name="ints")
     private @Nullable Output<List<Integer>> ints;
 
     /**
-     * @return IntValues is a non-empty list of numbers.
+     * @return ints is a non-empty list of numbers.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     public Optional<Output<List<Integer>>> ints() {
@@ -87,14 +91,14 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * StringValue is a string. Must not be longer than 64 characters.
+     * string is a string. Must not be longer than 64 characters.
      * 
      */
     @Import(name="string")
     private @Nullable Output<String> string;
 
     /**
-     * @return StringValue is a string. Must not be longer than 64 characters.
+     * @return string is a string. Must not be longer than 64 characters.
      * 
      */
     public Optional<Output<String>> string() {
@@ -102,18 +106,18 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+     * strings is a non-empty list of strings. Each string must not be longer than 64 characters.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     @Import(name="strings")
     private @Nullable Output<List<String>> strings;
 
     /**
-     * @return StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+     * @return strings is a non-empty list of strings. Each string must not be longer than 64 characters.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     public Optional<Output<List<String>>> strings() {
@@ -121,14 +125,14 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+     * version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
      * 
      */
     @Import(name="version")
     private @Nullable Output<String> version;
 
     /**
-     * @return VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+     * @return version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
      * 
      */
     public Optional<Output<String>> version() {
@@ -136,18 +140,18 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+     * versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     @Import(name="versions")
     private @Nullable Output<List<String>> versions;
 
     /**
-     * @return VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+     * @return versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     public Optional<Output<List<String>>> versions() {
@@ -186,7 +190,7 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param bool BoolValue is a true/false value.
+         * @param bool bool is a true/false value.
          * 
          * @return builder
          * 
@@ -197,7 +201,7 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param bool BoolValue is a true/false value.
+         * @param bool bool is a true/false value.
          * 
          * @return builder
          * 
@@ -207,7 +211,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param bools BoolValues is a non-empty list of true/false values.
+         * @param bools bools is a non-empty list of true/false values.
+         * 
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -218,7 +224,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param bools BoolValues is a non-empty list of true/false values.
+         * @param bools bools is a non-empty list of true/false values.
+         * 
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -228,7 +236,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param bools BoolValues is a non-empty list of true/false values.
+         * @param bools bools is a non-empty list of true/false values.
+         * 
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -238,7 +248,7 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param int_ IntValue is a number.
+         * @param int_ int is a number.
          * 
          * @return builder
          * 
@@ -249,7 +259,7 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param int_ IntValue is a number.
+         * @param int_ int is a number.
          * 
          * @return builder
          * 
@@ -259,9 +269,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ints IntValues is a non-empty list of numbers.
+         * @param ints ints is a non-empty list of numbers.
          * 
-         * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -272,9 +282,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ints IntValues is a non-empty list of numbers.
+         * @param ints ints is a non-empty list of numbers.
          * 
-         * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -284,9 +294,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ints IntValues is a non-empty list of numbers.
+         * @param ints ints is a non-empty list of numbers.
          * 
-         * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -296,7 +306,7 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param string StringValue is a string. Must not be longer than 64 characters.
+         * @param string string is a string. Must not be longer than 64 characters.
          * 
          * @return builder
          * 
@@ -307,7 +317,7 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param string StringValue is a string. Must not be longer than 64 characters.
+         * @param string string is a string. Must not be longer than 64 characters.
          * 
          * @return builder
          * 
@@ -317,9 +327,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param strings StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+         * @param strings strings is a non-empty list of strings. Each string must not be longer than 64 characters.
          * 
-         * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -330,9 +340,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param strings StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+         * @param strings strings is a non-empty list of strings. Each string must not be longer than 64 characters.
          * 
-         * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -342,9 +352,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param strings StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+         * @param strings strings is a non-empty list of strings. Each string must not be longer than 64 characters.
          * 
-         * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -354,7 +364,7 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param version VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+         * @param version version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
          * 
          * @return builder
          * 
@@ -365,7 +375,7 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param version VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+         * @param version version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
          * 
          * @return builder
          * 
@@ -375,9 +385,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param versions VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+         * @param versions versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
          * 
-         * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -388,9 +398,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param versions VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+         * @param versions versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
          * 
-         * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 
@@ -400,9 +410,9 @@ public final class DeviceAttributeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param versions VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+         * @param versions versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
          * 
-         * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+         * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
          * 
          * @return builder
          * 

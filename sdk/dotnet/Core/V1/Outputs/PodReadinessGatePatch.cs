@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class PodReadinessGatePatch
     {
         /// <summary>
-        /// ConditionType refers to a condition in the pod's condition list with matching type.
+        /// conditionType refers to a condition in the pod's condition list with matching type.
         /// </summary>
         public readonly string ConditionType;
 

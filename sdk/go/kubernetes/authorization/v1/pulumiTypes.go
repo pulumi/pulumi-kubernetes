@@ -14,6 +14,1414 @@ import (
 
 var _ = utilities.GetEnvOrDefault
 
+// AuthorizationOptions contains options for specifying the client's authorization abilities.
+type AuthorizationOptions struct {
+	// handledDecisionTypes specifies what decision types the client can handle in the context it is in. Currently valid values are: - [Allow, Deny, NoOpinion] (for conditions-unaware clients) or - [Allow, Deny, NoOpinion, ConditionsMap, Union, ...] (for conditions-aware clients) If the authorizer would like to return conditions, but the client does not opt in to handle those here,
+	//   the authorizer must fail closed to a safe unconditional decision
+	//   (Deny if any Deny conditions were present, otherwise NoOpinion).
+	// Order does not matter in this slice; set semantics should be used. The server does not reject unrecognized decision types, but focuses on whether the client supports a mode that the server does. All clients must support "classic", conditions-unaware authorization.
+	HandledDecisionTypes []string `pulumi:"handledDecisionTypes"`
+}
+
+// AuthorizationOptionsInput is an input type that accepts AuthorizationOptionsArgs and AuthorizationOptionsOutput values.
+// You can construct a concrete instance of `AuthorizationOptionsInput` via:
+//
+//	AuthorizationOptionsArgs{...}
+type AuthorizationOptionsInput interface {
+	pulumi.Input
+
+	ToAuthorizationOptionsOutput() AuthorizationOptionsOutput
+	ToAuthorizationOptionsOutputWithContext(context.Context) AuthorizationOptionsOutput
+}
+
+// AuthorizationOptions contains options for specifying the client's authorization abilities.
+type AuthorizationOptionsArgs struct {
+	// handledDecisionTypes specifies what decision types the client can handle in the context it is in. Currently valid values are: - [Allow, Deny, NoOpinion] (for conditions-unaware clients) or - [Allow, Deny, NoOpinion, ConditionsMap, Union, ...] (for conditions-aware clients) If the authorizer would like to return conditions, but the client does not opt in to handle those here,
+	//   the authorizer must fail closed to a safe unconditional decision
+	//   (Deny if any Deny conditions were present, otherwise NoOpinion).
+	// Order does not matter in this slice; set semantics should be used. The server does not reject unrecognized decision types, but focuses on whether the client supports a mode that the server does. All clients must support "classic", conditions-unaware authorization.
+	HandledDecisionTypes pulumi.StringArrayInput `pulumi:"handledDecisionTypes"`
+}
+
+func (AuthorizationOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AuthorizationOptions)(nil)).Elem()
+}
+
+func (i AuthorizationOptionsArgs) ToAuthorizationOptionsOutput() AuthorizationOptionsOutput {
+	return i.ToAuthorizationOptionsOutputWithContext(context.Background())
+}
+
+func (i AuthorizationOptionsArgs) ToAuthorizationOptionsOutputWithContext(ctx context.Context) AuthorizationOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AuthorizationOptionsOutput)
+}
+
+func (i AuthorizationOptionsArgs) ToAuthorizationOptionsPtrOutput() AuthorizationOptionsPtrOutput {
+	return i.ToAuthorizationOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i AuthorizationOptionsArgs) ToAuthorizationOptionsPtrOutputWithContext(ctx context.Context) AuthorizationOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AuthorizationOptionsOutput).ToAuthorizationOptionsPtrOutputWithContext(ctx)
+}
+
+// AuthorizationOptionsPtrInput is an input type that accepts AuthorizationOptionsArgs, AuthorizationOptionsPtr and AuthorizationOptionsPtrOutput values.
+// You can construct a concrete instance of `AuthorizationOptionsPtrInput` via:
+//
+//	        AuthorizationOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AuthorizationOptionsPtrInput interface {
+	pulumi.Input
+
+	ToAuthorizationOptionsPtrOutput() AuthorizationOptionsPtrOutput
+	ToAuthorizationOptionsPtrOutputWithContext(context.Context) AuthorizationOptionsPtrOutput
+}
+
+type authorizationOptionsPtrType AuthorizationOptionsArgs
+
+func AuthorizationOptionsPtr(v *AuthorizationOptionsArgs) AuthorizationOptionsPtrInput {
+	return (*authorizationOptionsPtrType)(v)
+}
+
+func (*authorizationOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AuthorizationOptions)(nil)).Elem()
+}
+
+func (i *authorizationOptionsPtrType) ToAuthorizationOptionsPtrOutput() AuthorizationOptionsPtrOutput {
+	return i.ToAuthorizationOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *authorizationOptionsPtrType) ToAuthorizationOptionsPtrOutputWithContext(ctx context.Context) AuthorizationOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AuthorizationOptionsPtrOutput)
+}
+
+// AuthorizationOptions contains options for specifying the client's authorization abilities.
+type AuthorizationOptionsOutput struct{ *pulumi.OutputState }
+
+func (AuthorizationOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AuthorizationOptions)(nil)).Elem()
+}
+
+func (o AuthorizationOptionsOutput) ToAuthorizationOptionsOutput() AuthorizationOptionsOutput {
+	return o
+}
+
+func (o AuthorizationOptionsOutput) ToAuthorizationOptionsOutputWithContext(ctx context.Context) AuthorizationOptionsOutput {
+	return o
+}
+
+func (o AuthorizationOptionsOutput) ToAuthorizationOptionsPtrOutput() AuthorizationOptionsPtrOutput {
+	return o.ToAuthorizationOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o AuthorizationOptionsOutput) ToAuthorizationOptionsPtrOutputWithContext(ctx context.Context) AuthorizationOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AuthorizationOptions) *AuthorizationOptions {
+		return &v
+	}).(AuthorizationOptionsPtrOutput)
+}
+
+// handledDecisionTypes specifies what decision types the client can handle in the context it is in. Currently valid values are: - [Allow, Deny, NoOpinion] (for conditions-unaware clients) or - [Allow, Deny, NoOpinion, ConditionsMap, Union, ...] (for conditions-aware clients) If the authorizer would like to return conditions, but the client does not opt in to handle those here,
+//
+//	the authorizer must fail closed to a safe unconditional decision
+//	(Deny if any Deny conditions were present, otherwise NoOpinion).
+//
+// Order does not matter in this slice; set semantics should be used. The server does not reject unrecognized decision types, but focuses on whether the client supports a mode that the server does. All clients must support "classic", conditions-unaware authorization.
+func (o AuthorizationOptionsOutput) HandledDecisionTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AuthorizationOptions) []string { return v.HandledDecisionTypes }).(pulumi.StringArrayOutput)
+}
+
+type AuthorizationOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (AuthorizationOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AuthorizationOptions)(nil)).Elem()
+}
+
+func (o AuthorizationOptionsPtrOutput) ToAuthorizationOptionsPtrOutput() AuthorizationOptionsPtrOutput {
+	return o
+}
+
+func (o AuthorizationOptionsPtrOutput) ToAuthorizationOptionsPtrOutputWithContext(ctx context.Context) AuthorizationOptionsPtrOutput {
+	return o
+}
+
+func (o AuthorizationOptionsPtrOutput) Elem() AuthorizationOptionsOutput {
+	return o.ApplyT(func(v *AuthorizationOptions) AuthorizationOptions {
+		if v != nil {
+			return *v
+		}
+		var ret AuthorizationOptions
+		return ret
+	}).(AuthorizationOptionsOutput)
+}
+
+// handledDecisionTypes specifies what decision types the client can handle in the context it is in. Currently valid values are: - [Allow, Deny, NoOpinion] (for conditions-unaware clients) or - [Allow, Deny, NoOpinion, ConditionsMap, Union, ...] (for conditions-aware clients) If the authorizer would like to return conditions, but the client does not opt in to handle those here,
+//
+//	the authorizer must fail closed to a safe unconditional decision
+//	(Deny if any Deny conditions were present, otherwise NoOpinion).
+//
+// Order does not matter in this slice; set semantics should be used. The server does not reject unrecognized decision types, but focuses on whether the client supports a mode that the server does. All clients must support "classic", conditions-unaware authorization.
+func (o AuthorizationOptionsPtrOutput) HandledDecisionTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AuthorizationOptions) []string {
+		if v == nil {
+			return nil
+		}
+		return v.HandledDecisionTypes
+	}).(pulumi.StringArrayOutput)
+}
+
+// AuthorizationOptions contains options for specifying the client's authorization abilities.
+type AuthorizationOptionsPatch struct {
+	// handledDecisionTypes specifies what decision types the client can handle in the context it is in. Currently valid values are: - [Allow, Deny, NoOpinion] (for conditions-unaware clients) or - [Allow, Deny, NoOpinion, ConditionsMap, Union, ...] (for conditions-aware clients) If the authorizer would like to return conditions, but the client does not opt in to handle those here,
+	//   the authorizer must fail closed to a safe unconditional decision
+	//   (Deny if any Deny conditions were present, otherwise NoOpinion).
+	// Order does not matter in this slice; set semantics should be used. The server does not reject unrecognized decision types, but focuses on whether the client supports a mode that the server does. All clients must support "classic", conditions-unaware authorization.
+	HandledDecisionTypes []string `pulumi:"handledDecisionTypes"`
+}
+
+// AuthorizationOptionsPatchInput is an input type that accepts AuthorizationOptionsPatchArgs and AuthorizationOptionsPatchOutput values.
+// You can construct a concrete instance of `AuthorizationOptionsPatchInput` via:
+//
+//	AuthorizationOptionsPatchArgs{...}
+type AuthorizationOptionsPatchInput interface {
+	pulumi.Input
+
+	ToAuthorizationOptionsPatchOutput() AuthorizationOptionsPatchOutput
+	ToAuthorizationOptionsPatchOutputWithContext(context.Context) AuthorizationOptionsPatchOutput
+}
+
+// AuthorizationOptions contains options for specifying the client's authorization abilities.
+type AuthorizationOptionsPatchArgs struct {
+	// handledDecisionTypes specifies what decision types the client can handle in the context it is in. Currently valid values are: - [Allow, Deny, NoOpinion] (for conditions-unaware clients) or - [Allow, Deny, NoOpinion, ConditionsMap, Union, ...] (for conditions-aware clients) If the authorizer would like to return conditions, but the client does not opt in to handle those here,
+	//   the authorizer must fail closed to a safe unconditional decision
+	//   (Deny if any Deny conditions were present, otherwise NoOpinion).
+	// Order does not matter in this slice; set semantics should be used. The server does not reject unrecognized decision types, but focuses on whether the client supports a mode that the server does. All clients must support "classic", conditions-unaware authorization.
+	HandledDecisionTypes pulumi.StringArrayInput `pulumi:"handledDecisionTypes"`
+}
+
+func (AuthorizationOptionsPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AuthorizationOptionsPatch)(nil)).Elem()
+}
+
+func (i AuthorizationOptionsPatchArgs) ToAuthorizationOptionsPatchOutput() AuthorizationOptionsPatchOutput {
+	return i.ToAuthorizationOptionsPatchOutputWithContext(context.Background())
+}
+
+func (i AuthorizationOptionsPatchArgs) ToAuthorizationOptionsPatchOutputWithContext(ctx context.Context) AuthorizationOptionsPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AuthorizationOptionsPatchOutput)
+}
+
+func (i AuthorizationOptionsPatchArgs) ToAuthorizationOptionsPatchPtrOutput() AuthorizationOptionsPatchPtrOutput {
+	return i.ToAuthorizationOptionsPatchPtrOutputWithContext(context.Background())
+}
+
+func (i AuthorizationOptionsPatchArgs) ToAuthorizationOptionsPatchPtrOutputWithContext(ctx context.Context) AuthorizationOptionsPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AuthorizationOptionsPatchOutput).ToAuthorizationOptionsPatchPtrOutputWithContext(ctx)
+}
+
+// AuthorizationOptionsPatchPtrInput is an input type that accepts AuthorizationOptionsPatchArgs, AuthorizationOptionsPatchPtr and AuthorizationOptionsPatchPtrOutput values.
+// You can construct a concrete instance of `AuthorizationOptionsPatchPtrInput` via:
+//
+//	        AuthorizationOptionsPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type AuthorizationOptionsPatchPtrInput interface {
+	pulumi.Input
+
+	ToAuthorizationOptionsPatchPtrOutput() AuthorizationOptionsPatchPtrOutput
+	ToAuthorizationOptionsPatchPtrOutputWithContext(context.Context) AuthorizationOptionsPatchPtrOutput
+}
+
+type authorizationOptionsPatchPtrType AuthorizationOptionsPatchArgs
+
+func AuthorizationOptionsPatchPtr(v *AuthorizationOptionsPatchArgs) AuthorizationOptionsPatchPtrInput {
+	return (*authorizationOptionsPatchPtrType)(v)
+}
+
+func (*authorizationOptionsPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AuthorizationOptionsPatch)(nil)).Elem()
+}
+
+func (i *authorizationOptionsPatchPtrType) ToAuthorizationOptionsPatchPtrOutput() AuthorizationOptionsPatchPtrOutput {
+	return i.ToAuthorizationOptionsPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *authorizationOptionsPatchPtrType) ToAuthorizationOptionsPatchPtrOutputWithContext(ctx context.Context) AuthorizationOptionsPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AuthorizationOptionsPatchPtrOutput)
+}
+
+// AuthorizationOptions contains options for specifying the client's authorization abilities.
+type AuthorizationOptionsPatchOutput struct{ *pulumi.OutputState }
+
+func (AuthorizationOptionsPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AuthorizationOptionsPatch)(nil)).Elem()
+}
+
+func (o AuthorizationOptionsPatchOutput) ToAuthorizationOptionsPatchOutput() AuthorizationOptionsPatchOutput {
+	return o
+}
+
+func (o AuthorizationOptionsPatchOutput) ToAuthorizationOptionsPatchOutputWithContext(ctx context.Context) AuthorizationOptionsPatchOutput {
+	return o
+}
+
+func (o AuthorizationOptionsPatchOutput) ToAuthorizationOptionsPatchPtrOutput() AuthorizationOptionsPatchPtrOutput {
+	return o.ToAuthorizationOptionsPatchPtrOutputWithContext(context.Background())
+}
+
+func (o AuthorizationOptionsPatchOutput) ToAuthorizationOptionsPatchPtrOutputWithContext(ctx context.Context) AuthorizationOptionsPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AuthorizationOptionsPatch) *AuthorizationOptionsPatch {
+		return &v
+	}).(AuthorizationOptionsPatchPtrOutput)
+}
+
+// handledDecisionTypes specifies what decision types the client can handle in the context it is in. Currently valid values are: - [Allow, Deny, NoOpinion] (for conditions-unaware clients) or - [Allow, Deny, NoOpinion, ConditionsMap, Union, ...] (for conditions-aware clients) If the authorizer would like to return conditions, but the client does not opt in to handle those here,
+//
+//	the authorizer must fail closed to a safe unconditional decision
+//	(Deny if any Deny conditions were present, otherwise NoOpinion).
+//
+// Order does not matter in this slice; set semantics should be used. The server does not reject unrecognized decision types, but focuses on whether the client supports a mode that the server does. All clients must support "classic", conditions-unaware authorization.
+func (o AuthorizationOptionsPatchOutput) HandledDecisionTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AuthorizationOptionsPatch) []string { return v.HandledDecisionTypes }).(pulumi.StringArrayOutput)
+}
+
+type AuthorizationOptionsPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (AuthorizationOptionsPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AuthorizationOptionsPatch)(nil)).Elem()
+}
+
+func (o AuthorizationOptionsPatchPtrOutput) ToAuthorizationOptionsPatchPtrOutput() AuthorizationOptionsPatchPtrOutput {
+	return o
+}
+
+func (o AuthorizationOptionsPatchPtrOutput) ToAuthorizationOptionsPatchPtrOutputWithContext(ctx context.Context) AuthorizationOptionsPatchPtrOutput {
+	return o
+}
+
+func (o AuthorizationOptionsPatchPtrOutput) Elem() AuthorizationOptionsPatchOutput {
+	return o.ApplyT(func(v *AuthorizationOptionsPatch) AuthorizationOptionsPatch {
+		if v != nil {
+			return *v
+		}
+		var ret AuthorizationOptionsPatch
+		return ret
+	}).(AuthorizationOptionsPatchOutput)
+}
+
+// handledDecisionTypes specifies what decision types the client can handle in the context it is in. Currently valid values are: - [Allow, Deny, NoOpinion] (for conditions-unaware clients) or - [Allow, Deny, NoOpinion, ConditionsMap, Union, ...] (for conditions-aware clients) If the authorizer would like to return conditions, but the client does not opt in to handle those here,
+//
+//	the authorizer must fail closed to a safe unconditional decision
+//	(Deny if any Deny conditions were present, otherwise NoOpinion).
+//
+// Order does not matter in this slice; set semantics should be used. The server does not reject unrecognized decision types, but focuses on whether the client supports a mode that the server does. All clients must support "classic", conditions-unaware authorization.
+func (o AuthorizationOptionsPatchPtrOutput) HandledDecisionTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AuthorizationOptionsPatch) []string {
+		if v == nil {
+			return nil
+		}
+		return v.HandledDecisionTypes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Condition represents a single authorization condition to be evaluated against data available later in the request chain, e.g. objects available in admission.
+type Condition struct {
+	// condition returns a string encoding of the condition to be evaluated. It is a pure, deterministic function from ConditionsData to a boolean (or error). Might or might not be human-readable. Optional, if the ID alone is enough for the authorizer to know how to evaluate the condition.
+	Condition *string `pulumi:"condition"`
+	// description is an optional human-friendly description that can be shown as an error message or for debugging. Optional.
+	Description *string `pulumi:"description"`
+	// id uniquely identifies this condition within the scope of the authorizer that authored it and ConditionsMap it is part of. Validated as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use.
+	Id string `pulumi:"id"`
+	// type describes the type of the condition, if there are multiple possibilities. Should be formatted as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use. authorizer.kubernetes.io/cel is a conditions type for CEL, handled by kube-apiserver. Optional. Can be omitted if the authorizer already knows how to evaluate the condition.
+	Type *string `pulumi:"type"`
+}
+
+// ConditionInput is an input type that accepts ConditionArgs and ConditionOutput values.
+// You can construct a concrete instance of `ConditionInput` via:
+//
+//	ConditionArgs{...}
+type ConditionInput interface {
+	pulumi.Input
+
+	ToConditionOutput() ConditionOutput
+	ToConditionOutputWithContext(context.Context) ConditionOutput
+}
+
+// Condition represents a single authorization condition to be evaluated against data available later in the request chain, e.g. objects available in admission.
+type ConditionArgs struct {
+	// condition returns a string encoding of the condition to be evaluated. It is a pure, deterministic function from ConditionsData to a boolean (or error). Might or might not be human-readable. Optional, if the ID alone is enough for the authorizer to know how to evaluate the condition.
+	Condition pulumi.StringPtrInput `pulumi:"condition"`
+	// description is an optional human-friendly description that can be shown as an error message or for debugging. Optional.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// id uniquely identifies this condition within the scope of the authorizer that authored it and ConditionsMap it is part of. Validated as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use.
+	Id pulumi.StringInput `pulumi:"id"`
+	// type describes the type of the condition, if there are multiple possibilities. Should be formatted as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use. authorizer.kubernetes.io/cel is a conditions type for CEL, handled by kube-apiserver. Optional. Can be omitted if the authorizer already knows how to evaluate the condition.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (ConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*Condition)(nil)).Elem()
+}
+
+func (i ConditionArgs) ToConditionOutput() ConditionOutput {
+	return i.ToConditionOutputWithContext(context.Background())
+}
+
+func (i ConditionArgs) ToConditionOutputWithContext(ctx context.Context) ConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionOutput)
+}
+
+// ConditionArrayInput is an input type that accepts ConditionArray and ConditionArrayOutput values.
+// You can construct a concrete instance of `ConditionArrayInput` via:
+//
+//	ConditionArray{ ConditionArgs{...} }
+type ConditionArrayInput interface {
+	pulumi.Input
+
+	ToConditionArrayOutput() ConditionArrayOutput
+	ToConditionArrayOutputWithContext(context.Context) ConditionArrayOutput
+}
+
+type ConditionArray []ConditionInput
+
+func (ConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]Condition)(nil)).Elem()
+}
+
+func (i ConditionArray) ToConditionArrayOutput() ConditionArrayOutput {
+	return i.ToConditionArrayOutputWithContext(context.Background())
+}
+
+func (i ConditionArray) ToConditionArrayOutputWithContext(ctx context.Context) ConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionArrayOutput)
+}
+
+// Condition represents a single authorization condition to be evaluated against data available later in the request chain, e.g. objects available in admission.
+type ConditionOutput struct{ *pulumi.OutputState }
+
+func (ConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*Condition)(nil)).Elem()
+}
+
+func (o ConditionOutput) ToConditionOutput() ConditionOutput {
+	return o
+}
+
+func (o ConditionOutput) ToConditionOutputWithContext(ctx context.Context) ConditionOutput {
+	return o
+}
+
+// condition returns a string encoding of the condition to be evaluated. It is a pure, deterministic function from ConditionsData to a boolean (or error). Might or might not be human-readable. Optional, if the ID alone is enough for the authorizer to know how to evaluate the condition.
+func (o ConditionOutput) Condition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Condition) *string { return v.Condition }).(pulumi.StringPtrOutput)
+}
+
+// description is an optional human-friendly description that can be shown as an error message or for debugging. Optional.
+func (o ConditionOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Condition) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// id uniquely identifies this condition within the scope of the authorizer that authored it and ConditionsMap it is part of. Validated as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use.
+func (o ConditionOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v Condition) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// type describes the type of the condition, if there are multiple possibilities. Should be formatted as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use. authorizer.kubernetes.io/cel is a conditions type for CEL, handled by kube-apiserver. Optional. Can be omitted if the authorizer already knows how to evaluate the condition.
+func (o ConditionOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Condition) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type ConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (ConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]Condition)(nil)).Elem()
+}
+
+func (o ConditionArrayOutput) ToConditionArrayOutput() ConditionArrayOutput {
+	return o
+}
+
+func (o ConditionArrayOutput) ToConditionArrayOutputWithContext(ctx context.Context) ConditionArrayOutput {
+	return o
+}
+
+func (o ConditionArrayOutput) Index(i pulumi.IntInput) ConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Condition {
+		return vs[0].([]Condition)[vs[1].(int)]
+	}).(ConditionOutput)
+}
+
+// Condition represents a single authorization condition to be evaluated against data available later in the request chain, e.g. objects available in admission.
+type ConditionPatch struct {
+	// condition returns a string encoding of the condition to be evaluated. It is a pure, deterministic function from ConditionsData to a boolean (or error). Might or might not be human-readable. Optional, if the ID alone is enough for the authorizer to know how to evaluate the condition.
+	Condition *string `pulumi:"condition"`
+	// description is an optional human-friendly description that can be shown as an error message or for debugging. Optional.
+	Description *string `pulumi:"description"`
+	// id uniquely identifies this condition within the scope of the authorizer that authored it and ConditionsMap it is part of. Validated as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use.
+	Id *string `pulumi:"id"`
+	// type describes the type of the condition, if there are multiple possibilities. Should be formatted as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use. authorizer.kubernetes.io/cel is a conditions type for CEL, handled by kube-apiserver. Optional. Can be omitted if the authorizer already knows how to evaluate the condition.
+	Type *string `pulumi:"type"`
+}
+
+// ConditionPatchInput is an input type that accepts ConditionPatchArgs and ConditionPatchOutput values.
+// You can construct a concrete instance of `ConditionPatchInput` via:
+//
+//	ConditionPatchArgs{...}
+type ConditionPatchInput interface {
+	pulumi.Input
+
+	ToConditionPatchOutput() ConditionPatchOutput
+	ToConditionPatchOutputWithContext(context.Context) ConditionPatchOutput
+}
+
+// Condition represents a single authorization condition to be evaluated against data available later in the request chain, e.g. objects available in admission.
+type ConditionPatchArgs struct {
+	// condition returns a string encoding of the condition to be evaluated. It is a pure, deterministic function from ConditionsData to a boolean (or error). Might or might not be human-readable. Optional, if the ID alone is enough for the authorizer to know how to evaluate the condition.
+	Condition pulumi.StringPtrInput `pulumi:"condition"`
+	// description is an optional human-friendly description that can be shown as an error message or for debugging. Optional.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// id uniquely identifies this condition within the scope of the authorizer that authored it and ConditionsMap it is part of. Validated as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// type describes the type of the condition, if there are multiple possibilities. Should be formatted as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use. authorizer.kubernetes.io/cel is a conditions type for CEL, handled by kube-apiserver. Optional. Can be omitted if the authorizer already knows how to evaluate the condition.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (ConditionPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConditionPatch)(nil)).Elem()
+}
+
+func (i ConditionPatchArgs) ToConditionPatchOutput() ConditionPatchOutput {
+	return i.ToConditionPatchOutputWithContext(context.Background())
+}
+
+func (i ConditionPatchArgs) ToConditionPatchOutputWithContext(ctx context.Context) ConditionPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionPatchOutput)
+}
+
+// ConditionPatchArrayInput is an input type that accepts ConditionPatchArray and ConditionPatchArrayOutput values.
+// You can construct a concrete instance of `ConditionPatchArrayInput` via:
+//
+//	ConditionPatchArray{ ConditionPatchArgs{...} }
+type ConditionPatchArrayInput interface {
+	pulumi.Input
+
+	ToConditionPatchArrayOutput() ConditionPatchArrayOutput
+	ToConditionPatchArrayOutputWithContext(context.Context) ConditionPatchArrayOutput
+}
+
+type ConditionPatchArray []ConditionPatchInput
+
+func (ConditionPatchArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConditionPatch)(nil)).Elem()
+}
+
+func (i ConditionPatchArray) ToConditionPatchArrayOutput() ConditionPatchArrayOutput {
+	return i.ToConditionPatchArrayOutputWithContext(context.Background())
+}
+
+func (i ConditionPatchArray) ToConditionPatchArrayOutputWithContext(ctx context.Context) ConditionPatchArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionPatchArrayOutput)
+}
+
+// Condition represents a single authorization condition to be evaluated against data available later in the request chain, e.g. objects available in admission.
+type ConditionPatchOutput struct{ *pulumi.OutputState }
+
+func (ConditionPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConditionPatch)(nil)).Elem()
+}
+
+func (o ConditionPatchOutput) ToConditionPatchOutput() ConditionPatchOutput {
+	return o
+}
+
+func (o ConditionPatchOutput) ToConditionPatchOutputWithContext(ctx context.Context) ConditionPatchOutput {
+	return o
+}
+
+// condition returns a string encoding of the condition to be evaluated. It is a pure, deterministic function from ConditionsData to a boolean (or error). Might or might not be human-readable. Optional, if the ID alone is enough for the authorizer to know how to evaluate the condition.
+func (o ConditionPatchOutput) Condition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ConditionPatch) *string { return v.Condition }).(pulumi.StringPtrOutput)
+}
+
+// description is an optional human-friendly description that can be shown as an error message or for debugging. Optional.
+func (o ConditionPatchOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ConditionPatch) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// id uniquely identifies this condition within the scope of the authorizer that authored it and ConditionsMap it is part of. Validated as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use.
+func (o ConditionPatchOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ConditionPatch) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// type describes the type of the condition, if there are multiple possibilities. Should be formatted as a Kubernetes label key. Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use. authorizer.kubernetes.io/cel is a conditions type for CEL, handled by kube-apiserver. Optional. Can be omitted if the authorizer already knows how to evaluate the condition.
+func (o ConditionPatchOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ConditionPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type ConditionPatchArrayOutput struct{ *pulumi.OutputState }
+
+func (ConditionPatchArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConditionPatch)(nil)).Elem()
+}
+
+func (o ConditionPatchArrayOutput) ToConditionPatchArrayOutput() ConditionPatchArrayOutput {
+	return o
+}
+
+func (o ConditionPatchArrayOutput) ToConditionPatchArrayOutputWithContext(ctx context.Context) ConditionPatchArrayOutput {
+	return o
+}
+
+func (o ConditionPatchArrayOutput) Index(i pulumi.IntInput) ConditionPatchOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ConditionPatch {
+		return vs[0].([]ConditionPatch)[vs[1].(int)]
+	}).(ConditionPatchOutput)
+}
+
+// ConditionsAwareDecision represents one authorizer's decision. It is an enum type, with variants described in ConditionsAwareDecisionType, plus a reason and error.
+type ConditionsAwareDecision struct {
+	// allow represents an unconditional Allow decision. Must be non-null when type == "Allow", otherwise this field must be unset.
+	Allow *UnconditionalDecision `pulumi:"allow"`
+	// conditionsMap represents a conditional decision, modelled as a map of conditions. Must be non-null when type == "ConditionsMap", otherwise this field must be unset.
+	ConditionsMap *ConditionsMap `pulumi:"conditionsMap"`
+	// deny represents an unconditional Deny decision. Must be non-null when type == "Deny", otherwise this field must be unset.
+	Deny *UnconditionalDecision `pulumi:"deny"`
+	// noOpinion represents an unconditional NoOpinion decision. Must be non-null when type == "NoOpinion", otherwise this field must be unset.
+	NoOpinion *UnconditionalDecision `pulumi:"noOpinion"`
+	// type describes the type of the decision, and acts as an enum discriminator.
+	Type string `pulumi:"type"`
+	// union forms an ordered tree of decisions, where the union decision is represented by an internal node, and all other decision types are leaf nodes. During evaluation, the leaf decisions are evaluated in depth-first order, until an Allow or Deny decision is found. The order of the decisions should match the order of the authorizers in the union authorizer for interpretability, but the authorizerName is the map key. At least one of the leaves must be of type ConditionsMap, as otherwise the union could be trivially reduced to just a single Allow/Deny/NoOpinion.
+	//
+	// Must have at least one element when type == "Union", otherwise this field must be unset.
+	Union []NamedConditionsAwareDecision `pulumi:"union"`
+}
+
+// ConditionsAwareDecisionInput is an input type that accepts ConditionsAwareDecisionArgs and ConditionsAwareDecisionOutput values.
+// You can construct a concrete instance of `ConditionsAwareDecisionInput` via:
+//
+//	ConditionsAwareDecisionArgs{...}
+type ConditionsAwareDecisionInput interface {
+	pulumi.Input
+
+	ToConditionsAwareDecisionOutput() ConditionsAwareDecisionOutput
+	ToConditionsAwareDecisionOutputWithContext(context.Context) ConditionsAwareDecisionOutput
+}
+
+// ConditionsAwareDecision represents one authorizer's decision. It is an enum type, with variants described in ConditionsAwareDecisionType, plus a reason and error.
+type ConditionsAwareDecisionArgs struct {
+	// allow represents an unconditional Allow decision. Must be non-null when type == "Allow", otherwise this field must be unset.
+	Allow UnconditionalDecisionPtrInput `pulumi:"allow"`
+	// conditionsMap represents a conditional decision, modelled as a map of conditions. Must be non-null when type == "ConditionsMap", otherwise this field must be unset.
+	ConditionsMap ConditionsMapPtrInput `pulumi:"conditionsMap"`
+	// deny represents an unconditional Deny decision. Must be non-null when type == "Deny", otherwise this field must be unset.
+	Deny UnconditionalDecisionPtrInput `pulumi:"deny"`
+	// noOpinion represents an unconditional NoOpinion decision. Must be non-null when type == "NoOpinion", otherwise this field must be unset.
+	NoOpinion UnconditionalDecisionPtrInput `pulumi:"noOpinion"`
+	// type describes the type of the decision, and acts as an enum discriminator.
+	Type pulumi.StringInput `pulumi:"type"`
+	// union forms an ordered tree of decisions, where the union decision is represented by an internal node, and all other decision types are leaf nodes. During evaluation, the leaf decisions are evaluated in depth-first order, until an Allow or Deny decision is found. The order of the decisions should match the order of the authorizers in the union authorizer for interpretability, but the authorizerName is the map key. At least one of the leaves must be of type ConditionsMap, as otherwise the union could be trivially reduced to just a single Allow/Deny/NoOpinion.
+	//
+	// Must have at least one element when type == "Union", otherwise this field must be unset.
+	Union NamedConditionsAwareDecisionArrayInput `pulumi:"union"`
+}
+
+func (ConditionsAwareDecisionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConditionsAwareDecision)(nil)).Elem()
+}
+
+func (i ConditionsAwareDecisionArgs) ToConditionsAwareDecisionOutput() ConditionsAwareDecisionOutput {
+	return i.ToConditionsAwareDecisionOutputWithContext(context.Background())
+}
+
+func (i ConditionsAwareDecisionArgs) ToConditionsAwareDecisionOutputWithContext(ctx context.Context) ConditionsAwareDecisionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsAwareDecisionOutput)
+}
+
+func (i ConditionsAwareDecisionArgs) ToConditionsAwareDecisionPtrOutput() ConditionsAwareDecisionPtrOutput {
+	return i.ToConditionsAwareDecisionPtrOutputWithContext(context.Background())
+}
+
+func (i ConditionsAwareDecisionArgs) ToConditionsAwareDecisionPtrOutputWithContext(ctx context.Context) ConditionsAwareDecisionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsAwareDecisionOutput).ToConditionsAwareDecisionPtrOutputWithContext(ctx)
+}
+
+// ConditionsAwareDecisionPtrInput is an input type that accepts ConditionsAwareDecisionArgs, ConditionsAwareDecisionPtr and ConditionsAwareDecisionPtrOutput values.
+// You can construct a concrete instance of `ConditionsAwareDecisionPtrInput` via:
+//
+//	        ConditionsAwareDecisionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConditionsAwareDecisionPtrInput interface {
+	pulumi.Input
+
+	ToConditionsAwareDecisionPtrOutput() ConditionsAwareDecisionPtrOutput
+	ToConditionsAwareDecisionPtrOutputWithContext(context.Context) ConditionsAwareDecisionPtrOutput
+}
+
+type conditionsAwareDecisionPtrType ConditionsAwareDecisionArgs
+
+func ConditionsAwareDecisionPtr(v *ConditionsAwareDecisionArgs) ConditionsAwareDecisionPtrInput {
+	return (*conditionsAwareDecisionPtrType)(v)
+}
+
+func (*conditionsAwareDecisionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConditionsAwareDecision)(nil)).Elem()
+}
+
+func (i *conditionsAwareDecisionPtrType) ToConditionsAwareDecisionPtrOutput() ConditionsAwareDecisionPtrOutput {
+	return i.ToConditionsAwareDecisionPtrOutputWithContext(context.Background())
+}
+
+func (i *conditionsAwareDecisionPtrType) ToConditionsAwareDecisionPtrOutputWithContext(ctx context.Context) ConditionsAwareDecisionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsAwareDecisionPtrOutput)
+}
+
+// ConditionsAwareDecision represents one authorizer's decision. It is an enum type, with variants described in ConditionsAwareDecisionType, plus a reason and error.
+type ConditionsAwareDecisionOutput struct{ *pulumi.OutputState }
+
+func (ConditionsAwareDecisionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConditionsAwareDecision)(nil)).Elem()
+}
+
+func (o ConditionsAwareDecisionOutput) ToConditionsAwareDecisionOutput() ConditionsAwareDecisionOutput {
+	return o
+}
+
+func (o ConditionsAwareDecisionOutput) ToConditionsAwareDecisionOutputWithContext(ctx context.Context) ConditionsAwareDecisionOutput {
+	return o
+}
+
+func (o ConditionsAwareDecisionOutput) ToConditionsAwareDecisionPtrOutput() ConditionsAwareDecisionPtrOutput {
+	return o.ToConditionsAwareDecisionPtrOutputWithContext(context.Background())
+}
+
+func (o ConditionsAwareDecisionOutput) ToConditionsAwareDecisionPtrOutputWithContext(ctx context.Context) ConditionsAwareDecisionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConditionsAwareDecision) *ConditionsAwareDecision {
+		return &v
+	}).(ConditionsAwareDecisionPtrOutput)
+}
+
+// allow represents an unconditional Allow decision. Must be non-null when type == "Allow", otherwise this field must be unset.
+func (o ConditionsAwareDecisionOutput) Allow() UnconditionalDecisionPtrOutput {
+	return o.ApplyT(func(v ConditionsAwareDecision) *UnconditionalDecision { return v.Allow }).(UnconditionalDecisionPtrOutput)
+}
+
+// conditionsMap represents a conditional decision, modelled as a map of conditions. Must be non-null when type == "ConditionsMap", otherwise this field must be unset.
+func (o ConditionsAwareDecisionOutput) ConditionsMap() ConditionsMapPtrOutput {
+	return o.ApplyT(func(v ConditionsAwareDecision) *ConditionsMap { return v.ConditionsMap }).(ConditionsMapPtrOutput)
+}
+
+// deny represents an unconditional Deny decision. Must be non-null when type == "Deny", otherwise this field must be unset.
+func (o ConditionsAwareDecisionOutput) Deny() UnconditionalDecisionPtrOutput {
+	return o.ApplyT(func(v ConditionsAwareDecision) *UnconditionalDecision { return v.Deny }).(UnconditionalDecisionPtrOutput)
+}
+
+// noOpinion represents an unconditional NoOpinion decision. Must be non-null when type == "NoOpinion", otherwise this field must be unset.
+func (o ConditionsAwareDecisionOutput) NoOpinion() UnconditionalDecisionPtrOutput {
+	return o.ApplyT(func(v ConditionsAwareDecision) *UnconditionalDecision { return v.NoOpinion }).(UnconditionalDecisionPtrOutput)
+}
+
+// type describes the type of the decision, and acts as an enum discriminator.
+func (o ConditionsAwareDecisionOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v ConditionsAwareDecision) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// union forms an ordered tree of decisions, where the union decision is represented by an internal node, and all other decision types are leaf nodes. During evaluation, the leaf decisions are evaluated in depth-first order, until an Allow or Deny decision is found. The order of the decisions should match the order of the authorizers in the union authorizer for interpretability, but the authorizerName is the map key. At least one of the leaves must be of type ConditionsMap, as otherwise the union could be trivially reduced to just a single Allow/Deny/NoOpinion.
+//
+// Must have at least one element when type == "Union", otherwise this field must be unset.
+func (o ConditionsAwareDecisionOutput) Union() NamedConditionsAwareDecisionArrayOutput {
+	return o.ApplyT(func(v ConditionsAwareDecision) []NamedConditionsAwareDecision { return v.Union }).(NamedConditionsAwareDecisionArrayOutput)
+}
+
+type ConditionsAwareDecisionPtrOutput struct{ *pulumi.OutputState }
+
+func (ConditionsAwareDecisionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConditionsAwareDecision)(nil)).Elem()
+}
+
+func (o ConditionsAwareDecisionPtrOutput) ToConditionsAwareDecisionPtrOutput() ConditionsAwareDecisionPtrOutput {
+	return o
+}
+
+func (o ConditionsAwareDecisionPtrOutput) ToConditionsAwareDecisionPtrOutputWithContext(ctx context.Context) ConditionsAwareDecisionPtrOutput {
+	return o
+}
+
+func (o ConditionsAwareDecisionPtrOutput) Elem() ConditionsAwareDecisionOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecision) ConditionsAwareDecision {
+		if v != nil {
+			return *v
+		}
+		var ret ConditionsAwareDecision
+		return ret
+	}).(ConditionsAwareDecisionOutput)
+}
+
+// allow represents an unconditional Allow decision. Must be non-null when type == "Allow", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPtrOutput) Allow() UnconditionalDecisionPtrOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecision) *UnconditionalDecision {
+		if v == nil {
+			return nil
+		}
+		return v.Allow
+	}).(UnconditionalDecisionPtrOutput)
+}
+
+// conditionsMap represents a conditional decision, modelled as a map of conditions. Must be non-null when type == "ConditionsMap", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPtrOutput) ConditionsMap() ConditionsMapPtrOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecision) *ConditionsMap {
+		if v == nil {
+			return nil
+		}
+		return v.ConditionsMap
+	}).(ConditionsMapPtrOutput)
+}
+
+// deny represents an unconditional Deny decision. Must be non-null when type == "Deny", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPtrOutput) Deny() UnconditionalDecisionPtrOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecision) *UnconditionalDecision {
+		if v == nil {
+			return nil
+		}
+		return v.Deny
+	}).(UnconditionalDecisionPtrOutput)
+}
+
+// noOpinion represents an unconditional NoOpinion decision. Must be non-null when type == "NoOpinion", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPtrOutput) NoOpinion() UnconditionalDecisionPtrOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecision) *UnconditionalDecision {
+		if v == nil {
+			return nil
+		}
+		return v.NoOpinion
+	}).(UnconditionalDecisionPtrOutput)
+}
+
+// type describes the type of the decision, and acts as an enum discriminator.
+func (o ConditionsAwareDecisionPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecision) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// union forms an ordered tree of decisions, where the union decision is represented by an internal node, and all other decision types are leaf nodes. During evaluation, the leaf decisions are evaluated in depth-first order, until an Allow or Deny decision is found. The order of the decisions should match the order of the authorizers in the union authorizer for interpretability, but the authorizerName is the map key. At least one of the leaves must be of type ConditionsMap, as otherwise the union could be trivially reduced to just a single Allow/Deny/NoOpinion.
+//
+// Must have at least one element when type == "Union", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPtrOutput) Union() NamedConditionsAwareDecisionArrayOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecision) []NamedConditionsAwareDecision {
+		if v == nil {
+			return nil
+		}
+		return v.Union
+	}).(NamedConditionsAwareDecisionArrayOutput)
+}
+
+// ConditionsAwareDecision represents one authorizer's decision. It is an enum type, with variants described in ConditionsAwareDecisionType, plus a reason and error.
+type ConditionsAwareDecisionPatch struct {
+	// allow represents an unconditional Allow decision. Must be non-null when type == "Allow", otherwise this field must be unset.
+	Allow *UnconditionalDecisionPatch `pulumi:"allow"`
+	// conditionsMap represents a conditional decision, modelled as a map of conditions. Must be non-null when type == "ConditionsMap", otherwise this field must be unset.
+	ConditionsMap *ConditionsMapPatch `pulumi:"conditionsMap"`
+	// deny represents an unconditional Deny decision. Must be non-null when type == "Deny", otherwise this field must be unset.
+	Deny *UnconditionalDecisionPatch `pulumi:"deny"`
+	// noOpinion represents an unconditional NoOpinion decision. Must be non-null when type == "NoOpinion", otherwise this field must be unset.
+	NoOpinion *UnconditionalDecisionPatch `pulumi:"noOpinion"`
+	// type describes the type of the decision, and acts as an enum discriminator.
+	Type *string `pulumi:"type"`
+	// union forms an ordered tree of decisions, where the union decision is represented by an internal node, and all other decision types are leaf nodes. During evaluation, the leaf decisions are evaluated in depth-first order, until an Allow or Deny decision is found. The order of the decisions should match the order of the authorizers in the union authorizer for interpretability, but the authorizerName is the map key. At least one of the leaves must be of type ConditionsMap, as otherwise the union could be trivially reduced to just a single Allow/Deny/NoOpinion.
+	//
+	// Must have at least one element when type == "Union", otherwise this field must be unset.
+	Union []NamedConditionsAwareDecisionPatch `pulumi:"union"`
+}
+
+// ConditionsAwareDecisionPatchInput is an input type that accepts ConditionsAwareDecisionPatchArgs and ConditionsAwareDecisionPatchOutput values.
+// You can construct a concrete instance of `ConditionsAwareDecisionPatchInput` via:
+//
+//	ConditionsAwareDecisionPatchArgs{...}
+type ConditionsAwareDecisionPatchInput interface {
+	pulumi.Input
+
+	ToConditionsAwareDecisionPatchOutput() ConditionsAwareDecisionPatchOutput
+	ToConditionsAwareDecisionPatchOutputWithContext(context.Context) ConditionsAwareDecisionPatchOutput
+}
+
+// ConditionsAwareDecision represents one authorizer's decision. It is an enum type, with variants described in ConditionsAwareDecisionType, plus a reason and error.
+type ConditionsAwareDecisionPatchArgs struct {
+	// allow represents an unconditional Allow decision. Must be non-null when type == "Allow", otherwise this field must be unset.
+	Allow UnconditionalDecisionPatchPtrInput `pulumi:"allow"`
+	// conditionsMap represents a conditional decision, modelled as a map of conditions. Must be non-null when type == "ConditionsMap", otherwise this field must be unset.
+	ConditionsMap ConditionsMapPatchPtrInput `pulumi:"conditionsMap"`
+	// deny represents an unconditional Deny decision. Must be non-null when type == "Deny", otherwise this field must be unset.
+	Deny UnconditionalDecisionPatchPtrInput `pulumi:"deny"`
+	// noOpinion represents an unconditional NoOpinion decision. Must be non-null when type == "NoOpinion", otherwise this field must be unset.
+	NoOpinion UnconditionalDecisionPatchPtrInput `pulumi:"noOpinion"`
+	// type describes the type of the decision, and acts as an enum discriminator.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// union forms an ordered tree of decisions, where the union decision is represented by an internal node, and all other decision types are leaf nodes. During evaluation, the leaf decisions are evaluated in depth-first order, until an Allow or Deny decision is found. The order of the decisions should match the order of the authorizers in the union authorizer for interpretability, but the authorizerName is the map key. At least one of the leaves must be of type ConditionsMap, as otherwise the union could be trivially reduced to just a single Allow/Deny/NoOpinion.
+	//
+	// Must have at least one element when type == "Union", otherwise this field must be unset.
+	Union NamedConditionsAwareDecisionPatchArrayInput `pulumi:"union"`
+}
+
+func (ConditionsAwareDecisionPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConditionsAwareDecisionPatch)(nil)).Elem()
+}
+
+func (i ConditionsAwareDecisionPatchArgs) ToConditionsAwareDecisionPatchOutput() ConditionsAwareDecisionPatchOutput {
+	return i.ToConditionsAwareDecisionPatchOutputWithContext(context.Background())
+}
+
+func (i ConditionsAwareDecisionPatchArgs) ToConditionsAwareDecisionPatchOutputWithContext(ctx context.Context) ConditionsAwareDecisionPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsAwareDecisionPatchOutput)
+}
+
+func (i ConditionsAwareDecisionPatchArgs) ToConditionsAwareDecisionPatchPtrOutput() ConditionsAwareDecisionPatchPtrOutput {
+	return i.ToConditionsAwareDecisionPatchPtrOutputWithContext(context.Background())
+}
+
+func (i ConditionsAwareDecisionPatchArgs) ToConditionsAwareDecisionPatchPtrOutputWithContext(ctx context.Context) ConditionsAwareDecisionPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsAwareDecisionPatchOutput).ToConditionsAwareDecisionPatchPtrOutputWithContext(ctx)
+}
+
+// ConditionsAwareDecisionPatchPtrInput is an input type that accepts ConditionsAwareDecisionPatchArgs, ConditionsAwareDecisionPatchPtr and ConditionsAwareDecisionPatchPtrOutput values.
+// You can construct a concrete instance of `ConditionsAwareDecisionPatchPtrInput` via:
+//
+//	        ConditionsAwareDecisionPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConditionsAwareDecisionPatchPtrInput interface {
+	pulumi.Input
+
+	ToConditionsAwareDecisionPatchPtrOutput() ConditionsAwareDecisionPatchPtrOutput
+	ToConditionsAwareDecisionPatchPtrOutputWithContext(context.Context) ConditionsAwareDecisionPatchPtrOutput
+}
+
+type conditionsAwareDecisionPatchPtrType ConditionsAwareDecisionPatchArgs
+
+func ConditionsAwareDecisionPatchPtr(v *ConditionsAwareDecisionPatchArgs) ConditionsAwareDecisionPatchPtrInput {
+	return (*conditionsAwareDecisionPatchPtrType)(v)
+}
+
+func (*conditionsAwareDecisionPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConditionsAwareDecisionPatch)(nil)).Elem()
+}
+
+func (i *conditionsAwareDecisionPatchPtrType) ToConditionsAwareDecisionPatchPtrOutput() ConditionsAwareDecisionPatchPtrOutput {
+	return i.ToConditionsAwareDecisionPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *conditionsAwareDecisionPatchPtrType) ToConditionsAwareDecisionPatchPtrOutputWithContext(ctx context.Context) ConditionsAwareDecisionPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsAwareDecisionPatchPtrOutput)
+}
+
+// ConditionsAwareDecision represents one authorizer's decision. It is an enum type, with variants described in ConditionsAwareDecisionType, plus a reason and error.
+type ConditionsAwareDecisionPatchOutput struct{ *pulumi.OutputState }
+
+func (ConditionsAwareDecisionPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConditionsAwareDecisionPatch)(nil)).Elem()
+}
+
+func (o ConditionsAwareDecisionPatchOutput) ToConditionsAwareDecisionPatchOutput() ConditionsAwareDecisionPatchOutput {
+	return o
+}
+
+func (o ConditionsAwareDecisionPatchOutput) ToConditionsAwareDecisionPatchOutputWithContext(ctx context.Context) ConditionsAwareDecisionPatchOutput {
+	return o
+}
+
+func (o ConditionsAwareDecisionPatchOutput) ToConditionsAwareDecisionPatchPtrOutput() ConditionsAwareDecisionPatchPtrOutput {
+	return o.ToConditionsAwareDecisionPatchPtrOutputWithContext(context.Background())
+}
+
+func (o ConditionsAwareDecisionPatchOutput) ToConditionsAwareDecisionPatchPtrOutputWithContext(ctx context.Context) ConditionsAwareDecisionPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConditionsAwareDecisionPatch) *ConditionsAwareDecisionPatch {
+		return &v
+	}).(ConditionsAwareDecisionPatchPtrOutput)
+}
+
+// allow represents an unconditional Allow decision. Must be non-null when type == "Allow", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPatchOutput) Allow() UnconditionalDecisionPatchPtrOutput {
+	return o.ApplyT(func(v ConditionsAwareDecisionPatch) *UnconditionalDecisionPatch { return v.Allow }).(UnconditionalDecisionPatchPtrOutput)
+}
+
+// conditionsMap represents a conditional decision, modelled as a map of conditions. Must be non-null when type == "ConditionsMap", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPatchOutput) ConditionsMap() ConditionsMapPatchPtrOutput {
+	return o.ApplyT(func(v ConditionsAwareDecisionPatch) *ConditionsMapPatch { return v.ConditionsMap }).(ConditionsMapPatchPtrOutput)
+}
+
+// deny represents an unconditional Deny decision. Must be non-null when type == "Deny", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPatchOutput) Deny() UnconditionalDecisionPatchPtrOutput {
+	return o.ApplyT(func(v ConditionsAwareDecisionPatch) *UnconditionalDecisionPatch { return v.Deny }).(UnconditionalDecisionPatchPtrOutput)
+}
+
+// noOpinion represents an unconditional NoOpinion decision. Must be non-null when type == "NoOpinion", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPatchOutput) NoOpinion() UnconditionalDecisionPatchPtrOutput {
+	return o.ApplyT(func(v ConditionsAwareDecisionPatch) *UnconditionalDecisionPatch { return v.NoOpinion }).(UnconditionalDecisionPatchPtrOutput)
+}
+
+// type describes the type of the decision, and acts as an enum discriminator.
+func (o ConditionsAwareDecisionPatchOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ConditionsAwareDecisionPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// union forms an ordered tree of decisions, where the union decision is represented by an internal node, and all other decision types are leaf nodes. During evaluation, the leaf decisions are evaluated in depth-first order, until an Allow or Deny decision is found. The order of the decisions should match the order of the authorizers in the union authorizer for interpretability, but the authorizerName is the map key. At least one of the leaves must be of type ConditionsMap, as otherwise the union could be trivially reduced to just a single Allow/Deny/NoOpinion.
+//
+// Must have at least one element when type == "Union", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPatchOutput) Union() NamedConditionsAwareDecisionPatchArrayOutput {
+	return o.ApplyT(func(v ConditionsAwareDecisionPatch) []NamedConditionsAwareDecisionPatch { return v.Union }).(NamedConditionsAwareDecisionPatchArrayOutput)
+}
+
+type ConditionsAwareDecisionPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (ConditionsAwareDecisionPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConditionsAwareDecisionPatch)(nil)).Elem()
+}
+
+func (o ConditionsAwareDecisionPatchPtrOutput) ToConditionsAwareDecisionPatchPtrOutput() ConditionsAwareDecisionPatchPtrOutput {
+	return o
+}
+
+func (o ConditionsAwareDecisionPatchPtrOutput) ToConditionsAwareDecisionPatchPtrOutputWithContext(ctx context.Context) ConditionsAwareDecisionPatchPtrOutput {
+	return o
+}
+
+func (o ConditionsAwareDecisionPatchPtrOutput) Elem() ConditionsAwareDecisionPatchOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecisionPatch) ConditionsAwareDecisionPatch {
+		if v != nil {
+			return *v
+		}
+		var ret ConditionsAwareDecisionPatch
+		return ret
+	}).(ConditionsAwareDecisionPatchOutput)
+}
+
+// allow represents an unconditional Allow decision. Must be non-null when type == "Allow", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPatchPtrOutput) Allow() UnconditionalDecisionPatchPtrOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecisionPatch) *UnconditionalDecisionPatch {
+		if v == nil {
+			return nil
+		}
+		return v.Allow
+	}).(UnconditionalDecisionPatchPtrOutput)
+}
+
+// conditionsMap represents a conditional decision, modelled as a map of conditions. Must be non-null when type == "ConditionsMap", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPatchPtrOutput) ConditionsMap() ConditionsMapPatchPtrOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecisionPatch) *ConditionsMapPatch {
+		if v == nil {
+			return nil
+		}
+		return v.ConditionsMap
+	}).(ConditionsMapPatchPtrOutput)
+}
+
+// deny represents an unconditional Deny decision. Must be non-null when type == "Deny", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPatchPtrOutput) Deny() UnconditionalDecisionPatchPtrOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecisionPatch) *UnconditionalDecisionPatch {
+		if v == nil {
+			return nil
+		}
+		return v.Deny
+	}).(UnconditionalDecisionPatchPtrOutput)
+}
+
+// noOpinion represents an unconditional NoOpinion decision. Must be non-null when type == "NoOpinion", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPatchPtrOutput) NoOpinion() UnconditionalDecisionPatchPtrOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecisionPatch) *UnconditionalDecisionPatch {
+		if v == nil {
+			return nil
+		}
+		return v.NoOpinion
+	}).(UnconditionalDecisionPatchPtrOutput)
+}
+
+// type describes the type of the decision, and acts as an enum discriminator.
+func (o ConditionsAwareDecisionPatchPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecisionPatch) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// union forms an ordered tree of decisions, where the union decision is represented by an internal node, and all other decision types are leaf nodes. During evaluation, the leaf decisions are evaluated in depth-first order, until an Allow or Deny decision is found. The order of the decisions should match the order of the authorizers in the union authorizer for interpretability, but the authorizerName is the map key. At least one of the leaves must be of type ConditionsMap, as otherwise the union could be trivially reduced to just a single Allow/Deny/NoOpinion.
+//
+// Must have at least one element when type == "Union", otherwise this field must be unset.
+func (o ConditionsAwareDecisionPatchPtrOutput) Union() NamedConditionsAwareDecisionPatchArrayOutput {
+	return o.ApplyT(func(v *ConditionsAwareDecisionPatch) []NamedConditionsAwareDecisionPatch {
+		if v == nil {
+			return nil
+		}
+		return v.Union
+	}).(NamedConditionsAwareDecisionPatchArrayOutput)
+}
+
+// ConditionsMap represents a map of conditions, keyed by ID across all conditions, across all effects. The ConditionsMap must have at least one Allow condition or at least one Deny condition. It cannot contain more than 128 conditions in total. The conditions are evaluated against data available later, to determine whether the authorizer that authored the conditions allows or denies the request. If all conditions in the map evaluate to false, the final decision must be NoOpinion.
+type ConditionsMap struct {
+	// allowConditions contains the conditions with Allow effect. If any such condition evaluates to true, the ConditionsMap as a whole must evaluate to Allow.
+	AllowConditions []Condition `pulumi:"allowConditions"`
+	// denyConditions contains the conditions with Deny effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to Deny.
+	DenyConditions []Condition `pulumi:"denyConditions"`
+	// noOpinionConditions contains the conditions with NoOpinion effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to NoOpinion.
+	NoOpinionConditions []Condition `pulumi:"noOpinionConditions"`
+}
+
+// ConditionsMapInput is an input type that accepts ConditionsMap and ConditionsMapOutput values.
+// You can construct a concrete instance of `ConditionsMapInput` via:
+//
+//	ConditionsMap{ "key": ConditionsArgs{...} }
+type ConditionsMapInput interface {
+	pulumi.Input
+
+	ToConditionsMapOutput() ConditionsMapOutput
+	ToConditionsMapOutputWithContext(context.Context) ConditionsMapOutput
+}
+
+// ConditionsMap represents a map of conditions, keyed by ID across all conditions, across all effects. The ConditionsMap must have at least one Allow condition or at least one Deny condition. It cannot contain more than 128 conditions in total. The conditions are evaluated against data available later, to determine whether the authorizer that authored the conditions allows or denies the request. If all conditions in the map evaluate to false, the final decision must be NoOpinion.
+type ConditionsMapArgs struct {
+	// allowConditions contains the conditions with Allow effect. If any such condition evaluates to true, the ConditionsMap as a whole must evaluate to Allow.
+	AllowConditions ConditionArrayInput `pulumi:"allowConditions"`
+	// denyConditions contains the conditions with Deny effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to Deny.
+	DenyConditions ConditionArrayInput `pulumi:"denyConditions"`
+	// noOpinionConditions contains the conditions with NoOpinion effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to NoOpinion.
+	NoOpinionConditions ConditionArrayInput `pulumi:"noOpinionConditions"`
+}
+
+func (ConditionsMapArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConditionsMap)(nil)).Elem()
+}
+
+func (i ConditionsMapArgs) ToConditionsMapOutput() ConditionsMapOutput {
+	return i.ToConditionsMapOutputWithContext(context.Background())
+}
+
+func (i ConditionsMapArgs) ToConditionsMapOutputWithContext(ctx context.Context) ConditionsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsMapOutput)
+}
+
+func (i ConditionsMapArgs) ToConditionsMapPtrOutput() ConditionsMapPtrOutput {
+	return i.ToConditionsMapPtrOutputWithContext(context.Background())
+}
+
+func (i ConditionsMapArgs) ToConditionsMapPtrOutputWithContext(ctx context.Context) ConditionsMapPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsMapOutput).ToConditionsMapPtrOutputWithContext(ctx)
+}
+
+// ConditionsMapPtrInput is an input type that accepts ConditionsMapArgs, ConditionsMapPtr and ConditionsMapPtrOutput values.
+// You can construct a concrete instance of `ConditionsMapPtrInput` via:
+//
+//	        ConditionsMapArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConditionsMapPtrInput interface {
+	pulumi.Input
+
+	ToConditionsMapPtrOutput() ConditionsMapPtrOutput
+	ToConditionsMapPtrOutputWithContext(context.Context) ConditionsMapPtrOutput
+}
+
+type conditionsMapPtrType ConditionsMapArgs
+
+func ConditionsMapPtr(v *ConditionsMapArgs) ConditionsMapPtrInput {
+	return (*conditionsMapPtrType)(v)
+}
+
+func (*conditionsMapPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConditionsMap)(nil)).Elem()
+}
+
+func (i *conditionsMapPtrType) ToConditionsMapPtrOutput() ConditionsMapPtrOutput {
+	return i.ToConditionsMapPtrOutputWithContext(context.Background())
+}
+
+func (i *conditionsMapPtrType) ToConditionsMapPtrOutputWithContext(ctx context.Context) ConditionsMapPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsMapPtrOutput)
+}
+
+// ConditionsMap represents a map of conditions, keyed by ID across all conditions, across all effects. The ConditionsMap must have at least one Allow condition or at least one Deny condition. It cannot contain more than 128 conditions in total. The conditions are evaluated against data available later, to determine whether the authorizer that authored the conditions allows or denies the request. If all conditions in the map evaluate to false, the final decision must be NoOpinion.
+type ConditionsMapOutput struct{ *pulumi.OutputState }
+
+func (ConditionsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConditionsMap)(nil)).Elem()
+}
+
+func (o ConditionsMapOutput) ToConditionsMapOutput() ConditionsMapOutput {
+	return o
+}
+
+func (o ConditionsMapOutput) ToConditionsMapOutputWithContext(ctx context.Context) ConditionsMapOutput {
+	return o
+}
+
+func (o ConditionsMapOutput) ToConditionsMapPtrOutput() ConditionsMapPtrOutput {
+	return o.ToConditionsMapPtrOutputWithContext(context.Background())
+}
+
+func (o ConditionsMapOutput) ToConditionsMapPtrOutputWithContext(ctx context.Context) ConditionsMapPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConditionsMap) *ConditionsMap {
+		return &v
+	}).(ConditionsMapPtrOutput)
+}
+
+// allowConditions contains the conditions with Allow effect. If any such condition evaluates to true, the ConditionsMap as a whole must evaluate to Allow.
+func (o ConditionsMapOutput) AllowConditions() ConditionArrayOutput {
+	return o.ApplyT(func(v ConditionsMap) []Condition { return v.AllowConditions }).(ConditionArrayOutput)
+}
+
+// denyConditions contains the conditions with Deny effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to Deny.
+func (o ConditionsMapOutput) DenyConditions() ConditionArrayOutput {
+	return o.ApplyT(func(v ConditionsMap) []Condition { return v.DenyConditions }).(ConditionArrayOutput)
+}
+
+// noOpinionConditions contains the conditions with NoOpinion effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to NoOpinion.
+func (o ConditionsMapOutput) NoOpinionConditions() ConditionArrayOutput {
+	return o.ApplyT(func(v ConditionsMap) []Condition { return v.NoOpinionConditions }).(ConditionArrayOutput)
+}
+
+type ConditionsMapPtrOutput struct{ *pulumi.OutputState }
+
+func (ConditionsMapPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConditionsMap)(nil)).Elem()
+}
+
+func (o ConditionsMapPtrOutput) ToConditionsMapPtrOutput() ConditionsMapPtrOutput {
+	return o
+}
+
+func (o ConditionsMapPtrOutput) ToConditionsMapPtrOutputWithContext(ctx context.Context) ConditionsMapPtrOutput {
+	return o
+}
+
+func (o ConditionsMapPtrOutput) Elem() ConditionsMapOutput {
+	return o.ApplyT(func(v *ConditionsMap) ConditionsMap {
+		if v != nil {
+			return *v
+		}
+		var ret ConditionsMap
+		return ret
+	}).(ConditionsMapOutput)
+}
+
+// allowConditions contains the conditions with Allow effect. If any such condition evaluates to true, the ConditionsMap as a whole must evaluate to Allow.
+func (o ConditionsMapPtrOutput) AllowConditions() ConditionArrayOutput {
+	return o.ApplyT(func(v *ConditionsMap) []Condition {
+		if v == nil {
+			return nil
+		}
+		return v.AllowConditions
+	}).(ConditionArrayOutput)
+}
+
+// denyConditions contains the conditions with Deny effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to Deny.
+func (o ConditionsMapPtrOutput) DenyConditions() ConditionArrayOutput {
+	return o.ApplyT(func(v *ConditionsMap) []Condition {
+		if v == nil {
+			return nil
+		}
+		return v.DenyConditions
+	}).(ConditionArrayOutput)
+}
+
+// noOpinionConditions contains the conditions with NoOpinion effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to NoOpinion.
+func (o ConditionsMapPtrOutput) NoOpinionConditions() ConditionArrayOutput {
+	return o.ApplyT(func(v *ConditionsMap) []Condition {
+		if v == nil {
+			return nil
+		}
+		return v.NoOpinionConditions
+	}).(ConditionArrayOutput)
+}
+
+// ConditionsMap represents a map of conditions, keyed by ID across all conditions, across all effects. The ConditionsMap must have at least one Allow condition or at least one Deny condition. It cannot contain more than 128 conditions in total. The conditions are evaluated against data available later, to determine whether the authorizer that authored the conditions allows or denies the request. If all conditions in the map evaluate to false, the final decision must be NoOpinion.
+type ConditionsMapPatch struct {
+	// allowConditions contains the conditions with Allow effect. If any such condition evaluates to true, the ConditionsMap as a whole must evaluate to Allow.
+	AllowConditions []ConditionPatch `pulumi:"allowConditions"`
+	// denyConditions contains the conditions with Deny effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to Deny.
+	DenyConditions []ConditionPatch `pulumi:"denyConditions"`
+	// noOpinionConditions contains the conditions with NoOpinion effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to NoOpinion.
+	NoOpinionConditions []ConditionPatch `pulumi:"noOpinionConditions"`
+}
+
+// ConditionsMapPatchInput is an input type that accepts ConditionsMapPatchArgs and ConditionsMapPatchOutput values.
+// You can construct a concrete instance of `ConditionsMapPatchInput` via:
+//
+//	ConditionsMapPatchArgs{...}
+type ConditionsMapPatchInput interface {
+	pulumi.Input
+
+	ToConditionsMapPatchOutput() ConditionsMapPatchOutput
+	ToConditionsMapPatchOutputWithContext(context.Context) ConditionsMapPatchOutput
+}
+
+// ConditionsMap represents a map of conditions, keyed by ID across all conditions, across all effects. The ConditionsMap must have at least one Allow condition or at least one Deny condition. It cannot contain more than 128 conditions in total. The conditions are evaluated against data available later, to determine whether the authorizer that authored the conditions allows or denies the request. If all conditions in the map evaluate to false, the final decision must be NoOpinion.
+type ConditionsMapPatchArgs struct {
+	// allowConditions contains the conditions with Allow effect. If any such condition evaluates to true, the ConditionsMap as a whole must evaluate to Allow.
+	AllowConditions ConditionPatchArrayInput `pulumi:"allowConditions"`
+	// denyConditions contains the conditions with Deny effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to Deny.
+	DenyConditions ConditionPatchArrayInput `pulumi:"denyConditions"`
+	// noOpinionConditions contains the conditions with NoOpinion effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to NoOpinion.
+	NoOpinionConditions ConditionPatchArrayInput `pulumi:"noOpinionConditions"`
+}
+
+func (ConditionsMapPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConditionsMapPatch)(nil)).Elem()
+}
+
+func (i ConditionsMapPatchArgs) ToConditionsMapPatchOutput() ConditionsMapPatchOutput {
+	return i.ToConditionsMapPatchOutputWithContext(context.Background())
+}
+
+func (i ConditionsMapPatchArgs) ToConditionsMapPatchOutputWithContext(ctx context.Context) ConditionsMapPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsMapPatchOutput)
+}
+
+func (i ConditionsMapPatchArgs) ToConditionsMapPatchPtrOutput() ConditionsMapPatchPtrOutput {
+	return i.ToConditionsMapPatchPtrOutputWithContext(context.Background())
+}
+
+func (i ConditionsMapPatchArgs) ToConditionsMapPatchPtrOutputWithContext(ctx context.Context) ConditionsMapPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsMapPatchOutput).ToConditionsMapPatchPtrOutputWithContext(ctx)
+}
+
+// ConditionsMapPatchPtrInput is an input type that accepts ConditionsMapPatchArgs, ConditionsMapPatchPtr and ConditionsMapPatchPtrOutput values.
+// You can construct a concrete instance of `ConditionsMapPatchPtrInput` via:
+//
+//	        ConditionsMapPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConditionsMapPatchPtrInput interface {
+	pulumi.Input
+
+	ToConditionsMapPatchPtrOutput() ConditionsMapPatchPtrOutput
+	ToConditionsMapPatchPtrOutputWithContext(context.Context) ConditionsMapPatchPtrOutput
+}
+
+type conditionsMapPatchPtrType ConditionsMapPatchArgs
+
+func ConditionsMapPatchPtr(v *ConditionsMapPatchArgs) ConditionsMapPatchPtrInput {
+	return (*conditionsMapPatchPtrType)(v)
+}
+
+func (*conditionsMapPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConditionsMapPatch)(nil)).Elem()
+}
+
+func (i *conditionsMapPatchPtrType) ToConditionsMapPatchPtrOutput() ConditionsMapPatchPtrOutput {
+	return i.ToConditionsMapPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *conditionsMapPatchPtrType) ToConditionsMapPatchPtrOutputWithContext(ctx context.Context) ConditionsMapPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConditionsMapPatchPtrOutput)
+}
+
+// ConditionsMap represents a map of conditions, keyed by ID across all conditions, across all effects. The ConditionsMap must have at least one Allow condition or at least one Deny condition. It cannot contain more than 128 conditions in total. The conditions are evaluated against data available later, to determine whether the authorizer that authored the conditions allows or denies the request. If all conditions in the map evaluate to false, the final decision must be NoOpinion.
+type ConditionsMapPatchOutput struct{ *pulumi.OutputState }
+
+func (ConditionsMapPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConditionsMapPatch)(nil)).Elem()
+}
+
+func (o ConditionsMapPatchOutput) ToConditionsMapPatchOutput() ConditionsMapPatchOutput {
+	return o
+}
+
+func (o ConditionsMapPatchOutput) ToConditionsMapPatchOutputWithContext(ctx context.Context) ConditionsMapPatchOutput {
+	return o
+}
+
+func (o ConditionsMapPatchOutput) ToConditionsMapPatchPtrOutput() ConditionsMapPatchPtrOutput {
+	return o.ToConditionsMapPatchPtrOutputWithContext(context.Background())
+}
+
+func (o ConditionsMapPatchOutput) ToConditionsMapPatchPtrOutputWithContext(ctx context.Context) ConditionsMapPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConditionsMapPatch) *ConditionsMapPatch {
+		return &v
+	}).(ConditionsMapPatchPtrOutput)
+}
+
+// allowConditions contains the conditions with Allow effect. If any such condition evaluates to true, the ConditionsMap as a whole must evaluate to Allow.
+func (o ConditionsMapPatchOutput) AllowConditions() ConditionPatchArrayOutput {
+	return o.ApplyT(func(v ConditionsMapPatch) []ConditionPatch { return v.AllowConditions }).(ConditionPatchArrayOutput)
+}
+
+// denyConditions contains the conditions with Deny effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to Deny.
+func (o ConditionsMapPatchOutput) DenyConditions() ConditionPatchArrayOutput {
+	return o.ApplyT(func(v ConditionsMapPatch) []ConditionPatch { return v.DenyConditions }).(ConditionPatchArrayOutput)
+}
+
+// noOpinionConditions contains the conditions with NoOpinion effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to NoOpinion.
+func (o ConditionsMapPatchOutput) NoOpinionConditions() ConditionPatchArrayOutput {
+	return o.ApplyT(func(v ConditionsMapPatch) []ConditionPatch { return v.NoOpinionConditions }).(ConditionPatchArrayOutput)
+}
+
+type ConditionsMapPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (ConditionsMapPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConditionsMapPatch)(nil)).Elem()
+}
+
+func (o ConditionsMapPatchPtrOutput) ToConditionsMapPatchPtrOutput() ConditionsMapPatchPtrOutput {
+	return o
+}
+
+func (o ConditionsMapPatchPtrOutput) ToConditionsMapPatchPtrOutputWithContext(ctx context.Context) ConditionsMapPatchPtrOutput {
+	return o
+}
+
+func (o ConditionsMapPatchPtrOutput) Elem() ConditionsMapPatchOutput {
+	return o.ApplyT(func(v *ConditionsMapPatch) ConditionsMapPatch {
+		if v != nil {
+			return *v
+		}
+		var ret ConditionsMapPatch
+		return ret
+	}).(ConditionsMapPatchOutput)
+}
+
+// allowConditions contains the conditions with Allow effect. If any such condition evaluates to true, the ConditionsMap as a whole must evaluate to Allow.
+func (o ConditionsMapPatchPtrOutput) AllowConditions() ConditionPatchArrayOutput {
+	return o.ApplyT(func(v *ConditionsMapPatch) []ConditionPatch {
+		if v == nil {
+			return nil
+		}
+		return v.AllowConditions
+	}).(ConditionPatchArrayOutput)
+}
+
+// denyConditions contains the conditions with Deny effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to Deny.
+func (o ConditionsMapPatchPtrOutput) DenyConditions() ConditionPatchArrayOutput {
+	return o.ApplyT(func(v *ConditionsMapPatch) []ConditionPatch {
+		if v == nil {
+			return nil
+		}
+		return v.DenyConditions
+	}).(ConditionPatchArrayOutput)
+}
+
+// noOpinionConditions contains the conditions with NoOpinion effect. If any such condition evaluates to true or error, the ConditionsMap as a whole must evaluate to NoOpinion.
+func (o ConditionsMapPatchPtrOutput) NoOpinionConditions() ConditionPatchArrayOutput {
+	return o.ApplyT(func(v *ConditionsMapPatch) []ConditionPatch {
+		if v == nil {
+			return nil
+		}
+		return v.NoOpinionConditions
+	}).(ConditionPatchArrayOutput)
+}
+
 // FieldSelectorAttributes indicates a field limited access. Webhook authors are encouraged to * ensure rawSelector and requirements are not both set * consider the requirements field if set * not try to parse or consider the rawSelector field if set. This is to avoid another CVE-2022-2880 (i.e. getting different systems to agree on how exactly to parse a query is not something we want), see https://www.oxeye.io/resources/golang-parameter-smuggling-attack for more details. For the *SubjectAccessReview endpoints of the kube-apiserver: * If rawSelector is empty and requirements are empty, the request is not limited. * If rawSelector is present and requirements are empty, the rawSelector will be parsed and limited if the parsing succeeds. * If rawSelector is empty and requirements are present, the requirements should be honored * If rawSelector is present and requirements are present, the request is invalid.
 type FieldSelectorAttributes struct {
 	// rawSelector is the serialization of a field selector that would be included in a query parameter. Webhook implementations are encouraged to ignore rawSelector. The kube-apiserver's *SubjectAccessReview will parse the rawSelector as long as the requirements are not present.
@@ -830,6 +2238,224 @@ func (o LocalSubjectAccessReviewPatchOutput) Spec() SubjectAccessReviewSpecPatch
 // status is filled in by the server and indicates whether the request is allowed or not
 func (o LocalSubjectAccessReviewPatchOutput) Status() SubjectAccessReviewStatusPatchPtrOutput {
 	return o.ApplyT(func(v LocalSubjectAccessReviewPatch) *SubjectAccessReviewStatusPatch { return v.Status }).(SubjectAccessReviewStatusPatchPtrOutput)
+}
+
+// NamedConditionsAwareDecision is a named ConditionsAwareDecision, returned by a unioned authorizer.
+type NamedConditionsAwareDecision struct {
+	// authorizerName details the name of the authorizer that authored the condition, such that the right Decision can be paired with the right authorizer when evaluating the conditions, even across API server replicas. The name must be stable over time. This name must be unique within a given union authorizer, not necessarily globally.
+	AuthorizerName string `pulumi:"authorizerName"`
+	// decision carries the inner decision returned from the authorizer.
+	Decision ConditionsAwareDecision `pulumi:"decision"`
+}
+
+// NamedConditionsAwareDecisionInput is an input type that accepts NamedConditionsAwareDecisionArgs and NamedConditionsAwareDecisionOutput values.
+// You can construct a concrete instance of `NamedConditionsAwareDecisionInput` via:
+//
+//	NamedConditionsAwareDecisionArgs{...}
+type NamedConditionsAwareDecisionInput interface {
+	pulumi.Input
+
+	ToNamedConditionsAwareDecisionOutput() NamedConditionsAwareDecisionOutput
+	ToNamedConditionsAwareDecisionOutputWithContext(context.Context) NamedConditionsAwareDecisionOutput
+}
+
+// NamedConditionsAwareDecision is a named ConditionsAwareDecision, returned by a unioned authorizer.
+type NamedConditionsAwareDecisionArgs struct {
+	// authorizerName details the name of the authorizer that authored the condition, such that the right Decision can be paired with the right authorizer when evaluating the conditions, even across API server replicas. The name must be stable over time. This name must be unique within a given union authorizer, not necessarily globally.
+	AuthorizerName pulumi.StringInput `pulumi:"authorizerName"`
+	// decision carries the inner decision returned from the authorizer.
+	Decision ConditionsAwareDecisionInput `pulumi:"decision"`
+}
+
+func (NamedConditionsAwareDecisionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NamedConditionsAwareDecision)(nil)).Elem()
+}
+
+func (i NamedConditionsAwareDecisionArgs) ToNamedConditionsAwareDecisionOutput() NamedConditionsAwareDecisionOutput {
+	return i.ToNamedConditionsAwareDecisionOutputWithContext(context.Background())
+}
+
+func (i NamedConditionsAwareDecisionArgs) ToNamedConditionsAwareDecisionOutputWithContext(ctx context.Context) NamedConditionsAwareDecisionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NamedConditionsAwareDecisionOutput)
+}
+
+// NamedConditionsAwareDecisionArrayInput is an input type that accepts NamedConditionsAwareDecisionArray and NamedConditionsAwareDecisionArrayOutput values.
+// You can construct a concrete instance of `NamedConditionsAwareDecisionArrayInput` via:
+//
+//	NamedConditionsAwareDecisionArray{ NamedConditionsAwareDecisionArgs{...} }
+type NamedConditionsAwareDecisionArrayInput interface {
+	pulumi.Input
+
+	ToNamedConditionsAwareDecisionArrayOutput() NamedConditionsAwareDecisionArrayOutput
+	ToNamedConditionsAwareDecisionArrayOutputWithContext(context.Context) NamedConditionsAwareDecisionArrayOutput
+}
+
+type NamedConditionsAwareDecisionArray []NamedConditionsAwareDecisionInput
+
+func (NamedConditionsAwareDecisionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NamedConditionsAwareDecision)(nil)).Elem()
+}
+
+func (i NamedConditionsAwareDecisionArray) ToNamedConditionsAwareDecisionArrayOutput() NamedConditionsAwareDecisionArrayOutput {
+	return i.ToNamedConditionsAwareDecisionArrayOutputWithContext(context.Background())
+}
+
+func (i NamedConditionsAwareDecisionArray) ToNamedConditionsAwareDecisionArrayOutputWithContext(ctx context.Context) NamedConditionsAwareDecisionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NamedConditionsAwareDecisionArrayOutput)
+}
+
+// NamedConditionsAwareDecision is a named ConditionsAwareDecision, returned by a unioned authorizer.
+type NamedConditionsAwareDecisionOutput struct{ *pulumi.OutputState }
+
+func (NamedConditionsAwareDecisionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NamedConditionsAwareDecision)(nil)).Elem()
+}
+
+func (o NamedConditionsAwareDecisionOutput) ToNamedConditionsAwareDecisionOutput() NamedConditionsAwareDecisionOutput {
+	return o
+}
+
+func (o NamedConditionsAwareDecisionOutput) ToNamedConditionsAwareDecisionOutputWithContext(ctx context.Context) NamedConditionsAwareDecisionOutput {
+	return o
+}
+
+// authorizerName details the name of the authorizer that authored the condition, such that the right Decision can be paired with the right authorizer when evaluating the conditions, even across API server replicas. The name must be stable over time. This name must be unique within a given union authorizer, not necessarily globally.
+func (o NamedConditionsAwareDecisionOutput) AuthorizerName() pulumi.StringOutput {
+	return o.ApplyT(func(v NamedConditionsAwareDecision) string { return v.AuthorizerName }).(pulumi.StringOutput)
+}
+
+// decision carries the inner decision returned from the authorizer.
+func (o NamedConditionsAwareDecisionOutput) Decision() ConditionsAwareDecisionOutput {
+	return o.ApplyT(func(v NamedConditionsAwareDecision) ConditionsAwareDecision { return v.Decision }).(ConditionsAwareDecisionOutput)
+}
+
+type NamedConditionsAwareDecisionArrayOutput struct{ *pulumi.OutputState }
+
+func (NamedConditionsAwareDecisionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NamedConditionsAwareDecision)(nil)).Elem()
+}
+
+func (o NamedConditionsAwareDecisionArrayOutput) ToNamedConditionsAwareDecisionArrayOutput() NamedConditionsAwareDecisionArrayOutput {
+	return o
+}
+
+func (o NamedConditionsAwareDecisionArrayOutput) ToNamedConditionsAwareDecisionArrayOutputWithContext(ctx context.Context) NamedConditionsAwareDecisionArrayOutput {
+	return o
+}
+
+func (o NamedConditionsAwareDecisionArrayOutput) Index(i pulumi.IntInput) NamedConditionsAwareDecisionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NamedConditionsAwareDecision {
+		return vs[0].([]NamedConditionsAwareDecision)[vs[1].(int)]
+	}).(NamedConditionsAwareDecisionOutput)
+}
+
+// NamedConditionsAwareDecision is a named ConditionsAwareDecision, returned by a unioned authorizer.
+type NamedConditionsAwareDecisionPatch struct {
+	// authorizerName details the name of the authorizer that authored the condition, such that the right Decision can be paired with the right authorizer when evaluating the conditions, even across API server replicas. The name must be stable over time. This name must be unique within a given union authorizer, not necessarily globally.
+	AuthorizerName *string `pulumi:"authorizerName"`
+	// decision carries the inner decision returned from the authorizer.
+	Decision *ConditionsAwareDecisionPatch `pulumi:"decision"`
+}
+
+// NamedConditionsAwareDecisionPatchInput is an input type that accepts NamedConditionsAwareDecisionPatchArgs and NamedConditionsAwareDecisionPatchOutput values.
+// You can construct a concrete instance of `NamedConditionsAwareDecisionPatchInput` via:
+//
+//	NamedConditionsAwareDecisionPatchArgs{...}
+type NamedConditionsAwareDecisionPatchInput interface {
+	pulumi.Input
+
+	ToNamedConditionsAwareDecisionPatchOutput() NamedConditionsAwareDecisionPatchOutput
+	ToNamedConditionsAwareDecisionPatchOutputWithContext(context.Context) NamedConditionsAwareDecisionPatchOutput
+}
+
+// NamedConditionsAwareDecision is a named ConditionsAwareDecision, returned by a unioned authorizer.
+type NamedConditionsAwareDecisionPatchArgs struct {
+	// authorizerName details the name of the authorizer that authored the condition, such that the right Decision can be paired with the right authorizer when evaluating the conditions, even across API server replicas. The name must be stable over time. This name must be unique within a given union authorizer, not necessarily globally.
+	AuthorizerName pulumi.StringPtrInput `pulumi:"authorizerName"`
+	// decision carries the inner decision returned from the authorizer.
+	Decision ConditionsAwareDecisionPatchPtrInput `pulumi:"decision"`
+}
+
+func (NamedConditionsAwareDecisionPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NamedConditionsAwareDecisionPatch)(nil)).Elem()
+}
+
+func (i NamedConditionsAwareDecisionPatchArgs) ToNamedConditionsAwareDecisionPatchOutput() NamedConditionsAwareDecisionPatchOutput {
+	return i.ToNamedConditionsAwareDecisionPatchOutputWithContext(context.Background())
+}
+
+func (i NamedConditionsAwareDecisionPatchArgs) ToNamedConditionsAwareDecisionPatchOutputWithContext(ctx context.Context) NamedConditionsAwareDecisionPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NamedConditionsAwareDecisionPatchOutput)
+}
+
+// NamedConditionsAwareDecisionPatchArrayInput is an input type that accepts NamedConditionsAwareDecisionPatchArray and NamedConditionsAwareDecisionPatchArrayOutput values.
+// You can construct a concrete instance of `NamedConditionsAwareDecisionPatchArrayInput` via:
+//
+//	NamedConditionsAwareDecisionPatchArray{ NamedConditionsAwareDecisionPatchArgs{...} }
+type NamedConditionsAwareDecisionPatchArrayInput interface {
+	pulumi.Input
+
+	ToNamedConditionsAwareDecisionPatchArrayOutput() NamedConditionsAwareDecisionPatchArrayOutput
+	ToNamedConditionsAwareDecisionPatchArrayOutputWithContext(context.Context) NamedConditionsAwareDecisionPatchArrayOutput
+}
+
+type NamedConditionsAwareDecisionPatchArray []NamedConditionsAwareDecisionPatchInput
+
+func (NamedConditionsAwareDecisionPatchArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NamedConditionsAwareDecisionPatch)(nil)).Elem()
+}
+
+func (i NamedConditionsAwareDecisionPatchArray) ToNamedConditionsAwareDecisionPatchArrayOutput() NamedConditionsAwareDecisionPatchArrayOutput {
+	return i.ToNamedConditionsAwareDecisionPatchArrayOutputWithContext(context.Background())
+}
+
+func (i NamedConditionsAwareDecisionPatchArray) ToNamedConditionsAwareDecisionPatchArrayOutputWithContext(ctx context.Context) NamedConditionsAwareDecisionPatchArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NamedConditionsAwareDecisionPatchArrayOutput)
+}
+
+// NamedConditionsAwareDecision is a named ConditionsAwareDecision, returned by a unioned authorizer.
+type NamedConditionsAwareDecisionPatchOutput struct{ *pulumi.OutputState }
+
+func (NamedConditionsAwareDecisionPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NamedConditionsAwareDecisionPatch)(nil)).Elem()
+}
+
+func (o NamedConditionsAwareDecisionPatchOutput) ToNamedConditionsAwareDecisionPatchOutput() NamedConditionsAwareDecisionPatchOutput {
+	return o
+}
+
+func (o NamedConditionsAwareDecisionPatchOutput) ToNamedConditionsAwareDecisionPatchOutputWithContext(ctx context.Context) NamedConditionsAwareDecisionPatchOutput {
+	return o
+}
+
+// authorizerName details the name of the authorizer that authored the condition, such that the right Decision can be paired with the right authorizer when evaluating the conditions, even across API server replicas. The name must be stable over time. This name must be unique within a given union authorizer, not necessarily globally.
+func (o NamedConditionsAwareDecisionPatchOutput) AuthorizerName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NamedConditionsAwareDecisionPatch) *string { return v.AuthorizerName }).(pulumi.StringPtrOutput)
+}
+
+// decision carries the inner decision returned from the authorizer.
+func (o NamedConditionsAwareDecisionPatchOutput) Decision() ConditionsAwareDecisionPatchPtrOutput {
+	return o.ApplyT(func(v NamedConditionsAwareDecisionPatch) *ConditionsAwareDecisionPatch { return v.Decision }).(ConditionsAwareDecisionPatchPtrOutput)
+}
+
+type NamedConditionsAwareDecisionPatchArrayOutput struct{ *pulumi.OutputState }
+
+func (NamedConditionsAwareDecisionPatchArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NamedConditionsAwareDecisionPatch)(nil)).Elem()
+}
+
+func (o NamedConditionsAwareDecisionPatchArrayOutput) ToNamedConditionsAwareDecisionPatchArrayOutput() NamedConditionsAwareDecisionPatchArrayOutput {
+	return o
+}
+
+func (o NamedConditionsAwareDecisionPatchArrayOutput) ToNamedConditionsAwareDecisionPatchArrayOutputWithContext(ctx context.Context) NamedConditionsAwareDecisionPatchArrayOutput {
+	return o
+}
+
+func (o NamedConditionsAwareDecisionPatchArrayOutput) Index(i pulumi.IntInput) NamedConditionsAwareDecisionPatchOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NamedConditionsAwareDecisionPatch {
+		return vs[0].([]NamedConditionsAwareDecisionPatch)[vs[1].(int)]
+	}).(NamedConditionsAwareDecisionPatchOutput)
 }
 
 // NonResourceAttributes includes the authorization attributes available for non-resource requests to the Authorizer interface
@@ -2398,6 +4024,8 @@ func (o SelfSubjectAccessReviewPatchOutput) Status() SubjectAccessReviewStatusPa
 
 // SelfSubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
 type SelfSubjectAccessReviewSpec struct {
+	// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+	AuthorizationOptions *AuthorizationOptions `pulumi:"authorizationOptions"`
 	// nonResourceAttributes describes information for a non-resource access request
 	NonResourceAttributes *NonResourceAttributes `pulumi:"nonResourceAttributes"`
 	// resourceAttributes describes information for a resource access request
@@ -2417,6 +4045,8 @@ type SelfSubjectAccessReviewSpecInput interface {
 
 // SelfSubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
 type SelfSubjectAccessReviewSpecArgs struct {
+	// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+	AuthorizationOptions AuthorizationOptionsPtrInput `pulumi:"authorizationOptions"`
 	// nonResourceAttributes describes information for a non-resource access request
 	NonResourceAttributes NonResourceAttributesPtrInput `pulumi:"nonResourceAttributes"`
 	// resourceAttributes describes information for a resource access request
@@ -2450,6 +4080,11 @@ func (o SelfSubjectAccessReviewSpecOutput) ToSelfSubjectAccessReviewSpecOutputWi
 	return o
 }
 
+// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+func (o SelfSubjectAccessReviewSpecOutput) AuthorizationOptions() AuthorizationOptionsPtrOutput {
+	return o.ApplyT(func(v SelfSubjectAccessReviewSpec) *AuthorizationOptions { return v.AuthorizationOptions }).(AuthorizationOptionsPtrOutput)
+}
+
 // nonResourceAttributes describes information for a non-resource access request
 func (o SelfSubjectAccessReviewSpecOutput) NonResourceAttributes() NonResourceAttributesPtrOutput {
 	return o.ApplyT(func(v SelfSubjectAccessReviewSpec) *NonResourceAttributes { return v.NonResourceAttributes }).(NonResourceAttributesPtrOutput)
@@ -2462,6 +4097,8 @@ func (o SelfSubjectAccessReviewSpecOutput) ResourceAttributes() ResourceAttribut
 
 // SelfSubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
 type SelfSubjectAccessReviewSpecPatch struct {
+	// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+	AuthorizationOptions *AuthorizationOptionsPatch `pulumi:"authorizationOptions"`
 	// nonResourceAttributes describes information for a non-resource access request
 	NonResourceAttributes *NonResourceAttributesPatch `pulumi:"nonResourceAttributes"`
 	// resourceAttributes describes information for a resource access request
@@ -2481,6 +4118,8 @@ type SelfSubjectAccessReviewSpecPatchInput interface {
 
 // SelfSubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
 type SelfSubjectAccessReviewSpecPatchArgs struct {
+	// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+	AuthorizationOptions AuthorizationOptionsPatchPtrInput `pulumi:"authorizationOptions"`
 	// nonResourceAttributes describes information for a non-resource access request
 	NonResourceAttributes NonResourceAttributesPatchPtrInput `pulumi:"nonResourceAttributes"`
 	// resourceAttributes describes information for a resource access request
@@ -2565,6 +4204,11 @@ func (o SelfSubjectAccessReviewSpecPatchOutput) ToSelfSubjectAccessReviewSpecPat
 	}).(SelfSubjectAccessReviewSpecPatchPtrOutput)
 }
 
+// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+func (o SelfSubjectAccessReviewSpecPatchOutput) AuthorizationOptions() AuthorizationOptionsPatchPtrOutput {
+	return o.ApplyT(func(v SelfSubjectAccessReviewSpecPatch) *AuthorizationOptionsPatch { return v.AuthorizationOptions }).(AuthorizationOptionsPatchPtrOutput)
+}
+
 // nonResourceAttributes describes information for a non-resource access request
 func (o SelfSubjectAccessReviewSpecPatchOutput) NonResourceAttributes() NonResourceAttributesPatchPtrOutput {
 	return o.ApplyT(func(v SelfSubjectAccessReviewSpecPatch) *NonResourceAttributesPatch { return v.NonResourceAttributes }).(NonResourceAttributesPatchPtrOutput)
@@ -2597,6 +4241,16 @@ func (o SelfSubjectAccessReviewSpecPatchPtrOutput) Elem() SelfSubjectAccessRevie
 		var ret SelfSubjectAccessReviewSpecPatch
 		return ret
 	}).(SelfSubjectAccessReviewSpecPatchOutput)
+}
+
+// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+func (o SelfSubjectAccessReviewSpecPatchPtrOutput) AuthorizationOptions() AuthorizationOptionsPatchPtrOutput {
+	return o.ApplyT(func(v *SelfSubjectAccessReviewSpecPatch) *AuthorizationOptionsPatch {
+		if v == nil {
+			return nil
+		}
+		return v.AuthorizationOptions
+	}).(AuthorizationOptionsPatchPtrOutput)
 }
 
 // nonResourceAttributes describes information for a non-resource access request
@@ -2804,7 +4458,7 @@ func (o SelfSubjectRulesReviewPatchOutput) Status() SubjectRulesReviewStatusPatc
 // SelfSubjectRulesReviewSpec defines the specification for SelfSubjectRulesReview.
 type SelfSubjectRulesReviewSpec struct {
 	// namespace to evaluate rules for. Required.
-	Namespace *string `pulumi:"namespace"`
+	Namespace string `pulumi:"namespace"`
 }
 
 // SelfSubjectRulesReviewSpecInput is an input type that accepts SelfSubjectRulesReviewSpecArgs and SelfSubjectRulesReviewSpecOutput values.
@@ -2821,7 +4475,7 @@ type SelfSubjectRulesReviewSpecInput interface {
 // SelfSubjectRulesReviewSpec defines the specification for SelfSubjectRulesReview.
 type SelfSubjectRulesReviewSpecArgs struct {
 	// namespace to evaluate rules for. Required.
-	Namespace pulumi.StringPtrInput `pulumi:"namespace"`
+	Namespace pulumi.StringInput `pulumi:"namespace"`
 }
 
 func (SelfSubjectRulesReviewSpecArgs) ElementType() reflect.Type {
@@ -2852,8 +4506,8 @@ func (o SelfSubjectRulesReviewSpecOutput) ToSelfSubjectRulesReviewSpecOutputWith
 }
 
 // namespace to evaluate rules for. Required.
-func (o SelfSubjectRulesReviewSpecOutput) Namespace() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SelfSubjectRulesReviewSpec) *string { return v.Namespace }).(pulumi.StringPtrOutput)
+func (o SelfSubjectRulesReviewSpecOutput) Namespace() pulumi.StringOutput {
+	return o.ApplyT(func(v SelfSubjectRulesReviewSpec) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
 // SelfSubjectRulesReviewSpec defines the specification for SelfSubjectRulesReview.
@@ -3180,6 +4834,8 @@ func (o SubjectAccessReviewPatchOutput) Status() SubjectAccessReviewStatusPatchP
 
 // SubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
 type SubjectAccessReviewSpec struct {
+	// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+	AuthorizationOptions *AuthorizationOptions `pulumi:"authorizationOptions"`
 	// extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer it needs a reflection here.
 	Extra map[string][]string `pulumi:"extra"`
 	// groups is the groups you're testing for.
@@ -3207,6 +4863,8 @@ type SubjectAccessReviewSpecInput interface {
 
 // SubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
 type SubjectAccessReviewSpecArgs struct {
+	// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+	AuthorizationOptions AuthorizationOptionsPtrInput `pulumi:"authorizationOptions"`
 	// extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer it needs a reflection here.
 	Extra pulumi.StringArrayMapInput `pulumi:"extra"`
 	// groups is the groups you're testing for.
@@ -3248,6 +4906,11 @@ func (o SubjectAccessReviewSpecOutput) ToSubjectAccessReviewSpecOutputWithContex
 	return o
 }
 
+// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+func (o SubjectAccessReviewSpecOutput) AuthorizationOptions() AuthorizationOptionsPtrOutput {
+	return o.ApplyT(func(v SubjectAccessReviewSpec) *AuthorizationOptions { return v.AuthorizationOptions }).(AuthorizationOptionsPtrOutput)
+}
+
 // extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer it needs a reflection here.
 func (o SubjectAccessReviewSpecOutput) Extra() pulumi.StringArrayMapOutput {
 	return o.ApplyT(func(v SubjectAccessReviewSpec) map[string][]string { return v.Extra }).(pulumi.StringArrayMapOutput)
@@ -3280,6 +4943,8 @@ func (o SubjectAccessReviewSpecOutput) User() pulumi.StringPtrOutput {
 
 // SubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
 type SubjectAccessReviewSpecPatch struct {
+	// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+	AuthorizationOptions *AuthorizationOptionsPatch `pulumi:"authorizationOptions"`
 	// extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer it needs a reflection here.
 	Extra map[string][]string `pulumi:"extra"`
 	// groups is the groups you're testing for.
@@ -3307,6 +4972,8 @@ type SubjectAccessReviewSpecPatchInput interface {
 
 // SubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set
 type SubjectAccessReviewSpecPatchArgs struct {
+	// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+	AuthorizationOptions AuthorizationOptionsPatchPtrInput `pulumi:"authorizationOptions"`
 	// extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer it needs a reflection here.
 	Extra pulumi.StringArrayMapInput `pulumi:"extra"`
 	// groups is the groups you're testing for.
@@ -3399,6 +5066,11 @@ func (o SubjectAccessReviewSpecPatchOutput) ToSubjectAccessReviewSpecPatchPtrOut
 	}).(SubjectAccessReviewSpecPatchPtrOutput)
 }
 
+// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+func (o SubjectAccessReviewSpecPatchOutput) AuthorizationOptions() AuthorizationOptionsPatchPtrOutput {
+	return o.ApplyT(func(v SubjectAccessReviewSpecPatch) *AuthorizationOptionsPatch { return v.AuthorizationOptions }).(AuthorizationOptionsPatchPtrOutput)
+}
+
 // extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer it needs a reflection here.
 func (o SubjectAccessReviewSpecPatchOutput) Extra() pulumi.StringArrayMapOutput {
 	return o.ApplyT(func(v SubjectAccessReviewSpecPatch) map[string][]string { return v.Extra }).(pulumi.StringArrayMapOutput)
@@ -3451,6 +5123,16 @@ func (o SubjectAccessReviewSpecPatchPtrOutput) Elem() SubjectAccessReviewSpecPat
 		var ret SubjectAccessReviewSpecPatch
 		return ret
 	}).(SubjectAccessReviewSpecPatchOutput)
+}
+
+// authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+func (o SubjectAccessReviewSpecPatchPtrOutput) AuthorizationOptions() AuthorizationOptionsPatchPtrOutput {
+	return o.ApplyT(func(v *SubjectAccessReviewSpecPatch) *AuthorizationOptionsPatch {
+		if v == nil {
+			return nil
+		}
+		return v.AuthorizationOptions
+	}).(AuthorizationOptionsPatchPtrOutput)
 }
 
 // extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer it needs a reflection here.
@@ -3515,9 +5197,11 @@ func (o SubjectAccessReviewSpecPatchPtrOutput) User() pulumi.StringPtrOutput {
 
 // SubjectAccessReviewStatus
 type SubjectAccessReviewStatus struct {
-	// allowed is required. True if the action would be allowed, false otherwise.
+	// allowed is true if the action would be allowed, false otherwise. allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
 	Allowed bool `pulumi:"allowed"`
-	// denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+	// conditionalDecision represents a conditional decision returned by the authorizer. When conditionalDecision is set, allowed, denied, reason and evaluationError must have their zero values. The top-level decision type should be ConditionsAwareDecisionTypeConditionsMap or ConditionsAwareDecisionTypeUnion, as Allow/Deny/NoOpinion decisions can be represented with SubjectAccessReviewStatus.Allowed and SubjectAccessReviewStatus.Denied alone. May only be set if spec.authorizationOptions.handledDecisionTypes includes `ConditionsMap` and `Union`. Requires the ConditionalAuthorization feature to be enabled.
+	ConditionalDecision *ConditionsAwareDecision `pulumi:"conditionalDecision"`
+	// denied is optional. True if the action would be denied, otherwise false If allowed is false, denied is false, and conditionalDecision is unset, then the authorizer has no opinion on whether to authorize the action. denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
 	Denied *bool `pulumi:"denied"`
 	// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
 	EvaluationError *string `pulumi:"evaluationError"`
@@ -3538,9 +5222,11 @@ type SubjectAccessReviewStatusInput interface {
 
 // SubjectAccessReviewStatus
 type SubjectAccessReviewStatusArgs struct {
-	// allowed is required. True if the action would be allowed, false otherwise.
+	// allowed is true if the action would be allowed, false otherwise. allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
 	Allowed pulumi.BoolInput `pulumi:"allowed"`
-	// denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+	// conditionalDecision represents a conditional decision returned by the authorizer. When conditionalDecision is set, allowed, denied, reason and evaluationError must have their zero values. The top-level decision type should be ConditionsAwareDecisionTypeConditionsMap or ConditionsAwareDecisionTypeUnion, as Allow/Deny/NoOpinion decisions can be represented with SubjectAccessReviewStatus.Allowed and SubjectAccessReviewStatus.Denied alone. May only be set if spec.authorizationOptions.handledDecisionTypes includes `ConditionsMap` and `Union`. Requires the ConditionalAuthorization feature to be enabled.
+	ConditionalDecision ConditionsAwareDecisionPtrInput `pulumi:"conditionalDecision"`
+	// denied is optional. True if the action would be denied, otherwise false If allowed is false, denied is false, and conditionalDecision is unset, then the authorizer has no opinion on whether to authorize the action. denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
 	Denied pulumi.BoolPtrInput `pulumi:"denied"`
 	// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
 	EvaluationError pulumi.StringPtrInput `pulumi:"evaluationError"`
@@ -3626,12 +5312,17 @@ func (o SubjectAccessReviewStatusOutput) ToSubjectAccessReviewStatusPtrOutputWit
 	}).(SubjectAccessReviewStatusPtrOutput)
 }
 
-// allowed is required. True if the action would be allowed, false otherwise.
+// allowed is true if the action would be allowed, false otherwise. allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
 func (o SubjectAccessReviewStatusOutput) Allowed() pulumi.BoolOutput {
 	return o.ApplyT(func(v SubjectAccessReviewStatus) bool { return v.Allowed }).(pulumi.BoolOutput)
 }
 
-// denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+// conditionalDecision represents a conditional decision returned by the authorizer. When conditionalDecision is set, allowed, denied, reason and evaluationError must have their zero values. The top-level decision type should be ConditionsAwareDecisionTypeConditionsMap or ConditionsAwareDecisionTypeUnion, as Allow/Deny/NoOpinion decisions can be represented with SubjectAccessReviewStatus.Allowed and SubjectAccessReviewStatus.Denied alone. May only be set if spec.authorizationOptions.handledDecisionTypes includes `ConditionsMap` and `Union`. Requires the ConditionalAuthorization feature to be enabled.
+func (o SubjectAccessReviewStatusOutput) ConditionalDecision() ConditionsAwareDecisionPtrOutput {
+	return o.ApplyT(func(v SubjectAccessReviewStatus) *ConditionsAwareDecision { return v.ConditionalDecision }).(ConditionsAwareDecisionPtrOutput)
+}
+
+// denied is optional. True if the action would be denied, otherwise false If allowed is false, denied is false, and conditionalDecision is unset, then the authorizer has no opinion on whether to authorize the action. denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
 func (o SubjectAccessReviewStatusOutput) Denied() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SubjectAccessReviewStatus) *bool { return v.Denied }).(pulumi.BoolPtrOutput)
 }
@@ -3670,7 +5361,7 @@ func (o SubjectAccessReviewStatusPtrOutput) Elem() SubjectAccessReviewStatusOutp
 	}).(SubjectAccessReviewStatusOutput)
 }
 
-// allowed is required. True if the action would be allowed, false otherwise.
+// allowed is true if the action would be allowed, false otherwise. allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
 func (o SubjectAccessReviewStatusPtrOutput) Allowed() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SubjectAccessReviewStatus) *bool {
 		if v == nil {
@@ -3680,7 +5371,17 @@ func (o SubjectAccessReviewStatusPtrOutput) Allowed() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+// conditionalDecision represents a conditional decision returned by the authorizer. When conditionalDecision is set, allowed, denied, reason and evaluationError must have their zero values. The top-level decision type should be ConditionsAwareDecisionTypeConditionsMap or ConditionsAwareDecisionTypeUnion, as Allow/Deny/NoOpinion decisions can be represented with SubjectAccessReviewStatus.Allowed and SubjectAccessReviewStatus.Denied alone. May only be set if spec.authorizationOptions.handledDecisionTypes includes `ConditionsMap` and `Union`. Requires the ConditionalAuthorization feature to be enabled.
+func (o SubjectAccessReviewStatusPtrOutput) ConditionalDecision() ConditionsAwareDecisionPtrOutput {
+	return o.ApplyT(func(v *SubjectAccessReviewStatus) *ConditionsAwareDecision {
+		if v == nil {
+			return nil
+		}
+		return v.ConditionalDecision
+	}).(ConditionsAwareDecisionPtrOutput)
+}
+
+// denied is optional. True if the action would be denied, otherwise false If allowed is false, denied is false, and conditionalDecision is unset, then the authorizer has no opinion on whether to authorize the action. denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
 func (o SubjectAccessReviewStatusPtrOutput) Denied() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SubjectAccessReviewStatus) *bool {
 		if v == nil {
@@ -3712,9 +5413,11 @@ func (o SubjectAccessReviewStatusPtrOutput) Reason() pulumi.StringPtrOutput {
 
 // SubjectAccessReviewStatus
 type SubjectAccessReviewStatusPatch struct {
-	// allowed is required. True if the action would be allowed, false otherwise.
+	// allowed is true if the action would be allowed, false otherwise. allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
 	Allowed *bool `pulumi:"allowed"`
-	// denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+	// conditionalDecision represents a conditional decision returned by the authorizer. When conditionalDecision is set, allowed, denied, reason and evaluationError must have their zero values. The top-level decision type should be ConditionsAwareDecisionTypeConditionsMap or ConditionsAwareDecisionTypeUnion, as Allow/Deny/NoOpinion decisions can be represented with SubjectAccessReviewStatus.Allowed and SubjectAccessReviewStatus.Denied alone. May only be set if spec.authorizationOptions.handledDecisionTypes includes `ConditionsMap` and `Union`. Requires the ConditionalAuthorization feature to be enabled.
+	ConditionalDecision *ConditionsAwareDecisionPatch `pulumi:"conditionalDecision"`
+	// denied is optional. True if the action would be denied, otherwise false If allowed is false, denied is false, and conditionalDecision is unset, then the authorizer has no opinion on whether to authorize the action. denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
 	Denied *bool `pulumi:"denied"`
 	// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
 	EvaluationError *string `pulumi:"evaluationError"`
@@ -3735,9 +5438,11 @@ type SubjectAccessReviewStatusPatchInput interface {
 
 // SubjectAccessReviewStatus
 type SubjectAccessReviewStatusPatchArgs struct {
-	// allowed is required. True if the action would be allowed, false otherwise.
+	// allowed is true if the action would be allowed, false otherwise. allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
 	Allowed pulumi.BoolPtrInput `pulumi:"allowed"`
-	// denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+	// conditionalDecision represents a conditional decision returned by the authorizer. When conditionalDecision is set, allowed, denied, reason and evaluationError must have their zero values. The top-level decision type should be ConditionsAwareDecisionTypeConditionsMap or ConditionsAwareDecisionTypeUnion, as Allow/Deny/NoOpinion decisions can be represented with SubjectAccessReviewStatus.Allowed and SubjectAccessReviewStatus.Denied alone. May only be set if spec.authorizationOptions.handledDecisionTypes includes `ConditionsMap` and `Union`. Requires the ConditionalAuthorization feature to be enabled.
+	ConditionalDecision ConditionsAwareDecisionPatchPtrInput `pulumi:"conditionalDecision"`
+	// denied is optional. True if the action would be denied, otherwise false If allowed is false, denied is false, and conditionalDecision is unset, then the authorizer has no opinion on whether to authorize the action. denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
 	Denied pulumi.BoolPtrInput `pulumi:"denied"`
 	// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
 	EvaluationError pulumi.StringPtrInput `pulumi:"evaluationError"`
@@ -3823,12 +5528,17 @@ func (o SubjectAccessReviewStatusPatchOutput) ToSubjectAccessReviewStatusPatchPt
 	}).(SubjectAccessReviewStatusPatchPtrOutput)
 }
 
-// allowed is required. True if the action would be allowed, false otherwise.
+// allowed is true if the action would be allowed, false otherwise. allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
 func (o SubjectAccessReviewStatusPatchOutput) Allowed() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SubjectAccessReviewStatusPatch) *bool { return v.Allowed }).(pulumi.BoolPtrOutput)
 }
 
-// denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+// conditionalDecision represents a conditional decision returned by the authorizer. When conditionalDecision is set, allowed, denied, reason and evaluationError must have their zero values. The top-level decision type should be ConditionsAwareDecisionTypeConditionsMap or ConditionsAwareDecisionTypeUnion, as Allow/Deny/NoOpinion decisions can be represented with SubjectAccessReviewStatus.Allowed and SubjectAccessReviewStatus.Denied alone. May only be set if spec.authorizationOptions.handledDecisionTypes includes `ConditionsMap` and `Union`. Requires the ConditionalAuthorization feature to be enabled.
+func (o SubjectAccessReviewStatusPatchOutput) ConditionalDecision() ConditionsAwareDecisionPatchPtrOutput {
+	return o.ApplyT(func(v SubjectAccessReviewStatusPatch) *ConditionsAwareDecisionPatch { return v.ConditionalDecision }).(ConditionsAwareDecisionPatchPtrOutput)
+}
+
+// denied is optional. True if the action would be denied, otherwise false If allowed is false, denied is false, and conditionalDecision is unset, then the authorizer has no opinion on whether to authorize the action. denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
 func (o SubjectAccessReviewStatusPatchOutput) Denied() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SubjectAccessReviewStatusPatch) *bool { return v.Denied }).(pulumi.BoolPtrOutput)
 }
@@ -3867,7 +5577,7 @@ func (o SubjectAccessReviewStatusPatchPtrOutput) Elem() SubjectAccessReviewStatu
 	}).(SubjectAccessReviewStatusPatchOutput)
 }
 
-// allowed is required. True if the action would be allowed, false otherwise.
+// allowed is true if the action would be allowed, false otherwise. allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
 func (o SubjectAccessReviewStatusPatchPtrOutput) Allowed() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SubjectAccessReviewStatusPatch) *bool {
 		if v == nil {
@@ -3877,7 +5587,17 @@ func (o SubjectAccessReviewStatusPatchPtrOutput) Allowed() pulumi.BoolPtrOutput 
 	}).(pulumi.BoolPtrOutput)
 }
 
-// denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.
+// conditionalDecision represents a conditional decision returned by the authorizer. When conditionalDecision is set, allowed, denied, reason and evaluationError must have their zero values. The top-level decision type should be ConditionsAwareDecisionTypeConditionsMap or ConditionsAwareDecisionTypeUnion, as Allow/Deny/NoOpinion decisions can be represented with SubjectAccessReviewStatus.Allowed and SubjectAccessReviewStatus.Denied alone. May only be set if spec.authorizationOptions.handledDecisionTypes includes `ConditionsMap` and `Union`. Requires the ConditionalAuthorization feature to be enabled.
+func (o SubjectAccessReviewStatusPatchPtrOutput) ConditionalDecision() ConditionsAwareDecisionPatchPtrOutput {
+	return o.ApplyT(func(v *SubjectAccessReviewStatusPatch) *ConditionsAwareDecisionPatch {
+		if v == nil {
+			return nil
+		}
+		return v.ConditionalDecision
+	}).(ConditionsAwareDecisionPatchPtrOutput)
+}
+
+// denied is optional. True if the action would be denied, otherwise false If allowed is false, denied is false, and conditionalDecision is unset, then the authorizer has no opinion on whether to authorize the action. denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
 func (o SubjectAccessReviewStatusPatchPtrOutput) Denied() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SubjectAccessReviewStatusPatch) *bool {
 		if v == nil {
@@ -4301,7 +6021,341 @@ func (o SubjectRulesReviewStatusPatchPtrOutput) ResourceRules() ResourceRulePatc
 	}).(ResourceRulePatchArrayOutput)
 }
 
+// UnconditionalDecision represents the data associated with an unconditional decision.
+type UnconditionalDecision struct {
+	// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
+	EvaluationError *string `pulumi:"evaluationError"`
+	// reason is optional. It indicates why a request was allowed or denied.
+	Reason *string `pulumi:"reason"`
+}
+
+// UnconditionalDecisionInput is an input type that accepts UnconditionalDecisionArgs and UnconditionalDecisionOutput values.
+// You can construct a concrete instance of `UnconditionalDecisionInput` via:
+//
+//	UnconditionalDecisionArgs{...}
+type UnconditionalDecisionInput interface {
+	pulumi.Input
+
+	ToUnconditionalDecisionOutput() UnconditionalDecisionOutput
+	ToUnconditionalDecisionOutputWithContext(context.Context) UnconditionalDecisionOutput
+}
+
+// UnconditionalDecision represents the data associated with an unconditional decision.
+type UnconditionalDecisionArgs struct {
+	// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
+	EvaluationError pulumi.StringPtrInput `pulumi:"evaluationError"`
+	// reason is optional. It indicates why a request was allowed or denied.
+	Reason pulumi.StringPtrInput `pulumi:"reason"`
+}
+
+func (UnconditionalDecisionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UnconditionalDecision)(nil)).Elem()
+}
+
+func (i UnconditionalDecisionArgs) ToUnconditionalDecisionOutput() UnconditionalDecisionOutput {
+	return i.ToUnconditionalDecisionOutputWithContext(context.Background())
+}
+
+func (i UnconditionalDecisionArgs) ToUnconditionalDecisionOutputWithContext(ctx context.Context) UnconditionalDecisionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UnconditionalDecisionOutput)
+}
+
+func (i UnconditionalDecisionArgs) ToUnconditionalDecisionPtrOutput() UnconditionalDecisionPtrOutput {
+	return i.ToUnconditionalDecisionPtrOutputWithContext(context.Background())
+}
+
+func (i UnconditionalDecisionArgs) ToUnconditionalDecisionPtrOutputWithContext(ctx context.Context) UnconditionalDecisionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UnconditionalDecisionOutput).ToUnconditionalDecisionPtrOutputWithContext(ctx)
+}
+
+// UnconditionalDecisionPtrInput is an input type that accepts UnconditionalDecisionArgs, UnconditionalDecisionPtr and UnconditionalDecisionPtrOutput values.
+// You can construct a concrete instance of `UnconditionalDecisionPtrInput` via:
+//
+//	        UnconditionalDecisionArgs{...}
+//
+//	or:
+//
+//	        nil
+type UnconditionalDecisionPtrInput interface {
+	pulumi.Input
+
+	ToUnconditionalDecisionPtrOutput() UnconditionalDecisionPtrOutput
+	ToUnconditionalDecisionPtrOutputWithContext(context.Context) UnconditionalDecisionPtrOutput
+}
+
+type unconditionalDecisionPtrType UnconditionalDecisionArgs
+
+func UnconditionalDecisionPtr(v *UnconditionalDecisionArgs) UnconditionalDecisionPtrInput {
+	return (*unconditionalDecisionPtrType)(v)
+}
+
+func (*unconditionalDecisionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**UnconditionalDecision)(nil)).Elem()
+}
+
+func (i *unconditionalDecisionPtrType) ToUnconditionalDecisionPtrOutput() UnconditionalDecisionPtrOutput {
+	return i.ToUnconditionalDecisionPtrOutputWithContext(context.Background())
+}
+
+func (i *unconditionalDecisionPtrType) ToUnconditionalDecisionPtrOutputWithContext(ctx context.Context) UnconditionalDecisionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UnconditionalDecisionPtrOutput)
+}
+
+// UnconditionalDecision represents the data associated with an unconditional decision.
+type UnconditionalDecisionOutput struct{ *pulumi.OutputState }
+
+func (UnconditionalDecisionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UnconditionalDecision)(nil)).Elem()
+}
+
+func (o UnconditionalDecisionOutput) ToUnconditionalDecisionOutput() UnconditionalDecisionOutput {
+	return o
+}
+
+func (o UnconditionalDecisionOutput) ToUnconditionalDecisionOutputWithContext(ctx context.Context) UnconditionalDecisionOutput {
+	return o
+}
+
+func (o UnconditionalDecisionOutput) ToUnconditionalDecisionPtrOutput() UnconditionalDecisionPtrOutput {
+	return o.ToUnconditionalDecisionPtrOutputWithContext(context.Background())
+}
+
+func (o UnconditionalDecisionOutput) ToUnconditionalDecisionPtrOutputWithContext(ctx context.Context) UnconditionalDecisionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UnconditionalDecision) *UnconditionalDecision {
+		return &v
+	}).(UnconditionalDecisionPtrOutput)
+}
+
+// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
+func (o UnconditionalDecisionOutput) EvaluationError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UnconditionalDecision) *string { return v.EvaluationError }).(pulumi.StringPtrOutput)
+}
+
+// reason is optional. It indicates why a request was allowed or denied.
+func (o UnconditionalDecisionOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UnconditionalDecision) *string { return v.Reason }).(pulumi.StringPtrOutput)
+}
+
+type UnconditionalDecisionPtrOutput struct{ *pulumi.OutputState }
+
+func (UnconditionalDecisionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UnconditionalDecision)(nil)).Elem()
+}
+
+func (o UnconditionalDecisionPtrOutput) ToUnconditionalDecisionPtrOutput() UnconditionalDecisionPtrOutput {
+	return o
+}
+
+func (o UnconditionalDecisionPtrOutput) ToUnconditionalDecisionPtrOutputWithContext(ctx context.Context) UnconditionalDecisionPtrOutput {
+	return o
+}
+
+func (o UnconditionalDecisionPtrOutput) Elem() UnconditionalDecisionOutput {
+	return o.ApplyT(func(v *UnconditionalDecision) UnconditionalDecision {
+		if v != nil {
+			return *v
+		}
+		var ret UnconditionalDecision
+		return ret
+	}).(UnconditionalDecisionOutput)
+}
+
+// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
+func (o UnconditionalDecisionPtrOutput) EvaluationError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UnconditionalDecision) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EvaluationError
+	}).(pulumi.StringPtrOutput)
+}
+
+// reason is optional. It indicates why a request was allowed or denied.
+func (o UnconditionalDecisionPtrOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UnconditionalDecision) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Reason
+	}).(pulumi.StringPtrOutput)
+}
+
+// UnconditionalDecision represents the data associated with an unconditional decision.
+type UnconditionalDecisionPatch struct {
+	// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
+	EvaluationError *string `pulumi:"evaluationError"`
+	// reason is optional. It indicates why a request was allowed or denied.
+	Reason *string `pulumi:"reason"`
+}
+
+// UnconditionalDecisionPatchInput is an input type that accepts UnconditionalDecisionPatchArgs and UnconditionalDecisionPatchOutput values.
+// You can construct a concrete instance of `UnconditionalDecisionPatchInput` via:
+//
+//	UnconditionalDecisionPatchArgs{...}
+type UnconditionalDecisionPatchInput interface {
+	pulumi.Input
+
+	ToUnconditionalDecisionPatchOutput() UnconditionalDecisionPatchOutput
+	ToUnconditionalDecisionPatchOutputWithContext(context.Context) UnconditionalDecisionPatchOutput
+}
+
+// UnconditionalDecision represents the data associated with an unconditional decision.
+type UnconditionalDecisionPatchArgs struct {
+	// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
+	EvaluationError pulumi.StringPtrInput `pulumi:"evaluationError"`
+	// reason is optional. It indicates why a request was allowed or denied.
+	Reason pulumi.StringPtrInput `pulumi:"reason"`
+}
+
+func (UnconditionalDecisionPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UnconditionalDecisionPatch)(nil)).Elem()
+}
+
+func (i UnconditionalDecisionPatchArgs) ToUnconditionalDecisionPatchOutput() UnconditionalDecisionPatchOutput {
+	return i.ToUnconditionalDecisionPatchOutputWithContext(context.Background())
+}
+
+func (i UnconditionalDecisionPatchArgs) ToUnconditionalDecisionPatchOutputWithContext(ctx context.Context) UnconditionalDecisionPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UnconditionalDecisionPatchOutput)
+}
+
+func (i UnconditionalDecisionPatchArgs) ToUnconditionalDecisionPatchPtrOutput() UnconditionalDecisionPatchPtrOutput {
+	return i.ToUnconditionalDecisionPatchPtrOutputWithContext(context.Background())
+}
+
+func (i UnconditionalDecisionPatchArgs) ToUnconditionalDecisionPatchPtrOutputWithContext(ctx context.Context) UnconditionalDecisionPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UnconditionalDecisionPatchOutput).ToUnconditionalDecisionPatchPtrOutputWithContext(ctx)
+}
+
+// UnconditionalDecisionPatchPtrInput is an input type that accepts UnconditionalDecisionPatchArgs, UnconditionalDecisionPatchPtr and UnconditionalDecisionPatchPtrOutput values.
+// You can construct a concrete instance of `UnconditionalDecisionPatchPtrInput` via:
+//
+//	        UnconditionalDecisionPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type UnconditionalDecisionPatchPtrInput interface {
+	pulumi.Input
+
+	ToUnconditionalDecisionPatchPtrOutput() UnconditionalDecisionPatchPtrOutput
+	ToUnconditionalDecisionPatchPtrOutputWithContext(context.Context) UnconditionalDecisionPatchPtrOutput
+}
+
+type unconditionalDecisionPatchPtrType UnconditionalDecisionPatchArgs
+
+func UnconditionalDecisionPatchPtr(v *UnconditionalDecisionPatchArgs) UnconditionalDecisionPatchPtrInput {
+	return (*unconditionalDecisionPatchPtrType)(v)
+}
+
+func (*unconditionalDecisionPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**UnconditionalDecisionPatch)(nil)).Elem()
+}
+
+func (i *unconditionalDecisionPatchPtrType) ToUnconditionalDecisionPatchPtrOutput() UnconditionalDecisionPatchPtrOutput {
+	return i.ToUnconditionalDecisionPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *unconditionalDecisionPatchPtrType) ToUnconditionalDecisionPatchPtrOutputWithContext(ctx context.Context) UnconditionalDecisionPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UnconditionalDecisionPatchPtrOutput)
+}
+
+// UnconditionalDecision represents the data associated with an unconditional decision.
+type UnconditionalDecisionPatchOutput struct{ *pulumi.OutputState }
+
+func (UnconditionalDecisionPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UnconditionalDecisionPatch)(nil)).Elem()
+}
+
+func (o UnconditionalDecisionPatchOutput) ToUnconditionalDecisionPatchOutput() UnconditionalDecisionPatchOutput {
+	return o
+}
+
+func (o UnconditionalDecisionPatchOutput) ToUnconditionalDecisionPatchOutputWithContext(ctx context.Context) UnconditionalDecisionPatchOutput {
+	return o
+}
+
+func (o UnconditionalDecisionPatchOutput) ToUnconditionalDecisionPatchPtrOutput() UnconditionalDecisionPatchPtrOutput {
+	return o.ToUnconditionalDecisionPatchPtrOutputWithContext(context.Background())
+}
+
+func (o UnconditionalDecisionPatchOutput) ToUnconditionalDecisionPatchPtrOutputWithContext(ctx context.Context) UnconditionalDecisionPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UnconditionalDecisionPatch) *UnconditionalDecisionPatch {
+		return &v
+	}).(UnconditionalDecisionPatchPtrOutput)
+}
+
+// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
+func (o UnconditionalDecisionPatchOutput) EvaluationError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UnconditionalDecisionPatch) *string { return v.EvaluationError }).(pulumi.StringPtrOutput)
+}
+
+// reason is optional. It indicates why a request was allowed or denied.
+func (o UnconditionalDecisionPatchOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UnconditionalDecisionPatch) *string { return v.Reason }).(pulumi.StringPtrOutput)
+}
+
+type UnconditionalDecisionPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (UnconditionalDecisionPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UnconditionalDecisionPatch)(nil)).Elem()
+}
+
+func (o UnconditionalDecisionPatchPtrOutput) ToUnconditionalDecisionPatchPtrOutput() UnconditionalDecisionPatchPtrOutput {
+	return o
+}
+
+func (o UnconditionalDecisionPatchPtrOutput) ToUnconditionalDecisionPatchPtrOutputWithContext(ctx context.Context) UnconditionalDecisionPatchPtrOutput {
+	return o
+}
+
+func (o UnconditionalDecisionPatchPtrOutput) Elem() UnconditionalDecisionPatchOutput {
+	return o.ApplyT(func(v *UnconditionalDecisionPatch) UnconditionalDecisionPatch {
+		if v != nil {
+			return *v
+		}
+		var ret UnconditionalDecisionPatch
+		return ret
+	}).(UnconditionalDecisionPatchOutput)
+}
+
+// evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
+func (o UnconditionalDecisionPatchPtrOutput) EvaluationError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UnconditionalDecisionPatch) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EvaluationError
+	}).(pulumi.StringPtrOutput)
+}
+
+// reason is optional. It indicates why a request was allowed or denied.
+func (o UnconditionalDecisionPatchPtrOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UnconditionalDecisionPatch) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Reason
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*AuthorizationOptionsInput)(nil)).Elem(), AuthorizationOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AuthorizationOptionsPtrInput)(nil)).Elem(), AuthorizationOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AuthorizationOptionsPatchInput)(nil)).Elem(), AuthorizationOptionsPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AuthorizationOptionsPatchPtrInput)(nil)).Elem(), AuthorizationOptionsPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionInput)(nil)).Elem(), ConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionArrayInput)(nil)).Elem(), ConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionPatchInput)(nil)).Elem(), ConditionPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionPatchArrayInput)(nil)).Elem(), ConditionPatchArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionsAwareDecisionInput)(nil)).Elem(), ConditionsAwareDecisionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionsAwareDecisionPtrInput)(nil)).Elem(), ConditionsAwareDecisionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionsAwareDecisionPatchInput)(nil)).Elem(), ConditionsAwareDecisionPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionsAwareDecisionPatchPtrInput)(nil)).Elem(), ConditionsAwareDecisionPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionsMapInput)(nil)).Elem(), ConditionsMapArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionsMapPtrInput)(nil)).Elem(), ConditionsMapArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionsMapPatchInput)(nil)).Elem(), ConditionsMapPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConditionsMapPatchPtrInput)(nil)).Elem(), ConditionsMapPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FieldSelectorAttributesInput)(nil)).Elem(), FieldSelectorAttributesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FieldSelectorAttributesPtrInput)(nil)).Elem(), FieldSelectorAttributesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FieldSelectorAttributesPatchInput)(nil)).Elem(), FieldSelectorAttributesPatchArgs{})
@@ -4312,6 +6366,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LabelSelectorAttributesPatchPtrInput)(nil)).Elem(), LabelSelectorAttributesPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LocalSubjectAccessReviewInput)(nil)).Elem(), LocalSubjectAccessReviewArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LocalSubjectAccessReviewPatchInput)(nil)).Elem(), LocalSubjectAccessReviewPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NamedConditionsAwareDecisionInput)(nil)).Elem(), NamedConditionsAwareDecisionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NamedConditionsAwareDecisionArrayInput)(nil)).Elem(), NamedConditionsAwareDecisionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NamedConditionsAwareDecisionPatchInput)(nil)).Elem(), NamedConditionsAwareDecisionPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NamedConditionsAwareDecisionPatchArrayInput)(nil)).Elem(), NamedConditionsAwareDecisionPatchArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NonResourceAttributesInput)(nil)).Elem(), NonResourceAttributesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NonResourceAttributesPtrInput)(nil)).Elem(), NonResourceAttributesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NonResourceAttributesPatchInput)(nil)).Elem(), NonResourceAttributesPatchArgs{})
@@ -4351,6 +6409,26 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SubjectRulesReviewStatusPtrInput)(nil)).Elem(), SubjectRulesReviewStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SubjectRulesReviewStatusPatchInput)(nil)).Elem(), SubjectRulesReviewStatusPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SubjectRulesReviewStatusPatchPtrInput)(nil)).Elem(), SubjectRulesReviewStatusPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UnconditionalDecisionInput)(nil)).Elem(), UnconditionalDecisionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UnconditionalDecisionPtrInput)(nil)).Elem(), UnconditionalDecisionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UnconditionalDecisionPatchInput)(nil)).Elem(), UnconditionalDecisionPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UnconditionalDecisionPatchPtrInput)(nil)).Elem(), UnconditionalDecisionPatchArgs{})
+	pulumi.RegisterOutputType(AuthorizationOptionsOutput{})
+	pulumi.RegisterOutputType(AuthorizationOptionsPtrOutput{})
+	pulumi.RegisterOutputType(AuthorizationOptionsPatchOutput{})
+	pulumi.RegisterOutputType(AuthorizationOptionsPatchPtrOutput{})
+	pulumi.RegisterOutputType(ConditionOutput{})
+	pulumi.RegisterOutputType(ConditionArrayOutput{})
+	pulumi.RegisterOutputType(ConditionPatchOutput{})
+	pulumi.RegisterOutputType(ConditionPatchArrayOutput{})
+	pulumi.RegisterOutputType(ConditionsAwareDecisionOutput{})
+	pulumi.RegisterOutputType(ConditionsAwareDecisionPtrOutput{})
+	pulumi.RegisterOutputType(ConditionsAwareDecisionPatchOutput{})
+	pulumi.RegisterOutputType(ConditionsAwareDecisionPatchPtrOutput{})
+	pulumi.RegisterOutputType(ConditionsMapOutput{})
+	pulumi.RegisterOutputType(ConditionsMapPtrOutput{})
+	pulumi.RegisterOutputType(ConditionsMapPatchOutput{})
+	pulumi.RegisterOutputType(ConditionsMapPatchPtrOutput{})
 	pulumi.RegisterOutputType(FieldSelectorAttributesOutput{})
 	pulumi.RegisterOutputType(FieldSelectorAttributesPtrOutput{})
 	pulumi.RegisterOutputType(FieldSelectorAttributesPatchOutput{})
@@ -4361,6 +6439,10 @@ func init() {
 	pulumi.RegisterOutputType(LabelSelectorAttributesPatchPtrOutput{})
 	pulumi.RegisterOutputType(LocalSubjectAccessReviewOutput{})
 	pulumi.RegisterOutputType(LocalSubjectAccessReviewPatchOutput{})
+	pulumi.RegisterOutputType(NamedConditionsAwareDecisionOutput{})
+	pulumi.RegisterOutputType(NamedConditionsAwareDecisionArrayOutput{})
+	pulumi.RegisterOutputType(NamedConditionsAwareDecisionPatchOutput{})
+	pulumi.RegisterOutputType(NamedConditionsAwareDecisionPatchArrayOutput{})
 	pulumi.RegisterOutputType(NonResourceAttributesOutput{})
 	pulumi.RegisterOutputType(NonResourceAttributesPtrOutput{})
 	pulumi.RegisterOutputType(NonResourceAttributesPatchOutput{})
@@ -4400,4 +6482,8 @@ func init() {
 	pulumi.RegisterOutputType(SubjectRulesReviewStatusPtrOutput{})
 	pulumi.RegisterOutputType(SubjectRulesReviewStatusPatchOutput{})
 	pulumi.RegisterOutputType(SubjectRulesReviewStatusPatchPtrOutput{})
+	pulumi.RegisterOutputType(UnconditionalDecisionOutput{})
+	pulumi.RegisterOutputType(UnconditionalDecisionPtrOutput{})
+	pulumi.RegisterOutputType(UnconditionalDecisionPatchOutput{})
+	pulumi.RegisterOutputType(UnconditionalDecisionPatchPtrOutput{})
 }

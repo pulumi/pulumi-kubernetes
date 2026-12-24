@@ -17,15 +17,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class TypedLocalObjectReferencePatch
     {
         /// <summary>
-        /// APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+        /// apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
         /// </summary>
         public readonly string ApiGroup;
         /// <summary>
-        /// Kind is the type of resource being referenced
+        /// kind is the type of resource being referenced
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// Name is the name of resource being referenced
+        /// name is the name of resource being referenced
         /// </summary>
         public readonly string Name;
 

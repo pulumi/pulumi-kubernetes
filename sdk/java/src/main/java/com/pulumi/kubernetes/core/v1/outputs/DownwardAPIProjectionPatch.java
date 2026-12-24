@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DownwardAPIProjectionPatch {
     /**
-     * @return Items is a list of DownwardAPIVolume file
+     * @return items is a list of DownwardAPIVolume file
      * 
      */
     private @Nullable List<DownwardAPIVolumeFilePatch> items;
 
     private DownwardAPIProjectionPatch() {}
     /**
-     * @return Items is a list of DownwardAPIVolume file
+     * @return items is a list of DownwardAPIVolume file
      * 
      */
     public List<DownwardAPIVolumeFilePatch> items() {

@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodFailurePolicyOnPodConditionsPattern {
     /**
-     * @return Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+     * @return status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
      * 
      */
     private @Nullable String status;
     /**
-     * @return Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+     * @return type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
      * 
      */
     private String type;
 
     private PodFailurePolicyOnPodConditionsPattern() {}
     /**
-     * @return Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+     * @return status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+     * @return type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
      * 
      */
     public String type() {

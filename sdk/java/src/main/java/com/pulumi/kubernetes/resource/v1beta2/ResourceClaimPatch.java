@@ -27,8 +27,6 @@ import javax.annotation.Nullable;
  * additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
  * ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
  * 
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- * 
  */
 @ResourceType(type="kubernetes:resource.k8s.io/v1beta2:ResourceClaimPatch")
 public class ResourceClaimPatch extends com.pulumi.resources.CustomResource {
@@ -61,42 +59,42 @@ public class ResourceClaimPatch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Spec describes what is being requested and how to configure it. The spec is immutable.
+     * spec describes what is being requested and how to configure it. The spec is immutable.
      * 
      */
     @Export(name="spec", refs={ResourceClaimSpecPatch.class}, tree="[0]")
     private Output</* @Nullable */ ResourceClaimSpecPatch> spec;
 
     /**
-     * @return Spec describes what is being requested and how to configure it. The spec is immutable.
+     * @return spec describes what is being requested and how to configure it. The spec is immutable.
      * 
      */
     public Output<Optional<ResourceClaimSpecPatch>> spec() {
         return Codegen.optional(this.spec);
     }
     /**
-     * Status describes whether the claim is ready to use and what has been allocated.
+     * status describes whether the claim is ready to use and what has been allocated.
      * 
      */
     @Export(name="status", refs={ResourceClaimStatusPatch.class}, tree="[0]")
     private Output</* @Nullable */ ResourceClaimStatusPatch> status;
 
     /**
-     * @return Status describes whether the claim is ready to use and what has been allocated.
+     * @return status describes whether the claim is ready to use and what has been allocated.
      * 
      */
     public Output<Optional<ResourceClaimStatusPatch>> status() {

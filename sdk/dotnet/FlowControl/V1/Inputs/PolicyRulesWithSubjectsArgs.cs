@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.FlowControl.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.FlowControl.V1.NonResourcePolicyRuleArgs>? _nonResourceRules;
 
         /// <summary>
-        /// `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+        /// nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.FlowControl.V1.NonResourcePolicyRuleArgs> NonResourceRules
         {
@@ -31,7 +31,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.FlowControl.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.FlowControl.V1.ResourcePolicyRuleArgs>? _resourceRules;
 
         /// <summary>
-        /// `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+        /// resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.FlowControl.V1.ResourcePolicyRuleArgs> ResourceRules
         {

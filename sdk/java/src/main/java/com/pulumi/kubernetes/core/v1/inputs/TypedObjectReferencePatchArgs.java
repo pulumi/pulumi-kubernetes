@@ -20,14 +20,14 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
     public static final TypedObjectReferencePatchArgs Empty = new TypedObjectReferencePatchArgs();
 
     /**
-     * APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+     * apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
      * 
      */
     @Import(name="apiGroup")
     private @Nullable Output<String> apiGroup;
 
     /**
-     * @return APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+     * @return apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
      * 
      */
     public Optional<Output<String>> apiGroup() {
@@ -35,14 +35,14 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Kind is the type of resource being referenced
+     * kind is the type of resource being referenced
      * 
      */
     @Import(name="kind")
     private @Nullable Output<String> kind;
 
     /**
-     * @return Kind is the type of resource being referenced
+     * @return kind is the type of resource being referenced
      * 
      */
     public Optional<Output<String>> kind() {
@@ -50,14 +50,14 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Name is the name of resource being referenced
+     * name is the name of resource being referenced
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name is the name of resource being referenced
+     * @return name is the name of resource being referenced
      * 
      */
     public Optional<Output<String>> name() {
@@ -65,14 +65,14 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace&#39;s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
+     * namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace&#39;s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
      * 
      */
     @Import(name="namespace")
     private @Nullable Output<String> namespace;
 
     /**
-     * @return Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace&#39;s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
+     * @return namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace&#39;s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
      * 
      */
     public Optional<Output<String>> namespace() {
@@ -107,7 +107,7 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param apiGroup APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+         * @param apiGroup apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param apiGroup APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+         * @param apiGroup apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param kind Kind is the type of resource being referenced
+         * @param kind kind is the type of resource being referenced
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param kind Kind is the type of resource being referenced
+         * @param kind kind is the type of resource being referenced
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param name Name is the name of resource being referenced
+         * @param name name is the name of resource being referenced
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param name Name is the name of resource being referenced
+         * @param name name is the name of resource being referenced
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param namespace Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace&#39;s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
+         * @param namespace namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace&#39;s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class TypedObjectReferencePatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param namespace Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace&#39;s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
+         * @param namespace namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace&#39;s owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
          * 
          * @return builder
          * 

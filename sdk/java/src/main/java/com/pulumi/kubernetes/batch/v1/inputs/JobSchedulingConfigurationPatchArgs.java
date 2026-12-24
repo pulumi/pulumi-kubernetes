@@ -5,10 +5,10 @@ package com.pulumi.kubernetes.batch.v1.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.kubernetes.scheduling.v1alpha3.inputs.WorkloadPodGroupDisruptionModePatchArgs;
-import com.pulumi.kubernetes.scheduling.v1alpha3.inputs.WorkloadPodGroupResourceClaimPatchArgs;
-import com.pulumi.kubernetes.scheduling.v1alpha3.inputs.WorkloadPodGroupSchedulingConstraintsPatchArgs;
-import com.pulumi.kubernetes.scheduling.v1alpha3.inputs.WorkloadPodGroupSchedulingPolicyPatchArgs;
+import com.pulumi.kubernetes.scheduling.v1.inputs.WorkloadPodGroupDisruptionModePatchArgs;
+import com.pulumi.kubernetes.scheduling.v1.inputs.WorkloadPodGroupResourceClaimPatchArgs;
+import com.pulumi.kubernetes.scheduling.v1.inputs.WorkloadPodGroupSchedulingConstraintsPatchArgs;
+import com.pulumi.kubernetes.scheduling.v1.inputs.WorkloadPodGroupSchedulingPolicyPatchArgs;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -24,14 +24,14 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
     public static final JobSchedulingConfigurationPatchArgs Empty = new JobSchedulingConfigurationPatchArgs();
 
     /**
-     * DisruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+     * disruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
      * 
      */
     @Import(name="disruptionMode")
     private @Nullable Output<WorkloadPodGroupDisruptionModePatchArgs> disruptionMode;
 
     /**
-     * @return DisruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+     * @return disruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
      * 
      */
     public Optional<Output<WorkloadPodGroupDisruptionModePatchArgs>> disruptionMode() {
@@ -39,14 +39,14 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
     }
 
     /**
-     * ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+     * resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
      * 
      */
     @Import(name="resourceClaims")
     private @Nullable Output<List<WorkloadPodGroupResourceClaimPatchArgs>> resourceClaims;
 
     /**
-     * @return ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+     * @return resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
      * 
      */
     public Optional<Output<List<WorkloadPodGroupResourceClaimPatchArgs>>> resourceClaims() {
@@ -54,14 +54,14 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
     }
 
     /**
-     * SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
+     * schedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
      * 
      */
     @Import(name="schedulingConstraints")
     private @Nullable Output<WorkloadPodGroupSchedulingConstraintsPatchArgs> schedulingConstraints;
 
     /**
-     * @return SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
+     * @return schedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
      * 
      */
     public Optional<Output<WorkloadPodGroupSchedulingConstraintsPatchArgs>> schedulingConstraints() {
@@ -69,14 +69,14 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
     }
 
     /**
-     * SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+     * schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
      * 
      */
     @Import(name="schedulingPolicy")
     private @Nullable Output<WorkloadPodGroupSchedulingPolicyPatchArgs> schedulingPolicy;
 
     /**
-     * @return SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+     * @return schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
      * 
      */
     public Optional<Output<WorkloadPodGroupSchedulingPolicyPatchArgs>> schedulingPolicy() {
@@ -111,7 +111,7 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param disruptionMode DisruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+         * @param disruptionMode disruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
          * 
          * @return builder
          * 
@@ -122,7 +122,7 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param disruptionMode DisruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+         * @param disruptionMode disruptionMode defines the mode in which the Job&#39;s pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resourceClaims ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+         * @param resourceClaims resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
          * 
          * @return builder
          * 
@@ -143,7 +143,7 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resourceClaims ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+         * @param resourceClaims resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resourceClaims ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+         * @param resourceClaims resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup&#39;s claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup&#39;s claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param schedulingConstraints SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
+         * @param schedulingConstraints schedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param schedulingConstraints SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
+         * @param schedulingConstraints schedulingConstraints defines scheduling constraints (e.g. topology) for the Job&#39;s pods. This field is immutable after creation.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param schedulingPolicy SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+         * @param schedulingPolicy schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class JobSchedulingConfigurationPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param schedulingPolicy SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+         * @param schedulingPolicy schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
          * 
          * @return builder
          * 

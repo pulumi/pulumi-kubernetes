@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.FlowControl.V1
     public sealed class ServiceAccountSubjectPatch
     {
         /// <summary>
-        /// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+        /// name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// `namespace` is the namespace of matching ServiceAccount objects. Required.
+        /// namespace is the namespace of matching ServiceAccount objects. Required.
         /// </summary>
         public readonly string Namespace;
 

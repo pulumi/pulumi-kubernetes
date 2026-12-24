@@ -103,7 +103,7 @@ class EndpointsList(pulumi.CustomResource):
                  metadata: pulumi.Input[Optional[Union['_meta.v1.ListMetaArgs', '_meta.v1.ListMetaArgsDict', '_meta.v1.outputs.ListMeta']]] = None,
                  __props__=None):
         """
-        EndpointsList is a list of endpoints. Deprecated: This API is deprecated in v1.33+.
+        EndpointsList is a list of endpoints.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -119,7 +119,7 @@ class EndpointsList(pulumi.CustomResource):
                  args: EndpointsListArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        EndpointsList is a list of endpoints. Deprecated: This API is deprecated in v1.33+.
+        EndpointsList is a list of endpoints.
 
         :param str resource_name: The name of the resource.
         :param EndpointsListArgs args: The arguments to use to populate this resource's properties.

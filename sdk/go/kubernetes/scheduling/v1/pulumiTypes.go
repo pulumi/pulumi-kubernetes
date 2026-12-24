@@ -359,13 +359,2451 @@ func (o PriorityClassPatchTypeOutput) Value() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PriorityClassPatchType) *int { return v.Value }).(pulumi.IntPtrOutput)
 }
 
+// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
+type WorkloadPodGroupAllDisruptionMode struct {
+}
+
+// WorkloadPodGroupAllDisruptionModeInput is an input type that accepts WorkloadPodGroupAllDisruptionModeArgs and WorkloadPodGroupAllDisruptionModeOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupAllDisruptionModeInput` via:
+//
+//	WorkloadPodGroupAllDisruptionModeArgs{...}
+type WorkloadPodGroupAllDisruptionModeInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupAllDisruptionModeOutput() WorkloadPodGroupAllDisruptionModeOutput
+	ToWorkloadPodGroupAllDisruptionModeOutputWithContext(context.Context) WorkloadPodGroupAllDisruptionModeOutput
+}
+
+// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
+type WorkloadPodGroupAllDisruptionModeArgs struct {
+}
+
+func (WorkloadPodGroupAllDisruptionModeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupAllDisruptionMode)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupAllDisruptionModeArgs) ToWorkloadPodGroupAllDisruptionModeOutput() WorkloadPodGroupAllDisruptionModeOutput {
+	return i.ToWorkloadPodGroupAllDisruptionModeOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupAllDisruptionModeArgs) ToWorkloadPodGroupAllDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModeOutput)
+}
+
+func (i WorkloadPodGroupAllDisruptionModeArgs) ToWorkloadPodGroupAllDisruptionModePtrOutput() WorkloadPodGroupAllDisruptionModePtrOutput {
+	return i.ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupAllDisruptionModeArgs) ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModeOutput).ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupAllDisruptionModePtrInput is an input type that accepts WorkloadPodGroupAllDisruptionModeArgs, WorkloadPodGroupAllDisruptionModePtr and WorkloadPodGroupAllDisruptionModePtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupAllDisruptionModePtrInput` via:
+//
+//	        WorkloadPodGroupAllDisruptionModeArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupAllDisruptionModePtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupAllDisruptionModePtrOutput() WorkloadPodGroupAllDisruptionModePtrOutput
+	ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(context.Context) WorkloadPodGroupAllDisruptionModePtrOutput
+}
+
+type workloadPodGroupAllDisruptionModePtrType WorkloadPodGroupAllDisruptionModeArgs
+
+func WorkloadPodGroupAllDisruptionModePtr(v *WorkloadPodGroupAllDisruptionModeArgs) WorkloadPodGroupAllDisruptionModePtrInput {
+	return (*workloadPodGroupAllDisruptionModePtrType)(v)
+}
+
+func (*workloadPodGroupAllDisruptionModePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupAllDisruptionMode)(nil)).Elem()
+}
+
+func (i *workloadPodGroupAllDisruptionModePtrType) ToWorkloadPodGroupAllDisruptionModePtrOutput() WorkloadPodGroupAllDisruptionModePtrOutput {
+	return i.ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupAllDisruptionModePtrType) ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModePtrOutput)
+}
+
+// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
+type WorkloadPodGroupAllDisruptionModeOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupAllDisruptionModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupAllDisruptionMode)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupAllDisruptionModeOutput) ToWorkloadPodGroupAllDisruptionModeOutput() WorkloadPodGroupAllDisruptionModeOutput {
+	return o
+}
+
+func (o WorkloadPodGroupAllDisruptionModeOutput) ToWorkloadPodGroupAllDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModeOutput {
+	return o
+}
+
+func (o WorkloadPodGroupAllDisruptionModeOutput) ToWorkloadPodGroupAllDisruptionModePtrOutput() WorkloadPodGroupAllDisruptionModePtrOutput {
+	return o.ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupAllDisruptionModeOutput) ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupAllDisruptionMode) *WorkloadPodGroupAllDisruptionMode {
+		return &v
+	}).(WorkloadPodGroupAllDisruptionModePtrOutput)
+}
+
+type WorkloadPodGroupAllDisruptionModePtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupAllDisruptionModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupAllDisruptionMode)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupAllDisruptionModePtrOutput) ToWorkloadPodGroupAllDisruptionModePtrOutput() WorkloadPodGroupAllDisruptionModePtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupAllDisruptionModePtrOutput) ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupAllDisruptionModePtrOutput) Elem() WorkloadPodGroupAllDisruptionModeOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupAllDisruptionMode) WorkloadPodGroupAllDisruptionMode {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupAllDisruptionMode
+		return ret
+	}).(WorkloadPodGroupAllDisruptionModeOutput)
+}
+
+// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
+type WorkloadPodGroupAllDisruptionModePatch struct {
+}
+
+// WorkloadPodGroupAllDisruptionModePatchInput is an input type that accepts WorkloadPodGroupAllDisruptionModePatchArgs and WorkloadPodGroupAllDisruptionModePatchOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupAllDisruptionModePatchInput` via:
+//
+//	WorkloadPodGroupAllDisruptionModePatchArgs{...}
+type WorkloadPodGroupAllDisruptionModePatchInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupAllDisruptionModePatchOutput() WorkloadPodGroupAllDisruptionModePatchOutput
+	ToWorkloadPodGroupAllDisruptionModePatchOutputWithContext(context.Context) WorkloadPodGroupAllDisruptionModePatchOutput
+}
+
+// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
+type WorkloadPodGroupAllDisruptionModePatchArgs struct {
+}
+
+func (WorkloadPodGroupAllDisruptionModePatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupAllDisruptionModePatch)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupAllDisruptionModePatchArgs) ToWorkloadPodGroupAllDisruptionModePatchOutput() WorkloadPodGroupAllDisruptionModePatchOutput {
+	return i.ToWorkloadPodGroupAllDisruptionModePatchOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupAllDisruptionModePatchArgs) ToWorkloadPodGroupAllDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModePatchOutput)
+}
+
+func (i WorkloadPodGroupAllDisruptionModePatchArgs) ToWorkloadPodGroupAllDisruptionModePatchPtrOutput() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
+	return i.ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupAllDisruptionModePatchArgs) ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModePatchOutput).ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupAllDisruptionModePatchPtrInput is an input type that accepts WorkloadPodGroupAllDisruptionModePatchArgs, WorkloadPodGroupAllDisruptionModePatchPtr and WorkloadPodGroupAllDisruptionModePatchPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupAllDisruptionModePatchPtrInput` via:
+//
+//	        WorkloadPodGroupAllDisruptionModePatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupAllDisruptionModePatchPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupAllDisruptionModePatchPtrOutput() WorkloadPodGroupAllDisruptionModePatchPtrOutput
+	ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(context.Context) WorkloadPodGroupAllDisruptionModePatchPtrOutput
+}
+
+type workloadPodGroupAllDisruptionModePatchPtrType WorkloadPodGroupAllDisruptionModePatchArgs
+
+func WorkloadPodGroupAllDisruptionModePatchPtr(v *WorkloadPodGroupAllDisruptionModePatchArgs) WorkloadPodGroupAllDisruptionModePatchPtrInput {
+	return (*workloadPodGroupAllDisruptionModePatchPtrType)(v)
+}
+
+func (*workloadPodGroupAllDisruptionModePatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupAllDisruptionModePatch)(nil)).Elem()
+}
+
+func (i *workloadPodGroupAllDisruptionModePatchPtrType) ToWorkloadPodGroupAllDisruptionModePatchPtrOutput() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
+	return i.ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupAllDisruptionModePatchPtrType) ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModePatchPtrOutput)
+}
+
+// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
+type WorkloadPodGroupAllDisruptionModePatchOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupAllDisruptionModePatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupAllDisruptionModePatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupAllDisruptionModePatchOutput) ToWorkloadPodGroupAllDisruptionModePatchOutput() WorkloadPodGroupAllDisruptionModePatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupAllDisruptionModePatchOutput) ToWorkloadPodGroupAllDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupAllDisruptionModePatchOutput) ToWorkloadPodGroupAllDisruptionModePatchPtrOutput() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
+	return o.ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupAllDisruptionModePatchOutput) ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupAllDisruptionModePatch) *WorkloadPodGroupAllDisruptionModePatch {
+		return &v
+	}).(WorkloadPodGroupAllDisruptionModePatchPtrOutput)
+}
+
+type WorkloadPodGroupAllDisruptionModePatchPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupAllDisruptionModePatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupAllDisruptionModePatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupAllDisruptionModePatchPtrOutput) ToWorkloadPodGroupAllDisruptionModePatchPtrOutput() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupAllDisruptionModePatchPtrOutput) ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupAllDisruptionModePatchPtrOutput) Elem() WorkloadPodGroupAllDisruptionModePatchOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupAllDisruptionModePatch) WorkloadPodGroupAllDisruptionModePatch {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupAllDisruptionModePatch
+		return ret
+	}).(WorkloadPodGroupAllDisruptionModePatchOutput)
+}
+
+// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
+type WorkloadPodGroupBasicSchedulingPolicy struct {
+}
+
+// WorkloadPodGroupBasicSchedulingPolicyInput is an input type that accepts WorkloadPodGroupBasicSchedulingPolicyArgs and WorkloadPodGroupBasicSchedulingPolicyOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupBasicSchedulingPolicyInput` via:
+//
+//	WorkloadPodGroupBasicSchedulingPolicyArgs{...}
+type WorkloadPodGroupBasicSchedulingPolicyInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupBasicSchedulingPolicyOutput() WorkloadPodGroupBasicSchedulingPolicyOutput
+	ToWorkloadPodGroupBasicSchedulingPolicyOutputWithContext(context.Context) WorkloadPodGroupBasicSchedulingPolicyOutput
+}
+
+// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
+type WorkloadPodGroupBasicSchedulingPolicyArgs struct {
+}
+
+func (WorkloadPodGroupBasicSchedulingPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicy)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupBasicSchedulingPolicyArgs) ToWorkloadPodGroupBasicSchedulingPolicyOutput() WorkloadPodGroupBasicSchedulingPolicyOutput {
+	return i.ToWorkloadPodGroupBasicSchedulingPolicyOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupBasicSchedulingPolicyArgs) ToWorkloadPodGroupBasicSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyOutput)
+}
+
+func (i WorkloadPodGroupBasicSchedulingPolicyArgs) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
+	return i.ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupBasicSchedulingPolicyArgs) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyOutput).ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupBasicSchedulingPolicyPtrInput is an input type that accepts WorkloadPodGroupBasicSchedulingPolicyArgs, WorkloadPodGroupBasicSchedulingPolicyPtr and WorkloadPodGroupBasicSchedulingPolicyPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupBasicSchedulingPolicyPtrInput` via:
+//
+//	        WorkloadPodGroupBasicSchedulingPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupBasicSchedulingPolicyPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupBasicSchedulingPolicyPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPtrOutput
+	ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(context.Context) WorkloadPodGroupBasicSchedulingPolicyPtrOutput
+}
+
+type workloadPodGroupBasicSchedulingPolicyPtrType WorkloadPodGroupBasicSchedulingPolicyArgs
+
+func WorkloadPodGroupBasicSchedulingPolicyPtr(v *WorkloadPodGroupBasicSchedulingPolicyArgs) WorkloadPodGroupBasicSchedulingPolicyPtrInput {
+	return (*workloadPodGroupBasicSchedulingPolicyPtrType)(v)
+}
+
+func (*workloadPodGroupBasicSchedulingPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupBasicSchedulingPolicy)(nil)).Elem()
+}
+
+func (i *workloadPodGroupBasicSchedulingPolicyPtrType) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
+	return i.ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupBasicSchedulingPolicyPtrType) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyPtrOutput)
+}
+
+// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
+type WorkloadPodGroupBasicSchedulingPolicyOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupBasicSchedulingPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicy)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyOutput) ToWorkloadPodGroupBasicSchedulingPolicyOutput() WorkloadPodGroupBasicSchedulingPolicyOutput {
+	return o
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyOutput) ToWorkloadPodGroupBasicSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyOutput {
+	return o
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyOutput) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
+	return o.ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyOutput) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupBasicSchedulingPolicy) *WorkloadPodGroupBasicSchedulingPolicy {
+		return &v
+	}).(WorkloadPodGroupBasicSchedulingPolicyPtrOutput)
+}
+
+type WorkloadPodGroupBasicSchedulingPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupBasicSchedulingPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupBasicSchedulingPolicy)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyPtrOutput) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyPtrOutput) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyPtrOutput) Elem() WorkloadPodGroupBasicSchedulingPolicyOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupBasicSchedulingPolicy) WorkloadPodGroupBasicSchedulingPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupBasicSchedulingPolicy
+		return ret
+	}).(WorkloadPodGroupBasicSchedulingPolicyOutput)
+}
+
+// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
+type WorkloadPodGroupBasicSchedulingPolicyPatch struct {
+}
+
+// WorkloadPodGroupBasicSchedulingPolicyPatchInput is an input type that accepts WorkloadPodGroupBasicSchedulingPolicyPatchArgs and WorkloadPodGroupBasicSchedulingPolicyPatchOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupBasicSchedulingPolicyPatchInput` via:
+//
+//	WorkloadPodGroupBasicSchedulingPolicyPatchArgs{...}
+type WorkloadPodGroupBasicSchedulingPolicyPatchInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupBasicSchedulingPolicyPatchOutput() WorkloadPodGroupBasicSchedulingPolicyPatchOutput
+	ToWorkloadPodGroupBasicSchedulingPolicyPatchOutputWithContext(context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchOutput
+}
+
+// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
+type WorkloadPodGroupBasicSchedulingPolicyPatchArgs struct {
+}
+
+func (WorkloadPodGroupBasicSchedulingPolicyPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupBasicSchedulingPolicyPatchArgs) ToWorkloadPodGroupBasicSchedulingPolicyPatchOutput() WorkloadPodGroupBasicSchedulingPolicyPatchOutput {
+	return i.ToWorkloadPodGroupBasicSchedulingPolicyPatchOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupBasicSchedulingPolicyPatchArgs) ToWorkloadPodGroupBasicSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyPatchOutput)
+}
+
+func (i WorkloadPodGroupBasicSchedulingPolicyPatchArgs) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
+	return i.ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupBasicSchedulingPolicyPatchArgs) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyPatchOutput).ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput is an input type that accepts WorkloadPodGroupBasicSchedulingPolicyPatchArgs, WorkloadPodGroupBasicSchedulingPolicyPatchPtr and WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput` via:
+//
+//	        WorkloadPodGroupBasicSchedulingPolicyPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput
+	ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput
+}
+
+type workloadPodGroupBasicSchedulingPolicyPatchPtrType WorkloadPodGroupBasicSchedulingPolicyPatchArgs
+
+func WorkloadPodGroupBasicSchedulingPolicyPatchPtr(v *WorkloadPodGroupBasicSchedulingPolicyPatchArgs) WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput {
+	return (*workloadPodGroupBasicSchedulingPolicyPatchPtrType)(v)
+}
+
+func (*workloadPodGroupBasicSchedulingPolicyPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupBasicSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (i *workloadPodGroupBasicSchedulingPolicyPatchPtrType) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
+	return i.ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupBasicSchedulingPolicyPatchPtrType) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput)
+}
+
+// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
+type WorkloadPodGroupBasicSchedulingPolicyPatchOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupBasicSchedulingPolicyPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyPatchOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchOutput() WorkloadPodGroupBasicSchedulingPolicyPatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyPatchOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyPatchOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
+	return o.ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyPatchOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupBasicSchedulingPolicyPatch) *WorkloadPodGroupBasicSchedulingPolicyPatch {
+		return &v
+	}).(WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput)
+}
+
+type WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupBasicSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput) Elem() WorkloadPodGroupBasicSchedulingPolicyPatchOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupBasicSchedulingPolicyPatch) WorkloadPodGroupBasicSchedulingPolicyPatch {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupBasicSchedulingPolicyPatch
+		return ret
+	}).(WorkloadPodGroupBasicSchedulingPolicyPatchOutput)
+}
+
+// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+type WorkloadPodGroupDisruptionMode struct {
+	// all specifies that all pods in the group must be disrupted together.
+	All *WorkloadPodGroupAllDisruptionMode `pulumi:"all"`
+	// single specifies that pods can be disrupted independently from each other.
+	Single *WorkloadPodGroupSingleDisruptionMode `pulumi:"single"`
+}
+
+// WorkloadPodGroupDisruptionModeInput is an input type that accepts WorkloadPodGroupDisruptionModeArgs and WorkloadPodGroupDisruptionModeOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupDisruptionModeInput` via:
+//
+//	WorkloadPodGroupDisruptionModeArgs{...}
+type WorkloadPodGroupDisruptionModeInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupDisruptionModeOutput() WorkloadPodGroupDisruptionModeOutput
+	ToWorkloadPodGroupDisruptionModeOutputWithContext(context.Context) WorkloadPodGroupDisruptionModeOutput
+}
+
+// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+type WorkloadPodGroupDisruptionModeArgs struct {
+	// all specifies that all pods in the group must be disrupted together.
+	All WorkloadPodGroupAllDisruptionModePtrInput `pulumi:"all"`
+	// single specifies that pods can be disrupted independently from each other.
+	Single WorkloadPodGroupSingleDisruptionModePtrInput `pulumi:"single"`
+}
+
+func (WorkloadPodGroupDisruptionModeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupDisruptionMode)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupDisruptionModeArgs) ToWorkloadPodGroupDisruptionModeOutput() WorkloadPodGroupDisruptionModeOutput {
+	return i.ToWorkloadPodGroupDisruptionModeOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupDisruptionModeArgs) ToWorkloadPodGroupDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModeOutput)
+}
+
+func (i WorkloadPodGroupDisruptionModeArgs) ToWorkloadPodGroupDisruptionModePtrOutput() WorkloadPodGroupDisruptionModePtrOutput {
+	return i.ToWorkloadPodGroupDisruptionModePtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupDisruptionModeArgs) ToWorkloadPodGroupDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModeOutput).ToWorkloadPodGroupDisruptionModePtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupDisruptionModePtrInput is an input type that accepts WorkloadPodGroupDisruptionModeArgs, WorkloadPodGroupDisruptionModePtr and WorkloadPodGroupDisruptionModePtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupDisruptionModePtrInput` via:
+//
+//	        WorkloadPodGroupDisruptionModeArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupDisruptionModePtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupDisruptionModePtrOutput() WorkloadPodGroupDisruptionModePtrOutput
+	ToWorkloadPodGroupDisruptionModePtrOutputWithContext(context.Context) WorkloadPodGroupDisruptionModePtrOutput
+}
+
+type workloadPodGroupDisruptionModePtrType WorkloadPodGroupDisruptionModeArgs
+
+func WorkloadPodGroupDisruptionModePtr(v *WorkloadPodGroupDisruptionModeArgs) WorkloadPodGroupDisruptionModePtrInput {
+	return (*workloadPodGroupDisruptionModePtrType)(v)
+}
+
+func (*workloadPodGroupDisruptionModePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupDisruptionMode)(nil)).Elem()
+}
+
+func (i *workloadPodGroupDisruptionModePtrType) ToWorkloadPodGroupDisruptionModePtrOutput() WorkloadPodGroupDisruptionModePtrOutput {
+	return i.ToWorkloadPodGroupDisruptionModePtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupDisruptionModePtrType) ToWorkloadPodGroupDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModePtrOutput)
+}
+
+// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+type WorkloadPodGroupDisruptionModeOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupDisruptionModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupDisruptionMode)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupDisruptionModeOutput) ToWorkloadPodGroupDisruptionModeOutput() WorkloadPodGroupDisruptionModeOutput {
+	return o
+}
+
+func (o WorkloadPodGroupDisruptionModeOutput) ToWorkloadPodGroupDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModeOutput {
+	return o
+}
+
+func (o WorkloadPodGroupDisruptionModeOutput) ToWorkloadPodGroupDisruptionModePtrOutput() WorkloadPodGroupDisruptionModePtrOutput {
+	return o.ToWorkloadPodGroupDisruptionModePtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupDisruptionModeOutput) ToWorkloadPodGroupDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupDisruptionMode) *WorkloadPodGroupDisruptionMode {
+		return &v
+	}).(WorkloadPodGroupDisruptionModePtrOutput)
+}
+
+// all specifies that all pods in the group must be disrupted together.
+func (o WorkloadPodGroupDisruptionModeOutput) All() WorkloadPodGroupAllDisruptionModePtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupDisruptionMode) *WorkloadPodGroupAllDisruptionMode { return v.All }).(WorkloadPodGroupAllDisruptionModePtrOutput)
+}
+
+// single specifies that pods can be disrupted independently from each other.
+func (o WorkloadPodGroupDisruptionModeOutput) Single() WorkloadPodGroupSingleDisruptionModePtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupDisruptionMode) *WorkloadPodGroupSingleDisruptionMode { return v.Single }).(WorkloadPodGroupSingleDisruptionModePtrOutput)
+}
+
+type WorkloadPodGroupDisruptionModePtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupDisruptionModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupDisruptionMode)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupDisruptionModePtrOutput) ToWorkloadPodGroupDisruptionModePtrOutput() WorkloadPodGroupDisruptionModePtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupDisruptionModePtrOutput) ToWorkloadPodGroupDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupDisruptionModePtrOutput) Elem() WorkloadPodGroupDisruptionModeOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupDisruptionMode) WorkloadPodGroupDisruptionMode {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupDisruptionMode
+		return ret
+	}).(WorkloadPodGroupDisruptionModeOutput)
+}
+
+// all specifies that all pods in the group must be disrupted together.
+func (o WorkloadPodGroupDisruptionModePtrOutput) All() WorkloadPodGroupAllDisruptionModePtrOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupDisruptionMode) *WorkloadPodGroupAllDisruptionMode {
+		if v == nil {
+			return nil
+		}
+		return v.All
+	}).(WorkloadPodGroupAllDisruptionModePtrOutput)
+}
+
+// single specifies that pods can be disrupted independently from each other.
+func (o WorkloadPodGroupDisruptionModePtrOutput) Single() WorkloadPodGroupSingleDisruptionModePtrOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupDisruptionMode) *WorkloadPodGroupSingleDisruptionMode {
+		if v == nil {
+			return nil
+		}
+		return v.Single
+	}).(WorkloadPodGroupSingleDisruptionModePtrOutput)
+}
+
+// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+type WorkloadPodGroupDisruptionModePatch struct {
+	// all specifies that all pods in the group must be disrupted together.
+	All *WorkloadPodGroupAllDisruptionModePatch `pulumi:"all"`
+	// single specifies that pods can be disrupted independently from each other.
+	Single *WorkloadPodGroupSingleDisruptionModePatch `pulumi:"single"`
+}
+
+// WorkloadPodGroupDisruptionModePatchInput is an input type that accepts WorkloadPodGroupDisruptionModePatchArgs and WorkloadPodGroupDisruptionModePatchOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupDisruptionModePatchInput` via:
+//
+//	WorkloadPodGroupDisruptionModePatchArgs{...}
+type WorkloadPodGroupDisruptionModePatchInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupDisruptionModePatchOutput() WorkloadPodGroupDisruptionModePatchOutput
+	ToWorkloadPodGroupDisruptionModePatchOutputWithContext(context.Context) WorkloadPodGroupDisruptionModePatchOutput
+}
+
+// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+type WorkloadPodGroupDisruptionModePatchArgs struct {
+	// all specifies that all pods in the group must be disrupted together.
+	All WorkloadPodGroupAllDisruptionModePatchPtrInput `pulumi:"all"`
+	// single specifies that pods can be disrupted independently from each other.
+	Single WorkloadPodGroupSingleDisruptionModePatchPtrInput `pulumi:"single"`
+}
+
+func (WorkloadPodGroupDisruptionModePatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupDisruptionModePatch)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupDisruptionModePatchArgs) ToWorkloadPodGroupDisruptionModePatchOutput() WorkloadPodGroupDisruptionModePatchOutput {
+	return i.ToWorkloadPodGroupDisruptionModePatchOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupDisruptionModePatchArgs) ToWorkloadPodGroupDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModePatchOutput)
+}
+
+func (i WorkloadPodGroupDisruptionModePatchArgs) ToWorkloadPodGroupDisruptionModePatchPtrOutput() WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return i.ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupDisruptionModePatchArgs) ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModePatchOutput).ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupDisruptionModePatchPtrInput is an input type that accepts WorkloadPodGroupDisruptionModePatchArgs, WorkloadPodGroupDisruptionModePatchPtr and WorkloadPodGroupDisruptionModePatchPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupDisruptionModePatchPtrInput` via:
+//
+//	        WorkloadPodGroupDisruptionModePatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupDisruptionModePatchPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupDisruptionModePatchPtrOutput() WorkloadPodGroupDisruptionModePatchPtrOutput
+	ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(context.Context) WorkloadPodGroupDisruptionModePatchPtrOutput
+}
+
+type workloadPodGroupDisruptionModePatchPtrType WorkloadPodGroupDisruptionModePatchArgs
+
+func WorkloadPodGroupDisruptionModePatchPtr(v *WorkloadPodGroupDisruptionModePatchArgs) WorkloadPodGroupDisruptionModePatchPtrInput {
+	return (*workloadPodGroupDisruptionModePatchPtrType)(v)
+}
+
+func (*workloadPodGroupDisruptionModePatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupDisruptionModePatch)(nil)).Elem()
+}
+
+func (i *workloadPodGroupDisruptionModePatchPtrType) ToWorkloadPodGroupDisruptionModePatchPtrOutput() WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return i.ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupDisruptionModePatchPtrType) ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModePatchPtrOutput)
+}
+
+// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+type WorkloadPodGroupDisruptionModePatchOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupDisruptionModePatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupDisruptionModePatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupDisruptionModePatchOutput) ToWorkloadPodGroupDisruptionModePatchOutput() WorkloadPodGroupDisruptionModePatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupDisruptionModePatchOutput) ToWorkloadPodGroupDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupDisruptionModePatchOutput) ToWorkloadPodGroupDisruptionModePatchPtrOutput() WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return o.ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupDisruptionModePatchOutput) ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupDisruptionModePatch) *WorkloadPodGroupDisruptionModePatch {
+		return &v
+	}).(WorkloadPodGroupDisruptionModePatchPtrOutput)
+}
+
+// all specifies that all pods in the group must be disrupted together.
+func (o WorkloadPodGroupDisruptionModePatchOutput) All() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupDisruptionModePatch) *WorkloadPodGroupAllDisruptionModePatch { return v.All }).(WorkloadPodGroupAllDisruptionModePatchPtrOutput)
+}
+
+// single specifies that pods can be disrupted independently from each other.
+func (o WorkloadPodGroupDisruptionModePatchOutput) Single() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupDisruptionModePatch) *WorkloadPodGroupSingleDisruptionModePatch {
+		return v.Single
+	}).(WorkloadPodGroupSingleDisruptionModePatchPtrOutput)
+}
+
+type WorkloadPodGroupDisruptionModePatchPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupDisruptionModePatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupDisruptionModePatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupDisruptionModePatchPtrOutput) ToWorkloadPodGroupDisruptionModePatchPtrOutput() WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupDisruptionModePatchPtrOutput) ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupDisruptionModePatchPtrOutput) Elem() WorkloadPodGroupDisruptionModePatchOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupDisruptionModePatch) WorkloadPodGroupDisruptionModePatch {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupDisruptionModePatch
+		return ret
+	}).(WorkloadPodGroupDisruptionModePatchOutput)
+}
+
+// all specifies that all pods in the group must be disrupted together.
+func (o WorkloadPodGroupDisruptionModePatchPtrOutput) All() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupDisruptionModePatch) *WorkloadPodGroupAllDisruptionModePatch {
+		if v == nil {
+			return nil
+		}
+		return v.All
+	}).(WorkloadPodGroupAllDisruptionModePatchPtrOutput)
+}
+
+// single specifies that pods can be disrupted independently from each other.
+func (o WorkloadPodGroupDisruptionModePatchPtrOutput) Single() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupDisruptionModePatch) *WorkloadPodGroupSingleDisruptionModePatch {
+		if v == nil {
+			return nil
+		}
+		return v.Single
+	}).(WorkloadPodGroupSingleDisruptionModePatchPtrOutput)
+}
+
+// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+type WorkloadPodGroupGangSchedulingPolicy struct {
+	// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+	MinCount *int `pulumi:"minCount"`
+}
+
+// WorkloadPodGroupGangSchedulingPolicyInput is an input type that accepts WorkloadPodGroupGangSchedulingPolicyArgs and WorkloadPodGroupGangSchedulingPolicyOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupGangSchedulingPolicyInput` via:
+//
+//	WorkloadPodGroupGangSchedulingPolicyArgs{...}
+type WorkloadPodGroupGangSchedulingPolicyInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupGangSchedulingPolicyOutput() WorkloadPodGroupGangSchedulingPolicyOutput
+	ToWorkloadPodGroupGangSchedulingPolicyOutputWithContext(context.Context) WorkloadPodGroupGangSchedulingPolicyOutput
+}
+
+// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+type WorkloadPodGroupGangSchedulingPolicyArgs struct {
+	// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+	MinCount pulumi.IntPtrInput `pulumi:"minCount"`
+}
+
+func (WorkloadPodGroupGangSchedulingPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicy)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupGangSchedulingPolicyArgs) ToWorkloadPodGroupGangSchedulingPolicyOutput() WorkloadPodGroupGangSchedulingPolicyOutput {
+	return i.ToWorkloadPodGroupGangSchedulingPolicyOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupGangSchedulingPolicyArgs) ToWorkloadPodGroupGangSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyOutput)
+}
+
+func (i WorkloadPodGroupGangSchedulingPolicyArgs) ToWorkloadPodGroupGangSchedulingPolicyPtrOutput() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
+	return i.ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupGangSchedulingPolicyArgs) ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyOutput).ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupGangSchedulingPolicyPtrInput is an input type that accepts WorkloadPodGroupGangSchedulingPolicyArgs, WorkloadPodGroupGangSchedulingPolicyPtr and WorkloadPodGroupGangSchedulingPolicyPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupGangSchedulingPolicyPtrInput` via:
+//
+//	        WorkloadPodGroupGangSchedulingPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupGangSchedulingPolicyPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupGangSchedulingPolicyPtrOutput() WorkloadPodGroupGangSchedulingPolicyPtrOutput
+	ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(context.Context) WorkloadPodGroupGangSchedulingPolicyPtrOutput
+}
+
+type workloadPodGroupGangSchedulingPolicyPtrType WorkloadPodGroupGangSchedulingPolicyArgs
+
+func WorkloadPodGroupGangSchedulingPolicyPtr(v *WorkloadPodGroupGangSchedulingPolicyArgs) WorkloadPodGroupGangSchedulingPolicyPtrInput {
+	return (*workloadPodGroupGangSchedulingPolicyPtrType)(v)
+}
+
+func (*workloadPodGroupGangSchedulingPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupGangSchedulingPolicy)(nil)).Elem()
+}
+
+func (i *workloadPodGroupGangSchedulingPolicyPtrType) ToWorkloadPodGroupGangSchedulingPolicyPtrOutput() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
+	return i.ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupGangSchedulingPolicyPtrType) ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyPtrOutput)
+}
+
+// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+type WorkloadPodGroupGangSchedulingPolicyOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupGangSchedulingPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicy)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyOutput) ToWorkloadPodGroupGangSchedulingPolicyOutput() WorkloadPodGroupGangSchedulingPolicyOutput {
+	return o
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyOutput) ToWorkloadPodGroupGangSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyOutput {
+	return o
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyOutput) ToWorkloadPodGroupGangSchedulingPolicyPtrOutput() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
+	return o.ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyOutput) ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupGangSchedulingPolicy) *WorkloadPodGroupGangSchedulingPolicy {
+		return &v
+	}).(WorkloadPodGroupGangSchedulingPolicyPtrOutput)
+}
+
+// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+func (o WorkloadPodGroupGangSchedulingPolicyOutput) MinCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupGangSchedulingPolicy) *int { return v.MinCount }).(pulumi.IntPtrOutput)
+}
+
+type WorkloadPodGroupGangSchedulingPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupGangSchedulingPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupGangSchedulingPolicy)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyPtrOutput) ToWorkloadPodGroupGangSchedulingPolicyPtrOutput() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyPtrOutput) ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyPtrOutput) Elem() WorkloadPodGroupGangSchedulingPolicyOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupGangSchedulingPolicy) WorkloadPodGroupGangSchedulingPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupGangSchedulingPolicy
+		return ret
+	}).(WorkloadPodGroupGangSchedulingPolicyOutput)
+}
+
+// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+func (o WorkloadPodGroupGangSchedulingPolicyPtrOutput) MinCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupGangSchedulingPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+type WorkloadPodGroupGangSchedulingPolicyPatch struct {
+	// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+	MinCount *int `pulumi:"minCount"`
+}
+
+// WorkloadPodGroupGangSchedulingPolicyPatchInput is an input type that accepts WorkloadPodGroupGangSchedulingPolicyPatchArgs and WorkloadPodGroupGangSchedulingPolicyPatchOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupGangSchedulingPolicyPatchInput` via:
+//
+//	WorkloadPodGroupGangSchedulingPolicyPatchArgs{...}
+type WorkloadPodGroupGangSchedulingPolicyPatchInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupGangSchedulingPolicyPatchOutput() WorkloadPodGroupGangSchedulingPolicyPatchOutput
+	ToWorkloadPodGroupGangSchedulingPolicyPatchOutputWithContext(context.Context) WorkloadPodGroupGangSchedulingPolicyPatchOutput
+}
+
+// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+type WorkloadPodGroupGangSchedulingPolicyPatchArgs struct {
+	// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+	MinCount pulumi.IntPtrInput `pulumi:"minCount"`
+}
+
+func (WorkloadPodGroupGangSchedulingPolicyPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupGangSchedulingPolicyPatchArgs) ToWorkloadPodGroupGangSchedulingPolicyPatchOutput() WorkloadPodGroupGangSchedulingPolicyPatchOutput {
+	return i.ToWorkloadPodGroupGangSchedulingPolicyPatchOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupGangSchedulingPolicyPatchArgs) ToWorkloadPodGroupGangSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyPatchOutput)
+}
+
+func (i WorkloadPodGroupGangSchedulingPolicyPatchArgs) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutput() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
+	return i.ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupGangSchedulingPolicyPatchArgs) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyPatchOutput).ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupGangSchedulingPolicyPatchPtrInput is an input type that accepts WorkloadPodGroupGangSchedulingPolicyPatchArgs, WorkloadPodGroupGangSchedulingPolicyPatchPtr and WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupGangSchedulingPolicyPatchPtrInput` via:
+//
+//	        WorkloadPodGroupGangSchedulingPolicyPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupGangSchedulingPolicyPatchPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutput() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput
+	ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(context.Context) WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput
+}
+
+type workloadPodGroupGangSchedulingPolicyPatchPtrType WorkloadPodGroupGangSchedulingPolicyPatchArgs
+
+func WorkloadPodGroupGangSchedulingPolicyPatchPtr(v *WorkloadPodGroupGangSchedulingPolicyPatchArgs) WorkloadPodGroupGangSchedulingPolicyPatchPtrInput {
+	return (*workloadPodGroupGangSchedulingPolicyPatchPtrType)(v)
+}
+
+func (*workloadPodGroupGangSchedulingPolicyPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupGangSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (i *workloadPodGroupGangSchedulingPolicyPatchPtrType) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutput() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
+	return i.ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupGangSchedulingPolicyPatchPtrType) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput)
+}
+
+// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+type WorkloadPodGroupGangSchedulingPolicyPatchOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupGangSchedulingPolicyPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyPatchOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchOutput() WorkloadPodGroupGangSchedulingPolicyPatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyPatchOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyPatchOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutput() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
+	return o.ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyPatchOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupGangSchedulingPolicyPatch) *WorkloadPodGroupGangSchedulingPolicyPatch {
+		return &v
+	}).(WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput)
+}
+
+// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+func (o WorkloadPodGroupGangSchedulingPolicyPatchOutput) MinCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupGangSchedulingPolicyPatch) *int { return v.MinCount }).(pulumi.IntPtrOutput)
+}
+
+type WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupGangSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutput() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput) Elem() WorkloadPodGroupGangSchedulingPolicyPatchOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupGangSchedulingPolicyPatch) WorkloadPodGroupGangSchedulingPolicyPatch {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupGangSchedulingPolicyPatch
+		return ret
+	}).(WorkloadPodGroupGangSchedulingPolicyPatchOutput)
+}
+
+// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+func (o WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput) MinCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupGangSchedulingPolicyPatch) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+type WorkloadPodGroupResourceClaim struct {
+	// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+	Name string `pulumi:"name"`
+	// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+	ResourceClaimName *string `pulumi:"resourceClaimName"`
+	// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+	ResourceClaimTemplateName *string `pulumi:"resourceClaimTemplateName"`
+}
+
+// WorkloadPodGroupResourceClaimInput is an input type that accepts WorkloadPodGroupResourceClaimArgs and WorkloadPodGroupResourceClaimOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupResourceClaimInput` via:
+//
+//	WorkloadPodGroupResourceClaimArgs{...}
+type WorkloadPodGroupResourceClaimInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupResourceClaimOutput() WorkloadPodGroupResourceClaimOutput
+	ToWorkloadPodGroupResourceClaimOutputWithContext(context.Context) WorkloadPodGroupResourceClaimOutput
+}
+
+// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+type WorkloadPodGroupResourceClaimArgs struct {
+	// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+	Name pulumi.StringInput `pulumi:"name"`
+	// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+	ResourceClaimName pulumi.StringPtrInput `pulumi:"resourceClaimName"`
+	// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+	ResourceClaimTemplateName pulumi.StringPtrInput `pulumi:"resourceClaimTemplateName"`
+}
+
+func (WorkloadPodGroupResourceClaimArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupResourceClaim)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupResourceClaimArgs) ToWorkloadPodGroupResourceClaimOutput() WorkloadPodGroupResourceClaimOutput {
+	return i.ToWorkloadPodGroupResourceClaimOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupResourceClaimArgs) ToWorkloadPodGroupResourceClaimOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupResourceClaimOutput)
+}
+
+// WorkloadPodGroupResourceClaimArrayInput is an input type that accepts WorkloadPodGroupResourceClaimArray and WorkloadPodGroupResourceClaimArrayOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupResourceClaimArrayInput` via:
+//
+//	WorkloadPodGroupResourceClaimArray{ WorkloadPodGroupResourceClaimArgs{...} }
+type WorkloadPodGroupResourceClaimArrayInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupResourceClaimArrayOutput() WorkloadPodGroupResourceClaimArrayOutput
+	ToWorkloadPodGroupResourceClaimArrayOutputWithContext(context.Context) WorkloadPodGroupResourceClaimArrayOutput
+}
+
+type WorkloadPodGroupResourceClaimArray []WorkloadPodGroupResourceClaimInput
+
+func (WorkloadPodGroupResourceClaimArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadPodGroupResourceClaim)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupResourceClaimArray) ToWorkloadPodGroupResourceClaimArrayOutput() WorkloadPodGroupResourceClaimArrayOutput {
+	return i.ToWorkloadPodGroupResourceClaimArrayOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupResourceClaimArray) ToWorkloadPodGroupResourceClaimArrayOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupResourceClaimArrayOutput)
+}
+
+// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+type WorkloadPodGroupResourceClaimOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupResourceClaimOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupResourceClaim)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupResourceClaimOutput) ToWorkloadPodGroupResourceClaimOutput() WorkloadPodGroupResourceClaimOutput {
+	return o
+}
+
+func (o WorkloadPodGroupResourceClaimOutput) ToWorkloadPodGroupResourceClaimOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimOutput {
+	return o
+}
+
+// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+func (o WorkloadPodGroupResourceClaimOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadPodGroupResourceClaim) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+func (o WorkloadPodGroupResourceClaimOutput) ResourceClaimName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupResourceClaim) *string { return v.ResourceClaimName }).(pulumi.StringPtrOutput)
+}
+
+// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+func (o WorkloadPodGroupResourceClaimOutput) ResourceClaimTemplateName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupResourceClaim) *string { return v.ResourceClaimTemplateName }).(pulumi.StringPtrOutput)
+}
+
+type WorkloadPodGroupResourceClaimArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupResourceClaimArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadPodGroupResourceClaim)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupResourceClaimArrayOutput) ToWorkloadPodGroupResourceClaimArrayOutput() WorkloadPodGroupResourceClaimArrayOutput {
+	return o
+}
+
+func (o WorkloadPodGroupResourceClaimArrayOutput) ToWorkloadPodGroupResourceClaimArrayOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimArrayOutput {
+	return o
+}
+
+func (o WorkloadPodGroupResourceClaimArrayOutput) Index(i pulumi.IntInput) WorkloadPodGroupResourceClaimOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadPodGroupResourceClaim {
+		return vs[0].([]WorkloadPodGroupResourceClaim)[vs[1].(int)]
+	}).(WorkloadPodGroupResourceClaimOutput)
+}
+
+// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+type WorkloadPodGroupResourceClaimPatch struct {
+	// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+	Name *string `pulumi:"name"`
+	// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+	ResourceClaimName *string `pulumi:"resourceClaimName"`
+	// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+	ResourceClaimTemplateName *string `pulumi:"resourceClaimTemplateName"`
+}
+
+// WorkloadPodGroupResourceClaimPatchInput is an input type that accepts WorkloadPodGroupResourceClaimPatchArgs and WorkloadPodGroupResourceClaimPatchOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupResourceClaimPatchInput` via:
+//
+//	WorkloadPodGroupResourceClaimPatchArgs{...}
+type WorkloadPodGroupResourceClaimPatchInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupResourceClaimPatchOutput() WorkloadPodGroupResourceClaimPatchOutput
+	ToWorkloadPodGroupResourceClaimPatchOutputWithContext(context.Context) WorkloadPodGroupResourceClaimPatchOutput
+}
+
+// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+type WorkloadPodGroupResourceClaimPatchArgs struct {
+	// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+	ResourceClaimName pulumi.StringPtrInput `pulumi:"resourceClaimName"`
+	// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+	ResourceClaimTemplateName pulumi.StringPtrInput `pulumi:"resourceClaimTemplateName"`
+}
+
+func (WorkloadPodGroupResourceClaimPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupResourceClaimPatch)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupResourceClaimPatchArgs) ToWorkloadPodGroupResourceClaimPatchOutput() WorkloadPodGroupResourceClaimPatchOutput {
+	return i.ToWorkloadPodGroupResourceClaimPatchOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupResourceClaimPatchArgs) ToWorkloadPodGroupResourceClaimPatchOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupResourceClaimPatchOutput)
+}
+
+// WorkloadPodGroupResourceClaimPatchArrayInput is an input type that accepts WorkloadPodGroupResourceClaimPatchArray and WorkloadPodGroupResourceClaimPatchArrayOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupResourceClaimPatchArrayInput` via:
+//
+//	WorkloadPodGroupResourceClaimPatchArray{ WorkloadPodGroupResourceClaimPatchArgs{...} }
+type WorkloadPodGroupResourceClaimPatchArrayInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupResourceClaimPatchArrayOutput() WorkloadPodGroupResourceClaimPatchArrayOutput
+	ToWorkloadPodGroupResourceClaimPatchArrayOutputWithContext(context.Context) WorkloadPodGroupResourceClaimPatchArrayOutput
+}
+
+type WorkloadPodGroupResourceClaimPatchArray []WorkloadPodGroupResourceClaimPatchInput
+
+func (WorkloadPodGroupResourceClaimPatchArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadPodGroupResourceClaimPatch)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupResourceClaimPatchArray) ToWorkloadPodGroupResourceClaimPatchArrayOutput() WorkloadPodGroupResourceClaimPatchArrayOutput {
+	return i.ToWorkloadPodGroupResourceClaimPatchArrayOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupResourceClaimPatchArray) ToWorkloadPodGroupResourceClaimPatchArrayOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimPatchArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupResourceClaimPatchArrayOutput)
+}
+
+// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+type WorkloadPodGroupResourceClaimPatchOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupResourceClaimPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupResourceClaimPatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupResourceClaimPatchOutput) ToWorkloadPodGroupResourceClaimPatchOutput() WorkloadPodGroupResourceClaimPatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupResourceClaimPatchOutput) ToWorkloadPodGroupResourceClaimPatchOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimPatchOutput {
+	return o
+}
+
+// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+func (o WorkloadPodGroupResourceClaimPatchOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupResourceClaimPatch) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+func (o WorkloadPodGroupResourceClaimPatchOutput) ResourceClaimName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupResourceClaimPatch) *string { return v.ResourceClaimName }).(pulumi.StringPtrOutput)
+}
+
+// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+func (o WorkloadPodGroupResourceClaimPatchOutput) ResourceClaimTemplateName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupResourceClaimPatch) *string { return v.ResourceClaimTemplateName }).(pulumi.StringPtrOutput)
+}
+
+type WorkloadPodGroupResourceClaimPatchArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupResourceClaimPatchArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadPodGroupResourceClaimPatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupResourceClaimPatchArrayOutput) ToWorkloadPodGroupResourceClaimPatchArrayOutput() WorkloadPodGroupResourceClaimPatchArrayOutput {
+	return o
+}
+
+func (o WorkloadPodGroupResourceClaimPatchArrayOutput) ToWorkloadPodGroupResourceClaimPatchArrayOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimPatchArrayOutput {
+	return o
+}
+
+func (o WorkloadPodGroupResourceClaimPatchArrayOutput) Index(i pulumi.IntInput) WorkloadPodGroupResourceClaimPatchOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadPodGroupResourceClaimPatch {
+		return vs[0].([]WorkloadPodGroupResourceClaimPatch)[vs[1].(int)]
+	}).(WorkloadPodGroupResourceClaimPatchOutput)
+}
+
+// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+type WorkloadPodGroupSchedulingConstraints struct {
+	// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+	Topology []WorkloadTopologyConstraint `pulumi:"topology"`
+}
+
+// WorkloadPodGroupSchedulingConstraintsInput is an input type that accepts WorkloadPodGroupSchedulingConstraintsArgs and WorkloadPodGroupSchedulingConstraintsOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSchedulingConstraintsInput` via:
+//
+//	WorkloadPodGroupSchedulingConstraintsArgs{...}
+type WorkloadPodGroupSchedulingConstraintsInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSchedulingConstraintsOutput() WorkloadPodGroupSchedulingConstraintsOutput
+	ToWorkloadPodGroupSchedulingConstraintsOutputWithContext(context.Context) WorkloadPodGroupSchedulingConstraintsOutput
+}
+
+// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+type WorkloadPodGroupSchedulingConstraintsArgs struct {
+	// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+	Topology WorkloadTopologyConstraintArrayInput `pulumi:"topology"`
+}
+
+func (WorkloadPodGroupSchedulingConstraintsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSchedulingConstraints)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupSchedulingConstraintsArgs) ToWorkloadPodGroupSchedulingConstraintsOutput() WorkloadPodGroupSchedulingConstraintsOutput {
+	return i.ToWorkloadPodGroupSchedulingConstraintsOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSchedulingConstraintsArgs) ToWorkloadPodGroupSchedulingConstraintsOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsOutput)
+}
+
+func (i WorkloadPodGroupSchedulingConstraintsArgs) ToWorkloadPodGroupSchedulingConstraintsPtrOutput() WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return i.ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSchedulingConstraintsArgs) ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsOutput).ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupSchedulingConstraintsPtrInput is an input type that accepts WorkloadPodGroupSchedulingConstraintsArgs, WorkloadPodGroupSchedulingConstraintsPtr and WorkloadPodGroupSchedulingConstraintsPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSchedulingConstraintsPtrInput` via:
+//
+//	        WorkloadPodGroupSchedulingConstraintsArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupSchedulingConstraintsPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSchedulingConstraintsPtrOutput() WorkloadPodGroupSchedulingConstraintsPtrOutput
+	ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(context.Context) WorkloadPodGroupSchedulingConstraintsPtrOutput
+}
+
+type workloadPodGroupSchedulingConstraintsPtrType WorkloadPodGroupSchedulingConstraintsArgs
+
+func WorkloadPodGroupSchedulingConstraintsPtr(v *WorkloadPodGroupSchedulingConstraintsArgs) WorkloadPodGroupSchedulingConstraintsPtrInput {
+	return (*workloadPodGroupSchedulingConstraintsPtrType)(v)
+}
+
+func (*workloadPodGroupSchedulingConstraintsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSchedulingConstraints)(nil)).Elem()
+}
+
+func (i *workloadPodGroupSchedulingConstraintsPtrType) ToWorkloadPodGroupSchedulingConstraintsPtrOutput() WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return i.ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupSchedulingConstraintsPtrType) ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsPtrOutput)
+}
+
+// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+type WorkloadPodGroupSchedulingConstraintsOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSchedulingConstraintsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSchedulingConstraints)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsOutput) ToWorkloadPodGroupSchedulingConstraintsOutput() WorkloadPodGroupSchedulingConstraintsOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsOutput) ToWorkloadPodGroupSchedulingConstraintsOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsOutput) ToWorkloadPodGroupSchedulingConstraintsPtrOutput() WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return o.ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsOutput) ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSchedulingConstraints) *WorkloadPodGroupSchedulingConstraints {
+		return &v
+	}).(WorkloadPodGroupSchedulingConstraintsPtrOutput)
+}
+
+// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+func (o WorkloadPodGroupSchedulingConstraintsOutput) Topology() WorkloadTopologyConstraintArrayOutput {
+	return o.ApplyT(func(v WorkloadPodGroupSchedulingConstraints) []WorkloadTopologyConstraint { return v.Topology }).(WorkloadTopologyConstraintArrayOutput)
+}
+
+type WorkloadPodGroupSchedulingConstraintsPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSchedulingConstraintsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSchedulingConstraints)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsPtrOutput) ToWorkloadPodGroupSchedulingConstraintsPtrOutput() WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsPtrOutput) ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsPtrOutput) Elem() WorkloadPodGroupSchedulingConstraintsOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSchedulingConstraints) WorkloadPodGroupSchedulingConstraints {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupSchedulingConstraints
+		return ret
+	}).(WorkloadPodGroupSchedulingConstraintsOutput)
+}
+
+// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+func (o WorkloadPodGroupSchedulingConstraintsPtrOutput) Topology() WorkloadTopologyConstraintArrayOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSchedulingConstraints) []WorkloadTopologyConstraint {
+		if v == nil {
+			return nil
+		}
+		return v.Topology
+	}).(WorkloadTopologyConstraintArrayOutput)
+}
+
+// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+type WorkloadPodGroupSchedulingConstraintsPatch struct {
+	// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+	Topology []WorkloadTopologyConstraintPatch `pulumi:"topology"`
+}
+
+// WorkloadPodGroupSchedulingConstraintsPatchInput is an input type that accepts WorkloadPodGroupSchedulingConstraintsPatchArgs and WorkloadPodGroupSchedulingConstraintsPatchOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSchedulingConstraintsPatchInput` via:
+//
+//	WorkloadPodGroupSchedulingConstraintsPatchArgs{...}
+type WorkloadPodGroupSchedulingConstraintsPatchInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSchedulingConstraintsPatchOutput() WorkloadPodGroupSchedulingConstraintsPatchOutput
+	ToWorkloadPodGroupSchedulingConstraintsPatchOutputWithContext(context.Context) WorkloadPodGroupSchedulingConstraintsPatchOutput
+}
+
+// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+type WorkloadPodGroupSchedulingConstraintsPatchArgs struct {
+	// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+	Topology WorkloadTopologyConstraintPatchArrayInput `pulumi:"topology"`
+}
+
+func (WorkloadPodGroupSchedulingConstraintsPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsPatch)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupSchedulingConstraintsPatchArgs) ToWorkloadPodGroupSchedulingConstraintsPatchOutput() WorkloadPodGroupSchedulingConstraintsPatchOutput {
+	return i.ToWorkloadPodGroupSchedulingConstraintsPatchOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSchedulingConstraintsPatchArgs) ToWorkloadPodGroupSchedulingConstraintsPatchOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsPatchOutput)
+}
+
+func (i WorkloadPodGroupSchedulingConstraintsPatchArgs) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutput() WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return i.ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSchedulingConstraintsPatchArgs) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsPatchOutput).ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupSchedulingConstraintsPatchPtrInput is an input type that accepts WorkloadPodGroupSchedulingConstraintsPatchArgs, WorkloadPodGroupSchedulingConstraintsPatchPtr and WorkloadPodGroupSchedulingConstraintsPatchPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSchedulingConstraintsPatchPtrInput` via:
+//
+//	        WorkloadPodGroupSchedulingConstraintsPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupSchedulingConstraintsPatchPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutput() WorkloadPodGroupSchedulingConstraintsPatchPtrOutput
+	ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(context.Context) WorkloadPodGroupSchedulingConstraintsPatchPtrOutput
+}
+
+type workloadPodGroupSchedulingConstraintsPatchPtrType WorkloadPodGroupSchedulingConstraintsPatchArgs
+
+func WorkloadPodGroupSchedulingConstraintsPatchPtr(v *WorkloadPodGroupSchedulingConstraintsPatchArgs) WorkloadPodGroupSchedulingConstraintsPatchPtrInput {
+	return (*workloadPodGroupSchedulingConstraintsPatchPtrType)(v)
+}
+
+func (*workloadPodGroupSchedulingConstraintsPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSchedulingConstraintsPatch)(nil)).Elem()
+}
+
+func (i *workloadPodGroupSchedulingConstraintsPatchPtrType) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutput() WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return i.ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupSchedulingConstraintsPatchPtrType) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsPatchPtrOutput)
+}
+
+// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+type WorkloadPodGroupSchedulingConstraintsPatchOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSchedulingConstraintsPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsPatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsPatchOutput) ToWorkloadPodGroupSchedulingConstraintsPatchOutput() WorkloadPodGroupSchedulingConstraintsPatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsPatchOutput) ToWorkloadPodGroupSchedulingConstraintsPatchOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsPatchOutput) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutput() WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return o.ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsPatchOutput) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSchedulingConstraintsPatch) *WorkloadPodGroupSchedulingConstraintsPatch {
+		return &v
+	}).(WorkloadPodGroupSchedulingConstraintsPatchPtrOutput)
+}
+
+// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+func (o WorkloadPodGroupSchedulingConstraintsPatchOutput) Topology() WorkloadTopologyConstraintPatchArrayOutput {
+	return o.ApplyT(func(v WorkloadPodGroupSchedulingConstraintsPatch) []WorkloadTopologyConstraintPatch {
+		return v.Topology
+	}).(WorkloadTopologyConstraintPatchArrayOutput)
+}
+
+type WorkloadPodGroupSchedulingConstraintsPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSchedulingConstraintsPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSchedulingConstraintsPatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsPatchPtrOutput) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutput() WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsPatchPtrOutput) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingConstraintsPatchPtrOutput) Elem() WorkloadPodGroupSchedulingConstraintsPatchOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSchedulingConstraintsPatch) WorkloadPodGroupSchedulingConstraintsPatch {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupSchedulingConstraintsPatch
+		return ret
+	}).(WorkloadPodGroupSchedulingConstraintsPatchOutput)
+}
+
+// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+func (o WorkloadPodGroupSchedulingConstraintsPatchPtrOutput) Topology() WorkloadTopologyConstraintPatchArrayOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSchedulingConstraintsPatch) []WorkloadTopologyConstraintPatch {
+		if v == nil {
+			return nil
+		}
+		return v.Topology
+	}).(WorkloadTopologyConstraintPatchArrayOutput)
+}
+
+// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+type WorkloadPodGroupSchedulingPolicy struct {
+	// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+	Basic *WorkloadPodGroupBasicSchedulingPolicy `pulumi:"basic"`
+	// gang specifies all-or-nothing scheduling semantics.
+	Gang *WorkloadPodGroupGangSchedulingPolicy `pulumi:"gang"`
+}
+
+// WorkloadPodGroupSchedulingPolicyInput is an input type that accepts WorkloadPodGroupSchedulingPolicyArgs and WorkloadPodGroupSchedulingPolicyOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSchedulingPolicyInput` via:
+//
+//	WorkloadPodGroupSchedulingPolicyArgs{...}
+type WorkloadPodGroupSchedulingPolicyInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSchedulingPolicyOutput() WorkloadPodGroupSchedulingPolicyOutput
+	ToWorkloadPodGroupSchedulingPolicyOutputWithContext(context.Context) WorkloadPodGroupSchedulingPolicyOutput
+}
+
+// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+type WorkloadPodGroupSchedulingPolicyArgs struct {
+	// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+	Basic WorkloadPodGroupBasicSchedulingPolicyPtrInput `pulumi:"basic"`
+	// gang specifies all-or-nothing scheduling semantics.
+	Gang WorkloadPodGroupGangSchedulingPolicyPtrInput `pulumi:"gang"`
+}
+
+func (WorkloadPodGroupSchedulingPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSchedulingPolicy)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupSchedulingPolicyArgs) ToWorkloadPodGroupSchedulingPolicyOutput() WorkloadPodGroupSchedulingPolicyOutput {
+	return i.ToWorkloadPodGroupSchedulingPolicyOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSchedulingPolicyArgs) ToWorkloadPodGroupSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyOutput)
+}
+
+func (i WorkloadPodGroupSchedulingPolicyArgs) ToWorkloadPodGroupSchedulingPolicyPtrOutput() WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return i.ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSchedulingPolicyArgs) ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyOutput).ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupSchedulingPolicyPtrInput is an input type that accepts WorkloadPodGroupSchedulingPolicyArgs, WorkloadPodGroupSchedulingPolicyPtr and WorkloadPodGroupSchedulingPolicyPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSchedulingPolicyPtrInput` via:
+//
+//	        WorkloadPodGroupSchedulingPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupSchedulingPolicyPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSchedulingPolicyPtrOutput() WorkloadPodGroupSchedulingPolicyPtrOutput
+	ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(context.Context) WorkloadPodGroupSchedulingPolicyPtrOutput
+}
+
+type workloadPodGroupSchedulingPolicyPtrType WorkloadPodGroupSchedulingPolicyArgs
+
+func WorkloadPodGroupSchedulingPolicyPtr(v *WorkloadPodGroupSchedulingPolicyArgs) WorkloadPodGroupSchedulingPolicyPtrInput {
+	return (*workloadPodGroupSchedulingPolicyPtrType)(v)
+}
+
+func (*workloadPodGroupSchedulingPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSchedulingPolicy)(nil)).Elem()
+}
+
+func (i *workloadPodGroupSchedulingPolicyPtrType) ToWorkloadPodGroupSchedulingPolicyPtrOutput() WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return i.ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupSchedulingPolicyPtrType) ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyPtrOutput)
+}
+
+// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+type WorkloadPodGroupSchedulingPolicyOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSchedulingPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSchedulingPolicy)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSchedulingPolicyOutput) ToWorkloadPodGroupSchedulingPolicyOutput() WorkloadPodGroupSchedulingPolicyOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingPolicyOutput) ToWorkloadPodGroupSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingPolicyOutput) ToWorkloadPodGroupSchedulingPolicyPtrOutput() WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return o.ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupSchedulingPolicyOutput) ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSchedulingPolicy) *WorkloadPodGroupSchedulingPolicy {
+		return &v
+	}).(WorkloadPodGroupSchedulingPolicyPtrOutput)
+}
+
+// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+func (o WorkloadPodGroupSchedulingPolicyOutput) Basic() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupSchedulingPolicy) *WorkloadPodGroupBasicSchedulingPolicy { return v.Basic }).(WorkloadPodGroupBasicSchedulingPolicyPtrOutput)
+}
+
+// gang specifies all-or-nothing scheduling semantics.
+func (o WorkloadPodGroupSchedulingPolicyOutput) Gang() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupSchedulingPolicy) *WorkloadPodGroupGangSchedulingPolicy { return v.Gang }).(WorkloadPodGroupGangSchedulingPolicyPtrOutput)
+}
+
+type WorkloadPodGroupSchedulingPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSchedulingPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSchedulingPolicy)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSchedulingPolicyPtrOutput) ToWorkloadPodGroupSchedulingPolicyPtrOutput() WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingPolicyPtrOutput) ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingPolicyPtrOutput) Elem() WorkloadPodGroupSchedulingPolicyOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicy) WorkloadPodGroupSchedulingPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupSchedulingPolicy
+		return ret
+	}).(WorkloadPodGroupSchedulingPolicyOutput)
+}
+
+// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+func (o WorkloadPodGroupSchedulingPolicyPtrOutput) Basic() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicy) *WorkloadPodGroupBasicSchedulingPolicy {
+		if v == nil {
+			return nil
+		}
+		return v.Basic
+	}).(WorkloadPodGroupBasicSchedulingPolicyPtrOutput)
+}
+
+// gang specifies all-or-nothing scheduling semantics.
+func (o WorkloadPodGroupSchedulingPolicyPtrOutput) Gang() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicy) *WorkloadPodGroupGangSchedulingPolicy {
+		if v == nil {
+			return nil
+		}
+		return v.Gang
+	}).(WorkloadPodGroupGangSchedulingPolicyPtrOutput)
+}
+
+// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+type WorkloadPodGroupSchedulingPolicyPatch struct {
+	// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+	Basic *WorkloadPodGroupBasicSchedulingPolicyPatch `pulumi:"basic"`
+	// gang specifies all-or-nothing scheduling semantics.
+	Gang *WorkloadPodGroupGangSchedulingPolicyPatch `pulumi:"gang"`
+}
+
+// WorkloadPodGroupSchedulingPolicyPatchInput is an input type that accepts WorkloadPodGroupSchedulingPolicyPatchArgs and WorkloadPodGroupSchedulingPolicyPatchOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSchedulingPolicyPatchInput` via:
+//
+//	WorkloadPodGroupSchedulingPolicyPatchArgs{...}
+type WorkloadPodGroupSchedulingPolicyPatchInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSchedulingPolicyPatchOutput() WorkloadPodGroupSchedulingPolicyPatchOutput
+	ToWorkloadPodGroupSchedulingPolicyPatchOutputWithContext(context.Context) WorkloadPodGroupSchedulingPolicyPatchOutput
+}
+
+// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+type WorkloadPodGroupSchedulingPolicyPatchArgs struct {
+	// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+	Basic WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput `pulumi:"basic"`
+	// gang specifies all-or-nothing scheduling semantics.
+	Gang WorkloadPodGroupGangSchedulingPolicyPatchPtrInput `pulumi:"gang"`
+}
+
+func (WorkloadPodGroupSchedulingPolicyPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupSchedulingPolicyPatchArgs) ToWorkloadPodGroupSchedulingPolicyPatchOutput() WorkloadPodGroupSchedulingPolicyPatchOutput {
+	return i.ToWorkloadPodGroupSchedulingPolicyPatchOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSchedulingPolicyPatchArgs) ToWorkloadPodGroupSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyPatchOutput)
+}
+
+func (i WorkloadPodGroupSchedulingPolicyPatchArgs) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutput() WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return i.ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSchedulingPolicyPatchArgs) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyPatchOutput).ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupSchedulingPolicyPatchPtrInput is an input type that accepts WorkloadPodGroupSchedulingPolicyPatchArgs, WorkloadPodGroupSchedulingPolicyPatchPtr and WorkloadPodGroupSchedulingPolicyPatchPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSchedulingPolicyPatchPtrInput` via:
+//
+//	        WorkloadPodGroupSchedulingPolicyPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupSchedulingPolicyPatchPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSchedulingPolicyPatchPtrOutput() WorkloadPodGroupSchedulingPolicyPatchPtrOutput
+	ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(context.Context) WorkloadPodGroupSchedulingPolicyPatchPtrOutput
+}
+
+type workloadPodGroupSchedulingPolicyPatchPtrType WorkloadPodGroupSchedulingPolicyPatchArgs
+
+func WorkloadPodGroupSchedulingPolicyPatchPtr(v *WorkloadPodGroupSchedulingPolicyPatchArgs) WorkloadPodGroupSchedulingPolicyPatchPtrInput {
+	return (*workloadPodGroupSchedulingPolicyPatchPtrType)(v)
+}
+
+func (*workloadPodGroupSchedulingPolicyPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (i *workloadPodGroupSchedulingPolicyPatchPtrType) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutput() WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return i.ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupSchedulingPolicyPatchPtrType) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyPatchPtrOutput)
+}
+
+// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+type WorkloadPodGroupSchedulingPolicyPatchOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSchedulingPolicyPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSchedulingPolicyPatchOutput) ToWorkloadPodGroupSchedulingPolicyPatchOutput() WorkloadPodGroupSchedulingPolicyPatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingPolicyPatchOutput) ToWorkloadPodGroupSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingPolicyPatchOutput) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutput() WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return o.ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupSchedulingPolicyPatchOutput) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSchedulingPolicyPatch) *WorkloadPodGroupSchedulingPolicyPatch {
+		return &v
+	}).(WorkloadPodGroupSchedulingPolicyPatchPtrOutput)
+}
+
+// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+func (o WorkloadPodGroupSchedulingPolicyPatchOutput) Basic() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupSchedulingPolicyPatch) *WorkloadPodGroupBasicSchedulingPolicyPatch {
+		return v.Basic
+	}).(WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput)
+}
+
+// gang specifies all-or-nothing scheduling semantics.
+func (o WorkloadPodGroupSchedulingPolicyPatchOutput) Gang() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
+	return o.ApplyT(func(v WorkloadPodGroupSchedulingPolicyPatch) *WorkloadPodGroupGangSchedulingPolicyPatch {
+		return v.Gang
+	}).(WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput)
+}
+
+type WorkloadPodGroupSchedulingPolicyPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSchedulingPolicyPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSchedulingPolicyPatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutput() WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSchedulingPolicyPatchPtrOutput) Elem() WorkloadPodGroupSchedulingPolicyPatchOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicyPatch) WorkloadPodGroupSchedulingPolicyPatch {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupSchedulingPolicyPatch
+		return ret
+	}).(WorkloadPodGroupSchedulingPolicyPatchOutput)
+}
+
+// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+func (o WorkloadPodGroupSchedulingPolicyPatchPtrOutput) Basic() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicyPatch) *WorkloadPodGroupBasicSchedulingPolicyPatch {
+		if v == nil {
+			return nil
+		}
+		return v.Basic
+	}).(WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput)
+}
+
+// gang specifies all-or-nothing scheduling semantics.
+func (o WorkloadPodGroupSchedulingPolicyPatchPtrOutput) Gang() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicyPatch) *WorkloadPodGroupGangSchedulingPolicyPatch {
+		if v == nil {
+			return nil
+		}
+		return v.Gang
+	}).(WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput)
+}
+
+// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
+type WorkloadPodGroupSingleDisruptionMode struct {
+}
+
+// WorkloadPodGroupSingleDisruptionModeInput is an input type that accepts WorkloadPodGroupSingleDisruptionModeArgs and WorkloadPodGroupSingleDisruptionModeOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSingleDisruptionModeInput` via:
+//
+//	WorkloadPodGroupSingleDisruptionModeArgs{...}
+type WorkloadPodGroupSingleDisruptionModeInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSingleDisruptionModeOutput() WorkloadPodGroupSingleDisruptionModeOutput
+	ToWorkloadPodGroupSingleDisruptionModeOutputWithContext(context.Context) WorkloadPodGroupSingleDisruptionModeOutput
+}
+
+// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
+type WorkloadPodGroupSingleDisruptionModeArgs struct {
+}
+
+func (WorkloadPodGroupSingleDisruptionModeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSingleDisruptionMode)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupSingleDisruptionModeArgs) ToWorkloadPodGroupSingleDisruptionModeOutput() WorkloadPodGroupSingleDisruptionModeOutput {
+	return i.ToWorkloadPodGroupSingleDisruptionModeOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSingleDisruptionModeArgs) ToWorkloadPodGroupSingleDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModeOutput)
+}
+
+func (i WorkloadPodGroupSingleDisruptionModeArgs) ToWorkloadPodGroupSingleDisruptionModePtrOutput() WorkloadPodGroupSingleDisruptionModePtrOutput {
+	return i.ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSingleDisruptionModeArgs) ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModeOutput).ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupSingleDisruptionModePtrInput is an input type that accepts WorkloadPodGroupSingleDisruptionModeArgs, WorkloadPodGroupSingleDisruptionModePtr and WorkloadPodGroupSingleDisruptionModePtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSingleDisruptionModePtrInput` via:
+//
+//	        WorkloadPodGroupSingleDisruptionModeArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupSingleDisruptionModePtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSingleDisruptionModePtrOutput() WorkloadPodGroupSingleDisruptionModePtrOutput
+	ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(context.Context) WorkloadPodGroupSingleDisruptionModePtrOutput
+}
+
+type workloadPodGroupSingleDisruptionModePtrType WorkloadPodGroupSingleDisruptionModeArgs
+
+func WorkloadPodGroupSingleDisruptionModePtr(v *WorkloadPodGroupSingleDisruptionModeArgs) WorkloadPodGroupSingleDisruptionModePtrInput {
+	return (*workloadPodGroupSingleDisruptionModePtrType)(v)
+}
+
+func (*workloadPodGroupSingleDisruptionModePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSingleDisruptionMode)(nil)).Elem()
+}
+
+func (i *workloadPodGroupSingleDisruptionModePtrType) ToWorkloadPodGroupSingleDisruptionModePtrOutput() WorkloadPodGroupSingleDisruptionModePtrOutput {
+	return i.ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupSingleDisruptionModePtrType) ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModePtrOutput)
+}
+
+// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
+type WorkloadPodGroupSingleDisruptionModeOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSingleDisruptionModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSingleDisruptionMode)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSingleDisruptionModeOutput) ToWorkloadPodGroupSingleDisruptionModeOutput() WorkloadPodGroupSingleDisruptionModeOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSingleDisruptionModeOutput) ToWorkloadPodGroupSingleDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModeOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSingleDisruptionModeOutput) ToWorkloadPodGroupSingleDisruptionModePtrOutput() WorkloadPodGroupSingleDisruptionModePtrOutput {
+	return o.ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupSingleDisruptionModeOutput) ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSingleDisruptionMode) *WorkloadPodGroupSingleDisruptionMode {
+		return &v
+	}).(WorkloadPodGroupSingleDisruptionModePtrOutput)
+}
+
+type WorkloadPodGroupSingleDisruptionModePtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSingleDisruptionModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSingleDisruptionMode)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSingleDisruptionModePtrOutput) ToWorkloadPodGroupSingleDisruptionModePtrOutput() WorkloadPodGroupSingleDisruptionModePtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSingleDisruptionModePtrOutput) ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSingleDisruptionModePtrOutput) Elem() WorkloadPodGroupSingleDisruptionModeOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSingleDisruptionMode) WorkloadPodGroupSingleDisruptionMode {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupSingleDisruptionMode
+		return ret
+	}).(WorkloadPodGroupSingleDisruptionModeOutput)
+}
+
+// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
+type WorkloadPodGroupSingleDisruptionModePatch struct {
+}
+
+// WorkloadPodGroupSingleDisruptionModePatchInput is an input type that accepts WorkloadPodGroupSingleDisruptionModePatchArgs and WorkloadPodGroupSingleDisruptionModePatchOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSingleDisruptionModePatchInput` via:
+//
+//	WorkloadPodGroupSingleDisruptionModePatchArgs{...}
+type WorkloadPodGroupSingleDisruptionModePatchInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSingleDisruptionModePatchOutput() WorkloadPodGroupSingleDisruptionModePatchOutput
+	ToWorkloadPodGroupSingleDisruptionModePatchOutputWithContext(context.Context) WorkloadPodGroupSingleDisruptionModePatchOutput
+}
+
+// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
+type WorkloadPodGroupSingleDisruptionModePatchArgs struct {
+}
+
+func (WorkloadPodGroupSingleDisruptionModePatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModePatch)(nil)).Elem()
+}
+
+func (i WorkloadPodGroupSingleDisruptionModePatchArgs) ToWorkloadPodGroupSingleDisruptionModePatchOutput() WorkloadPodGroupSingleDisruptionModePatchOutput {
+	return i.ToWorkloadPodGroupSingleDisruptionModePatchOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSingleDisruptionModePatchArgs) ToWorkloadPodGroupSingleDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModePatchOutput)
+}
+
+func (i WorkloadPodGroupSingleDisruptionModePatchArgs) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutput() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
+	return i.ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadPodGroupSingleDisruptionModePatchArgs) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModePatchOutput).ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(ctx)
+}
+
+// WorkloadPodGroupSingleDisruptionModePatchPtrInput is an input type that accepts WorkloadPodGroupSingleDisruptionModePatchArgs, WorkloadPodGroupSingleDisruptionModePatchPtr and WorkloadPodGroupSingleDisruptionModePatchPtrOutput values.
+// You can construct a concrete instance of `WorkloadPodGroupSingleDisruptionModePatchPtrInput` via:
+//
+//	        WorkloadPodGroupSingleDisruptionModePatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadPodGroupSingleDisruptionModePatchPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadPodGroupSingleDisruptionModePatchPtrOutput() WorkloadPodGroupSingleDisruptionModePatchPtrOutput
+	ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(context.Context) WorkloadPodGroupSingleDisruptionModePatchPtrOutput
+}
+
+type workloadPodGroupSingleDisruptionModePatchPtrType WorkloadPodGroupSingleDisruptionModePatchArgs
+
+func WorkloadPodGroupSingleDisruptionModePatchPtr(v *WorkloadPodGroupSingleDisruptionModePatchArgs) WorkloadPodGroupSingleDisruptionModePatchPtrInput {
+	return (*workloadPodGroupSingleDisruptionModePatchPtrType)(v)
+}
+
+func (*workloadPodGroupSingleDisruptionModePatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSingleDisruptionModePatch)(nil)).Elem()
+}
+
+func (i *workloadPodGroupSingleDisruptionModePatchPtrType) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutput() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
+	return i.ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadPodGroupSingleDisruptionModePatchPtrType) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModePatchPtrOutput)
+}
+
+// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
+type WorkloadPodGroupSingleDisruptionModePatchOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSingleDisruptionModePatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModePatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSingleDisruptionModePatchOutput) ToWorkloadPodGroupSingleDisruptionModePatchOutput() WorkloadPodGroupSingleDisruptionModePatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSingleDisruptionModePatchOutput) ToWorkloadPodGroupSingleDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSingleDisruptionModePatchOutput) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutput() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
+	return o.ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadPodGroupSingleDisruptionModePatchOutput) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSingleDisruptionModePatch) *WorkloadPodGroupSingleDisruptionModePatch {
+		return &v
+	}).(WorkloadPodGroupSingleDisruptionModePatchPtrOutput)
+}
+
+type WorkloadPodGroupSingleDisruptionModePatchPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadPodGroupSingleDisruptionModePatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadPodGroupSingleDisruptionModePatch)(nil)).Elem()
+}
+
+func (o WorkloadPodGroupSingleDisruptionModePatchPtrOutput) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutput() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSingleDisruptionModePatchPtrOutput) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
+	return o
+}
+
+func (o WorkloadPodGroupSingleDisruptionModePatchPtrOutput) Elem() WorkloadPodGroupSingleDisruptionModePatchOutput {
+	return o.ApplyT(func(v *WorkloadPodGroupSingleDisruptionModePatch) WorkloadPodGroupSingleDisruptionModePatch {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadPodGroupSingleDisruptionModePatch
+		return ret
+	}).(WorkloadPodGroupSingleDisruptionModePatchOutput)
+}
+
+// WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+type WorkloadTopologyConstraint struct {
+	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+	Key string `pulumi:"key"`
+}
+
+// WorkloadTopologyConstraintInput is an input type that accepts WorkloadTopologyConstraintArgs and WorkloadTopologyConstraintOutput values.
+// You can construct a concrete instance of `WorkloadTopologyConstraintInput` via:
+//
+//	WorkloadTopologyConstraintArgs{...}
+type WorkloadTopologyConstraintInput interface {
+	pulumi.Input
+
+	ToWorkloadTopologyConstraintOutput() WorkloadTopologyConstraintOutput
+	ToWorkloadTopologyConstraintOutputWithContext(context.Context) WorkloadTopologyConstraintOutput
+}
+
+// WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+type WorkloadTopologyConstraintArgs struct {
+	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+	Key pulumi.StringInput `pulumi:"key"`
+}
+
+func (WorkloadTopologyConstraintArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadTopologyConstraint)(nil)).Elem()
+}
+
+func (i WorkloadTopologyConstraintArgs) ToWorkloadTopologyConstraintOutput() WorkloadTopologyConstraintOutput {
+	return i.ToWorkloadTopologyConstraintOutputWithContext(context.Background())
+}
+
+func (i WorkloadTopologyConstraintArgs) ToWorkloadTopologyConstraintOutputWithContext(ctx context.Context) WorkloadTopologyConstraintOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadTopologyConstraintOutput)
+}
+
+// WorkloadTopologyConstraintArrayInput is an input type that accepts WorkloadTopologyConstraintArray and WorkloadTopologyConstraintArrayOutput values.
+// You can construct a concrete instance of `WorkloadTopologyConstraintArrayInput` via:
+//
+//	WorkloadTopologyConstraintArray{ WorkloadTopologyConstraintArgs{...} }
+type WorkloadTopologyConstraintArrayInput interface {
+	pulumi.Input
+
+	ToWorkloadTopologyConstraintArrayOutput() WorkloadTopologyConstraintArrayOutput
+	ToWorkloadTopologyConstraintArrayOutputWithContext(context.Context) WorkloadTopologyConstraintArrayOutput
+}
+
+type WorkloadTopologyConstraintArray []WorkloadTopologyConstraintInput
+
+func (WorkloadTopologyConstraintArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadTopologyConstraint)(nil)).Elem()
+}
+
+func (i WorkloadTopologyConstraintArray) ToWorkloadTopologyConstraintArrayOutput() WorkloadTopologyConstraintArrayOutput {
+	return i.ToWorkloadTopologyConstraintArrayOutputWithContext(context.Background())
+}
+
+func (i WorkloadTopologyConstraintArray) ToWorkloadTopologyConstraintArrayOutputWithContext(ctx context.Context) WorkloadTopologyConstraintArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadTopologyConstraintArrayOutput)
+}
+
+// WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+type WorkloadTopologyConstraintOutput struct{ *pulumi.OutputState }
+
+func (WorkloadTopologyConstraintOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadTopologyConstraint)(nil)).Elem()
+}
+
+func (o WorkloadTopologyConstraintOutput) ToWorkloadTopologyConstraintOutput() WorkloadTopologyConstraintOutput {
+	return o
+}
+
+func (o WorkloadTopologyConstraintOutput) ToWorkloadTopologyConstraintOutputWithContext(ctx context.Context) WorkloadTopologyConstraintOutput {
+	return o
+}
+
+// key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+func (o WorkloadTopologyConstraintOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadTopologyConstraint) string { return v.Key }).(pulumi.StringOutput)
+}
+
+type WorkloadTopologyConstraintArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkloadTopologyConstraintArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadTopologyConstraint)(nil)).Elem()
+}
+
+func (o WorkloadTopologyConstraintArrayOutput) ToWorkloadTopologyConstraintArrayOutput() WorkloadTopologyConstraintArrayOutput {
+	return o
+}
+
+func (o WorkloadTopologyConstraintArrayOutput) ToWorkloadTopologyConstraintArrayOutputWithContext(ctx context.Context) WorkloadTopologyConstraintArrayOutput {
+	return o
+}
+
+func (o WorkloadTopologyConstraintArrayOutput) Index(i pulumi.IntInput) WorkloadTopologyConstraintOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadTopologyConstraint {
+		return vs[0].([]WorkloadTopologyConstraint)[vs[1].(int)]
+	}).(WorkloadTopologyConstraintOutput)
+}
+
+// WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+type WorkloadTopologyConstraintPatch struct {
+	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+	Key *string `pulumi:"key"`
+}
+
+// WorkloadTopologyConstraintPatchInput is an input type that accepts WorkloadTopologyConstraintPatchArgs and WorkloadTopologyConstraintPatchOutput values.
+// You can construct a concrete instance of `WorkloadTopologyConstraintPatchInput` via:
+//
+//	WorkloadTopologyConstraintPatchArgs{...}
+type WorkloadTopologyConstraintPatchInput interface {
+	pulumi.Input
+
+	ToWorkloadTopologyConstraintPatchOutput() WorkloadTopologyConstraintPatchOutput
+	ToWorkloadTopologyConstraintPatchOutputWithContext(context.Context) WorkloadTopologyConstraintPatchOutput
+}
+
+// WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+type WorkloadTopologyConstraintPatchArgs struct {
+	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+	Key pulumi.StringPtrInput `pulumi:"key"`
+}
+
+func (WorkloadTopologyConstraintPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadTopologyConstraintPatch)(nil)).Elem()
+}
+
+func (i WorkloadTopologyConstraintPatchArgs) ToWorkloadTopologyConstraintPatchOutput() WorkloadTopologyConstraintPatchOutput {
+	return i.ToWorkloadTopologyConstraintPatchOutputWithContext(context.Background())
+}
+
+func (i WorkloadTopologyConstraintPatchArgs) ToWorkloadTopologyConstraintPatchOutputWithContext(ctx context.Context) WorkloadTopologyConstraintPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadTopologyConstraintPatchOutput)
+}
+
+// WorkloadTopologyConstraintPatchArrayInput is an input type that accepts WorkloadTopologyConstraintPatchArray and WorkloadTopologyConstraintPatchArrayOutput values.
+// You can construct a concrete instance of `WorkloadTopologyConstraintPatchArrayInput` via:
+//
+//	WorkloadTopologyConstraintPatchArray{ WorkloadTopologyConstraintPatchArgs{...} }
+type WorkloadTopologyConstraintPatchArrayInput interface {
+	pulumi.Input
+
+	ToWorkloadTopologyConstraintPatchArrayOutput() WorkloadTopologyConstraintPatchArrayOutput
+	ToWorkloadTopologyConstraintPatchArrayOutputWithContext(context.Context) WorkloadTopologyConstraintPatchArrayOutput
+}
+
+type WorkloadTopologyConstraintPatchArray []WorkloadTopologyConstraintPatchInput
+
+func (WorkloadTopologyConstraintPatchArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadTopologyConstraintPatch)(nil)).Elem()
+}
+
+func (i WorkloadTopologyConstraintPatchArray) ToWorkloadTopologyConstraintPatchArrayOutput() WorkloadTopologyConstraintPatchArrayOutput {
+	return i.ToWorkloadTopologyConstraintPatchArrayOutputWithContext(context.Background())
+}
+
+func (i WorkloadTopologyConstraintPatchArray) ToWorkloadTopologyConstraintPatchArrayOutputWithContext(ctx context.Context) WorkloadTopologyConstraintPatchArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadTopologyConstraintPatchArrayOutput)
+}
+
+// WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+type WorkloadTopologyConstraintPatchOutput struct{ *pulumi.OutputState }
+
+func (WorkloadTopologyConstraintPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadTopologyConstraintPatch)(nil)).Elem()
+}
+
+func (o WorkloadTopologyConstraintPatchOutput) ToWorkloadTopologyConstraintPatchOutput() WorkloadTopologyConstraintPatchOutput {
+	return o
+}
+
+func (o WorkloadTopologyConstraintPatchOutput) ToWorkloadTopologyConstraintPatchOutputWithContext(ctx context.Context) WorkloadTopologyConstraintPatchOutput {
+	return o
+}
+
+// key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+func (o WorkloadTopologyConstraintPatchOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkloadTopologyConstraintPatch) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+type WorkloadTopologyConstraintPatchArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkloadTopologyConstraintPatchArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadTopologyConstraintPatch)(nil)).Elem()
+}
+
+func (o WorkloadTopologyConstraintPatchArrayOutput) ToWorkloadTopologyConstraintPatchArrayOutput() WorkloadTopologyConstraintPatchArrayOutput {
+	return o
+}
+
+func (o WorkloadTopologyConstraintPatchArrayOutput) ToWorkloadTopologyConstraintPatchArrayOutputWithContext(ctx context.Context) WorkloadTopologyConstraintPatchArrayOutput {
+	return o
+}
+
+func (o WorkloadTopologyConstraintPatchArrayOutput) Index(i pulumi.IntInput) WorkloadTopologyConstraintPatchOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadTopologyConstraintPatch {
+		return vs[0].([]WorkloadTopologyConstraintPatch)[vs[1].(int)]
+	}).(WorkloadTopologyConstraintPatchOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PriorityClassTypeInput)(nil)).Elem(), PriorityClassTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PriorityClassTypeArrayInput)(nil)).Elem(), PriorityClassTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PriorityClassListTypeInput)(nil)).Elem(), PriorityClassListTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PriorityClassPatchTypeInput)(nil)).Elem(), PriorityClassPatchTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupAllDisruptionModeInput)(nil)).Elem(), WorkloadPodGroupAllDisruptionModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupAllDisruptionModePtrInput)(nil)).Elem(), WorkloadPodGroupAllDisruptionModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupAllDisruptionModePatchInput)(nil)).Elem(), WorkloadPodGroupAllDisruptionModePatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupAllDisruptionModePatchPtrInput)(nil)).Elem(), WorkloadPodGroupAllDisruptionModePatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyInput)(nil)).Elem(), WorkloadPodGroupBasicSchedulingPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyPtrInput)(nil)).Elem(), WorkloadPodGroupBasicSchedulingPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyPatchInput)(nil)).Elem(), WorkloadPodGroupBasicSchedulingPolicyPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput)(nil)).Elem(), WorkloadPodGroupBasicSchedulingPolicyPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupDisruptionModeInput)(nil)).Elem(), WorkloadPodGroupDisruptionModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupDisruptionModePtrInput)(nil)).Elem(), WorkloadPodGroupDisruptionModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupDisruptionModePatchInput)(nil)).Elem(), WorkloadPodGroupDisruptionModePatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupDisruptionModePatchPtrInput)(nil)).Elem(), WorkloadPodGroupDisruptionModePatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyInput)(nil)).Elem(), WorkloadPodGroupGangSchedulingPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyPtrInput)(nil)).Elem(), WorkloadPodGroupGangSchedulingPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyPatchInput)(nil)).Elem(), WorkloadPodGroupGangSchedulingPolicyPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyPatchPtrInput)(nil)).Elem(), WorkloadPodGroupGangSchedulingPolicyPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupResourceClaimInput)(nil)).Elem(), WorkloadPodGroupResourceClaimArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupResourceClaimArrayInput)(nil)).Elem(), WorkloadPodGroupResourceClaimArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupResourceClaimPatchInput)(nil)).Elem(), WorkloadPodGroupResourceClaimPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupResourceClaimPatchArrayInput)(nil)).Elem(), WorkloadPodGroupResourceClaimPatchArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsInput)(nil)).Elem(), WorkloadPodGroupSchedulingConstraintsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsPtrInput)(nil)).Elem(), WorkloadPodGroupSchedulingConstraintsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsPatchInput)(nil)).Elem(), WorkloadPodGroupSchedulingConstraintsPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsPatchPtrInput)(nil)).Elem(), WorkloadPodGroupSchedulingConstraintsPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyInput)(nil)).Elem(), WorkloadPodGroupSchedulingPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyPtrInput)(nil)).Elem(), WorkloadPodGroupSchedulingPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyPatchInput)(nil)).Elem(), WorkloadPodGroupSchedulingPolicyPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyPatchPtrInput)(nil)).Elem(), WorkloadPodGroupSchedulingPolicyPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModeInput)(nil)).Elem(), WorkloadPodGroupSingleDisruptionModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModePtrInput)(nil)).Elem(), WorkloadPodGroupSingleDisruptionModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModePatchInput)(nil)).Elem(), WorkloadPodGroupSingleDisruptionModePatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModePatchPtrInput)(nil)).Elem(), WorkloadPodGroupSingleDisruptionModePatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadTopologyConstraintInput)(nil)).Elem(), WorkloadTopologyConstraintArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadTopologyConstraintArrayInput)(nil)).Elem(), WorkloadTopologyConstraintArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadTopologyConstraintPatchInput)(nil)).Elem(), WorkloadTopologyConstraintPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadTopologyConstraintPatchArrayInput)(nil)).Elem(), WorkloadTopologyConstraintPatchArray{})
 	pulumi.RegisterOutputType(PriorityClassTypeOutput{})
 	pulumi.RegisterOutputType(PriorityClassTypeArrayOutput{})
 	pulumi.RegisterOutputType(PriorityClassListTypeOutput{})
 	pulumi.RegisterOutputType(PriorityClassPatchTypeOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupAllDisruptionModeOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupAllDisruptionModePtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupAllDisruptionModePatchOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupAllDisruptionModePatchPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupBasicSchedulingPolicyOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupBasicSchedulingPolicyPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupBasicSchedulingPolicyPatchOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupDisruptionModeOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupDisruptionModePtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupDisruptionModePatchOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupDisruptionModePatchPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupGangSchedulingPolicyOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupGangSchedulingPolicyPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupGangSchedulingPolicyPatchOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupResourceClaimOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupResourceClaimArrayOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupResourceClaimPatchOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupResourceClaimPatchArrayOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingConstraintsOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingConstraintsPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingConstraintsPatchOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingConstraintsPatchPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingPolicyOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingPolicyPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingPolicyPatchOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingPolicyPatchPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSingleDisruptionModeOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSingleDisruptionModePtrOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSingleDisruptionModePatchOutput{})
+	pulumi.RegisterOutputType(WorkloadPodGroupSingleDisruptionModePatchPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadTopologyConstraintOutput{})
+	pulumi.RegisterOutputType(WorkloadTopologyConstraintArrayOutput{})
+	pulumi.RegisterOutputType(WorkloadTopologyConstraintPatchOutput{})
+	pulumi.RegisterOutputType(WorkloadTopologyConstraintPatchArrayOutput{})
 }

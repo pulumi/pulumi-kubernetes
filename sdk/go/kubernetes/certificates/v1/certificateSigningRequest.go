@@ -26,7 +26,8 @@ type CertificateSigningRequest struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	Kind     pulumi.StringOutput     `pulumi:"kind"`
+	Kind pulumi.StringOutput `pulumi:"kind"`
+	// metadata is the standard object's metadata.
 	Metadata metav1.ObjectMetaOutput `pulumi:"metadata"`
 	// spec contains the certificate request, and is immutable after creation. Only the request, signerName, expirationSeconds, and usages fields can be set on creation. Other fields are derived by Kubernetes and cannot be modified by users.
 	Spec CertificateSigningRequestSpecOutput `pulumi:"spec"`
@@ -94,7 +95,8 @@ type certificateSigningRequestArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	Kind     *string            `pulumi:"kind"`
+	Kind *string `pulumi:"kind"`
+	// metadata is the standard object's metadata.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
 	// spec contains the certificate request, and is immutable after creation. Only the request, signerName, expirationSeconds, and usages fields can be set on creation. Other fields are derived by Kubernetes and cannot be modified by users.
 	Spec CertificateSigningRequestSpec `pulumi:"spec"`
@@ -105,7 +107,8 @@ type CertificateSigningRequestArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	Kind     pulumi.StringPtrInput
+	Kind pulumi.StringPtrInput
+	// metadata is the standard object's metadata.
 	Metadata metav1.ObjectMetaPtrInput
 	// spec contains the certificate request, and is immutable after creation. Only the request, signerName, expirationSeconds, and usages fields can be set on creation. Other fields are derived by Kubernetes and cannot be modified by users.
 	Spec CertificateSigningRequestSpecInput
@@ -208,6 +211,7 @@ func (o CertificateSigningRequestOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v *CertificateSigningRequest) pulumi.StringOutput { return v.Kind }).(pulumi.StringOutput)
 }
 
+// metadata is the standard object's metadata.
 func (o CertificateSigningRequestOutput) Metadata() metav1.ObjectMetaOutput {
 	return o.ApplyT(func(v *CertificateSigningRequest) metav1.ObjectMetaOutput { return v.Metadata }).(metav1.ObjectMetaOutput)
 }

@@ -49,14 +49,14 @@ public final class ResourceClaimTemplatePatchArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaPatchArgs> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Optional<Output<ObjectMetaPatchArgs>> metadata() {
@@ -64,7 +64,7 @@ public final class ResourceClaimTemplatePatchArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Describes the ResourceClaim that is to be generated.
+     * spec describes the ResourceClaim that is to be generated.
      * 
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      * 
@@ -73,7 +73,7 @@ public final class ResourceClaimTemplatePatchArgs extends com.pulumi.resources.R
     private @Nullable Output<ResourceClaimTemplateSpecPatchArgs> spec;
 
     /**
-     * @return Describes the ResourceClaim that is to be generated.
+     * @return spec describes the ResourceClaim that is to be generated.
      * 
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      * 
@@ -164,7 +164,7 @@ public final class ResourceClaimTemplatePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class ResourceClaimTemplatePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class ResourceClaimTemplatePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param spec Describes the ResourceClaim that is to be generated.
+         * @param spec spec describes the ResourceClaim that is to be generated.
          * 
          * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
          * 
@@ -198,7 +198,7 @@ public final class ResourceClaimTemplatePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param spec Describes the ResourceClaim that is to be generated.
+         * @param spec spec describes the ResourceClaim that is to be generated.
          * 
          * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
          * 

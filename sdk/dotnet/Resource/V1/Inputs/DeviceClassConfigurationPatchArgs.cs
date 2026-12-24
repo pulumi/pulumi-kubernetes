@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
     public class DeviceClassConfigurationPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Opaque provides driver-specific configuration parameters.
+        /// opaque provides driver-specific configuration parameters.
         /// </summary>
         [Input("opaque")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Resource.V1.OpaqueDeviceConfigurationPatchArgs>? Opaque { get; set; }

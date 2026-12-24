@@ -91,7 +91,7 @@ public class IngressClass extends com.pulumi.resources.CustomResource {
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public IngressClass(java.lang.String name, @Nullable IngressClassArgs args) {
+    public IngressClass(java.lang.String name, IngressClassArgs args) {
         this(name, args, null);
     }
     /**
@@ -100,7 +100,7 @@ public class IngressClass extends com.pulumi.resources.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public IngressClass(java.lang.String name, @Nullable IngressClassArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public IngressClass(java.lang.String name, IngressClassArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("kubernetes:networking.k8s.io/v1:IngressClass", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -108,7 +108,7 @@ public class IngressClass extends com.pulumi.resources.CustomResource {
         super("kubernetes:networking.k8s.io/v1:IngressClass", name, null, makeResourceOptions(options, id), false);
     }
 
-    private static IngressClassArgs makeArgs(@Nullable IngressClassArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static IngressClassArgs makeArgs(IngressClassArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

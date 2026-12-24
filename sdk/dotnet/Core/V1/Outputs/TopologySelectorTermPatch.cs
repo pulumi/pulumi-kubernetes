@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class TopologySelectorTermPatch
     {
         /// <summary>
-        /// A list of topology selector requirements by labels.
+        /// matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.TopologySelectorLabelRequirementPatch> MatchLabelExpressions;
 

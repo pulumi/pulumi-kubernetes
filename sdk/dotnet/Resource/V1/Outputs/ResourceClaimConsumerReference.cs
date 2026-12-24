@@ -17,19 +17,19 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
     public sealed class ResourceClaimConsumerReference
     {
         /// <summary>
-        /// APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+        /// apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
         /// </summary>
         public readonly string ApiGroup;
         /// <summary>
-        /// Name is the name of resource being referenced.
+        /// name is the name of resource being referenced.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Resource is the type of resource being referenced, for example "pods".
+        /// resource is the type of resource being referenced, for example "pods".
         /// </summary>
         public readonly string Resource;
         /// <summary>
-        /// UID identifies exactly one incarnation of the resource.
+        /// uid identifies exactly one incarnation of the resource.
         /// </summary>
         public readonly string Uid;
 

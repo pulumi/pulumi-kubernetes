@@ -21,14 +21,14 @@ public final class CSINodeStatusArgs extends com.pulumi.resources.ResourceArgs {
     public static final CSINodeStatusArgs Empty = new CSINodeStatusArgs();
 
     /**
-     * storageHealth contains backend health reports for CSI drivers registered on the node.
+     * storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
      * 
      */
     @Import(name="storageHealth")
     private @Nullable Output<List<StorageHealthArgs>> storageHealth;
 
     /**
-     * @return storageHealth contains backend health reports for CSI drivers registered on the node.
+     * @return storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
      * 
      */
     public Optional<Output<List<StorageHealthArgs>>> storageHealth() {
@@ -60,7 +60,7 @@ public final class CSINodeStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param storageHealth storageHealth contains backend health reports for CSI drivers registered on the node.
+         * @param storageHealth storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
          * 
          * @return builder
          * 
@@ -71,7 +71,7 @@ public final class CSINodeStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param storageHealth storageHealth contains backend health reports for CSI drivers registered on the node.
+         * @param storageHealth storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class CSINodeStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param storageHealth storageHealth contains backend health reports for CSI drivers registered on the node.
+         * @param storageHealth storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
          * 
          * @return builder
          * 

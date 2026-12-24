@@ -20,11 +20,11 @@ type StorageVersionMigrationType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Specification of the migration.
-	Spec *StorageVersionMigrationSpec `pulumi:"spec"`
-	// Status of the migration.
+	// spec is the specification of the migration.
+	Spec StorageVersionMigrationSpec `pulumi:"spec"`
+	// status is the status of the migration.
 	Status *StorageVersionMigrationStatus `pulumi:"status"`
 }
 
@@ -45,11 +45,11 @@ type StorageVersionMigrationTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Specification of the migration.
-	Spec StorageVersionMigrationSpecPtrInput `pulumi:"spec"`
-	// Status of the migration.
+	// spec is the specification of the migration.
+	Spec StorageVersionMigrationSpecInput `pulumi:"spec"`
+	// status is the status of the migration.
 	Status StorageVersionMigrationStatusPtrInput `pulumi:"status"`
 }
 
@@ -115,17 +115,17 @@ func (o StorageVersionMigrationTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageVersionMigrationType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o StorageVersionMigrationTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v StorageVersionMigrationType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Specification of the migration.
-func (o StorageVersionMigrationTypeOutput) Spec() StorageVersionMigrationSpecPtrOutput {
-	return o.ApplyT(func(v StorageVersionMigrationType) *StorageVersionMigrationSpec { return v.Spec }).(StorageVersionMigrationSpecPtrOutput)
+// spec is the specification of the migration.
+func (o StorageVersionMigrationTypeOutput) Spec() StorageVersionMigrationSpecOutput {
+	return o.ApplyT(func(v StorageVersionMigrationType) StorageVersionMigrationSpec { return v.Spec }).(StorageVersionMigrationSpecOutput)
 }
 
-// Status of the migration.
+// status is the status of the migration.
 func (o StorageVersionMigrationTypeOutput) Status() StorageVersionMigrationStatusPtrOutput {
 	return o.ApplyT(func(v StorageVersionMigrationType) *StorageVersionMigrationStatus { return v.Status }).(StorageVersionMigrationStatusPtrOutput)
 }
@@ -238,11 +238,11 @@ type StorageVersionMigrationPatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Specification of the migration.
+	// spec is the specification of the migration.
 	Spec *StorageVersionMigrationSpecPatch `pulumi:"spec"`
-	// Status of the migration.
+	// status is the status of the migration.
 	Status *StorageVersionMigrationStatusPatch `pulumi:"status"`
 }
 
@@ -263,11 +263,11 @@ type StorageVersionMigrationPatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Specification of the migration.
+	// spec is the specification of the migration.
 	Spec StorageVersionMigrationSpecPatchPtrInput `pulumi:"spec"`
-	// Status of the migration.
+	// status is the status of the migration.
 	Status StorageVersionMigrationStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -308,24 +308,24 @@ func (o StorageVersionMigrationPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageVersionMigrationPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o StorageVersionMigrationPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v StorageVersionMigrationPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Specification of the migration.
+// spec is the specification of the migration.
 func (o StorageVersionMigrationPatchTypeOutput) Spec() StorageVersionMigrationSpecPatchPtrOutput {
 	return o.ApplyT(func(v StorageVersionMigrationPatchType) *StorageVersionMigrationSpecPatch { return v.Spec }).(StorageVersionMigrationSpecPatchPtrOutput)
 }
 
-// Status of the migration.
+// status is the status of the migration.
 func (o StorageVersionMigrationPatchTypeOutput) Status() StorageVersionMigrationStatusPatchPtrOutput {
 	return o.ApplyT(func(v StorageVersionMigrationPatchType) *StorageVersionMigrationStatusPatch { return v.Status }).(StorageVersionMigrationStatusPatchPtrOutput)
 }
 
 // Spec of the storage version migration.
 type StorageVersionMigrationSpec struct {
-	// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+	// resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
 	Resource metav1.GroupResource `pulumi:"resource"`
 }
 
@@ -342,7 +342,7 @@ type StorageVersionMigrationSpecInput interface {
 
 // Spec of the storage version migration.
 type StorageVersionMigrationSpecArgs struct {
-	// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+	// resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
 	Resource metav1.GroupResourceInput `pulumi:"resource"`
 }
 
@@ -356,47 +356,6 @@ func (i StorageVersionMigrationSpecArgs) ToStorageVersionMigrationSpecOutput() S
 
 func (i StorageVersionMigrationSpecArgs) ToStorageVersionMigrationSpecOutputWithContext(ctx context.Context) StorageVersionMigrationSpecOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(StorageVersionMigrationSpecOutput)
-}
-
-func (i StorageVersionMigrationSpecArgs) ToStorageVersionMigrationSpecPtrOutput() StorageVersionMigrationSpecPtrOutput {
-	return i.ToStorageVersionMigrationSpecPtrOutputWithContext(context.Background())
-}
-
-func (i StorageVersionMigrationSpecArgs) ToStorageVersionMigrationSpecPtrOutputWithContext(ctx context.Context) StorageVersionMigrationSpecPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(StorageVersionMigrationSpecOutput).ToStorageVersionMigrationSpecPtrOutputWithContext(ctx)
-}
-
-// StorageVersionMigrationSpecPtrInput is an input type that accepts StorageVersionMigrationSpecArgs, StorageVersionMigrationSpecPtr and StorageVersionMigrationSpecPtrOutput values.
-// You can construct a concrete instance of `StorageVersionMigrationSpecPtrInput` via:
-//
-//	        StorageVersionMigrationSpecArgs{...}
-//
-//	or:
-//
-//	        nil
-type StorageVersionMigrationSpecPtrInput interface {
-	pulumi.Input
-
-	ToStorageVersionMigrationSpecPtrOutput() StorageVersionMigrationSpecPtrOutput
-	ToStorageVersionMigrationSpecPtrOutputWithContext(context.Context) StorageVersionMigrationSpecPtrOutput
-}
-
-type storageVersionMigrationSpecPtrType StorageVersionMigrationSpecArgs
-
-func StorageVersionMigrationSpecPtr(v *StorageVersionMigrationSpecArgs) StorageVersionMigrationSpecPtrInput {
-	return (*storageVersionMigrationSpecPtrType)(v)
-}
-
-func (*storageVersionMigrationSpecPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**StorageVersionMigrationSpec)(nil)).Elem()
-}
-
-func (i *storageVersionMigrationSpecPtrType) ToStorageVersionMigrationSpecPtrOutput() StorageVersionMigrationSpecPtrOutput {
-	return i.ToStorageVersionMigrationSpecPtrOutputWithContext(context.Background())
-}
-
-func (i *storageVersionMigrationSpecPtrType) ToStorageVersionMigrationSpecPtrOutputWithContext(ctx context.Context) StorageVersionMigrationSpecPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(StorageVersionMigrationSpecPtrOutput)
 }
 
 // Spec of the storage version migration.
@@ -414,58 +373,14 @@ func (o StorageVersionMigrationSpecOutput) ToStorageVersionMigrationSpecOutputWi
 	return o
 }
 
-func (o StorageVersionMigrationSpecOutput) ToStorageVersionMigrationSpecPtrOutput() StorageVersionMigrationSpecPtrOutput {
-	return o.ToStorageVersionMigrationSpecPtrOutputWithContext(context.Background())
-}
-
-func (o StorageVersionMigrationSpecOutput) ToStorageVersionMigrationSpecPtrOutputWithContext(ctx context.Context) StorageVersionMigrationSpecPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageVersionMigrationSpec) *StorageVersionMigrationSpec {
-		return &v
-	}).(StorageVersionMigrationSpecPtrOutput)
-}
-
-// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+// resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
 func (o StorageVersionMigrationSpecOutput) Resource() metav1.GroupResourceOutput {
 	return o.ApplyT(func(v StorageVersionMigrationSpec) metav1.GroupResource { return v.Resource }).(metav1.GroupResourceOutput)
 }
 
-type StorageVersionMigrationSpecPtrOutput struct{ *pulumi.OutputState }
-
-func (StorageVersionMigrationSpecPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**StorageVersionMigrationSpec)(nil)).Elem()
-}
-
-func (o StorageVersionMigrationSpecPtrOutput) ToStorageVersionMigrationSpecPtrOutput() StorageVersionMigrationSpecPtrOutput {
-	return o
-}
-
-func (o StorageVersionMigrationSpecPtrOutput) ToStorageVersionMigrationSpecPtrOutputWithContext(ctx context.Context) StorageVersionMigrationSpecPtrOutput {
-	return o
-}
-
-func (o StorageVersionMigrationSpecPtrOutput) Elem() StorageVersionMigrationSpecOutput {
-	return o.ApplyT(func(v *StorageVersionMigrationSpec) StorageVersionMigrationSpec {
-		if v != nil {
-			return *v
-		}
-		var ret StorageVersionMigrationSpec
-		return ret
-	}).(StorageVersionMigrationSpecOutput)
-}
-
-// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
-func (o StorageVersionMigrationSpecPtrOutput) Resource() metav1.GroupResourcePtrOutput {
-	return o.ApplyT(func(v *StorageVersionMigrationSpec) *metav1.GroupResource {
-		if v == nil {
-			return nil
-		}
-		return &v.Resource
-	}).(metav1.GroupResourcePtrOutput)
-}
-
 // Spec of the storage version migration.
 type StorageVersionMigrationSpecPatch struct {
-	// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+	// resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
 	Resource *metav1.GroupResourcePatch `pulumi:"resource"`
 }
 
@@ -482,7 +397,7 @@ type StorageVersionMigrationSpecPatchInput interface {
 
 // Spec of the storage version migration.
 type StorageVersionMigrationSpecPatchArgs struct {
-	// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+	// resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
 	Resource metav1.GroupResourcePatchPtrInput `pulumi:"resource"`
 }
 
@@ -564,7 +479,7 @@ func (o StorageVersionMigrationSpecPatchOutput) ToStorageVersionMigrationSpecPat
 	}).(StorageVersionMigrationSpecPatchPtrOutput)
 }
 
-// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+// resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
 func (o StorageVersionMigrationSpecPatchOutput) Resource() metav1.GroupResourcePatchPtrOutput {
 	return o.ApplyT(func(v StorageVersionMigrationSpecPatch) *metav1.GroupResourcePatch { return v.Resource }).(metav1.GroupResourcePatchPtrOutput)
 }
@@ -593,7 +508,7 @@ func (o StorageVersionMigrationSpecPatchPtrOutput) Elem() StorageVersionMigratio
 	}).(StorageVersionMigrationSpecPatchOutput)
 }
 
-// The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+// resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
 func (o StorageVersionMigrationSpecPatchPtrOutput) Resource() metav1.GroupResourcePatchPtrOutput {
 	return o.ApplyT(func(v *StorageVersionMigrationSpecPatch) *metav1.GroupResourcePatch {
 		if v == nil {
@@ -605,9 +520,9 @@ func (o StorageVersionMigrationSpecPatchPtrOutput) Resource() metav1.GroupResour
 
 // Status of the storage version migration.
 type StorageVersionMigrationStatus struct {
-	// The latest available observations of the migration's current state.
+	// conditions is the latest available observations of the migration's current state.
 	Conditions []metav1.Condition `pulumi:"conditions"`
-	// ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+	// resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
 	ResourceVersion *string `pulumi:"resourceVersion"`
 }
 
@@ -624,9 +539,9 @@ type StorageVersionMigrationStatusInput interface {
 
 // Status of the storage version migration.
 type StorageVersionMigrationStatusArgs struct {
-	// The latest available observations of the migration's current state.
+	// conditions is the latest available observations of the migration's current state.
 	Conditions metav1.ConditionArrayInput `pulumi:"conditions"`
-	// ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+	// resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
 	ResourceVersion pulumi.StringPtrInput `pulumi:"resourceVersion"`
 }
 
@@ -708,12 +623,12 @@ func (o StorageVersionMigrationStatusOutput) ToStorageVersionMigrationStatusPtrO
 	}).(StorageVersionMigrationStatusPtrOutput)
 }
 
-// The latest available observations of the migration's current state.
+// conditions is the latest available observations of the migration's current state.
 func (o StorageVersionMigrationStatusOutput) Conditions() metav1.ConditionArrayOutput {
 	return o.ApplyT(func(v StorageVersionMigrationStatus) []metav1.Condition { return v.Conditions }).(metav1.ConditionArrayOutput)
 }
 
-// ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+// resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
 func (o StorageVersionMigrationStatusOutput) ResourceVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageVersionMigrationStatus) *string { return v.ResourceVersion }).(pulumi.StringPtrOutput)
 }
@@ -742,7 +657,7 @@ func (o StorageVersionMigrationStatusPtrOutput) Elem() StorageVersionMigrationSt
 	}).(StorageVersionMigrationStatusOutput)
 }
 
-// The latest available observations of the migration's current state.
+// conditions is the latest available observations of the migration's current state.
 func (o StorageVersionMigrationStatusPtrOutput) Conditions() metav1.ConditionArrayOutput {
 	return o.ApplyT(func(v *StorageVersionMigrationStatus) []metav1.Condition {
 		if v == nil {
@@ -752,7 +667,7 @@ func (o StorageVersionMigrationStatusPtrOutput) Conditions() metav1.ConditionArr
 	}).(metav1.ConditionArrayOutput)
 }
 
-// ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+// resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
 func (o StorageVersionMigrationStatusPtrOutput) ResourceVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StorageVersionMigrationStatus) *string {
 		if v == nil {
@@ -764,9 +679,9 @@ func (o StorageVersionMigrationStatusPtrOutput) ResourceVersion() pulumi.StringP
 
 // Status of the storage version migration.
 type StorageVersionMigrationStatusPatch struct {
-	// The latest available observations of the migration's current state.
+	// conditions is the latest available observations of the migration's current state.
 	Conditions []metav1.ConditionPatch `pulumi:"conditions"`
-	// ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+	// resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
 	ResourceVersion *string `pulumi:"resourceVersion"`
 }
 
@@ -783,9 +698,9 @@ type StorageVersionMigrationStatusPatchInput interface {
 
 // Status of the storage version migration.
 type StorageVersionMigrationStatusPatchArgs struct {
-	// The latest available observations of the migration's current state.
+	// conditions is the latest available observations of the migration's current state.
 	Conditions metav1.ConditionPatchArrayInput `pulumi:"conditions"`
-	// ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+	// resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
 	ResourceVersion pulumi.StringPtrInput `pulumi:"resourceVersion"`
 }
 
@@ -867,12 +782,12 @@ func (o StorageVersionMigrationStatusPatchOutput) ToStorageVersionMigrationStatu
 	}).(StorageVersionMigrationStatusPatchPtrOutput)
 }
 
-// The latest available observations of the migration's current state.
+// conditions is the latest available observations of the migration's current state.
 func (o StorageVersionMigrationStatusPatchOutput) Conditions() metav1.ConditionPatchArrayOutput {
 	return o.ApplyT(func(v StorageVersionMigrationStatusPatch) []metav1.ConditionPatch { return v.Conditions }).(metav1.ConditionPatchArrayOutput)
 }
 
-// ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+// resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
 func (o StorageVersionMigrationStatusPatchOutput) ResourceVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageVersionMigrationStatusPatch) *string { return v.ResourceVersion }).(pulumi.StringPtrOutput)
 }
@@ -901,7 +816,7 @@ func (o StorageVersionMigrationStatusPatchPtrOutput) Elem() StorageVersionMigrat
 	}).(StorageVersionMigrationStatusPatchOutput)
 }
 
-// The latest available observations of the migration's current state.
+// conditions is the latest available observations of the migration's current state.
 func (o StorageVersionMigrationStatusPatchPtrOutput) Conditions() metav1.ConditionPatchArrayOutput {
 	return o.ApplyT(func(v *StorageVersionMigrationStatusPatch) []metav1.ConditionPatch {
 		if v == nil {
@@ -911,7 +826,7 @@ func (o StorageVersionMigrationStatusPatchPtrOutput) Conditions() metav1.Conditi
 	}).(metav1.ConditionPatchArrayOutput)
 }
 
-// ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+// resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
 func (o StorageVersionMigrationStatusPatchPtrOutput) ResourceVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StorageVersionMigrationStatusPatch) *string {
 		if v == nil {
@@ -927,7 +842,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageVersionMigrationListTypeInput)(nil)).Elem(), StorageVersionMigrationListTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageVersionMigrationPatchTypeInput)(nil)).Elem(), StorageVersionMigrationPatchTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageVersionMigrationSpecInput)(nil)).Elem(), StorageVersionMigrationSpecArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*StorageVersionMigrationSpecPtrInput)(nil)).Elem(), StorageVersionMigrationSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageVersionMigrationSpecPatchInput)(nil)).Elem(), StorageVersionMigrationSpecPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageVersionMigrationSpecPatchPtrInput)(nil)).Elem(), StorageVersionMigrationSpecPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageVersionMigrationStatusInput)(nil)).Elem(), StorageVersionMigrationStatusArgs{})
@@ -939,7 +853,6 @@ func init() {
 	pulumi.RegisterOutputType(StorageVersionMigrationListTypeOutput{})
 	pulumi.RegisterOutputType(StorageVersionMigrationPatchTypeOutput{})
 	pulumi.RegisterOutputType(StorageVersionMigrationSpecOutput{})
-	pulumi.RegisterOutputType(StorageVersionMigrationSpecPtrOutput{})
 	pulumi.RegisterOutputType(StorageVersionMigrationSpecPatchOutput{})
 	pulumi.RegisterOutputType(StorageVersionMigrationSpecPatchPtrOutput{})
 	pulumi.RegisterOutputType(StorageVersionMigrationStatusOutput{})

@@ -24,16 +24,21 @@ public final class PodGroupStatusArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * conditions represent the latest observations of the PodGroup&#39;s state.
      * 
-     * Known condition types: - &#34;PodGroupInitiallyScheduled&#34;: Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - &#34;DisruptionTarget&#34;: Indicates whether the PodGroup is about to be terminated
+     * Known condition types: - &#34;PodGroupInitiallyScheduled&#34;: Indicates whether the scheduling requirement has been satisfied.
+     *   Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+     *   even if pods are subsequently evicted and group constraints are no longer met.
+     * - &#34;DisruptionTarget&#34;: Indicates whether the PodGroup is about to be terminated
      *   due to disruption such as preemption.
      * 
-     * Known reasons for the PodGroupInitiallyScheduled condition: - &#34;Unschedulable&#34;: The PodGroup cannot be scheduled due to resource constraints,
+     * Known reasons for the PodGroupInitiallyScheduled condition: - &#34;Scheduled&#34;: All required pods in the PodGroup have been successfully scheduled. - &#34;Unschedulable&#34;: The PodGroup cannot be scheduled due to resource constraints,
      *   affinity/anti-affinity rules, or insufficient capacity for the gang.
      * - &#34;SchedulerError&#34;: The PodGroup cannot be scheduled due to some internal error
      *   that happened during scheduling, for example due to nodeAffinity parsing errors.
+     * - &#34;PodGroupError&#34;: The PodGroup cannot be scheduled due to an invalid group configuration
+     *   detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
      * 
      * Known reasons for the DisruptionTarget condition: - &#34;PreemptionByScheduler&#34;: The PodGroup was preempted by the scheduler to make room for
-     *   higher-priority PodGroups or Pods.
+     *   higher-priority CompositePodGroups, PodGroups or Pods.
      * 
      */
     @Import(name="conditions")
@@ -42,16 +47,21 @@ public final class PodGroupStatusArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * @return conditions represent the latest observations of the PodGroup&#39;s state.
      * 
-     * Known condition types: - &#34;PodGroupInitiallyScheduled&#34;: Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - &#34;DisruptionTarget&#34;: Indicates whether the PodGroup is about to be terminated
+     * Known condition types: - &#34;PodGroupInitiallyScheduled&#34;: Indicates whether the scheduling requirement has been satisfied.
+     *   Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+     *   even if pods are subsequently evicted and group constraints are no longer met.
+     * - &#34;DisruptionTarget&#34;: Indicates whether the PodGroup is about to be terminated
      *   due to disruption such as preemption.
      * 
-     * Known reasons for the PodGroupInitiallyScheduled condition: - &#34;Unschedulable&#34;: The PodGroup cannot be scheduled due to resource constraints,
+     * Known reasons for the PodGroupInitiallyScheduled condition: - &#34;Scheduled&#34;: All required pods in the PodGroup have been successfully scheduled. - &#34;Unschedulable&#34;: The PodGroup cannot be scheduled due to resource constraints,
      *   affinity/anti-affinity rules, or insufficient capacity for the gang.
      * - &#34;SchedulerError&#34;: The PodGroup cannot be scheduled due to some internal error
      *   that happened during scheduling, for example due to nodeAffinity parsing errors.
+     * - &#34;PodGroupError&#34;: The PodGroup cannot be scheduled due to an invalid group configuration
+     *   detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
      * 
      * Known reasons for the DisruptionTarget condition: - &#34;PreemptionByScheduler&#34;: The PodGroup was preempted by the scheduler to make room for
-     *   higher-priority PodGroups or Pods.
+     *   higher-priority CompositePodGroups, PodGroups or Pods.
      * 
      */
     public Optional<Output<List<ConditionArgs>>> conditions() {
@@ -101,16 +111,21 @@ public final class PodGroupStatusArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param conditions conditions represent the latest observations of the PodGroup&#39;s state.
          * 
-         * Known condition types: - &#34;PodGroupInitiallyScheduled&#34;: Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - &#34;DisruptionTarget&#34;: Indicates whether the PodGroup is about to be terminated
+         * Known condition types: - &#34;PodGroupInitiallyScheduled&#34;: Indicates whether the scheduling requirement has been satisfied.
+         *   Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+         *   even if pods are subsequently evicted and group constraints are no longer met.
+         * - &#34;DisruptionTarget&#34;: Indicates whether the PodGroup is about to be terminated
          *   due to disruption such as preemption.
          * 
-         * Known reasons for the PodGroupInitiallyScheduled condition: - &#34;Unschedulable&#34;: The PodGroup cannot be scheduled due to resource constraints,
+         * Known reasons for the PodGroupInitiallyScheduled condition: - &#34;Scheduled&#34;: All required pods in the PodGroup have been successfully scheduled. - &#34;Unschedulable&#34;: The PodGroup cannot be scheduled due to resource constraints,
          *   affinity/anti-affinity rules, or insufficient capacity for the gang.
          * - &#34;SchedulerError&#34;: The PodGroup cannot be scheduled due to some internal error
          *   that happened during scheduling, for example due to nodeAffinity parsing errors.
+         * - &#34;PodGroupError&#34;: The PodGroup cannot be scheduled due to an invalid group configuration
+         *   detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
          * 
          * Known reasons for the DisruptionTarget condition: - &#34;PreemptionByScheduler&#34;: The PodGroup was preempted by the scheduler to make room for
-         *   higher-priority PodGroups or Pods.
+         *   higher-priority CompositePodGroups, PodGroups or Pods.
          * 
          * @return builder
          * 
@@ -123,16 +138,21 @@ public final class PodGroupStatusArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param conditions conditions represent the latest observations of the PodGroup&#39;s state.
          * 
-         * Known condition types: - &#34;PodGroupInitiallyScheduled&#34;: Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - &#34;DisruptionTarget&#34;: Indicates whether the PodGroup is about to be terminated
+         * Known condition types: - &#34;PodGroupInitiallyScheduled&#34;: Indicates whether the scheduling requirement has been satisfied.
+         *   Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+         *   even if pods are subsequently evicted and group constraints are no longer met.
+         * - &#34;DisruptionTarget&#34;: Indicates whether the PodGroup is about to be terminated
          *   due to disruption such as preemption.
          * 
-         * Known reasons for the PodGroupInitiallyScheduled condition: - &#34;Unschedulable&#34;: The PodGroup cannot be scheduled due to resource constraints,
+         * Known reasons for the PodGroupInitiallyScheduled condition: - &#34;Scheduled&#34;: All required pods in the PodGroup have been successfully scheduled. - &#34;Unschedulable&#34;: The PodGroup cannot be scheduled due to resource constraints,
          *   affinity/anti-affinity rules, or insufficient capacity for the gang.
          * - &#34;SchedulerError&#34;: The PodGroup cannot be scheduled due to some internal error
          *   that happened during scheduling, for example due to nodeAffinity parsing errors.
+         * - &#34;PodGroupError&#34;: The PodGroup cannot be scheduled due to an invalid group configuration
+         *   detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
          * 
          * Known reasons for the DisruptionTarget condition: - &#34;PreemptionByScheduler&#34;: The PodGroup was preempted by the scheduler to make room for
-         *   higher-priority PodGroups or Pods.
+         *   higher-priority CompositePodGroups, PodGroups or Pods.
          * 
          * @return builder
          * 
@@ -144,16 +164,21 @@ public final class PodGroupStatusArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param conditions conditions represent the latest observations of the PodGroup&#39;s state.
          * 
-         * Known condition types: - &#34;PodGroupInitiallyScheduled&#34;: Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - &#34;DisruptionTarget&#34;: Indicates whether the PodGroup is about to be terminated
+         * Known condition types: - &#34;PodGroupInitiallyScheduled&#34;: Indicates whether the scheduling requirement has been satisfied.
+         *   Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+         *   even if pods are subsequently evicted and group constraints are no longer met.
+         * - &#34;DisruptionTarget&#34;: Indicates whether the PodGroup is about to be terminated
          *   due to disruption such as preemption.
          * 
-         * Known reasons for the PodGroupInitiallyScheduled condition: - &#34;Unschedulable&#34;: The PodGroup cannot be scheduled due to resource constraints,
+         * Known reasons for the PodGroupInitiallyScheduled condition: - &#34;Scheduled&#34;: All required pods in the PodGroup have been successfully scheduled. - &#34;Unschedulable&#34;: The PodGroup cannot be scheduled due to resource constraints,
          *   affinity/anti-affinity rules, or insufficient capacity for the gang.
          * - &#34;SchedulerError&#34;: The PodGroup cannot be scheduled due to some internal error
          *   that happened during scheduling, for example due to nodeAffinity parsing errors.
+         * - &#34;PodGroupError&#34;: The PodGroup cannot be scheduled due to an invalid group configuration
+         *   detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
          * 
          * Known reasons for the DisruptionTarget condition: - &#34;PreemptionByScheduler&#34;: The PodGroup was preempted by the scheduler to make room for
-         *   higher-priority PodGroups or Pods.
+         *   higher-priority CompositePodGroups, PodGroups or Pods.
          * 
          * @return builder
          * 

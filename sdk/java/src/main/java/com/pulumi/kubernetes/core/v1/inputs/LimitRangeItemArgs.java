@@ -22,14 +22,14 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
     public static final LimitRangeItemArgs Empty = new LimitRangeItemArgs();
 
     /**
-     * Default resource requirement limit value by resource name if resource limit is omitted.
+     * default specifies resource limit values by resource name. These are applied to containers which do not specify their own limits for those resources.
      * 
      */
     @Import(name="default")
     private @Nullable Output<Map<String,String>> default_;
 
     /**
-     * @return Default resource requirement limit value by resource name if resource limit is omitted.
+     * @return default specifies resource limit values by resource name. These are applied to containers which do not specify their own limits for those resources.
      * 
      */
     public Optional<Output<Map<String,String>>> default_() {
@@ -37,14 +37,14 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * DefaultRequest is the default resource requirement request value by resource name if resource request is omitted.
+     * defaultRequest specifies resource request values by resource name. These are applied to containers which do not specify their own requests for those resources.
      * 
      */
     @Import(name="defaultRequest")
     private @Nullable Output<Map<String,String>> defaultRequest;
 
     /**
-     * @return DefaultRequest is the default resource requirement request value by resource name if resource request is omitted.
+     * @return defaultRequest specifies resource request values by resource name. These are applied to containers which do not specify their own requests for those resources.
      * 
      */
     public Optional<Output<Map<String,String>>> defaultRequest() {
@@ -52,14 +52,14 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Max usage constraints on this kind by resource name.
+     * max usage constraints on this kind by resource name.
      * 
      */
     @Import(name="max")
     private @Nullable Output<Map<String,String>> max;
 
     /**
-     * @return Max usage constraints on this kind by resource name.
+     * @return max usage constraints on this kind by resource name.
      * 
      */
     public Optional<Output<Map<String,String>>> max() {
@@ -67,14 +67,14 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
+     * maxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
      * 
      */
     @Import(name="maxLimitRequestRatio")
     private @Nullable Output<Map<String,String>> maxLimitRequestRatio;
 
     /**
-     * @return MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
+     * @return maxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
      * 
      */
     public Optional<Output<Map<String,String>>> maxLimitRequestRatio() {
@@ -82,14 +82,14 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Min usage constraints on this kind by resource name.
+     * min usage constraints on this kind by resource name.
      * 
      */
     @Import(name="min")
     private @Nullable Output<Map<String,String>> min;
 
     /**
-     * @return Min usage constraints on this kind by resource name.
+     * @return min usage constraints on this kind by resource name.
      * 
      */
     public Optional<Output<Map<String,String>>> min() {
@@ -97,14 +97,14 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Type of resource that this limit applies to.
+     * type of resource that this limit applies to.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Type of resource that this limit applies to.
+     * @return type of resource that this limit applies to.
      * 
      */
     public Output<String> type() {
@@ -141,7 +141,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param default_ Default resource requirement limit value by resource name if resource limit is omitted.
+         * @param default_ default specifies resource limit values by resource name. These are applied to containers which do not specify their own limits for those resources.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param default_ Default resource requirement limit value by resource name if resource limit is omitted.
+         * @param default_ default specifies resource limit values by resource name. These are applied to containers which do not specify their own limits for those resources.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param defaultRequest DefaultRequest is the default resource requirement request value by resource name if resource request is omitted.
+         * @param defaultRequest defaultRequest specifies resource request values by resource name. These are applied to containers which do not specify their own requests for those resources.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param defaultRequest DefaultRequest is the default resource requirement request value by resource name if resource request is omitted.
+         * @param defaultRequest defaultRequest specifies resource request values by resource name. These are applied to containers which do not specify their own requests for those resources.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param max Max usage constraints on this kind by resource name.
+         * @param max max usage constraints on this kind by resource name.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param max Max usage constraints on this kind by resource name.
+         * @param max max usage constraints on this kind by resource name.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param maxLimitRequestRatio MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
+         * @param maxLimitRequestRatio maxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param maxLimitRequestRatio MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
+         * @param maxLimitRequestRatio maxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param min Min usage constraints on this kind by resource name.
+         * @param min min usage constraints on this kind by resource name.
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param min Min usage constraints on this kind by resource name.
+         * @param min min usage constraints on this kind by resource name.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type Type of resource that this limit applies to.
+         * @param type type of resource that this limit applies to.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class LimitRangeItemArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param type Type of resource that this limit applies to.
+         * @param type type of resource that this limit applies to.
          * 
          * @return builder
          * 

@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class LimitRangeSpecPatch
     {
         /// <summary>
-        /// Limits is the list of LimitRangeItem objects that are enforced.
+        /// limits is the list of LimitRangeItem objects that are enforced.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.LimitRangeItemPatch> Limits;
 

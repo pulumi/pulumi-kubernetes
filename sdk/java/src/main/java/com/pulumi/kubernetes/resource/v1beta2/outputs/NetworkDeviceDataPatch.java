@@ -13,28 +13,28 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NetworkDeviceDataPatch {
     /**
-     * @return HardwareAddress represents the hardware address (e.g. MAC Address) of the device&#39;s network interface.
+     * @return hardwareAddress represents the hardware address (e.g. MAC Address) of the device&#39;s network interface.
      * 
      * Must not be longer than 128 bytes.
      * 
      */
     private @Nullable String hardwareAddress;
     /**
-     * @return InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+     * @return interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
      * 
      * Must not be longer than 256 bytes.
      * 
      */
     private @Nullable String interfaceName;
     /**
-     * @return IPs lists the network addresses assigned to the device&#39;s network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: &#34;192.0.2.5/24&#34; for IPv4 and &#34;2001:db8::5/64&#34; for IPv6.
+     * @return ips lists the network addresses assigned to the device&#39;s network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: &#34;192.0.2.5/24&#34; for IPv4 and &#34;2001:db8::5/64&#34; for IPv6.
      * 
      */
     private @Nullable List<String> ips;
 
     private NetworkDeviceDataPatch() {}
     /**
-     * @return HardwareAddress represents the hardware address (e.g. MAC Address) of the device&#39;s network interface.
+     * @return hardwareAddress represents the hardware address (e.g. MAC Address) of the device&#39;s network interface.
      * 
      * Must not be longer than 128 bytes.
      * 
@@ -43,7 +43,7 @@ public final class NetworkDeviceDataPatch {
         return Optional.ofNullable(this.hardwareAddress);
     }
     /**
-     * @return InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+     * @return interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
      * 
      * Must not be longer than 256 bytes.
      * 
@@ -52,7 +52,7 @@ public final class NetworkDeviceDataPatch {
         return Optional.ofNullable(this.interfaceName);
     }
     /**
-     * @return IPs lists the network addresses assigned to the device&#39;s network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: &#34;192.0.2.5/24&#34; for IPv4 and &#34;2001:db8::5/64&#34; for IPv6.
+     * @return ips lists the network addresses assigned to the device&#39;s network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: &#34;192.0.2.5/24&#34; for IPv4 and &#34;2001:db8::5/64&#34; for IPv6.
      * 
      */
     public List<String> ips() {

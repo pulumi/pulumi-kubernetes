@@ -1302,7 +1302,9 @@ func (o CompositeDisruptionModePatchPtrOutput) Single() SingleCompositeDisruptio
 
 // CompositeGangSchedulingPolicy indicates that the groups belonging to the composite group should be scheduled using all-or-nothing semantics.
 type CompositeGangSchedulingPolicy struct {
-	// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+	// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+	//
+	// Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
 	MinGroupCount int `pulumi:"minGroupCount"`
 }
 
@@ -1319,7 +1321,9 @@ type CompositeGangSchedulingPolicyInput interface {
 
 // CompositeGangSchedulingPolicy indicates that the groups belonging to the composite group should be scheduled using all-or-nothing semantics.
 type CompositeGangSchedulingPolicyArgs struct {
-	// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+	// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+	//
+	// Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
 	MinGroupCount pulumi.IntInput `pulumi:"minGroupCount"`
 }
 
@@ -1401,7 +1405,9 @@ func (o CompositeGangSchedulingPolicyOutput) ToCompositeGangSchedulingPolicyPtrO
 	}).(CompositeGangSchedulingPolicyPtrOutput)
 }
 
-// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+//
+// Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
 func (o CompositeGangSchedulingPolicyOutput) MinGroupCount() pulumi.IntOutput {
 	return o.ApplyT(func(v CompositeGangSchedulingPolicy) int { return v.MinGroupCount }).(pulumi.IntOutput)
 }
@@ -1430,7 +1436,9 @@ func (o CompositeGangSchedulingPolicyPtrOutput) Elem() CompositeGangSchedulingPo
 	}).(CompositeGangSchedulingPolicyOutput)
 }
 
-// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+//
+// Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
 func (o CompositeGangSchedulingPolicyPtrOutput) MinGroupCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CompositeGangSchedulingPolicy) *int {
 		if v == nil {
@@ -1442,7 +1450,9 @@ func (o CompositeGangSchedulingPolicyPtrOutput) MinGroupCount() pulumi.IntPtrOut
 
 // CompositeGangSchedulingPolicy indicates that the groups belonging to the composite group should be scheduled using all-or-nothing semantics.
 type CompositeGangSchedulingPolicyPatch struct {
-	// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+	// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+	//
+	// Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
 	MinGroupCount *int `pulumi:"minGroupCount"`
 }
 
@@ -1459,7 +1469,9 @@ type CompositeGangSchedulingPolicyPatchInput interface {
 
 // CompositeGangSchedulingPolicy indicates that the groups belonging to the composite group should be scheduled using all-or-nothing semantics.
 type CompositeGangSchedulingPolicyPatchArgs struct {
-	// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+	// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+	//
+	// Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
 	MinGroupCount pulumi.IntPtrInput `pulumi:"minGroupCount"`
 }
 
@@ -1541,7 +1553,9 @@ func (o CompositeGangSchedulingPolicyPatchOutput) ToCompositeGangSchedulingPolic
 	}).(CompositeGangSchedulingPolicyPatchPtrOutput)
 }
 
-// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+//
+// Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
 func (o CompositeGangSchedulingPolicyPatchOutput) MinGroupCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CompositeGangSchedulingPolicyPatch) *int { return v.MinGroupCount }).(pulumi.IntPtrOutput)
 }
@@ -1570,7 +1584,9 @@ func (o CompositeGangSchedulingPolicyPatchPtrOutput) Elem() CompositeGangSchedul
 	}).(CompositeGangSchedulingPolicyPatchOutput)
 }
 
-// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+// minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+//
+// Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
 func (o CompositeGangSchedulingPolicyPatchPtrOutput) MinGroupCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CompositeGangSchedulingPolicyPatch) *int {
 		if v == nil {
@@ -2169,11 +2185,11 @@ func (o CompositePodGroupSchedulingConstraintsPatchPtrOutput) Topology() Topolog
 	}).(TopologyConstraintPatchArrayOutput)
 }
 
-// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
 type CompositePodGroupSchedulingPolicy struct {
-	// basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+	// basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
 	Basic *CompositeBasicSchedulingPolicy `pulumi:"basic"`
-	// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+	// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
 	Gang *CompositeGangSchedulingPolicy `pulumi:"gang"`
 }
 
@@ -2188,11 +2204,11 @@ type CompositePodGroupSchedulingPolicyInput interface {
 	ToCompositePodGroupSchedulingPolicyOutputWithContext(context.Context) CompositePodGroupSchedulingPolicyOutput
 }
 
-// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
 type CompositePodGroupSchedulingPolicyArgs struct {
-	// basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+	// basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
 	Basic CompositeBasicSchedulingPolicyPtrInput `pulumi:"basic"`
-	// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+	// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
 	Gang CompositeGangSchedulingPolicyPtrInput `pulumi:"gang"`
 }
 
@@ -2208,7 +2224,7 @@ func (i CompositePodGroupSchedulingPolicyArgs) ToCompositePodGroupSchedulingPoli
 	return pulumi.ToOutputWithContext(ctx, i).(CompositePodGroupSchedulingPolicyOutput)
 }
 
-// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
 type CompositePodGroupSchedulingPolicyOutput struct{ *pulumi.OutputState }
 
 func (CompositePodGroupSchedulingPolicyOutput) ElementType() reflect.Type {
@@ -2223,21 +2239,21 @@ func (o CompositePodGroupSchedulingPolicyOutput) ToCompositePodGroupSchedulingPo
 	return o
 }
 
-// basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+// basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
 func (o CompositePodGroupSchedulingPolicyOutput) Basic() CompositeBasicSchedulingPolicyPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupSchedulingPolicy) *CompositeBasicSchedulingPolicy { return v.Basic }).(CompositeBasicSchedulingPolicyPtrOutput)
 }
 
-// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
 func (o CompositePodGroupSchedulingPolicyOutput) Gang() CompositeGangSchedulingPolicyPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupSchedulingPolicy) *CompositeGangSchedulingPolicy { return v.Gang }).(CompositeGangSchedulingPolicyPtrOutput)
 }
 
-// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
 type CompositePodGroupSchedulingPolicyPatch struct {
-	// basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+	// basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
 	Basic *CompositeBasicSchedulingPolicyPatch `pulumi:"basic"`
-	// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+	// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
 	Gang *CompositeGangSchedulingPolicyPatch `pulumi:"gang"`
 }
 
@@ -2252,11 +2268,11 @@ type CompositePodGroupSchedulingPolicyPatchInput interface {
 	ToCompositePodGroupSchedulingPolicyPatchOutputWithContext(context.Context) CompositePodGroupSchedulingPolicyPatchOutput
 }
 
-// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
 type CompositePodGroupSchedulingPolicyPatchArgs struct {
-	// basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+	// basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
 	Basic CompositeBasicSchedulingPolicyPatchPtrInput `pulumi:"basic"`
-	// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+	// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
 	Gang CompositeGangSchedulingPolicyPatchPtrInput `pulumi:"gang"`
 }
 
@@ -2313,7 +2329,7 @@ func (i *compositePodGroupSchedulingPolicyPatchPtrType) ToCompositePodGroupSched
 	return pulumi.ToOutputWithContext(ctx, i).(CompositePodGroupSchedulingPolicyPatchPtrOutput)
 }
 
-// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
 type CompositePodGroupSchedulingPolicyPatchOutput struct{ *pulumi.OutputState }
 
 func (CompositePodGroupSchedulingPolicyPatchOutput) ElementType() reflect.Type {
@@ -2338,12 +2354,12 @@ func (o CompositePodGroupSchedulingPolicyPatchOutput) ToCompositePodGroupSchedul
 	}).(CompositePodGroupSchedulingPolicyPatchPtrOutput)
 }
 
-// basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+// basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
 func (o CompositePodGroupSchedulingPolicyPatchOutput) Basic() CompositeBasicSchedulingPolicyPatchPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupSchedulingPolicyPatch) *CompositeBasicSchedulingPolicyPatch { return v.Basic }).(CompositeBasicSchedulingPolicyPatchPtrOutput)
 }
 
-// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
 func (o CompositePodGroupSchedulingPolicyPatchOutput) Gang() CompositeGangSchedulingPolicyPatchPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupSchedulingPolicyPatch) *CompositeGangSchedulingPolicyPatch { return v.Gang }).(CompositeGangSchedulingPolicyPatchPtrOutput)
 }
@@ -2372,7 +2388,7 @@ func (o CompositePodGroupSchedulingPolicyPatchPtrOutput) Elem() CompositePodGrou
 	}).(CompositePodGroupSchedulingPolicyPatchOutput)
 }
 
-// basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+// basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
 func (o CompositePodGroupSchedulingPolicyPatchPtrOutput) Basic() CompositeBasicSchedulingPolicyPatchPtrOutput {
 	return o.ApplyT(func(v *CompositePodGroupSchedulingPolicyPatch) *CompositeBasicSchedulingPolicyPatch {
 		if v == nil {
@@ -2382,7 +2398,7 @@ func (o CompositePodGroupSchedulingPolicyPatchPtrOutput) Basic() CompositeBasicS
 	}).(CompositeBasicSchedulingPolicyPatchPtrOutput)
 }
 
-// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
 func (o CompositePodGroupSchedulingPolicyPatchPtrOutput) Gang() CompositeGangSchedulingPolicyPatchPtrOutput {
 	return o.ApplyT(func(v *CompositePodGroupSchedulingPolicyPatch) *CompositeGangSchedulingPolicyPatch {
 		if v == nil {
@@ -2398,7 +2414,7 @@ type CompositePodGroupSpec struct {
 	DisruptionMode *CompositeDisruptionMode `pulumi:"disruptionMode"`
 	// parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this composite pod group. It must be a DNS name. If it's nil, then this composite pod group is a root of a workload's hierarchy. This field is immutable.
 	ParentCompositePodGroupName *string `pulumi:"parentCompositePodGroupName"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 	PreemptionPolicy *string `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of this composite pod group. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
 	Priority *int `pulumi:"priority"`
@@ -2406,7 +2422,7 @@ type CompositePodGroupSpec struct {
 	PriorityClassName *string `pulumi:"priorityClassName"`
 	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
 	SchedulingConstraints *CompositePodGroupSchedulingConstraints `pulumi:"schedulingConstraints"`
-	// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+	// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
 	SchedulingPolicy CompositePodGroupSchedulingPolicy `pulumi:"schedulingPolicy"`
 	// workloadRef references an optional CompositePodGroup template within the Workload object that was used to create the CompositePodGroup. This field is required. This field is immutable.
 	WorkloadRef WorkloadReference `pulumi:"workloadRef"`
@@ -2429,7 +2445,7 @@ type CompositePodGroupSpecArgs struct {
 	DisruptionMode CompositeDisruptionModePtrInput `pulumi:"disruptionMode"`
 	// parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this composite pod group. It must be a DNS name. If it's nil, then this composite pod group is a root of a workload's hierarchy. This field is immutable.
 	ParentCompositePodGroupName pulumi.StringPtrInput `pulumi:"parentCompositePodGroupName"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 	PreemptionPolicy pulumi.StringPtrInput `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of this composite pod group. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
@@ -2437,7 +2453,7 @@ type CompositePodGroupSpecArgs struct {
 	PriorityClassName pulumi.StringPtrInput `pulumi:"priorityClassName"`
 	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
 	SchedulingConstraints CompositePodGroupSchedulingConstraintsPtrInput `pulumi:"schedulingConstraints"`
-	// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+	// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
 	SchedulingPolicy CompositePodGroupSchedulingPolicyInput `pulumi:"schedulingPolicy"`
 	// workloadRef references an optional CompositePodGroup template within the Workload object that was used to create the CompositePodGroup. This field is required. This field is immutable.
 	WorkloadRef WorkloadReferenceInput `pulumi:"workloadRef"`
@@ -2480,7 +2496,7 @@ func (o CompositePodGroupSpecOutput) ParentCompositePodGroupName() pulumi.String
 	return o.ApplyT(func(v CompositePodGroupSpec) *string { return v.ParentCompositePodGroupName }).(pulumi.StringPtrOutput)
 }
 
-// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 func (o CompositePodGroupSpecOutput) PreemptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupSpec) *string { return v.PreemptionPolicy }).(pulumi.StringPtrOutput)
 }
@@ -2500,7 +2516,7 @@ func (o CompositePodGroupSpecOutput) SchedulingConstraints() CompositePodGroupSc
 	return o.ApplyT(func(v CompositePodGroupSpec) *CompositePodGroupSchedulingConstraints { return v.SchedulingConstraints }).(CompositePodGroupSchedulingConstraintsPtrOutput)
 }
 
-// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
 func (o CompositePodGroupSpecOutput) SchedulingPolicy() CompositePodGroupSchedulingPolicyOutput {
 	return o.ApplyT(func(v CompositePodGroupSpec) CompositePodGroupSchedulingPolicy { return v.SchedulingPolicy }).(CompositePodGroupSchedulingPolicyOutput)
 }
@@ -2516,7 +2532,7 @@ type CompositePodGroupSpecPatch struct {
 	DisruptionMode *CompositeDisruptionModePatch `pulumi:"disruptionMode"`
 	// parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this composite pod group. It must be a DNS name. If it's nil, then this composite pod group is a root of a workload's hierarchy. This field is immutable.
 	ParentCompositePodGroupName *string `pulumi:"parentCompositePodGroupName"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 	PreemptionPolicy *string `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of this composite pod group. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
 	Priority *int `pulumi:"priority"`
@@ -2524,7 +2540,7 @@ type CompositePodGroupSpecPatch struct {
 	PriorityClassName *string `pulumi:"priorityClassName"`
 	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
 	SchedulingConstraints *CompositePodGroupSchedulingConstraintsPatch `pulumi:"schedulingConstraints"`
-	// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+	// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
 	SchedulingPolicy *CompositePodGroupSchedulingPolicyPatch `pulumi:"schedulingPolicy"`
 	// workloadRef references an optional CompositePodGroup template within the Workload object that was used to create the CompositePodGroup. This field is required. This field is immutable.
 	WorkloadRef *WorkloadReferencePatch `pulumi:"workloadRef"`
@@ -2547,7 +2563,7 @@ type CompositePodGroupSpecPatchArgs struct {
 	DisruptionMode CompositeDisruptionModePatchPtrInput `pulumi:"disruptionMode"`
 	// parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this composite pod group. It must be a DNS name. If it's nil, then this composite pod group is a root of a workload's hierarchy. This field is immutable.
 	ParentCompositePodGroupName pulumi.StringPtrInput `pulumi:"parentCompositePodGroupName"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 	PreemptionPolicy pulumi.StringPtrInput `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of this composite pod group. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
@@ -2555,7 +2571,7 @@ type CompositePodGroupSpecPatchArgs struct {
 	PriorityClassName pulumi.StringPtrInput `pulumi:"priorityClassName"`
 	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
 	SchedulingConstraints CompositePodGroupSchedulingConstraintsPatchPtrInput `pulumi:"schedulingConstraints"`
-	// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+	// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
 	SchedulingPolicy CompositePodGroupSchedulingPolicyPatchPtrInput `pulumi:"schedulingPolicy"`
 	// workloadRef references an optional CompositePodGroup template within the Workload object that was used to create the CompositePodGroup. This field is required. This field is immutable.
 	WorkloadRef WorkloadReferencePatchPtrInput `pulumi:"workloadRef"`
@@ -2649,7 +2665,7 @@ func (o CompositePodGroupSpecPatchOutput) ParentCompositePodGroupName() pulumi.S
 	return o.ApplyT(func(v CompositePodGroupSpecPatch) *string { return v.ParentCompositePodGroupName }).(pulumi.StringPtrOutput)
 }
 
-// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 func (o CompositePodGroupSpecPatchOutput) PreemptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupSpecPatch) *string { return v.PreemptionPolicy }).(pulumi.StringPtrOutput)
 }
@@ -2671,7 +2687,7 @@ func (o CompositePodGroupSpecPatchOutput) SchedulingConstraints() CompositePodGr
 	}).(CompositePodGroupSchedulingConstraintsPatchPtrOutput)
 }
 
-// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
 func (o CompositePodGroupSpecPatchOutput) SchedulingPolicy() CompositePodGroupSchedulingPolicyPatchPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupSpecPatch) *CompositePodGroupSchedulingPolicyPatch { return v.SchedulingPolicy }).(CompositePodGroupSchedulingPolicyPatchPtrOutput)
 }
@@ -2725,7 +2741,7 @@ func (o CompositePodGroupSpecPatchPtrOutput) ParentCompositePodGroupName() pulum
 	}).(pulumi.StringPtrOutput)
 }
 
-// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 func (o CompositePodGroupSpecPatchPtrOutput) PreemptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CompositePodGroupSpecPatch) *string {
 		if v == nil {
@@ -2765,7 +2781,7 @@ func (o CompositePodGroupSpecPatchPtrOutput) SchedulingConstraints() CompositePo
 	}).(CompositePodGroupSchedulingConstraintsPatchPtrOutput)
 }
 
-// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
 func (o CompositePodGroupSpecPatchPtrOutput) SchedulingPolicy() CompositePodGroupSchedulingPolicyPatchPtrOutput {
 	return o.ApplyT(func(v *CompositePodGroupSpecPatch) *CompositePodGroupSchedulingPolicyPatch {
 		if v == nil {
@@ -2796,16 +2812,16 @@ type CompositePodGroupStatus struct {
 	// - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
 	//   due to disruption such as preemption.
 	//
-	// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
-	//   affinity/anti-affinity, or topological constraints.
+	// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
+	//   minGroupCount, placement constraints, or insufficient capacity for its child groups.
 	// - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
 	//   that occurred during scheduling.
-	// - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-	//   runtime validation. The `message` field details the specific layout violation (such as
-	//   a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+	// - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+	//   detected during runtime validation. The `message` field details the specific layout violation (such as
+	//   a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
 	//
-	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
-	//   to free up capacity for higher-priority preemptors.
+	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
+	//   higher-priority CompositePodGroups, PodGroups or Pods.
 	Conditions []metav1.Condition `pulumi:"conditions"`
 }
 
@@ -2831,16 +2847,16 @@ type CompositePodGroupStatusArgs struct {
 	// - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
 	//   due to disruption such as preemption.
 	//
-	// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
-	//   affinity/anti-affinity, or topological constraints.
+	// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
+	//   minGroupCount, placement constraints, or insufficient capacity for its child groups.
 	// - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
 	//   that occurred during scheduling.
-	// - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-	//   runtime validation. The `message` field details the specific layout violation (such as
-	//   a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+	// - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+	//   detected during runtime validation. The `message` field details the specific layout violation (such as
+	//   a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
 	//
-	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
-	//   to free up capacity for higher-priority preemptors.
+	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
+	//   higher-priority CompositePodGroups, PodGroups or Pods.
 	Conditions metav1.ConditionArrayInput `pulumi:"conditions"`
 }
 
@@ -2932,18 +2948,18 @@ func (o CompositePodGroupStatusOutput) ToCompositePodGroupStatusPtrOutputWithCon
 //   - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
 //     due to disruption such as preemption.
 //
-// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
+// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
 //
-//	affinity/anti-affinity, or topological constraints.
+//	minGroupCount, placement constraints, or insufficient capacity for its child groups.
 //   - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
 //     that occurred during scheduling.
-//   - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-//     runtime validation. The `message` field details the specific layout violation (such as
-//     a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+//   - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+//     detected during runtime validation. The `message` field details the specific layout violation (such as
+//     a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
 //
-// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
+// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
 //
-//	to free up capacity for higher-priority preemptors.
+//	higher-priority CompositePodGroups, PodGroups or Pods.
 func (o CompositePodGroupStatusOutput) Conditions() metav1.ConditionArrayOutput {
 	return o.ApplyT(func(v CompositePodGroupStatus) []metav1.Condition { return v.Conditions }).(metav1.ConditionArrayOutput)
 }
@@ -2982,18 +2998,18 @@ func (o CompositePodGroupStatusPtrOutput) Elem() CompositePodGroupStatusOutput {
 //   - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
 //     due to disruption such as preemption.
 //
-// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
+// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
 //
-//	affinity/anti-affinity, or topological constraints.
+//	minGroupCount, placement constraints, or insufficient capacity for its child groups.
 //   - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
 //     that occurred during scheduling.
-//   - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-//     runtime validation. The `message` field details the specific layout violation (such as
-//     a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+//   - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+//     detected during runtime validation. The `message` field details the specific layout violation (such as
+//     a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
 //
-// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
+// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
 //
-//	to free up capacity for higher-priority preemptors.
+//	higher-priority CompositePodGroups, PodGroups or Pods.
 func (o CompositePodGroupStatusPtrOutput) Conditions() metav1.ConditionArrayOutput {
 	return o.ApplyT(func(v *CompositePodGroupStatus) []metav1.Condition {
 		if v == nil {
@@ -3014,16 +3030,16 @@ type CompositePodGroupStatusPatch struct {
 	// - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
 	//   due to disruption such as preemption.
 	//
-	// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
-	//   affinity/anti-affinity, or topological constraints.
+	// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
+	//   minGroupCount, placement constraints, or insufficient capacity for its child groups.
 	// - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
 	//   that occurred during scheduling.
-	// - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-	//   runtime validation. The `message` field details the specific layout violation (such as
-	//   a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+	// - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+	//   detected during runtime validation. The `message` field details the specific layout violation (such as
+	//   a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
 	//
-	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
-	//   to free up capacity for higher-priority preemptors.
+	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
+	//   higher-priority CompositePodGroups, PodGroups or Pods.
 	Conditions []metav1.ConditionPatch `pulumi:"conditions"`
 }
 
@@ -3049,16 +3065,16 @@ type CompositePodGroupStatusPatchArgs struct {
 	// - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
 	//   due to disruption such as preemption.
 	//
-	// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
-	//   affinity/anti-affinity, or topological constraints.
+	// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
+	//   minGroupCount, placement constraints, or insufficient capacity for its child groups.
 	// - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
 	//   that occurred during scheduling.
-	// - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-	//   runtime validation. The `message` field details the specific layout violation (such as
-	//   a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+	// - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+	//   detected during runtime validation. The `message` field details the specific layout violation (such as
+	//   a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
 	//
-	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
-	//   to free up capacity for higher-priority preemptors.
+	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
+	//   higher-priority CompositePodGroups, PodGroups or Pods.
 	Conditions metav1.ConditionPatchArrayInput `pulumi:"conditions"`
 }
 
@@ -3150,18 +3166,18 @@ func (o CompositePodGroupStatusPatchOutput) ToCompositePodGroupStatusPatchPtrOut
 //   - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
 //     due to disruption such as preemption.
 //
-// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
+// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
 //
-//	affinity/anti-affinity, or topological constraints.
+//	minGroupCount, placement constraints, or insufficient capacity for its child groups.
 //   - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
 //     that occurred during scheduling.
-//   - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-//     runtime validation. The `message` field details the specific layout violation (such as
-//     a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+//   - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+//     detected during runtime validation. The `message` field details the specific layout violation (such as
+//     a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
 //
-// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
+// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
 //
-//	to free up capacity for higher-priority preemptors.
+//	higher-priority CompositePodGroups, PodGroups or Pods.
 func (o CompositePodGroupStatusPatchOutput) Conditions() metav1.ConditionPatchArrayOutput {
 	return o.ApplyT(func(v CompositePodGroupStatusPatch) []metav1.ConditionPatch { return v.Conditions }).(metav1.ConditionPatchArrayOutput)
 }
@@ -3200,18 +3216,18 @@ func (o CompositePodGroupStatusPatchPtrOutput) Elem() CompositePodGroupStatusPat
 //   - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
 //     due to disruption such as preemption.
 //
-// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
+// Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
 //
-//	affinity/anti-affinity, or topological constraints.
+//	minGroupCount, placement constraints, or insufficient capacity for its child groups.
 //   - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
 //     that occurred during scheduling.
-//   - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-//     runtime validation. The `message` field details the specific layout violation (such as
-//     a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+//   - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+//     detected during runtime validation. The `message` field details the specific layout violation (such as
+//     a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
 //
-// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
+// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
 //
-//	to free up capacity for higher-priority preemptors.
+//	higher-priority CompositePodGroups, PodGroups or Pods.
 func (o CompositePodGroupStatusPatchPtrOutput) Conditions() metav1.ConditionPatchArrayOutput {
 	return o.ApplyT(func(v *CompositePodGroupStatusPatch) []metav1.ConditionPatch {
 		if v == nil {
@@ -3231,11 +3247,11 @@ type CompositePodGroupTemplate struct {
 	Name string `pulumi:"name"`
 	// podGroupTemplates is the list of templates for children PodGroups. The maximum number of templates is 8. At least one entry in CompositePodGroupTemplates or PodGroupTemplates must be set.
 	PodGroupTemplates []PodGroupTemplate `pulumi:"podGroupTemplates"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 	PreemptionPolicy *string `pulumi:"preemptionPolicy"`
-	// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+	// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
 	Priority *int `pulumi:"priority"`
-	// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+	// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
 	PriorityClassName *string `pulumi:"priorityClassName"`
 	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroupTemplate. This field is immutable.
 	SchedulingConstraints *CompositePodGroupSchedulingConstraints `pulumi:"schedulingConstraints"`
@@ -3264,11 +3280,11 @@ type CompositePodGroupTemplateArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// podGroupTemplates is the list of templates for children PodGroups. The maximum number of templates is 8. At least one entry in CompositePodGroupTemplates or PodGroupTemplates must be set.
 	PodGroupTemplates PodGroupTemplateArrayInput `pulumi:"podGroupTemplates"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 	PreemptionPolicy pulumi.StringPtrInput `pulumi:"preemptionPolicy"`
-	// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+	// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
-	// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+	// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
 	PriorityClassName pulumi.StringPtrInput `pulumi:"priorityClassName"`
 	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroupTemplate. This field is immutable.
 	SchedulingConstraints CompositePodGroupSchedulingConstraintsPtrInput `pulumi:"schedulingConstraints"`
@@ -3348,17 +3364,17 @@ func (o CompositePodGroupTemplateOutput) PodGroupTemplates() PodGroupTemplateArr
 	return o.ApplyT(func(v CompositePodGroupTemplate) []PodGroupTemplate { return v.PodGroupTemplates }).(PodGroupTemplateArrayOutput)
 }
 
-// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 func (o CompositePodGroupTemplateOutput) PreemptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupTemplate) *string { return v.PreemptionPolicy }).(pulumi.StringPtrOutput)
 }
 
-// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
 func (o CompositePodGroupTemplateOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupTemplate) *int { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
-// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
 func (o CompositePodGroupTemplateOutput) PriorityClassName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupTemplate) *string { return v.PriorityClassName }).(pulumi.StringPtrOutput)
 }
@@ -3405,11 +3421,11 @@ type CompositePodGroupTemplatePatch struct {
 	Name *string `pulumi:"name"`
 	// podGroupTemplates is the list of templates for children PodGroups. The maximum number of templates is 8. At least one entry in CompositePodGroupTemplates or PodGroupTemplates must be set.
 	PodGroupTemplates []PodGroupTemplatePatch `pulumi:"podGroupTemplates"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 	PreemptionPolicy *string `pulumi:"preemptionPolicy"`
-	// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+	// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
 	Priority *int `pulumi:"priority"`
-	// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+	// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
 	PriorityClassName *string `pulumi:"priorityClassName"`
 	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroupTemplate. This field is immutable.
 	SchedulingConstraints *CompositePodGroupSchedulingConstraintsPatch `pulumi:"schedulingConstraints"`
@@ -3438,11 +3454,11 @@ type CompositePodGroupTemplatePatchArgs struct {
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// podGroupTemplates is the list of templates for children PodGroups. The maximum number of templates is 8. At least one entry in CompositePodGroupTemplates or PodGroupTemplates must be set.
 	PodGroupTemplates PodGroupTemplatePatchArrayInput `pulumi:"podGroupTemplates"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 	PreemptionPolicy pulumi.StringPtrInput `pulumi:"preemptionPolicy"`
-	// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+	// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
-	// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+	// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
 	PriorityClassName pulumi.StringPtrInput `pulumi:"priorityClassName"`
 	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroupTemplate. This field is immutable.
 	SchedulingConstraints CompositePodGroupSchedulingConstraintsPatchPtrInput `pulumi:"schedulingConstraints"`
@@ -3524,17 +3540,17 @@ func (o CompositePodGroupTemplatePatchOutput) PodGroupTemplates() PodGroupTempla
 	return o.ApplyT(func(v CompositePodGroupTemplatePatch) []PodGroupTemplatePatch { return v.PodGroupTemplates }).(PodGroupTemplatePatchArrayOutput)
 }
 
-// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 func (o CompositePodGroupTemplatePatchOutput) PreemptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupTemplatePatch) *string { return v.PreemptionPolicy }).(pulumi.StringPtrOutput)
 }
 
-// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+// priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
 func (o CompositePodGroupTemplatePatchOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupTemplatePatch) *int { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
-// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+// priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
 func (o CompositePodGroupTemplatePatchOutput) PriorityClassName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CompositePodGroupTemplatePatch) *string { return v.PriorityClassName }).(pulumi.StringPtrOutput)
 }
@@ -5519,11 +5535,11 @@ type PodGroupSpec struct {
 	DisruptionMode *DisruptionMode `pulumi:"disruptionMode"`
 	// parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this pod group. If it's nil, then this pod group is a root of a workload's hierarchy. This field is used only when the CompositePodGroup feature gate is enabled. This field is immutable.
 	ParentCompositePodGroupName *string `pulumi:"parentCompositePodGroupName"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 	PreemptionPolicy *string `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of this pod group. Various system components use this field to find the priority of the pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
 	Priority *int `pulumi:"priority"`
-	// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+	// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
 	PriorityClassName *string `pulumi:"priorityClassName"`
 	// resourceClaims defines which ResourceClaims may be shared among Pods in the group. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate.
 	//
@@ -5556,11 +5572,11 @@ type PodGroupSpecArgs struct {
 	DisruptionMode DisruptionModePtrInput `pulumi:"disruptionMode"`
 	// parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this pod group. If it's nil, then this pod group is a root of a workload's hierarchy. This field is used only when the CompositePodGroup feature gate is enabled. This field is immutable.
 	ParentCompositePodGroupName pulumi.StringPtrInput `pulumi:"parentCompositePodGroupName"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 	PreemptionPolicy pulumi.StringPtrInput `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of this pod group. Various system components use this field to find the priority of the pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
-	// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+	// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
 	PriorityClassName pulumi.StringPtrInput `pulumi:"priorityClassName"`
 	// resourceClaims defines which ResourceClaims may be shared among Pods in the group. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate.
 	//
@@ -5613,7 +5629,7 @@ func (o PodGroupSpecOutput) ParentCompositePodGroupName() pulumi.StringPtrOutput
 	return o.ApplyT(func(v PodGroupSpec) *string { return v.ParentCompositePodGroupName }).(pulumi.StringPtrOutput)
 }
 
-// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 func (o PodGroupSpecOutput) PreemptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodGroupSpec) *string { return v.PreemptionPolicy }).(pulumi.StringPtrOutput)
 }
@@ -5623,7 +5639,7 @@ func (o PodGroupSpecOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PodGroupSpec) *int { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
-// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
 func (o PodGroupSpecOutput) PriorityClassName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodGroupSpec) *string { return v.PriorityClassName }).(pulumi.StringPtrOutput)
 }
@@ -5658,11 +5674,11 @@ type PodGroupSpecPatch struct {
 	DisruptionMode *DisruptionModePatch `pulumi:"disruptionMode"`
 	// parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this pod group. If it's nil, then this pod group is a root of a workload's hierarchy. This field is used only when the CompositePodGroup feature gate is enabled. This field is immutable.
 	ParentCompositePodGroupName *string `pulumi:"parentCompositePodGroupName"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 	PreemptionPolicy *string `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of this pod group. Various system components use this field to find the priority of the pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
 	Priority *int `pulumi:"priority"`
-	// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+	// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
 	PriorityClassName *string `pulumi:"priorityClassName"`
 	// resourceClaims defines which ResourceClaims may be shared among Pods in the group. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate.
 	//
@@ -5695,11 +5711,11 @@ type PodGroupSpecPatchArgs struct {
 	DisruptionMode DisruptionModePatchPtrInput `pulumi:"disruptionMode"`
 	// parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this pod group. If it's nil, then this pod group is a root of a workload's hierarchy. This field is used only when the CompositePodGroup feature gate is enabled. This field is immutable.
 	ParentCompositePodGroupName pulumi.StringPtrInput `pulumi:"parentCompositePodGroupName"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 	PreemptionPolicy pulumi.StringPtrInput `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of this pod group. Various system components use this field to find the priority of the pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
-	// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+	// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
 	PriorityClassName pulumi.StringPtrInput `pulumi:"priorityClassName"`
 	// resourceClaims defines which ResourceClaims may be shared among Pods in the group. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate.
 	//
@@ -5803,7 +5819,7 @@ func (o PodGroupSpecPatchOutput) ParentCompositePodGroupName() pulumi.StringPtrO
 	return o.ApplyT(func(v PodGroupSpecPatch) *string { return v.ParentCompositePodGroupName }).(pulumi.StringPtrOutput)
 }
 
-// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 func (o PodGroupSpecPatchOutput) PreemptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodGroupSpecPatch) *string { return v.PreemptionPolicy }).(pulumi.StringPtrOutput)
 }
@@ -5813,7 +5829,7 @@ func (o PodGroupSpecPatchOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PodGroupSpecPatch) *int { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
-// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
 func (o PodGroupSpecPatchOutput) PriorityClassName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodGroupSpecPatch) *string { return v.PriorityClassName }).(pulumi.StringPtrOutput)
 }
@@ -5886,7 +5902,7 @@ func (o PodGroupSpecPatchPtrOutput) ParentCompositePodGroupName() pulumi.StringP
 	}).(pulumi.StringPtrOutput)
 }
 
-// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
 func (o PodGroupSpecPatchPtrOutput) PreemptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PodGroupSpecPatch) *string {
 		if v == nil {
@@ -5906,7 +5922,7 @@ func (o PodGroupSpecPatchPtrOutput) Priority() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+// priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
 func (o PodGroupSpecPatchPtrOutput) PriorityClassName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PodGroupSpecPatch) *string {
 		if v == nil {
@@ -5964,16 +5980,21 @@ func (o PodGroupSpecPatchPtrOutput) WorkloadRef() WorkloadReferencePatchPtrOutpu
 type PodGroupStatus struct {
 	// conditions represent the latest observations of the PodGroup's state.
 	//
-	// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+	// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
+	//   Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+	//   even if pods are subsequently evicted and group constraints are no longer met.
+	// - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
 	//   due to disruption such as preemption.
 	//
-	// Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+	// Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
 	//   affinity/anti-affinity rules, or insufficient capacity for the gang.
 	// - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
 	//   that happened during scheduling, for example due to nodeAffinity parsing errors.
+	// - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+	//   detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
 	//
 	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
-	//   higher-priority PodGroups or Pods.
+	//   higher-priority CompositePodGroups, PodGroups or Pods.
 	Conditions []metav1.Condition `pulumi:"conditions"`
 	// resourceClaimStatuses is status of resource claims.
 	ResourceClaimStatuses []PodGroupResourceClaimStatus `pulumi:"resourceClaimStatuses"`
@@ -5994,16 +6015,21 @@ type PodGroupStatusInput interface {
 type PodGroupStatusArgs struct {
 	// conditions represent the latest observations of the PodGroup's state.
 	//
-	// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+	// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
+	//   Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+	//   even if pods are subsequently evicted and group constraints are no longer met.
+	// - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
 	//   due to disruption such as preemption.
 	//
-	// Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+	// Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
 	//   affinity/anti-affinity rules, or insufficient capacity for the gang.
 	// - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
 	//   that happened during scheduling, for example due to nodeAffinity parsing errors.
+	// - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+	//   detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
 	//
 	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
-	//   higher-priority PodGroups or Pods.
+	//   higher-priority CompositePodGroups, PodGroups or Pods.
 	Conditions metav1.ConditionArrayInput `pulumi:"conditions"`
 	// resourceClaimStatuses is status of resource claims.
 	ResourceClaimStatuses PodGroupResourceClaimStatusArrayInput `pulumi:"resourceClaimStatuses"`
@@ -6089,19 +6115,24 @@ func (o PodGroupStatusOutput) ToPodGroupStatusPtrOutputWithContext(ctx context.C
 
 // conditions represent the latest observations of the PodGroup's state.
 //
-// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
 //
-//	due to disruption such as preemption.
+//	Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+//	even if pods are subsequently evicted and group constraints are no longer met.
+//   - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+//     due to disruption such as preemption.
 //
-// Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+// Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
 //
 //	affinity/anti-affinity rules, or insufficient capacity for the gang.
 //   - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
 //     that happened during scheduling, for example due to nodeAffinity parsing errors.
+//   - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+//     detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
 //
 // Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
 //
-//	higher-priority PodGroups or Pods.
+//	higher-priority CompositePodGroups, PodGroups or Pods.
 func (o PodGroupStatusOutput) Conditions() metav1.ConditionArrayOutput {
 	return o.ApplyT(func(v PodGroupStatus) []metav1.Condition { return v.Conditions }).(metav1.ConditionArrayOutput)
 }
@@ -6137,19 +6168,24 @@ func (o PodGroupStatusPtrOutput) Elem() PodGroupStatusOutput {
 
 // conditions represent the latest observations of the PodGroup's state.
 //
-// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
 //
-//	due to disruption such as preemption.
+//	Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+//	even if pods are subsequently evicted and group constraints are no longer met.
+//   - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+//     due to disruption such as preemption.
 //
-// Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+// Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
 //
 //	affinity/anti-affinity rules, or insufficient capacity for the gang.
 //   - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
 //     that happened during scheduling, for example due to nodeAffinity parsing errors.
+//   - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+//     detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
 //
 // Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
 //
-//	higher-priority PodGroups or Pods.
+//	higher-priority CompositePodGroups, PodGroups or Pods.
 func (o PodGroupStatusPtrOutput) Conditions() metav1.ConditionArrayOutput {
 	return o.ApplyT(func(v *PodGroupStatus) []metav1.Condition {
 		if v == nil {
@@ -6173,16 +6209,21 @@ func (o PodGroupStatusPtrOutput) ResourceClaimStatuses() PodGroupResourceClaimSt
 type PodGroupStatusPatch struct {
 	// conditions represent the latest observations of the PodGroup's state.
 	//
-	// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+	// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
+	//   Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+	//   even if pods are subsequently evicted and group constraints are no longer met.
+	// - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
 	//   due to disruption such as preemption.
 	//
-	// Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+	// Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
 	//   affinity/anti-affinity rules, or insufficient capacity for the gang.
 	// - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
 	//   that happened during scheduling, for example due to nodeAffinity parsing errors.
+	// - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+	//   detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
 	//
 	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
-	//   higher-priority PodGroups or Pods.
+	//   higher-priority CompositePodGroups, PodGroups or Pods.
 	Conditions []metav1.ConditionPatch `pulumi:"conditions"`
 	// resourceClaimStatuses is status of resource claims.
 	ResourceClaimStatuses []PodGroupResourceClaimStatusPatch `pulumi:"resourceClaimStatuses"`
@@ -6203,16 +6244,21 @@ type PodGroupStatusPatchInput interface {
 type PodGroupStatusPatchArgs struct {
 	// conditions represent the latest observations of the PodGroup's state.
 	//
-	// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+	// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
+	//   Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+	//   even if pods are subsequently evicted and group constraints are no longer met.
+	// - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
 	//   due to disruption such as preemption.
 	//
-	// Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+	// Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
 	//   affinity/anti-affinity rules, or insufficient capacity for the gang.
 	// - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
 	//   that happened during scheduling, for example due to nodeAffinity parsing errors.
+	// - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+	//   detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
 	//
 	// Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
-	//   higher-priority PodGroups or Pods.
+	//   higher-priority CompositePodGroups, PodGroups or Pods.
 	Conditions metav1.ConditionPatchArrayInput `pulumi:"conditions"`
 	// resourceClaimStatuses is status of resource claims.
 	ResourceClaimStatuses PodGroupResourceClaimStatusPatchArrayInput `pulumi:"resourceClaimStatuses"`
@@ -6298,19 +6344,24 @@ func (o PodGroupStatusPatchOutput) ToPodGroupStatusPatchPtrOutputWithContext(ctx
 
 // conditions represent the latest observations of the PodGroup's state.
 //
-// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
 //
-//	due to disruption such as preemption.
+//	Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+//	even if pods are subsequently evicted and group constraints are no longer met.
+//   - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+//     due to disruption such as preemption.
 //
-// Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+// Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
 //
 //	affinity/anti-affinity rules, or insufficient capacity for the gang.
 //   - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
 //     that happened during scheduling, for example due to nodeAffinity parsing errors.
+//   - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+//     detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
 //
 // Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
 //
-//	higher-priority PodGroups or Pods.
+//	higher-priority CompositePodGroups, PodGroups or Pods.
 func (o PodGroupStatusPatchOutput) Conditions() metav1.ConditionPatchArrayOutput {
 	return o.ApplyT(func(v PodGroupStatusPatch) []metav1.ConditionPatch { return v.Conditions }).(metav1.ConditionPatchArrayOutput)
 }
@@ -6346,19 +6397,24 @@ func (o PodGroupStatusPatchPtrOutput) Elem() PodGroupStatusPatchOutput {
 
 // conditions represent the latest observations of the PodGroup's state.
 //
-// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+// Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
 //
-//	due to disruption such as preemption.
+//	Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+//	even if pods are subsequently evicted and group constraints are no longer met.
+//   - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+//     due to disruption such as preemption.
 //
-// Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+// Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
 //
 //	affinity/anti-affinity rules, or insufficient capacity for the gang.
 //   - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
 //     that happened during scheduling, for example due to nodeAffinity parsing errors.
+//   - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+//     detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
 //
 // Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
 //
-//	higher-priority PodGroups or Pods.
+//	higher-priority CompositePodGroups, PodGroups or Pods.
 func (o PodGroupStatusPatchPtrOutput) Conditions() metav1.ConditionPatchArrayOutput {
 	return o.ApplyT(func(v *PodGroupStatusPatch) []metav1.ConditionPatch {
 		if v == nil {
@@ -6384,7 +6440,7 @@ type PodGroupTemplate struct {
 	DisruptionMode *DisruptionMode `pulumi:"disruptionMode"`
 	// name is a unique identifier for the PodGroupTemplate within the Workload. It must be a DNS label. This field is immutable.
 	Name string `pulumi:"name"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 	PreemptionPolicy *string `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of pod groups created from this template. Various system components use this field to find the priority of the pod group. The higher the value, the higher the priority. This field is immutable.
 	Priority *int `pulumi:"priority"`
@@ -6419,7 +6475,7 @@ type PodGroupTemplateArgs struct {
 	DisruptionMode DisruptionModePtrInput `pulumi:"disruptionMode"`
 	// name is a unique identifier for the PodGroupTemplate within the Workload. It must be a DNS label. This field is immutable.
 	Name pulumi.StringInput `pulumi:"name"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 	PreemptionPolicy pulumi.StringPtrInput `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of pod groups created from this template. Various system components use this field to find the priority of the pod group. The higher the value, the higher the priority. This field is immutable.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
@@ -6499,7 +6555,7 @@ func (o PodGroupTemplateOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v PodGroupTemplate) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 func (o PodGroupTemplateOutput) PreemptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodGroupTemplate) *string { return v.PreemptionPolicy }).(pulumi.StringPtrOutput)
 }
@@ -6559,7 +6615,7 @@ type PodGroupTemplatePatch struct {
 	DisruptionMode *DisruptionModePatch `pulumi:"disruptionMode"`
 	// name is a unique identifier for the PodGroupTemplate within the Workload. It must be a DNS label. This field is immutable.
 	Name *string `pulumi:"name"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 	PreemptionPolicy *string `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of pod groups created from this template. Various system components use this field to find the priority of the pod group. The higher the value, the higher the priority. This field is immutable.
 	Priority *int `pulumi:"priority"`
@@ -6594,7 +6650,7 @@ type PodGroupTemplatePatchArgs struct {
 	DisruptionMode DisruptionModePatchPtrInput `pulumi:"disruptionMode"`
 	// name is a unique identifier for the PodGroupTemplate within the Workload. It must be a DNS label. This field is immutable.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+	// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 	PreemptionPolicy pulumi.StringPtrInput `pulumi:"preemptionPolicy"`
 	// priority is the value of priority of pod groups created from this template. Various system components use this field to find the priority of the pod group. The higher the value, the higher the priority. This field is immutable.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
@@ -6674,7 +6730,7 @@ func (o PodGroupTemplatePatchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodGroupTemplatePatch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
 func (o PodGroupTemplatePatchOutput) PreemptionPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PodGroupTemplatePatch) *string { return v.PreemptionPolicy }).(pulumi.StringPtrOutput)
 }
@@ -7214,7 +7270,7 @@ func (o SingleDisruptionModePatchPtrOutput) Elem() SingleDisruptionModePatchOutp
 
 // TopologyConstraint defines a topology constraint for a PodGroup.
 type TopologyConstraint struct {
-	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
 	Key string `pulumi:"key"`
 }
 
@@ -7231,7 +7287,7 @@ type TopologyConstraintInput interface {
 
 // TopologyConstraint defines a topology constraint for a PodGroup.
 type TopologyConstraintArgs struct {
-	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
 	Key pulumi.StringInput `pulumi:"key"`
 }
 
@@ -7287,7 +7343,7 @@ func (o TopologyConstraintOutput) ToTopologyConstraintOutputWithContext(ctx cont
 	return o
 }
 
-// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
 func (o TopologyConstraintOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v TopologyConstraint) string { return v.Key }).(pulumi.StringOutput)
 }
@@ -7314,7 +7370,7 @@ func (o TopologyConstraintArrayOutput) Index(i pulumi.IntInput) TopologyConstrai
 
 // TopologyConstraint defines a topology constraint for a PodGroup.
 type TopologyConstraintPatch struct {
-	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
 	Key *string `pulumi:"key"`
 }
 
@@ -7331,7 +7387,7 @@ type TopologyConstraintPatchInput interface {
 
 // TopologyConstraint defines a topology constraint for a PodGroup.
 type TopologyConstraintPatchArgs struct {
-	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+	// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
 	Key pulumi.StringPtrInput `pulumi:"key"`
 }
 
@@ -7387,7 +7443,7 @@ func (o TopologyConstraintPatchOutput) ToTopologyConstraintPatchOutputWithContex
 	return o
 }
 
-// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+// key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
 func (o TopologyConstraintPatchOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TopologyConstraintPatch) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
@@ -8059,2170 +8115,6 @@ func (o WorkloadPatchTypeOutput) Spec() WorkloadSpecPatchPtrOutput {
 	return o.ApplyT(func(v WorkloadPatchType) *WorkloadSpecPatch { return v.Spec }).(WorkloadSpecPatchPtrOutput)
 }
 
-// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
-type WorkloadPodGroupAllDisruptionMode struct {
-}
-
-// WorkloadPodGroupAllDisruptionModeInput is an input type that accepts WorkloadPodGroupAllDisruptionModeArgs and WorkloadPodGroupAllDisruptionModeOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupAllDisruptionModeInput` via:
-//
-//	WorkloadPodGroupAllDisruptionModeArgs{...}
-type WorkloadPodGroupAllDisruptionModeInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupAllDisruptionModeOutput() WorkloadPodGroupAllDisruptionModeOutput
-	ToWorkloadPodGroupAllDisruptionModeOutputWithContext(context.Context) WorkloadPodGroupAllDisruptionModeOutput
-}
-
-// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
-type WorkloadPodGroupAllDisruptionModeArgs struct {
-}
-
-func (WorkloadPodGroupAllDisruptionModeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupAllDisruptionMode)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupAllDisruptionModeArgs) ToWorkloadPodGroupAllDisruptionModeOutput() WorkloadPodGroupAllDisruptionModeOutput {
-	return i.ToWorkloadPodGroupAllDisruptionModeOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupAllDisruptionModeArgs) ToWorkloadPodGroupAllDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModeOutput)
-}
-
-func (i WorkloadPodGroupAllDisruptionModeArgs) ToWorkloadPodGroupAllDisruptionModePtrOutput() WorkloadPodGroupAllDisruptionModePtrOutput {
-	return i.ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupAllDisruptionModeArgs) ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModeOutput).ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupAllDisruptionModePtrInput is an input type that accepts WorkloadPodGroupAllDisruptionModeArgs, WorkloadPodGroupAllDisruptionModePtr and WorkloadPodGroupAllDisruptionModePtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupAllDisruptionModePtrInput` via:
-//
-//	        WorkloadPodGroupAllDisruptionModeArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupAllDisruptionModePtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupAllDisruptionModePtrOutput() WorkloadPodGroupAllDisruptionModePtrOutput
-	ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(context.Context) WorkloadPodGroupAllDisruptionModePtrOutput
-}
-
-type workloadPodGroupAllDisruptionModePtrType WorkloadPodGroupAllDisruptionModeArgs
-
-func WorkloadPodGroupAllDisruptionModePtr(v *WorkloadPodGroupAllDisruptionModeArgs) WorkloadPodGroupAllDisruptionModePtrInput {
-	return (*workloadPodGroupAllDisruptionModePtrType)(v)
-}
-
-func (*workloadPodGroupAllDisruptionModePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupAllDisruptionMode)(nil)).Elem()
-}
-
-func (i *workloadPodGroupAllDisruptionModePtrType) ToWorkloadPodGroupAllDisruptionModePtrOutput() WorkloadPodGroupAllDisruptionModePtrOutput {
-	return i.ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupAllDisruptionModePtrType) ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModePtrOutput)
-}
-
-// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
-type WorkloadPodGroupAllDisruptionModeOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupAllDisruptionModeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupAllDisruptionMode)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupAllDisruptionModeOutput) ToWorkloadPodGroupAllDisruptionModeOutput() WorkloadPodGroupAllDisruptionModeOutput {
-	return o
-}
-
-func (o WorkloadPodGroupAllDisruptionModeOutput) ToWorkloadPodGroupAllDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModeOutput {
-	return o
-}
-
-func (o WorkloadPodGroupAllDisruptionModeOutput) ToWorkloadPodGroupAllDisruptionModePtrOutput() WorkloadPodGroupAllDisruptionModePtrOutput {
-	return o.ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupAllDisruptionModeOutput) ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupAllDisruptionMode) *WorkloadPodGroupAllDisruptionMode {
-		return &v
-	}).(WorkloadPodGroupAllDisruptionModePtrOutput)
-}
-
-type WorkloadPodGroupAllDisruptionModePtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupAllDisruptionModePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupAllDisruptionMode)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupAllDisruptionModePtrOutput) ToWorkloadPodGroupAllDisruptionModePtrOutput() WorkloadPodGroupAllDisruptionModePtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupAllDisruptionModePtrOutput) ToWorkloadPodGroupAllDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupAllDisruptionModePtrOutput) Elem() WorkloadPodGroupAllDisruptionModeOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupAllDisruptionMode) WorkloadPodGroupAllDisruptionMode {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupAllDisruptionMode
-		return ret
-	}).(WorkloadPodGroupAllDisruptionModeOutput)
-}
-
-// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
-type WorkloadPodGroupAllDisruptionModePatch struct {
-}
-
-// WorkloadPodGroupAllDisruptionModePatchInput is an input type that accepts WorkloadPodGroupAllDisruptionModePatchArgs and WorkloadPodGroupAllDisruptionModePatchOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupAllDisruptionModePatchInput` via:
-//
-//	WorkloadPodGroupAllDisruptionModePatchArgs{...}
-type WorkloadPodGroupAllDisruptionModePatchInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupAllDisruptionModePatchOutput() WorkloadPodGroupAllDisruptionModePatchOutput
-	ToWorkloadPodGroupAllDisruptionModePatchOutputWithContext(context.Context) WorkloadPodGroupAllDisruptionModePatchOutput
-}
-
-// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
-type WorkloadPodGroupAllDisruptionModePatchArgs struct {
-}
-
-func (WorkloadPodGroupAllDisruptionModePatchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupAllDisruptionModePatch)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupAllDisruptionModePatchArgs) ToWorkloadPodGroupAllDisruptionModePatchOutput() WorkloadPodGroupAllDisruptionModePatchOutput {
-	return i.ToWorkloadPodGroupAllDisruptionModePatchOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupAllDisruptionModePatchArgs) ToWorkloadPodGroupAllDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModePatchOutput)
-}
-
-func (i WorkloadPodGroupAllDisruptionModePatchArgs) ToWorkloadPodGroupAllDisruptionModePatchPtrOutput() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
-	return i.ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupAllDisruptionModePatchArgs) ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModePatchOutput).ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupAllDisruptionModePatchPtrInput is an input type that accepts WorkloadPodGroupAllDisruptionModePatchArgs, WorkloadPodGroupAllDisruptionModePatchPtr and WorkloadPodGroupAllDisruptionModePatchPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupAllDisruptionModePatchPtrInput` via:
-//
-//	        WorkloadPodGroupAllDisruptionModePatchArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupAllDisruptionModePatchPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupAllDisruptionModePatchPtrOutput() WorkloadPodGroupAllDisruptionModePatchPtrOutput
-	ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(context.Context) WorkloadPodGroupAllDisruptionModePatchPtrOutput
-}
-
-type workloadPodGroupAllDisruptionModePatchPtrType WorkloadPodGroupAllDisruptionModePatchArgs
-
-func WorkloadPodGroupAllDisruptionModePatchPtr(v *WorkloadPodGroupAllDisruptionModePatchArgs) WorkloadPodGroupAllDisruptionModePatchPtrInput {
-	return (*workloadPodGroupAllDisruptionModePatchPtrType)(v)
-}
-
-func (*workloadPodGroupAllDisruptionModePatchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupAllDisruptionModePatch)(nil)).Elem()
-}
-
-func (i *workloadPodGroupAllDisruptionModePatchPtrType) ToWorkloadPodGroupAllDisruptionModePatchPtrOutput() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
-	return i.ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupAllDisruptionModePatchPtrType) ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupAllDisruptionModePatchPtrOutput)
-}
-
-// WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
-type WorkloadPodGroupAllDisruptionModePatchOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupAllDisruptionModePatchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupAllDisruptionModePatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupAllDisruptionModePatchOutput) ToWorkloadPodGroupAllDisruptionModePatchOutput() WorkloadPodGroupAllDisruptionModePatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupAllDisruptionModePatchOutput) ToWorkloadPodGroupAllDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupAllDisruptionModePatchOutput) ToWorkloadPodGroupAllDisruptionModePatchPtrOutput() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
-	return o.ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupAllDisruptionModePatchOutput) ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupAllDisruptionModePatch) *WorkloadPodGroupAllDisruptionModePatch {
-		return &v
-	}).(WorkloadPodGroupAllDisruptionModePatchPtrOutput)
-}
-
-type WorkloadPodGroupAllDisruptionModePatchPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupAllDisruptionModePatchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupAllDisruptionModePatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupAllDisruptionModePatchPtrOutput) ToWorkloadPodGroupAllDisruptionModePatchPtrOutput() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupAllDisruptionModePatchPtrOutput) ToWorkloadPodGroupAllDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupAllDisruptionModePatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupAllDisruptionModePatchPtrOutput) Elem() WorkloadPodGroupAllDisruptionModePatchOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupAllDisruptionModePatch) WorkloadPodGroupAllDisruptionModePatch {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupAllDisruptionModePatch
-		return ret
-	}).(WorkloadPodGroupAllDisruptionModePatchOutput)
-}
-
-// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
-type WorkloadPodGroupBasicSchedulingPolicy struct {
-}
-
-// WorkloadPodGroupBasicSchedulingPolicyInput is an input type that accepts WorkloadPodGroupBasicSchedulingPolicyArgs and WorkloadPodGroupBasicSchedulingPolicyOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupBasicSchedulingPolicyInput` via:
-//
-//	WorkloadPodGroupBasicSchedulingPolicyArgs{...}
-type WorkloadPodGroupBasicSchedulingPolicyInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupBasicSchedulingPolicyOutput() WorkloadPodGroupBasicSchedulingPolicyOutput
-	ToWorkloadPodGroupBasicSchedulingPolicyOutputWithContext(context.Context) WorkloadPodGroupBasicSchedulingPolicyOutput
-}
-
-// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
-type WorkloadPodGroupBasicSchedulingPolicyArgs struct {
-}
-
-func (WorkloadPodGroupBasicSchedulingPolicyArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicy)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupBasicSchedulingPolicyArgs) ToWorkloadPodGroupBasicSchedulingPolicyOutput() WorkloadPodGroupBasicSchedulingPolicyOutput {
-	return i.ToWorkloadPodGroupBasicSchedulingPolicyOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupBasicSchedulingPolicyArgs) ToWorkloadPodGroupBasicSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyOutput)
-}
-
-func (i WorkloadPodGroupBasicSchedulingPolicyArgs) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
-	return i.ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupBasicSchedulingPolicyArgs) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyOutput).ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupBasicSchedulingPolicyPtrInput is an input type that accepts WorkloadPodGroupBasicSchedulingPolicyArgs, WorkloadPodGroupBasicSchedulingPolicyPtr and WorkloadPodGroupBasicSchedulingPolicyPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupBasicSchedulingPolicyPtrInput` via:
-//
-//	        WorkloadPodGroupBasicSchedulingPolicyArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupBasicSchedulingPolicyPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupBasicSchedulingPolicyPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPtrOutput
-	ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(context.Context) WorkloadPodGroupBasicSchedulingPolicyPtrOutput
-}
-
-type workloadPodGroupBasicSchedulingPolicyPtrType WorkloadPodGroupBasicSchedulingPolicyArgs
-
-func WorkloadPodGroupBasicSchedulingPolicyPtr(v *WorkloadPodGroupBasicSchedulingPolicyArgs) WorkloadPodGroupBasicSchedulingPolicyPtrInput {
-	return (*workloadPodGroupBasicSchedulingPolicyPtrType)(v)
-}
-
-func (*workloadPodGroupBasicSchedulingPolicyPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupBasicSchedulingPolicy)(nil)).Elem()
-}
-
-func (i *workloadPodGroupBasicSchedulingPolicyPtrType) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
-	return i.ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupBasicSchedulingPolicyPtrType) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyPtrOutput)
-}
-
-// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
-type WorkloadPodGroupBasicSchedulingPolicyOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupBasicSchedulingPolicyOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicy)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyOutput) ToWorkloadPodGroupBasicSchedulingPolicyOutput() WorkloadPodGroupBasicSchedulingPolicyOutput {
-	return o
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyOutput) ToWorkloadPodGroupBasicSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyOutput {
-	return o
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyOutput) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
-	return o.ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyOutput) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupBasicSchedulingPolicy) *WorkloadPodGroupBasicSchedulingPolicy {
-		return &v
-	}).(WorkloadPodGroupBasicSchedulingPolicyPtrOutput)
-}
-
-type WorkloadPodGroupBasicSchedulingPolicyPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupBasicSchedulingPolicyPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupBasicSchedulingPolicy)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyPtrOutput) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyPtrOutput) ToWorkloadPodGroupBasicSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyPtrOutput) Elem() WorkloadPodGroupBasicSchedulingPolicyOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupBasicSchedulingPolicy) WorkloadPodGroupBasicSchedulingPolicy {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupBasicSchedulingPolicy
-		return ret
-	}).(WorkloadPodGroupBasicSchedulingPolicyOutput)
-}
-
-// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
-type WorkloadPodGroupBasicSchedulingPolicyPatch struct {
-}
-
-// WorkloadPodGroupBasicSchedulingPolicyPatchInput is an input type that accepts WorkloadPodGroupBasicSchedulingPolicyPatchArgs and WorkloadPodGroupBasicSchedulingPolicyPatchOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupBasicSchedulingPolicyPatchInput` via:
-//
-//	WorkloadPodGroupBasicSchedulingPolicyPatchArgs{...}
-type WorkloadPodGroupBasicSchedulingPolicyPatchInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupBasicSchedulingPolicyPatchOutput() WorkloadPodGroupBasicSchedulingPolicyPatchOutput
-	ToWorkloadPodGroupBasicSchedulingPolicyPatchOutputWithContext(context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchOutput
-}
-
-// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
-type WorkloadPodGroupBasicSchedulingPolicyPatchArgs struct {
-}
-
-func (WorkloadPodGroupBasicSchedulingPolicyPatchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupBasicSchedulingPolicyPatchArgs) ToWorkloadPodGroupBasicSchedulingPolicyPatchOutput() WorkloadPodGroupBasicSchedulingPolicyPatchOutput {
-	return i.ToWorkloadPodGroupBasicSchedulingPolicyPatchOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupBasicSchedulingPolicyPatchArgs) ToWorkloadPodGroupBasicSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyPatchOutput)
-}
-
-func (i WorkloadPodGroupBasicSchedulingPolicyPatchArgs) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
-	return i.ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupBasicSchedulingPolicyPatchArgs) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyPatchOutput).ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput is an input type that accepts WorkloadPodGroupBasicSchedulingPolicyPatchArgs, WorkloadPodGroupBasicSchedulingPolicyPatchPtr and WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput` via:
-//
-//	        WorkloadPodGroupBasicSchedulingPolicyPatchArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput
-	ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput
-}
-
-type workloadPodGroupBasicSchedulingPolicyPatchPtrType WorkloadPodGroupBasicSchedulingPolicyPatchArgs
-
-func WorkloadPodGroupBasicSchedulingPolicyPatchPtr(v *WorkloadPodGroupBasicSchedulingPolicyPatchArgs) WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput {
-	return (*workloadPodGroupBasicSchedulingPolicyPatchPtrType)(v)
-}
-
-func (*workloadPodGroupBasicSchedulingPolicyPatchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupBasicSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (i *workloadPodGroupBasicSchedulingPolicyPatchPtrType) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
-	return i.ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupBasicSchedulingPolicyPatchPtrType) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput)
-}
-
-// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
-type WorkloadPodGroupBasicSchedulingPolicyPatchOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupBasicSchedulingPolicyPatchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyPatchOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchOutput() WorkloadPodGroupBasicSchedulingPolicyPatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyPatchOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyPatchOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
-	return o.ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyPatchOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupBasicSchedulingPolicyPatch) *WorkloadPodGroupBasicSchedulingPolicyPatch {
-		return &v
-	}).(WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput)
-}
-
-type WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupBasicSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupBasicSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput) Elem() WorkloadPodGroupBasicSchedulingPolicyPatchOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupBasicSchedulingPolicyPatch) WorkloadPodGroupBasicSchedulingPolicyPatch {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupBasicSchedulingPolicyPatch
-		return ret
-	}).(WorkloadPodGroupBasicSchedulingPolicyPatchOutput)
-}
-
-// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
-type WorkloadPodGroupDisruptionMode struct {
-	// all specifies that all pods in the group must be disrupted together.
-	All *WorkloadPodGroupAllDisruptionMode `pulumi:"all"`
-	// single specifies that pods can be disrupted independently from each other.
-	Single *WorkloadPodGroupSingleDisruptionMode `pulumi:"single"`
-}
-
-// WorkloadPodGroupDisruptionModeInput is an input type that accepts WorkloadPodGroupDisruptionModeArgs and WorkloadPodGroupDisruptionModeOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupDisruptionModeInput` via:
-//
-//	WorkloadPodGroupDisruptionModeArgs{...}
-type WorkloadPodGroupDisruptionModeInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupDisruptionModeOutput() WorkloadPodGroupDisruptionModeOutput
-	ToWorkloadPodGroupDisruptionModeOutputWithContext(context.Context) WorkloadPodGroupDisruptionModeOutput
-}
-
-// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
-type WorkloadPodGroupDisruptionModeArgs struct {
-	// all specifies that all pods in the group must be disrupted together.
-	All WorkloadPodGroupAllDisruptionModePtrInput `pulumi:"all"`
-	// single specifies that pods can be disrupted independently from each other.
-	Single WorkloadPodGroupSingleDisruptionModePtrInput `pulumi:"single"`
-}
-
-func (WorkloadPodGroupDisruptionModeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupDisruptionMode)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupDisruptionModeArgs) ToWorkloadPodGroupDisruptionModeOutput() WorkloadPodGroupDisruptionModeOutput {
-	return i.ToWorkloadPodGroupDisruptionModeOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupDisruptionModeArgs) ToWorkloadPodGroupDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModeOutput)
-}
-
-func (i WorkloadPodGroupDisruptionModeArgs) ToWorkloadPodGroupDisruptionModePtrOutput() WorkloadPodGroupDisruptionModePtrOutput {
-	return i.ToWorkloadPodGroupDisruptionModePtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupDisruptionModeArgs) ToWorkloadPodGroupDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModeOutput).ToWorkloadPodGroupDisruptionModePtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupDisruptionModePtrInput is an input type that accepts WorkloadPodGroupDisruptionModeArgs, WorkloadPodGroupDisruptionModePtr and WorkloadPodGroupDisruptionModePtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupDisruptionModePtrInput` via:
-//
-//	        WorkloadPodGroupDisruptionModeArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupDisruptionModePtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupDisruptionModePtrOutput() WorkloadPodGroupDisruptionModePtrOutput
-	ToWorkloadPodGroupDisruptionModePtrOutputWithContext(context.Context) WorkloadPodGroupDisruptionModePtrOutput
-}
-
-type workloadPodGroupDisruptionModePtrType WorkloadPodGroupDisruptionModeArgs
-
-func WorkloadPodGroupDisruptionModePtr(v *WorkloadPodGroupDisruptionModeArgs) WorkloadPodGroupDisruptionModePtrInput {
-	return (*workloadPodGroupDisruptionModePtrType)(v)
-}
-
-func (*workloadPodGroupDisruptionModePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupDisruptionMode)(nil)).Elem()
-}
-
-func (i *workloadPodGroupDisruptionModePtrType) ToWorkloadPodGroupDisruptionModePtrOutput() WorkloadPodGroupDisruptionModePtrOutput {
-	return i.ToWorkloadPodGroupDisruptionModePtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupDisruptionModePtrType) ToWorkloadPodGroupDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModePtrOutput)
-}
-
-// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
-type WorkloadPodGroupDisruptionModeOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupDisruptionModeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupDisruptionMode)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupDisruptionModeOutput) ToWorkloadPodGroupDisruptionModeOutput() WorkloadPodGroupDisruptionModeOutput {
-	return o
-}
-
-func (o WorkloadPodGroupDisruptionModeOutput) ToWorkloadPodGroupDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModeOutput {
-	return o
-}
-
-func (o WorkloadPodGroupDisruptionModeOutput) ToWorkloadPodGroupDisruptionModePtrOutput() WorkloadPodGroupDisruptionModePtrOutput {
-	return o.ToWorkloadPodGroupDisruptionModePtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupDisruptionModeOutput) ToWorkloadPodGroupDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupDisruptionMode) *WorkloadPodGroupDisruptionMode {
-		return &v
-	}).(WorkloadPodGroupDisruptionModePtrOutput)
-}
-
-// all specifies that all pods in the group must be disrupted together.
-func (o WorkloadPodGroupDisruptionModeOutput) All() WorkloadPodGroupAllDisruptionModePtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupDisruptionMode) *WorkloadPodGroupAllDisruptionMode { return v.All }).(WorkloadPodGroupAllDisruptionModePtrOutput)
-}
-
-// single specifies that pods can be disrupted independently from each other.
-func (o WorkloadPodGroupDisruptionModeOutput) Single() WorkloadPodGroupSingleDisruptionModePtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupDisruptionMode) *WorkloadPodGroupSingleDisruptionMode { return v.Single }).(WorkloadPodGroupSingleDisruptionModePtrOutput)
-}
-
-type WorkloadPodGroupDisruptionModePtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupDisruptionModePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupDisruptionMode)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupDisruptionModePtrOutput) ToWorkloadPodGroupDisruptionModePtrOutput() WorkloadPodGroupDisruptionModePtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupDisruptionModePtrOutput) ToWorkloadPodGroupDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupDisruptionModePtrOutput) Elem() WorkloadPodGroupDisruptionModeOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupDisruptionMode) WorkloadPodGroupDisruptionMode {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupDisruptionMode
-		return ret
-	}).(WorkloadPodGroupDisruptionModeOutput)
-}
-
-// all specifies that all pods in the group must be disrupted together.
-func (o WorkloadPodGroupDisruptionModePtrOutput) All() WorkloadPodGroupAllDisruptionModePtrOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupDisruptionMode) *WorkloadPodGroupAllDisruptionMode {
-		if v == nil {
-			return nil
-		}
-		return v.All
-	}).(WorkloadPodGroupAllDisruptionModePtrOutput)
-}
-
-// single specifies that pods can be disrupted independently from each other.
-func (o WorkloadPodGroupDisruptionModePtrOutput) Single() WorkloadPodGroupSingleDisruptionModePtrOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupDisruptionMode) *WorkloadPodGroupSingleDisruptionMode {
-		if v == nil {
-			return nil
-		}
-		return v.Single
-	}).(WorkloadPodGroupSingleDisruptionModePtrOutput)
-}
-
-// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
-type WorkloadPodGroupDisruptionModePatch struct {
-	// all specifies that all pods in the group must be disrupted together.
-	All *WorkloadPodGroupAllDisruptionModePatch `pulumi:"all"`
-	// single specifies that pods can be disrupted independently from each other.
-	Single *WorkloadPodGroupSingleDisruptionModePatch `pulumi:"single"`
-}
-
-// WorkloadPodGroupDisruptionModePatchInput is an input type that accepts WorkloadPodGroupDisruptionModePatchArgs and WorkloadPodGroupDisruptionModePatchOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupDisruptionModePatchInput` via:
-//
-//	WorkloadPodGroupDisruptionModePatchArgs{...}
-type WorkloadPodGroupDisruptionModePatchInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupDisruptionModePatchOutput() WorkloadPodGroupDisruptionModePatchOutput
-	ToWorkloadPodGroupDisruptionModePatchOutputWithContext(context.Context) WorkloadPodGroupDisruptionModePatchOutput
-}
-
-// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
-type WorkloadPodGroupDisruptionModePatchArgs struct {
-	// all specifies that all pods in the group must be disrupted together.
-	All WorkloadPodGroupAllDisruptionModePatchPtrInput `pulumi:"all"`
-	// single specifies that pods can be disrupted independently from each other.
-	Single WorkloadPodGroupSingleDisruptionModePatchPtrInput `pulumi:"single"`
-}
-
-func (WorkloadPodGroupDisruptionModePatchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupDisruptionModePatch)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupDisruptionModePatchArgs) ToWorkloadPodGroupDisruptionModePatchOutput() WorkloadPodGroupDisruptionModePatchOutput {
-	return i.ToWorkloadPodGroupDisruptionModePatchOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupDisruptionModePatchArgs) ToWorkloadPodGroupDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModePatchOutput)
-}
-
-func (i WorkloadPodGroupDisruptionModePatchArgs) ToWorkloadPodGroupDisruptionModePatchPtrOutput() WorkloadPodGroupDisruptionModePatchPtrOutput {
-	return i.ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupDisruptionModePatchArgs) ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModePatchOutput).ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupDisruptionModePatchPtrInput is an input type that accepts WorkloadPodGroupDisruptionModePatchArgs, WorkloadPodGroupDisruptionModePatchPtr and WorkloadPodGroupDisruptionModePatchPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupDisruptionModePatchPtrInput` via:
-//
-//	        WorkloadPodGroupDisruptionModePatchArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupDisruptionModePatchPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupDisruptionModePatchPtrOutput() WorkloadPodGroupDisruptionModePatchPtrOutput
-	ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(context.Context) WorkloadPodGroupDisruptionModePatchPtrOutput
-}
-
-type workloadPodGroupDisruptionModePatchPtrType WorkloadPodGroupDisruptionModePatchArgs
-
-func WorkloadPodGroupDisruptionModePatchPtr(v *WorkloadPodGroupDisruptionModePatchArgs) WorkloadPodGroupDisruptionModePatchPtrInput {
-	return (*workloadPodGroupDisruptionModePatchPtrType)(v)
-}
-
-func (*workloadPodGroupDisruptionModePatchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupDisruptionModePatch)(nil)).Elem()
-}
-
-func (i *workloadPodGroupDisruptionModePatchPtrType) ToWorkloadPodGroupDisruptionModePatchPtrOutput() WorkloadPodGroupDisruptionModePatchPtrOutput {
-	return i.ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupDisruptionModePatchPtrType) ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupDisruptionModePatchPtrOutput)
-}
-
-// WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
-type WorkloadPodGroupDisruptionModePatchOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupDisruptionModePatchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupDisruptionModePatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupDisruptionModePatchOutput) ToWorkloadPodGroupDisruptionModePatchOutput() WorkloadPodGroupDisruptionModePatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupDisruptionModePatchOutput) ToWorkloadPodGroupDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupDisruptionModePatchOutput) ToWorkloadPodGroupDisruptionModePatchPtrOutput() WorkloadPodGroupDisruptionModePatchPtrOutput {
-	return o.ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupDisruptionModePatchOutput) ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupDisruptionModePatch) *WorkloadPodGroupDisruptionModePatch {
-		return &v
-	}).(WorkloadPodGroupDisruptionModePatchPtrOutput)
-}
-
-// all specifies that all pods in the group must be disrupted together.
-func (o WorkloadPodGroupDisruptionModePatchOutput) All() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupDisruptionModePatch) *WorkloadPodGroupAllDisruptionModePatch { return v.All }).(WorkloadPodGroupAllDisruptionModePatchPtrOutput)
-}
-
-// single specifies that pods can be disrupted independently from each other.
-func (o WorkloadPodGroupDisruptionModePatchOutput) Single() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupDisruptionModePatch) *WorkloadPodGroupSingleDisruptionModePatch {
-		return v.Single
-	}).(WorkloadPodGroupSingleDisruptionModePatchPtrOutput)
-}
-
-type WorkloadPodGroupDisruptionModePatchPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupDisruptionModePatchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupDisruptionModePatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupDisruptionModePatchPtrOutput) ToWorkloadPodGroupDisruptionModePatchPtrOutput() WorkloadPodGroupDisruptionModePatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupDisruptionModePatchPtrOutput) ToWorkloadPodGroupDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupDisruptionModePatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupDisruptionModePatchPtrOutput) Elem() WorkloadPodGroupDisruptionModePatchOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupDisruptionModePatch) WorkloadPodGroupDisruptionModePatch {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupDisruptionModePatch
-		return ret
-	}).(WorkloadPodGroupDisruptionModePatchOutput)
-}
-
-// all specifies that all pods in the group must be disrupted together.
-func (o WorkloadPodGroupDisruptionModePatchPtrOutput) All() WorkloadPodGroupAllDisruptionModePatchPtrOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupDisruptionModePatch) *WorkloadPodGroupAllDisruptionModePatch {
-		if v == nil {
-			return nil
-		}
-		return v.All
-	}).(WorkloadPodGroupAllDisruptionModePatchPtrOutput)
-}
-
-// single specifies that pods can be disrupted independently from each other.
-func (o WorkloadPodGroupDisruptionModePatchPtrOutput) Single() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupDisruptionModePatch) *WorkloadPodGroupSingleDisruptionModePatch {
-		if v == nil {
-			return nil
-		}
-		return v.Single
-	}).(WorkloadPodGroupSingleDisruptionModePatchPtrOutput)
-}
-
-// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
-type WorkloadPodGroupGangSchedulingPolicy struct {
-	// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-	MinCount *int `pulumi:"minCount"`
-}
-
-// WorkloadPodGroupGangSchedulingPolicyInput is an input type that accepts WorkloadPodGroupGangSchedulingPolicyArgs and WorkloadPodGroupGangSchedulingPolicyOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupGangSchedulingPolicyInput` via:
-//
-//	WorkloadPodGroupGangSchedulingPolicyArgs{...}
-type WorkloadPodGroupGangSchedulingPolicyInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupGangSchedulingPolicyOutput() WorkloadPodGroupGangSchedulingPolicyOutput
-	ToWorkloadPodGroupGangSchedulingPolicyOutputWithContext(context.Context) WorkloadPodGroupGangSchedulingPolicyOutput
-}
-
-// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
-type WorkloadPodGroupGangSchedulingPolicyArgs struct {
-	// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-	MinCount pulumi.IntPtrInput `pulumi:"minCount"`
-}
-
-func (WorkloadPodGroupGangSchedulingPolicyArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicy)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupGangSchedulingPolicyArgs) ToWorkloadPodGroupGangSchedulingPolicyOutput() WorkloadPodGroupGangSchedulingPolicyOutput {
-	return i.ToWorkloadPodGroupGangSchedulingPolicyOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupGangSchedulingPolicyArgs) ToWorkloadPodGroupGangSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyOutput)
-}
-
-func (i WorkloadPodGroupGangSchedulingPolicyArgs) ToWorkloadPodGroupGangSchedulingPolicyPtrOutput() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
-	return i.ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupGangSchedulingPolicyArgs) ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyOutput).ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupGangSchedulingPolicyPtrInput is an input type that accepts WorkloadPodGroupGangSchedulingPolicyArgs, WorkloadPodGroupGangSchedulingPolicyPtr and WorkloadPodGroupGangSchedulingPolicyPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupGangSchedulingPolicyPtrInput` via:
-//
-//	        WorkloadPodGroupGangSchedulingPolicyArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupGangSchedulingPolicyPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupGangSchedulingPolicyPtrOutput() WorkloadPodGroupGangSchedulingPolicyPtrOutput
-	ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(context.Context) WorkloadPodGroupGangSchedulingPolicyPtrOutput
-}
-
-type workloadPodGroupGangSchedulingPolicyPtrType WorkloadPodGroupGangSchedulingPolicyArgs
-
-func WorkloadPodGroupGangSchedulingPolicyPtr(v *WorkloadPodGroupGangSchedulingPolicyArgs) WorkloadPodGroupGangSchedulingPolicyPtrInput {
-	return (*workloadPodGroupGangSchedulingPolicyPtrType)(v)
-}
-
-func (*workloadPodGroupGangSchedulingPolicyPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupGangSchedulingPolicy)(nil)).Elem()
-}
-
-func (i *workloadPodGroupGangSchedulingPolicyPtrType) ToWorkloadPodGroupGangSchedulingPolicyPtrOutput() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
-	return i.ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupGangSchedulingPolicyPtrType) ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyPtrOutput)
-}
-
-// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
-type WorkloadPodGroupGangSchedulingPolicyOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupGangSchedulingPolicyOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicy)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyOutput) ToWorkloadPodGroupGangSchedulingPolicyOutput() WorkloadPodGroupGangSchedulingPolicyOutput {
-	return o
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyOutput) ToWorkloadPodGroupGangSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyOutput {
-	return o
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyOutput) ToWorkloadPodGroupGangSchedulingPolicyPtrOutput() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
-	return o.ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyOutput) ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupGangSchedulingPolicy) *WorkloadPodGroupGangSchedulingPolicy {
-		return &v
-	}).(WorkloadPodGroupGangSchedulingPolicyPtrOutput)
-}
-
-// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-func (o WorkloadPodGroupGangSchedulingPolicyOutput) MinCount() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupGangSchedulingPolicy) *int { return v.MinCount }).(pulumi.IntPtrOutput)
-}
-
-type WorkloadPodGroupGangSchedulingPolicyPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupGangSchedulingPolicyPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupGangSchedulingPolicy)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyPtrOutput) ToWorkloadPodGroupGangSchedulingPolicyPtrOutput() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyPtrOutput) ToWorkloadPodGroupGangSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyPtrOutput) Elem() WorkloadPodGroupGangSchedulingPolicyOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupGangSchedulingPolicy) WorkloadPodGroupGangSchedulingPolicy {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupGangSchedulingPolicy
-		return ret
-	}).(WorkloadPodGroupGangSchedulingPolicyOutput)
-}
-
-// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-func (o WorkloadPodGroupGangSchedulingPolicyPtrOutput) MinCount() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupGangSchedulingPolicy) *int {
-		if v == nil {
-			return nil
-		}
-		return v.MinCount
-	}).(pulumi.IntPtrOutput)
-}
-
-// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
-type WorkloadPodGroupGangSchedulingPolicyPatch struct {
-	// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-	MinCount *int `pulumi:"minCount"`
-}
-
-// WorkloadPodGroupGangSchedulingPolicyPatchInput is an input type that accepts WorkloadPodGroupGangSchedulingPolicyPatchArgs and WorkloadPodGroupGangSchedulingPolicyPatchOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupGangSchedulingPolicyPatchInput` via:
-//
-//	WorkloadPodGroupGangSchedulingPolicyPatchArgs{...}
-type WorkloadPodGroupGangSchedulingPolicyPatchInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupGangSchedulingPolicyPatchOutput() WorkloadPodGroupGangSchedulingPolicyPatchOutput
-	ToWorkloadPodGroupGangSchedulingPolicyPatchOutputWithContext(context.Context) WorkloadPodGroupGangSchedulingPolicyPatchOutput
-}
-
-// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
-type WorkloadPodGroupGangSchedulingPolicyPatchArgs struct {
-	// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-	MinCount pulumi.IntPtrInput `pulumi:"minCount"`
-}
-
-func (WorkloadPodGroupGangSchedulingPolicyPatchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupGangSchedulingPolicyPatchArgs) ToWorkloadPodGroupGangSchedulingPolicyPatchOutput() WorkloadPodGroupGangSchedulingPolicyPatchOutput {
-	return i.ToWorkloadPodGroupGangSchedulingPolicyPatchOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupGangSchedulingPolicyPatchArgs) ToWorkloadPodGroupGangSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyPatchOutput)
-}
-
-func (i WorkloadPodGroupGangSchedulingPolicyPatchArgs) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutput() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
-	return i.ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupGangSchedulingPolicyPatchArgs) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyPatchOutput).ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupGangSchedulingPolicyPatchPtrInput is an input type that accepts WorkloadPodGroupGangSchedulingPolicyPatchArgs, WorkloadPodGroupGangSchedulingPolicyPatchPtr and WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupGangSchedulingPolicyPatchPtrInput` via:
-//
-//	        WorkloadPodGroupGangSchedulingPolicyPatchArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupGangSchedulingPolicyPatchPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutput() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput
-	ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(context.Context) WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput
-}
-
-type workloadPodGroupGangSchedulingPolicyPatchPtrType WorkloadPodGroupGangSchedulingPolicyPatchArgs
-
-func WorkloadPodGroupGangSchedulingPolicyPatchPtr(v *WorkloadPodGroupGangSchedulingPolicyPatchArgs) WorkloadPodGroupGangSchedulingPolicyPatchPtrInput {
-	return (*workloadPodGroupGangSchedulingPolicyPatchPtrType)(v)
-}
-
-func (*workloadPodGroupGangSchedulingPolicyPatchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupGangSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (i *workloadPodGroupGangSchedulingPolicyPatchPtrType) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutput() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
-	return i.ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupGangSchedulingPolicyPatchPtrType) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput)
-}
-
-// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
-type WorkloadPodGroupGangSchedulingPolicyPatchOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupGangSchedulingPolicyPatchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyPatchOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchOutput() WorkloadPodGroupGangSchedulingPolicyPatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyPatchOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyPatchOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutput() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
-	return o.ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyPatchOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupGangSchedulingPolicyPatch) *WorkloadPodGroupGangSchedulingPolicyPatch {
-		return &v
-	}).(WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput)
-}
-
-// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-func (o WorkloadPodGroupGangSchedulingPolicyPatchOutput) MinCount() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupGangSchedulingPolicyPatch) *int { return v.MinCount }).(pulumi.IntPtrOutput)
-}
-
-type WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupGangSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutput() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupGangSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput) Elem() WorkloadPodGroupGangSchedulingPolicyPatchOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupGangSchedulingPolicyPatch) WorkloadPodGroupGangSchedulingPolicyPatch {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupGangSchedulingPolicyPatch
-		return ret
-	}).(WorkloadPodGroupGangSchedulingPolicyPatchOutput)
-}
-
-// minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-func (o WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput) MinCount() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupGangSchedulingPolicyPatch) *int {
-		if v == nil {
-			return nil
-		}
-		return v.MinCount
-	}).(pulumi.IntPtrOutput)
-}
-
-// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
-type WorkloadPodGroupResourceClaim struct {
-	// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-	Name string `pulumi:"name"`
-	// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-	ResourceClaimName *string `pulumi:"resourceClaimName"`
-	// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-	ResourceClaimTemplateName *string `pulumi:"resourceClaimTemplateName"`
-}
-
-// WorkloadPodGroupResourceClaimInput is an input type that accepts WorkloadPodGroupResourceClaimArgs and WorkloadPodGroupResourceClaimOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupResourceClaimInput` via:
-//
-//	WorkloadPodGroupResourceClaimArgs{...}
-type WorkloadPodGroupResourceClaimInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupResourceClaimOutput() WorkloadPodGroupResourceClaimOutput
-	ToWorkloadPodGroupResourceClaimOutputWithContext(context.Context) WorkloadPodGroupResourceClaimOutput
-}
-
-// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
-type WorkloadPodGroupResourceClaimArgs struct {
-	// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-	Name pulumi.StringInput `pulumi:"name"`
-	// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-	ResourceClaimName pulumi.StringPtrInput `pulumi:"resourceClaimName"`
-	// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-	ResourceClaimTemplateName pulumi.StringPtrInput `pulumi:"resourceClaimTemplateName"`
-}
-
-func (WorkloadPodGroupResourceClaimArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupResourceClaim)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupResourceClaimArgs) ToWorkloadPodGroupResourceClaimOutput() WorkloadPodGroupResourceClaimOutput {
-	return i.ToWorkloadPodGroupResourceClaimOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupResourceClaimArgs) ToWorkloadPodGroupResourceClaimOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupResourceClaimOutput)
-}
-
-// WorkloadPodGroupResourceClaimArrayInput is an input type that accepts WorkloadPodGroupResourceClaimArray and WorkloadPodGroupResourceClaimArrayOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupResourceClaimArrayInput` via:
-//
-//	WorkloadPodGroupResourceClaimArray{ WorkloadPodGroupResourceClaimArgs{...} }
-type WorkloadPodGroupResourceClaimArrayInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupResourceClaimArrayOutput() WorkloadPodGroupResourceClaimArrayOutput
-	ToWorkloadPodGroupResourceClaimArrayOutputWithContext(context.Context) WorkloadPodGroupResourceClaimArrayOutput
-}
-
-type WorkloadPodGroupResourceClaimArray []WorkloadPodGroupResourceClaimInput
-
-func (WorkloadPodGroupResourceClaimArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]WorkloadPodGroupResourceClaim)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupResourceClaimArray) ToWorkloadPodGroupResourceClaimArrayOutput() WorkloadPodGroupResourceClaimArrayOutput {
-	return i.ToWorkloadPodGroupResourceClaimArrayOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupResourceClaimArray) ToWorkloadPodGroupResourceClaimArrayOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupResourceClaimArrayOutput)
-}
-
-// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
-type WorkloadPodGroupResourceClaimOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupResourceClaimOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupResourceClaim)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupResourceClaimOutput) ToWorkloadPodGroupResourceClaimOutput() WorkloadPodGroupResourceClaimOutput {
-	return o
-}
-
-func (o WorkloadPodGroupResourceClaimOutput) ToWorkloadPodGroupResourceClaimOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimOutput {
-	return o
-}
-
-// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-func (o WorkloadPodGroupResourceClaimOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v WorkloadPodGroupResourceClaim) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-func (o WorkloadPodGroupResourceClaimOutput) ResourceClaimName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupResourceClaim) *string { return v.ResourceClaimName }).(pulumi.StringPtrOutput)
-}
-
-// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-func (o WorkloadPodGroupResourceClaimOutput) ResourceClaimTemplateName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupResourceClaim) *string { return v.ResourceClaimTemplateName }).(pulumi.StringPtrOutput)
-}
-
-type WorkloadPodGroupResourceClaimArrayOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupResourceClaimArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]WorkloadPodGroupResourceClaim)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupResourceClaimArrayOutput) ToWorkloadPodGroupResourceClaimArrayOutput() WorkloadPodGroupResourceClaimArrayOutput {
-	return o
-}
-
-func (o WorkloadPodGroupResourceClaimArrayOutput) ToWorkloadPodGroupResourceClaimArrayOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimArrayOutput {
-	return o
-}
-
-func (o WorkloadPodGroupResourceClaimArrayOutput) Index(i pulumi.IntInput) WorkloadPodGroupResourceClaimOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadPodGroupResourceClaim {
-		return vs[0].([]WorkloadPodGroupResourceClaim)[vs[1].(int)]
-	}).(WorkloadPodGroupResourceClaimOutput)
-}
-
-// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
-type WorkloadPodGroupResourceClaimPatch struct {
-	// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-	Name *string `pulumi:"name"`
-	// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-	ResourceClaimName *string `pulumi:"resourceClaimName"`
-	// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-	ResourceClaimTemplateName *string `pulumi:"resourceClaimTemplateName"`
-}
-
-// WorkloadPodGroupResourceClaimPatchInput is an input type that accepts WorkloadPodGroupResourceClaimPatchArgs and WorkloadPodGroupResourceClaimPatchOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupResourceClaimPatchInput` via:
-//
-//	WorkloadPodGroupResourceClaimPatchArgs{...}
-type WorkloadPodGroupResourceClaimPatchInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupResourceClaimPatchOutput() WorkloadPodGroupResourceClaimPatchOutput
-	ToWorkloadPodGroupResourceClaimPatchOutputWithContext(context.Context) WorkloadPodGroupResourceClaimPatchOutput
-}
-
-// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
-type WorkloadPodGroupResourceClaimPatchArgs struct {
-	// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-	ResourceClaimName pulumi.StringPtrInput `pulumi:"resourceClaimName"`
-	// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-	ResourceClaimTemplateName pulumi.StringPtrInput `pulumi:"resourceClaimTemplateName"`
-}
-
-func (WorkloadPodGroupResourceClaimPatchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupResourceClaimPatch)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupResourceClaimPatchArgs) ToWorkloadPodGroupResourceClaimPatchOutput() WorkloadPodGroupResourceClaimPatchOutput {
-	return i.ToWorkloadPodGroupResourceClaimPatchOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupResourceClaimPatchArgs) ToWorkloadPodGroupResourceClaimPatchOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimPatchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupResourceClaimPatchOutput)
-}
-
-// WorkloadPodGroupResourceClaimPatchArrayInput is an input type that accepts WorkloadPodGroupResourceClaimPatchArray and WorkloadPodGroupResourceClaimPatchArrayOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupResourceClaimPatchArrayInput` via:
-//
-//	WorkloadPodGroupResourceClaimPatchArray{ WorkloadPodGroupResourceClaimPatchArgs{...} }
-type WorkloadPodGroupResourceClaimPatchArrayInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupResourceClaimPatchArrayOutput() WorkloadPodGroupResourceClaimPatchArrayOutput
-	ToWorkloadPodGroupResourceClaimPatchArrayOutputWithContext(context.Context) WorkloadPodGroupResourceClaimPatchArrayOutput
-}
-
-type WorkloadPodGroupResourceClaimPatchArray []WorkloadPodGroupResourceClaimPatchInput
-
-func (WorkloadPodGroupResourceClaimPatchArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]WorkloadPodGroupResourceClaimPatch)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupResourceClaimPatchArray) ToWorkloadPodGroupResourceClaimPatchArrayOutput() WorkloadPodGroupResourceClaimPatchArrayOutput {
-	return i.ToWorkloadPodGroupResourceClaimPatchArrayOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupResourceClaimPatchArray) ToWorkloadPodGroupResourceClaimPatchArrayOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimPatchArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupResourceClaimPatchArrayOutput)
-}
-
-// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
-type WorkloadPodGroupResourceClaimPatchOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupResourceClaimPatchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupResourceClaimPatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupResourceClaimPatchOutput) ToWorkloadPodGroupResourceClaimPatchOutput() WorkloadPodGroupResourceClaimPatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupResourceClaimPatchOutput) ToWorkloadPodGroupResourceClaimPatchOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimPatchOutput {
-	return o
-}
-
-// name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-func (o WorkloadPodGroupResourceClaimPatchOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupResourceClaimPatch) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-// resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-func (o WorkloadPodGroupResourceClaimPatchOutput) ResourceClaimName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupResourceClaimPatch) *string { return v.ResourceClaimName }).(pulumi.StringPtrOutput)
-}
-
-// resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-func (o WorkloadPodGroupResourceClaimPatchOutput) ResourceClaimTemplateName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupResourceClaimPatch) *string { return v.ResourceClaimTemplateName }).(pulumi.StringPtrOutput)
-}
-
-type WorkloadPodGroupResourceClaimPatchArrayOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupResourceClaimPatchArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]WorkloadPodGroupResourceClaimPatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupResourceClaimPatchArrayOutput) ToWorkloadPodGroupResourceClaimPatchArrayOutput() WorkloadPodGroupResourceClaimPatchArrayOutput {
-	return o
-}
-
-func (o WorkloadPodGroupResourceClaimPatchArrayOutput) ToWorkloadPodGroupResourceClaimPatchArrayOutputWithContext(ctx context.Context) WorkloadPodGroupResourceClaimPatchArrayOutput {
-	return o
-}
-
-func (o WorkloadPodGroupResourceClaimPatchArrayOutput) Index(i pulumi.IntInput) WorkloadPodGroupResourceClaimPatchOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadPodGroupResourceClaimPatch {
-		return vs[0].([]WorkloadPodGroupResourceClaimPatch)[vs[1].(int)]
-	}).(WorkloadPodGroupResourceClaimPatchOutput)
-}
-
-// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
-type WorkloadPodGroupSchedulingConstraints struct {
-	// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-	Topology []TopologyConstraint `pulumi:"topology"`
-}
-
-// WorkloadPodGroupSchedulingConstraintsInput is an input type that accepts WorkloadPodGroupSchedulingConstraintsArgs and WorkloadPodGroupSchedulingConstraintsOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSchedulingConstraintsInput` via:
-//
-//	WorkloadPodGroupSchedulingConstraintsArgs{...}
-type WorkloadPodGroupSchedulingConstraintsInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSchedulingConstraintsOutput() WorkloadPodGroupSchedulingConstraintsOutput
-	ToWorkloadPodGroupSchedulingConstraintsOutputWithContext(context.Context) WorkloadPodGroupSchedulingConstraintsOutput
-}
-
-// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
-type WorkloadPodGroupSchedulingConstraintsArgs struct {
-	// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-	Topology TopologyConstraintArrayInput `pulumi:"topology"`
-}
-
-func (WorkloadPodGroupSchedulingConstraintsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSchedulingConstraints)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupSchedulingConstraintsArgs) ToWorkloadPodGroupSchedulingConstraintsOutput() WorkloadPodGroupSchedulingConstraintsOutput {
-	return i.ToWorkloadPodGroupSchedulingConstraintsOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSchedulingConstraintsArgs) ToWorkloadPodGroupSchedulingConstraintsOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsOutput)
-}
-
-func (i WorkloadPodGroupSchedulingConstraintsArgs) ToWorkloadPodGroupSchedulingConstraintsPtrOutput() WorkloadPodGroupSchedulingConstraintsPtrOutput {
-	return i.ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSchedulingConstraintsArgs) ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsOutput).ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupSchedulingConstraintsPtrInput is an input type that accepts WorkloadPodGroupSchedulingConstraintsArgs, WorkloadPodGroupSchedulingConstraintsPtr and WorkloadPodGroupSchedulingConstraintsPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSchedulingConstraintsPtrInput` via:
-//
-//	        WorkloadPodGroupSchedulingConstraintsArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupSchedulingConstraintsPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSchedulingConstraintsPtrOutput() WorkloadPodGroupSchedulingConstraintsPtrOutput
-	ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(context.Context) WorkloadPodGroupSchedulingConstraintsPtrOutput
-}
-
-type workloadPodGroupSchedulingConstraintsPtrType WorkloadPodGroupSchedulingConstraintsArgs
-
-func WorkloadPodGroupSchedulingConstraintsPtr(v *WorkloadPodGroupSchedulingConstraintsArgs) WorkloadPodGroupSchedulingConstraintsPtrInput {
-	return (*workloadPodGroupSchedulingConstraintsPtrType)(v)
-}
-
-func (*workloadPodGroupSchedulingConstraintsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSchedulingConstraints)(nil)).Elem()
-}
-
-func (i *workloadPodGroupSchedulingConstraintsPtrType) ToWorkloadPodGroupSchedulingConstraintsPtrOutput() WorkloadPodGroupSchedulingConstraintsPtrOutput {
-	return i.ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupSchedulingConstraintsPtrType) ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsPtrOutput)
-}
-
-// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
-type WorkloadPodGroupSchedulingConstraintsOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSchedulingConstraintsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSchedulingConstraints)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsOutput) ToWorkloadPodGroupSchedulingConstraintsOutput() WorkloadPodGroupSchedulingConstraintsOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsOutput) ToWorkloadPodGroupSchedulingConstraintsOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsOutput) ToWorkloadPodGroupSchedulingConstraintsPtrOutput() WorkloadPodGroupSchedulingConstraintsPtrOutput {
-	return o.ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsOutput) ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSchedulingConstraints) *WorkloadPodGroupSchedulingConstraints {
-		return &v
-	}).(WorkloadPodGroupSchedulingConstraintsPtrOutput)
-}
-
-// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-func (o WorkloadPodGroupSchedulingConstraintsOutput) Topology() TopologyConstraintArrayOutput {
-	return o.ApplyT(func(v WorkloadPodGroupSchedulingConstraints) []TopologyConstraint { return v.Topology }).(TopologyConstraintArrayOutput)
-}
-
-type WorkloadPodGroupSchedulingConstraintsPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSchedulingConstraintsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSchedulingConstraints)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsPtrOutput) ToWorkloadPodGroupSchedulingConstraintsPtrOutput() WorkloadPodGroupSchedulingConstraintsPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsPtrOutput) ToWorkloadPodGroupSchedulingConstraintsPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsPtrOutput) Elem() WorkloadPodGroupSchedulingConstraintsOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSchedulingConstraints) WorkloadPodGroupSchedulingConstraints {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupSchedulingConstraints
-		return ret
-	}).(WorkloadPodGroupSchedulingConstraintsOutput)
-}
-
-// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-func (o WorkloadPodGroupSchedulingConstraintsPtrOutput) Topology() TopologyConstraintArrayOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSchedulingConstraints) []TopologyConstraint {
-		if v == nil {
-			return nil
-		}
-		return v.Topology
-	}).(TopologyConstraintArrayOutput)
-}
-
-// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
-type WorkloadPodGroupSchedulingConstraintsPatch struct {
-	// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-	Topology []TopologyConstraintPatch `pulumi:"topology"`
-}
-
-// WorkloadPodGroupSchedulingConstraintsPatchInput is an input type that accepts WorkloadPodGroupSchedulingConstraintsPatchArgs and WorkloadPodGroupSchedulingConstraintsPatchOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSchedulingConstraintsPatchInput` via:
-//
-//	WorkloadPodGroupSchedulingConstraintsPatchArgs{...}
-type WorkloadPodGroupSchedulingConstraintsPatchInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSchedulingConstraintsPatchOutput() WorkloadPodGroupSchedulingConstraintsPatchOutput
-	ToWorkloadPodGroupSchedulingConstraintsPatchOutputWithContext(context.Context) WorkloadPodGroupSchedulingConstraintsPatchOutput
-}
-
-// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
-type WorkloadPodGroupSchedulingConstraintsPatchArgs struct {
-	// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-	Topology TopologyConstraintPatchArrayInput `pulumi:"topology"`
-}
-
-func (WorkloadPodGroupSchedulingConstraintsPatchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsPatch)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupSchedulingConstraintsPatchArgs) ToWorkloadPodGroupSchedulingConstraintsPatchOutput() WorkloadPodGroupSchedulingConstraintsPatchOutput {
-	return i.ToWorkloadPodGroupSchedulingConstraintsPatchOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSchedulingConstraintsPatchArgs) ToWorkloadPodGroupSchedulingConstraintsPatchOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsPatchOutput)
-}
-
-func (i WorkloadPodGroupSchedulingConstraintsPatchArgs) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutput() WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
-	return i.ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSchedulingConstraintsPatchArgs) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsPatchOutput).ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupSchedulingConstraintsPatchPtrInput is an input type that accepts WorkloadPodGroupSchedulingConstraintsPatchArgs, WorkloadPodGroupSchedulingConstraintsPatchPtr and WorkloadPodGroupSchedulingConstraintsPatchPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSchedulingConstraintsPatchPtrInput` via:
-//
-//	        WorkloadPodGroupSchedulingConstraintsPatchArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupSchedulingConstraintsPatchPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutput() WorkloadPodGroupSchedulingConstraintsPatchPtrOutput
-	ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(context.Context) WorkloadPodGroupSchedulingConstraintsPatchPtrOutput
-}
-
-type workloadPodGroupSchedulingConstraintsPatchPtrType WorkloadPodGroupSchedulingConstraintsPatchArgs
-
-func WorkloadPodGroupSchedulingConstraintsPatchPtr(v *WorkloadPodGroupSchedulingConstraintsPatchArgs) WorkloadPodGroupSchedulingConstraintsPatchPtrInput {
-	return (*workloadPodGroupSchedulingConstraintsPatchPtrType)(v)
-}
-
-func (*workloadPodGroupSchedulingConstraintsPatchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSchedulingConstraintsPatch)(nil)).Elem()
-}
-
-func (i *workloadPodGroupSchedulingConstraintsPatchPtrType) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutput() WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
-	return i.ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupSchedulingConstraintsPatchPtrType) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingConstraintsPatchPtrOutput)
-}
-
-// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
-type WorkloadPodGroupSchedulingConstraintsPatchOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSchedulingConstraintsPatchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsPatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsPatchOutput) ToWorkloadPodGroupSchedulingConstraintsPatchOutput() WorkloadPodGroupSchedulingConstraintsPatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsPatchOutput) ToWorkloadPodGroupSchedulingConstraintsPatchOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsPatchOutput) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutput() WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
-	return o.ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsPatchOutput) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSchedulingConstraintsPatch) *WorkloadPodGroupSchedulingConstraintsPatch {
-		return &v
-	}).(WorkloadPodGroupSchedulingConstraintsPatchPtrOutput)
-}
-
-// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-func (o WorkloadPodGroupSchedulingConstraintsPatchOutput) Topology() TopologyConstraintPatchArrayOutput {
-	return o.ApplyT(func(v WorkloadPodGroupSchedulingConstraintsPatch) []TopologyConstraintPatch { return v.Topology }).(TopologyConstraintPatchArrayOutput)
-}
-
-type WorkloadPodGroupSchedulingConstraintsPatchPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSchedulingConstraintsPatchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSchedulingConstraintsPatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsPatchPtrOutput) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutput() WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsPatchPtrOutput) ToWorkloadPodGroupSchedulingConstraintsPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingConstraintsPatchPtrOutput) Elem() WorkloadPodGroupSchedulingConstraintsPatchOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSchedulingConstraintsPatch) WorkloadPodGroupSchedulingConstraintsPatch {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupSchedulingConstraintsPatch
-		return ret
-	}).(WorkloadPodGroupSchedulingConstraintsPatchOutput)
-}
-
-// topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-func (o WorkloadPodGroupSchedulingConstraintsPatchPtrOutput) Topology() TopologyConstraintPatchArrayOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSchedulingConstraintsPatch) []TopologyConstraintPatch {
-		if v == nil {
-			return nil
-		}
-		return v.Topology
-	}).(TopologyConstraintPatchArrayOutput)
-}
-
-// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
-type WorkloadPodGroupSchedulingPolicy struct {
-	// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-	Basic *WorkloadPodGroupBasicSchedulingPolicy `pulumi:"basic"`
-	// gang specifies all-or-nothing scheduling semantics.
-	Gang *WorkloadPodGroupGangSchedulingPolicy `pulumi:"gang"`
-}
-
-// WorkloadPodGroupSchedulingPolicyInput is an input type that accepts WorkloadPodGroupSchedulingPolicyArgs and WorkloadPodGroupSchedulingPolicyOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSchedulingPolicyInput` via:
-//
-//	WorkloadPodGroupSchedulingPolicyArgs{...}
-type WorkloadPodGroupSchedulingPolicyInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSchedulingPolicyOutput() WorkloadPodGroupSchedulingPolicyOutput
-	ToWorkloadPodGroupSchedulingPolicyOutputWithContext(context.Context) WorkloadPodGroupSchedulingPolicyOutput
-}
-
-// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
-type WorkloadPodGroupSchedulingPolicyArgs struct {
-	// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-	Basic WorkloadPodGroupBasicSchedulingPolicyPtrInput `pulumi:"basic"`
-	// gang specifies all-or-nothing scheduling semantics.
-	Gang WorkloadPodGroupGangSchedulingPolicyPtrInput `pulumi:"gang"`
-}
-
-func (WorkloadPodGroupSchedulingPolicyArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSchedulingPolicy)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupSchedulingPolicyArgs) ToWorkloadPodGroupSchedulingPolicyOutput() WorkloadPodGroupSchedulingPolicyOutput {
-	return i.ToWorkloadPodGroupSchedulingPolicyOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSchedulingPolicyArgs) ToWorkloadPodGroupSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyOutput)
-}
-
-func (i WorkloadPodGroupSchedulingPolicyArgs) ToWorkloadPodGroupSchedulingPolicyPtrOutput() WorkloadPodGroupSchedulingPolicyPtrOutput {
-	return i.ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSchedulingPolicyArgs) ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyOutput).ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupSchedulingPolicyPtrInput is an input type that accepts WorkloadPodGroupSchedulingPolicyArgs, WorkloadPodGroupSchedulingPolicyPtr and WorkloadPodGroupSchedulingPolicyPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSchedulingPolicyPtrInput` via:
-//
-//	        WorkloadPodGroupSchedulingPolicyArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupSchedulingPolicyPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSchedulingPolicyPtrOutput() WorkloadPodGroupSchedulingPolicyPtrOutput
-	ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(context.Context) WorkloadPodGroupSchedulingPolicyPtrOutput
-}
-
-type workloadPodGroupSchedulingPolicyPtrType WorkloadPodGroupSchedulingPolicyArgs
-
-func WorkloadPodGroupSchedulingPolicyPtr(v *WorkloadPodGroupSchedulingPolicyArgs) WorkloadPodGroupSchedulingPolicyPtrInput {
-	return (*workloadPodGroupSchedulingPolicyPtrType)(v)
-}
-
-func (*workloadPodGroupSchedulingPolicyPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSchedulingPolicy)(nil)).Elem()
-}
-
-func (i *workloadPodGroupSchedulingPolicyPtrType) ToWorkloadPodGroupSchedulingPolicyPtrOutput() WorkloadPodGroupSchedulingPolicyPtrOutput {
-	return i.ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupSchedulingPolicyPtrType) ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyPtrOutput)
-}
-
-// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
-type WorkloadPodGroupSchedulingPolicyOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSchedulingPolicyOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSchedulingPolicy)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSchedulingPolicyOutput) ToWorkloadPodGroupSchedulingPolicyOutput() WorkloadPodGroupSchedulingPolicyOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingPolicyOutput) ToWorkloadPodGroupSchedulingPolicyOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingPolicyOutput) ToWorkloadPodGroupSchedulingPolicyPtrOutput() WorkloadPodGroupSchedulingPolicyPtrOutput {
-	return o.ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupSchedulingPolicyOutput) ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSchedulingPolicy) *WorkloadPodGroupSchedulingPolicy {
-		return &v
-	}).(WorkloadPodGroupSchedulingPolicyPtrOutput)
-}
-
-// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-func (o WorkloadPodGroupSchedulingPolicyOutput) Basic() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupSchedulingPolicy) *WorkloadPodGroupBasicSchedulingPolicy { return v.Basic }).(WorkloadPodGroupBasicSchedulingPolicyPtrOutput)
-}
-
-// gang specifies all-or-nothing scheduling semantics.
-func (o WorkloadPodGroupSchedulingPolicyOutput) Gang() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupSchedulingPolicy) *WorkloadPodGroupGangSchedulingPolicy { return v.Gang }).(WorkloadPodGroupGangSchedulingPolicyPtrOutput)
-}
-
-type WorkloadPodGroupSchedulingPolicyPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSchedulingPolicyPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSchedulingPolicy)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSchedulingPolicyPtrOutput) ToWorkloadPodGroupSchedulingPolicyPtrOutput() WorkloadPodGroupSchedulingPolicyPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingPolicyPtrOutput) ToWorkloadPodGroupSchedulingPolicyPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingPolicyPtrOutput) Elem() WorkloadPodGroupSchedulingPolicyOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicy) WorkloadPodGroupSchedulingPolicy {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupSchedulingPolicy
-		return ret
-	}).(WorkloadPodGroupSchedulingPolicyOutput)
-}
-
-// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-func (o WorkloadPodGroupSchedulingPolicyPtrOutput) Basic() WorkloadPodGroupBasicSchedulingPolicyPtrOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicy) *WorkloadPodGroupBasicSchedulingPolicy {
-		if v == nil {
-			return nil
-		}
-		return v.Basic
-	}).(WorkloadPodGroupBasicSchedulingPolicyPtrOutput)
-}
-
-// gang specifies all-or-nothing scheduling semantics.
-func (o WorkloadPodGroupSchedulingPolicyPtrOutput) Gang() WorkloadPodGroupGangSchedulingPolicyPtrOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicy) *WorkloadPodGroupGangSchedulingPolicy {
-		if v == nil {
-			return nil
-		}
-		return v.Gang
-	}).(WorkloadPodGroupGangSchedulingPolicyPtrOutput)
-}
-
-// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
-type WorkloadPodGroupSchedulingPolicyPatch struct {
-	// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-	Basic *WorkloadPodGroupBasicSchedulingPolicyPatch `pulumi:"basic"`
-	// gang specifies all-or-nothing scheduling semantics.
-	Gang *WorkloadPodGroupGangSchedulingPolicyPatch `pulumi:"gang"`
-}
-
-// WorkloadPodGroupSchedulingPolicyPatchInput is an input type that accepts WorkloadPodGroupSchedulingPolicyPatchArgs and WorkloadPodGroupSchedulingPolicyPatchOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSchedulingPolicyPatchInput` via:
-//
-//	WorkloadPodGroupSchedulingPolicyPatchArgs{...}
-type WorkloadPodGroupSchedulingPolicyPatchInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSchedulingPolicyPatchOutput() WorkloadPodGroupSchedulingPolicyPatchOutput
-	ToWorkloadPodGroupSchedulingPolicyPatchOutputWithContext(context.Context) WorkloadPodGroupSchedulingPolicyPatchOutput
-}
-
-// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
-type WorkloadPodGroupSchedulingPolicyPatchArgs struct {
-	// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-	Basic WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput `pulumi:"basic"`
-	// gang specifies all-or-nothing scheduling semantics.
-	Gang WorkloadPodGroupGangSchedulingPolicyPatchPtrInput `pulumi:"gang"`
-}
-
-func (WorkloadPodGroupSchedulingPolicyPatchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupSchedulingPolicyPatchArgs) ToWorkloadPodGroupSchedulingPolicyPatchOutput() WorkloadPodGroupSchedulingPolicyPatchOutput {
-	return i.ToWorkloadPodGroupSchedulingPolicyPatchOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSchedulingPolicyPatchArgs) ToWorkloadPodGroupSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyPatchOutput)
-}
-
-func (i WorkloadPodGroupSchedulingPolicyPatchArgs) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutput() WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
-	return i.ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSchedulingPolicyPatchArgs) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyPatchOutput).ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupSchedulingPolicyPatchPtrInput is an input type that accepts WorkloadPodGroupSchedulingPolicyPatchArgs, WorkloadPodGroupSchedulingPolicyPatchPtr and WorkloadPodGroupSchedulingPolicyPatchPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSchedulingPolicyPatchPtrInput` via:
-//
-//	        WorkloadPodGroupSchedulingPolicyPatchArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupSchedulingPolicyPatchPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSchedulingPolicyPatchPtrOutput() WorkloadPodGroupSchedulingPolicyPatchPtrOutput
-	ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(context.Context) WorkloadPodGroupSchedulingPolicyPatchPtrOutput
-}
-
-type workloadPodGroupSchedulingPolicyPatchPtrType WorkloadPodGroupSchedulingPolicyPatchArgs
-
-func WorkloadPodGroupSchedulingPolicyPatchPtr(v *WorkloadPodGroupSchedulingPolicyPatchArgs) WorkloadPodGroupSchedulingPolicyPatchPtrInput {
-	return (*workloadPodGroupSchedulingPolicyPatchPtrType)(v)
-}
-
-func (*workloadPodGroupSchedulingPolicyPatchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (i *workloadPodGroupSchedulingPolicyPatchPtrType) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutput() WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
-	return i.ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupSchedulingPolicyPatchPtrType) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSchedulingPolicyPatchPtrOutput)
-}
-
-// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
-type WorkloadPodGroupSchedulingPolicyPatchOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSchedulingPolicyPatchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSchedulingPolicyPatchOutput) ToWorkloadPodGroupSchedulingPolicyPatchOutput() WorkloadPodGroupSchedulingPolicyPatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingPolicyPatchOutput) ToWorkloadPodGroupSchedulingPolicyPatchOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingPolicyPatchOutput) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutput() WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
-	return o.ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupSchedulingPolicyPatchOutput) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSchedulingPolicyPatch) *WorkloadPodGroupSchedulingPolicyPatch {
-		return &v
-	}).(WorkloadPodGroupSchedulingPolicyPatchPtrOutput)
-}
-
-// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-func (o WorkloadPodGroupSchedulingPolicyPatchOutput) Basic() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupSchedulingPolicyPatch) *WorkloadPodGroupBasicSchedulingPolicyPatch {
-		return v.Basic
-	}).(WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput)
-}
-
-// gang specifies all-or-nothing scheduling semantics.
-func (o WorkloadPodGroupSchedulingPolicyPatchOutput) Gang() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
-	return o.ApplyT(func(v WorkloadPodGroupSchedulingPolicyPatch) *WorkloadPodGroupGangSchedulingPolicyPatch {
-		return v.Gang
-	}).(WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput)
-}
-
-type WorkloadPodGroupSchedulingPolicyPatchPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSchedulingPolicyPatchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSchedulingPolicyPatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutput() WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingPolicyPatchPtrOutput) ToWorkloadPodGroupSchedulingPolicyPatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSchedulingPolicyPatchPtrOutput) Elem() WorkloadPodGroupSchedulingPolicyPatchOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicyPatch) WorkloadPodGroupSchedulingPolicyPatch {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupSchedulingPolicyPatch
-		return ret
-	}).(WorkloadPodGroupSchedulingPolicyPatchOutput)
-}
-
-// basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-func (o WorkloadPodGroupSchedulingPolicyPatchPtrOutput) Basic() WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicyPatch) *WorkloadPodGroupBasicSchedulingPolicyPatch {
-		if v == nil {
-			return nil
-		}
-		return v.Basic
-	}).(WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput)
-}
-
-// gang specifies all-or-nothing scheduling semantics.
-func (o WorkloadPodGroupSchedulingPolicyPatchPtrOutput) Gang() WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSchedulingPolicyPatch) *WorkloadPodGroupGangSchedulingPolicyPatch {
-		if v == nil {
-			return nil
-		}
-		return v.Gang
-	}).(WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput)
-}
-
-// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
-type WorkloadPodGroupSingleDisruptionMode struct {
-}
-
-// WorkloadPodGroupSingleDisruptionModeInput is an input type that accepts WorkloadPodGroupSingleDisruptionModeArgs and WorkloadPodGroupSingleDisruptionModeOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSingleDisruptionModeInput` via:
-//
-//	WorkloadPodGroupSingleDisruptionModeArgs{...}
-type WorkloadPodGroupSingleDisruptionModeInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSingleDisruptionModeOutput() WorkloadPodGroupSingleDisruptionModeOutput
-	ToWorkloadPodGroupSingleDisruptionModeOutputWithContext(context.Context) WorkloadPodGroupSingleDisruptionModeOutput
-}
-
-// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
-type WorkloadPodGroupSingleDisruptionModeArgs struct {
-}
-
-func (WorkloadPodGroupSingleDisruptionModeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSingleDisruptionMode)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupSingleDisruptionModeArgs) ToWorkloadPodGroupSingleDisruptionModeOutput() WorkloadPodGroupSingleDisruptionModeOutput {
-	return i.ToWorkloadPodGroupSingleDisruptionModeOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSingleDisruptionModeArgs) ToWorkloadPodGroupSingleDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModeOutput)
-}
-
-func (i WorkloadPodGroupSingleDisruptionModeArgs) ToWorkloadPodGroupSingleDisruptionModePtrOutput() WorkloadPodGroupSingleDisruptionModePtrOutput {
-	return i.ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSingleDisruptionModeArgs) ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModeOutput).ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupSingleDisruptionModePtrInput is an input type that accepts WorkloadPodGroupSingleDisruptionModeArgs, WorkloadPodGroupSingleDisruptionModePtr and WorkloadPodGroupSingleDisruptionModePtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSingleDisruptionModePtrInput` via:
-//
-//	        WorkloadPodGroupSingleDisruptionModeArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupSingleDisruptionModePtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSingleDisruptionModePtrOutput() WorkloadPodGroupSingleDisruptionModePtrOutput
-	ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(context.Context) WorkloadPodGroupSingleDisruptionModePtrOutput
-}
-
-type workloadPodGroupSingleDisruptionModePtrType WorkloadPodGroupSingleDisruptionModeArgs
-
-func WorkloadPodGroupSingleDisruptionModePtr(v *WorkloadPodGroupSingleDisruptionModeArgs) WorkloadPodGroupSingleDisruptionModePtrInput {
-	return (*workloadPodGroupSingleDisruptionModePtrType)(v)
-}
-
-func (*workloadPodGroupSingleDisruptionModePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSingleDisruptionMode)(nil)).Elem()
-}
-
-func (i *workloadPodGroupSingleDisruptionModePtrType) ToWorkloadPodGroupSingleDisruptionModePtrOutput() WorkloadPodGroupSingleDisruptionModePtrOutput {
-	return i.ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupSingleDisruptionModePtrType) ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModePtrOutput)
-}
-
-// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
-type WorkloadPodGroupSingleDisruptionModeOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSingleDisruptionModeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSingleDisruptionMode)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSingleDisruptionModeOutput) ToWorkloadPodGroupSingleDisruptionModeOutput() WorkloadPodGroupSingleDisruptionModeOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSingleDisruptionModeOutput) ToWorkloadPodGroupSingleDisruptionModeOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModeOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSingleDisruptionModeOutput) ToWorkloadPodGroupSingleDisruptionModePtrOutput() WorkloadPodGroupSingleDisruptionModePtrOutput {
-	return o.ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupSingleDisruptionModeOutput) ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSingleDisruptionMode) *WorkloadPodGroupSingleDisruptionMode {
-		return &v
-	}).(WorkloadPodGroupSingleDisruptionModePtrOutput)
-}
-
-type WorkloadPodGroupSingleDisruptionModePtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSingleDisruptionModePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSingleDisruptionMode)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSingleDisruptionModePtrOutput) ToWorkloadPodGroupSingleDisruptionModePtrOutput() WorkloadPodGroupSingleDisruptionModePtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSingleDisruptionModePtrOutput) ToWorkloadPodGroupSingleDisruptionModePtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSingleDisruptionModePtrOutput) Elem() WorkloadPodGroupSingleDisruptionModeOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSingleDisruptionMode) WorkloadPodGroupSingleDisruptionMode {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupSingleDisruptionMode
-		return ret
-	}).(WorkloadPodGroupSingleDisruptionModeOutput)
-}
-
-// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
-type WorkloadPodGroupSingleDisruptionModePatch struct {
-}
-
-// WorkloadPodGroupSingleDisruptionModePatchInput is an input type that accepts WorkloadPodGroupSingleDisruptionModePatchArgs and WorkloadPodGroupSingleDisruptionModePatchOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSingleDisruptionModePatchInput` via:
-//
-//	WorkloadPodGroupSingleDisruptionModePatchArgs{...}
-type WorkloadPodGroupSingleDisruptionModePatchInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSingleDisruptionModePatchOutput() WorkloadPodGroupSingleDisruptionModePatchOutput
-	ToWorkloadPodGroupSingleDisruptionModePatchOutputWithContext(context.Context) WorkloadPodGroupSingleDisruptionModePatchOutput
-}
-
-// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
-type WorkloadPodGroupSingleDisruptionModePatchArgs struct {
-}
-
-func (WorkloadPodGroupSingleDisruptionModePatchArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModePatch)(nil)).Elem()
-}
-
-func (i WorkloadPodGroupSingleDisruptionModePatchArgs) ToWorkloadPodGroupSingleDisruptionModePatchOutput() WorkloadPodGroupSingleDisruptionModePatchOutput {
-	return i.ToWorkloadPodGroupSingleDisruptionModePatchOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSingleDisruptionModePatchArgs) ToWorkloadPodGroupSingleDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModePatchOutput)
-}
-
-func (i WorkloadPodGroupSingleDisruptionModePatchArgs) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutput() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
-	return i.ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(context.Background())
-}
-
-func (i WorkloadPodGroupSingleDisruptionModePatchArgs) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModePatchOutput).ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(ctx)
-}
-
-// WorkloadPodGroupSingleDisruptionModePatchPtrInput is an input type that accepts WorkloadPodGroupSingleDisruptionModePatchArgs, WorkloadPodGroupSingleDisruptionModePatchPtr and WorkloadPodGroupSingleDisruptionModePatchPtrOutput values.
-// You can construct a concrete instance of `WorkloadPodGroupSingleDisruptionModePatchPtrInput` via:
-//
-//	        WorkloadPodGroupSingleDisruptionModePatchArgs{...}
-//
-//	or:
-//
-//	        nil
-type WorkloadPodGroupSingleDisruptionModePatchPtrInput interface {
-	pulumi.Input
-
-	ToWorkloadPodGroupSingleDisruptionModePatchPtrOutput() WorkloadPodGroupSingleDisruptionModePatchPtrOutput
-	ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(context.Context) WorkloadPodGroupSingleDisruptionModePatchPtrOutput
-}
-
-type workloadPodGroupSingleDisruptionModePatchPtrType WorkloadPodGroupSingleDisruptionModePatchArgs
-
-func WorkloadPodGroupSingleDisruptionModePatchPtr(v *WorkloadPodGroupSingleDisruptionModePatchArgs) WorkloadPodGroupSingleDisruptionModePatchPtrInput {
-	return (*workloadPodGroupSingleDisruptionModePatchPtrType)(v)
-}
-
-func (*workloadPodGroupSingleDisruptionModePatchPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSingleDisruptionModePatch)(nil)).Elem()
-}
-
-func (i *workloadPodGroupSingleDisruptionModePatchPtrType) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutput() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
-	return i.ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(context.Background())
-}
-
-func (i *workloadPodGroupSingleDisruptionModePatchPtrType) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WorkloadPodGroupSingleDisruptionModePatchPtrOutput)
-}
-
-// WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
-type WorkloadPodGroupSingleDisruptionModePatchOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSingleDisruptionModePatchOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModePatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSingleDisruptionModePatchOutput) ToWorkloadPodGroupSingleDisruptionModePatchOutput() WorkloadPodGroupSingleDisruptionModePatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSingleDisruptionModePatchOutput) ToWorkloadPodGroupSingleDisruptionModePatchOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSingleDisruptionModePatchOutput) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutput() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
-	return o.ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(context.Background())
-}
-
-func (o WorkloadPodGroupSingleDisruptionModePatchOutput) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadPodGroupSingleDisruptionModePatch) *WorkloadPodGroupSingleDisruptionModePatch {
-		return &v
-	}).(WorkloadPodGroupSingleDisruptionModePatchPtrOutput)
-}
-
-type WorkloadPodGroupSingleDisruptionModePatchPtrOutput struct{ *pulumi.OutputState }
-
-func (WorkloadPodGroupSingleDisruptionModePatchPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WorkloadPodGroupSingleDisruptionModePatch)(nil)).Elem()
-}
-
-func (o WorkloadPodGroupSingleDisruptionModePatchPtrOutput) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutput() WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSingleDisruptionModePatchPtrOutput) ToWorkloadPodGroupSingleDisruptionModePatchPtrOutputWithContext(ctx context.Context) WorkloadPodGroupSingleDisruptionModePatchPtrOutput {
-	return o
-}
-
-func (o WorkloadPodGroupSingleDisruptionModePatchPtrOutput) Elem() WorkloadPodGroupSingleDisruptionModePatchOutput {
-	return o.ApplyT(func(v *WorkloadPodGroupSingleDisruptionModePatch) WorkloadPodGroupSingleDisruptionModePatch {
-		if v != nil {
-			return *v
-		}
-		var ret WorkloadPodGroupSingleDisruptionModePatch
-		return ret
-	}).(WorkloadPodGroupSingleDisruptionModePatchOutput)
-}
-
 // WorkloadReference references the Workload object together with the template that was used to create a particular PodGroup.
 type WorkloadReference struct {
 	// templateName is the name of a template within the Workload object that was used to create a pod group. It must be a DNS label. This field is required.
@@ -10543,7 +8435,7 @@ func (o WorkloadReferencePatchPtrOutput) WorkloadName() pulumi.StringPtrOutput {
 
 // WorkloadSpec defines the desired state of a Workload.
 type WorkloadSpec struct {
-	// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+	// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
 	//
 	// This field is used only when the CompositePodGroup feature gate is enabled.
 	CompositePodGroupTemplates []CompositePodGroupTemplate `pulumi:"compositePodGroupTemplates"`
@@ -10566,7 +8458,7 @@ type WorkloadSpecInput interface {
 
 // WorkloadSpec defines the desired state of a Workload.
 type WorkloadSpecArgs struct {
-	// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+	// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
 	//
 	// This field is used only when the CompositePodGroup feature gate is enabled.
 	CompositePodGroupTemplates CompositePodGroupTemplateArrayInput `pulumi:"compositePodGroupTemplates"`
@@ -10603,7 +8495,7 @@ func (o WorkloadSpecOutput) ToWorkloadSpecOutputWithContext(ctx context.Context)
 	return o
 }
 
-// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
 //
 // This field is used only when the CompositePodGroup feature gate is enabled.
 func (o WorkloadSpecOutput) CompositePodGroupTemplates() CompositePodGroupTemplateArrayOutput {
@@ -10622,7 +8514,7 @@ func (o WorkloadSpecOutput) PodGroupTemplates() PodGroupTemplateArrayOutput {
 
 // WorkloadSpec defines the desired state of a Workload.
 type WorkloadSpecPatch struct {
-	// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+	// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
 	//
 	// This field is used only when the CompositePodGroup feature gate is enabled.
 	CompositePodGroupTemplates []CompositePodGroupTemplatePatch `pulumi:"compositePodGroupTemplates"`
@@ -10645,7 +8537,7 @@ type WorkloadSpecPatchInput interface {
 
 // WorkloadSpec defines the desired state of a Workload.
 type WorkloadSpecPatchArgs struct {
-	// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+	// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
 	//
 	// This field is used only when the CompositePodGroup feature gate is enabled.
 	CompositePodGroupTemplates CompositePodGroupTemplatePatchArrayInput `pulumi:"compositePodGroupTemplates"`
@@ -10733,7 +8625,7 @@ func (o WorkloadSpecPatchOutput) ToWorkloadSpecPatchPtrOutputWithContext(ctx con
 	}).(WorkloadSpecPatchPtrOutput)
 }
 
-// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
 //
 // This field is used only when the CompositePodGroup feature gate is enabled.
 func (o WorkloadSpecPatchOutput) CompositePodGroupTemplates() CompositePodGroupTemplatePatchArrayOutput {
@@ -10774,7 +8666,7 @@ func (o WorkloadSpecPatchPtrOutput) Elem() WorkloadSpecPatchOutput {
 	}).(WorkloadSpecPatchOutput)
 }
 
-// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+// compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
 //
 // This field is used only when the CompositePodGroup feature gate is enabled.
 func (o WorkloadSpecPatchPtrOutput) CompositePodGroupTemplates() CompositePodGroupTemplatePatchArrayOutput {
@@ -10911,38 +8803,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadTypeArrayInput)(nil)).Elem(), WorkloadTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadListTypeInput)(nil)).Elem(), WorkloadListTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPatchTypeInput)(nil)).Elem(), WorkloadPatchTypeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupAllDisruptionModeInput)(nil)).Elem(), WorkloadPodGroupAllDisruptionModeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupAllDisruptionModePtrInput)(nil)).Elem(), WorkloadPodGroupAllDisruptionModeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupAllDisruptionModePatchInput)(nil)).Elem(), WorkloadPodGroupAllDisruptionModePatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupAllDisruptionModePatchPtrInput)(nil)).Elem(), WorkloadPodGroupAllDisruptionModePatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyInput)(nil)).Elem(), WorkloadPodGroupBasicSchedulingPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyPtrInput)(nil)).Elem(), WorkloadPodGroupBasicSchedulingPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyPatchInput)(nil)).Elem(), WorkloadPodGroupBasicSchedulingPolicyPatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupBasicSchedulingPolicyPatchPtrInput)(nil)).Elem(), WorkloadPodGroupBasicSchedulingPolicyPatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupDisruptionModeInput)(nil)).Elem(), WorkloadPodGroupDisruptionModeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupDisruptionModePtrInput)(nil)).Elem(), WorkloadPodGroupDisruptionModeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupDisruptionModePatchInput)(nil)).Elem(), WorkloadPodGroupDisruptionModePatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupDisruptionModePatchPtrInput)(nil)).Elem(), WorkloadPodGroupDisruptionModePatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyInput)(nil)).Elem(), WorkloadPodGroupGangSchedulingPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyPtrInput)(nil)).Elem(), WorkloadPodGroupGangSchedulingPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyPatchInput)(nil)).Elem(), WorkloadPodGroupGangSchedulingPolicyPatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupGangSchedulingPolicyPatchPtrInput)(nil)).Elem(), WorkloadPodGroupGangSchedulingPolicyPatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupResourceClaimInput)(nil)).Elem(), WorkloadPodGroupResourceClaimArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupResourceClaimArrayInput)(nil)).Elem(), WorkloadPodGroupResourceClaimArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupResourceClaimPatchInput)(nil)).Elem(), WorkloadPodGroupResourceClaimPatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupResourceClaimPatchArrayInput)(nil)).Elem(), WorkloadPodGroupResourceClaimPatchArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsInput)(nil)).Elem(), WorkloadPodGroupSchedulingConstraintsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsPtrInput)(nil)).Elem(), WorkloadPodGroupSchedulingConstraintsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsPatchInput)(nil)).Elem(), WorkloadPodGroupSchedulingConstraintsPatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingConstraintsPatchPtrInput)(nil)).Elem(), WorkloadPodGroupSchedulingConstraintsPatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyInput)(nil)).Elem(), WorkloadPodGroupSchedulingPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyPtrInput)(nil)).Elem(), WorkloadPodGroupSchedulingPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyPatchInput)(nil)).Elem(), WorkloadPodGroupSchedulingPolicyPatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSchedulingPolicyPatchPtrInput)(nil)).Elem(), WorkloadPodGroupSchedulingPolicyPatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModeInput)(nil)).Elem(), WorkloadPodGroupSingleDisruptionModeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModePtrInput)(nil)).Elem(), WorkloadPodGroupSingleDisruptionModeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModePatchInput)(nil)).Elem(), WorkloadPodGroupSingleDisruptionModePatchArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPodGroupSingleDisruptionModePatchPtrInput)(nil)).Elem(), WorkloadPodGroupSingleDisruptionModePatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadReferenceInput)(nil)).Elem(), WorkloadReferenceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadReferencePtrInput)(nil)).Elem(), WorkloadReferenceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadReferencePatchInput)(nil)).Elem(), WorkloadReferencePatchArgs{})
@@ -11054,38 +8914,6 @@ func init() {
 	pulumi.RegisterOutputType(WorkloadTypeArrayOutput{})
 	pulumi.RegisterOutputType(WorkloadListTypeOutput{})
 	pulumi.RegisterOutputType(WorkloadPatchTypeOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupAllDisruptionModeOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupAllDisruptionModePtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupAllDisruptionModePatchOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupAllDisruptionModePatchPtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupBasicSchedulingPolicyOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupBasicSchedulingPolicyPtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupBasicSchedulingPolicyPatchOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupBasicSchedulingPolicyPatchPtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupDisruptionModeOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupDisruptionModePtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupDisruptionModePatchOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupDisruptionModePatchPtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupGangSchedulingPolicyOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupGangSchedulingPolicyPtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupGangSchedulingPolicyPatchOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupGangSchedulingPolicyPatchPtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupResourceClaimOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupResourceClaimArrayOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupResourceClaimPatchOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupResourceClaimPatchArrayOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingConstraintsOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingConstraintsPtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingConstraintsPatchOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingConstraintsPatchPtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingPolicyOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingPolicyPtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingPolicyPatchOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSchedulingPolicyPatchPtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSingleDisruptionModeOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSingleDisruptionModePtrOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSingleDisruptionModePatchOutput{})
-	pulumi.RegisterOutputType(WorkloadPodGroupSingleDisruptionModePatchPtrOutput{})
 	pulumi.RegisterOutputType(WorkloadReferenceOutput{})
 	pulumi.RegisterOutputType(WorkloadReferencePtrOutput{})
 	pulumi.RegisterOutputType(WorkloadReferencePatchOutput{})

@@ -5,6 +5,7 @@ package com.pulumi.kubernetes.storage.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.kubernetes.storage.v1.outputs.CSINodeDriverPatch;
+import com.pulumi.kubernetes.storage.v1.outputs.CSINodeDriverRegistrationPatch;
 import java.util.List;
 import java.util.Objects;
 import javax.annotation.Nullable;
@@ -12,14 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CSINodeSpecPatch {
     /**
-     * @return drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+     * @return driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver&#39;s NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry&#39;s nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+     * 
+     */
+    private @Nullable List<CSINodeDriverRegistrationPatch> driverRegistrations;
+    /**
+     * @return drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
      * 
      */
     private @Nullable List<CSINodeDriverPatch> drivers;
 
     private CSINodeSpecPatch() {}
     /**
-     * @return drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+     * @return driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver&#39;s NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry&#39;s nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+     * 
+     */
+    public List<CSINodeDriverRegistrationPatch> driverRegistrations() {
+        return this.driverRegistrations == null ? List.of() : this.driverRegistrations;
+    }
+    /**
+     * @return drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
      * 
      */
     public List<CSINodeDriverPatch> drivers() {
@@ -35,13 +48,24 @@ public final class CSINodeSpecPatch {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable List<CSINodeDriverRegistrationPatch> driverRegistrations;
         private @Nullable List<CSINodeDriverPatch> drivers;
         public Builder() {}
         public Builder(CSINodeSpecPatch defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.driverRegistrations = defaults.driverRegistrations;
     	      this.drivers = defaults.drivers;
         }
 
+        @CustomType.Setter
+        public Builder driverRegistrations(@Nullable List<CSINodeDriverRegistrationPatch> driverRegistrations) {
+
+            this.driverRegistrations = driverRegistrations;
+            return this;
+        }
+        public Builder driverRegistrations(CSINodeDriverRegistrationPatch... driverRegistrations) {
+            return driverRegistrations(List.of(driverRegistrations));
+        }
         @CustomType.Setter
         public Builder drivers(@Nullable List<CSINodeDriverPatch> drivers) {
 
@@ -53,6 +77,7 @@ public final class CSINodeSpecPatch {
         }
         public CSINodeSpecPatch build() {
             final var _resultValue = new CSINodeSpecPatch();
+            _resultValue.driverRegistrations = driverRegistrations;
             _resultValue.drivers = drivers;
             return _resultValue;
         }

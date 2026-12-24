@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FlowDistinguisherMethodPatch {
     /**
-     * @return `type` is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
+     * @return type is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
      * 
      */
     private @Nullable String type;
 
     private FlowDistinguisherMethodPatch() {}
     /**
-     * @return `type` is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
+     * @return type is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
      * 
      */
     public Optional<String> type() {

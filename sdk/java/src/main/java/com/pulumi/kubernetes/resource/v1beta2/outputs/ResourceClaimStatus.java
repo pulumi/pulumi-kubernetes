@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ResourceClaimStatus {
     /**
-     * @return Allocation is set once the claim has been allocated successfully.
+     * @return allocation is set once the claim has been allocated successfully.
      * 
      */
     private @Nullable AllocationResult allocation;
     /**
-     * @return Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+     * @return devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
      * 
      */
     private @Nullable List<AllocatedDeviceStatus> devices;
     /**
-     * @return ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+     * @return reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
      * 
      * In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
      * 
@@ -38,21 +38,21 @@ public final class ResourceClaimStatus {
 
     private ResourceClaimStatus() {}
     /**
-     * @return Allocation is set once the claim has been allocated successfully.
+     * @return allocation is set once the claim has been allocated successfully.
      * 
      */
     public Optional<AllocationResult> allocation() {
         return Optional.ofNullable(this.allocation);
     }
     /**
-     * @return Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+     * @return devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
      * 
      */
     public List<AllocatedDeviceStatus> devices() {
         return this.devices == null ? List.of() : this.devices;
     }
     /**
-     * @return ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+     * @return reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
      * 
      * In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
      * 

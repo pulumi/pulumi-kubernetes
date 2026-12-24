@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
     public class StatefulSetStatusArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+        /// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
         /// </summary>
         [Input("availableReplicas")]
         public Input<int>? AvailableReplicas { get; set; }
@@ -31,7 +31,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Apps.V1.StatefulSetConditionArgs>? _conditions;
 
         /// <summary>
-        /// Represents the latest available observations of a statefulset's current state.
+        /// conditions lists the latest available observations of a StatefulSet's current state.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Apps.V1.StatefulSetConditionArgs> Conditions
         {
@@ -70,7 +70,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
         public Input<int> Replicas { get; set; } = null!;
 
         /// <summary>
-        /// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+        /// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
         /// </summary>
         [Input("updateRevision")]
         public Input<string>? UpdateRevision { get; set; }

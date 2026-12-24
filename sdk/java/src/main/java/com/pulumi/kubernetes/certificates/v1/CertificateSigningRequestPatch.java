@@ -64,9 +64,17 @@ public class CertificateSigningRequestPatch extends com.pulumi.resources.CustomR
     public Output<Optional<String>> kind() {
         return Codegen.optional(this.kind);
     }
+    /**
+     * metadata is the standard object&#39;s metadata.
+     * 
+     */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
+    /**
+     * @return metadata is the standard object&#39;s metadata.
+     * 
+     */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }

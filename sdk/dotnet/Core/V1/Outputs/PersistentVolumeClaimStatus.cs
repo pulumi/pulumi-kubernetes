@@ -76,7 +76,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly string CurrentVolumeAttributesClassName;
         /// <summary>
-        /// healthStatus contains the latest controller-reported health information for the volume bound to this claim.
+        /// healthStatus contains the latest controller-reported health information for the volume bound to this claim. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.VolumeHealthStatus HealthStatus;
         /// <summary>

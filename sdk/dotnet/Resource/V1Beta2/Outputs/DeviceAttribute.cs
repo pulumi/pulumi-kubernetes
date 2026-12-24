@@ -17,41 +17,43 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
     public sealed class DeviceAttribute
     {
         /// <summary>
-        /// BoolValue is a true/false value.
+        /// bool is a true/false value.
         /// </summary>
         public readonly bool Bool;
         /// <summary>
-        /// BoolValues is a non-empty list of true/false values.
+        /// bools is a non-empty list of true/false values.
+        /// 
+        /// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         /// </summary>
         public readonly ImmutableArray<bool> Bools;
         /// <summary>
-        /// IntValue is a number.
+        /// int is a number.
         /// </summary>
         public readonly int Int;
         /// <summary>
-        /// IntValues is a non-empty list of numbers.
+        /// ints is a non-empty list of numbers.
         /// 
-        /// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+        /// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         /// </summary>
         public readonly ImmutableArray<int> Ints;
         /// <summary>
-        /// StringValue is a string. Must not be longer than 64 characters.
+        /// string is a string. Must not be longer than 64 characters.
         /// </summary>
         public readonly string String;
         /// <summary>
-        /// StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+        /// strings is a non-empty list of strings. Each string must not be longer than 64 characters.
         /// 
-        /// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+        /// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         /// </summary>
         public readonly ImmutableArray<string> Strings;
         /// <summary>
-        /// VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+        /// version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
         /// </summary>
         public readonly string Version;
         /// <summary>
-        /// VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+        /// versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
         /// 
-        /// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+        /// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         /// </summary>
         public readonly ImmutableArray<string> Versions;
 

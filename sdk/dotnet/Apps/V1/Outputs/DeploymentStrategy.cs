@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
     public sealed class DeploymentStrategy
     {
         /// <summary>
-        /// Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+        /// rollingUpdate config params. Present only if type = RollingUpdate.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Apps.V1.RollingUpdateDeployment RollingUpdate;
         /// <summary>
-        /// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+        /// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
         /// </summary>
         public readonly string Type;
 

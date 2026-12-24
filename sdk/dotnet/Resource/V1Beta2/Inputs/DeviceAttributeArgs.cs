@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
     public class DeviceAttributeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// BoolValue is a true/false value.
+        /// bool is a true/false value.
         /// </summary>
         [Input("bool")]
         public Input<bool>? Bool { get; set; }
@@ -25,7 +25,9 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         private InputList<bool>? _bools;
 
         /// <summary>
-        /// BoolValues is a non-empty list of true/false values.
+        /// bools is a non-empty list of true/false values.
+        /// 
+        /// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         /// </summary>
         public InputList<bool> Bools
         {
@@ -34,7 +36,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         }
 
         /// <summary>
-        /// IntValue is a number.
+        /// int is a number.
         /// </summary>
         [Input("int")]
         public Input<int>? Int { get; set; }
@@ -43,9 +45,9 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         private InputList<int>? _ints;
 
         /// <summary>
-        /// IntValues is a non-empty list of numbers.
+        /// ints is a non-empty list of numbers.
         /// 
-        /// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+        /// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         /// </summary>
         public InputList<int> Ints
         {
@@ -54,7 +56,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         }
 
         /// <summary>
-        /// StringValue is a string. Must not be longer than 64 characters.
+        /// string is a string. Must not be longer than 64 characters.
         /// </summary>
         [Input("string")]
         public Input<string>? String { get; set; }
@@ -63,9 +65,9 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         private InputList<string>? _strings;
 
         /// <summary>
-        /// StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+        /// strings is a non-empty list of strings. Each string must not be longer than 64 characters.
         /// 
-        /// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+        /// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         /// </summary>
         public InputList<string> Strings
         {
@@ -74,7 +76,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         }
 
         /// <summary>
-        /// VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+        /// version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }
@@ -83,9 +85,9 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         private InputList<string>? _versions;
 
         /// <summary>
-        /// VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+        /// versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
         /// 
-        /// This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+        /// This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         /// </summary>
         public InputList<string> Versions
         {

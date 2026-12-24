@@ -54,7 +54,7 @@ export class EventPatch extends pulumi.CustomResource {
     }
 
     /**
-     * What action was taken/failed regarding to the Regarding object.
+     * action is what action was taken/failed regarding to the Regarding object.
      */
     declare public readonly action: pulumi.Output<string>;
     /**
@@ -62,19 +62,19 @@ export class EventPatch extends pulumi.CustomResource {
      */
     declare public readonly apiVersion: pulumi.Output<"v1">;
     /**
-     * The number of times this event has occurred.
+     * count is the number of times this event has occurred.
      */
     declare public readonly count: pulumi.Output<number>;
     /**
-     * Time when this Event was first observed.
+     * eventTime is the time when this Event was first observed.
      */
     declare public readonly eventTime: pulumi.Output<string>;
     /**
-     * The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+     * firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
      */
     declare public readonly firstTimestamp: pulumi.Output<string>;
     /**
-     * The object that this event is about.
+     * involvedObject is the object that this event is about.
      */
     declare public readonly involvedObject: pulumi.Output<outputs.core.v1.ObjectReferencePatch>;
     /**
@@ -82,43 +82,43 @@ export class EventPatch extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"Event">;
     /**
-     * The time at which the most recent occurrence of this event was recorded.
+     * lastTimestamp is the time at which the most recent occurrence of this event was recorded.
      */
     declare public readonly lastTimestamp: pulumi.Output<string>;
     /**
-     * A human-readable description of the status of this operation.
+     * message is a human-readable description of the status of this operation.
      */
     declare public readonly message: pulumi.Output<string>;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMetaPatch>;
     /**
-     * This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+     * reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
      */
     declare public readonly reason: pulumi.Output<string>;
     /**
-     * Optional secondary object for more complex actions.
+     * related is an optional secondary object for more complex actions.
      */
     declare public readonly related: pulumi.Output<outputs.core.v1.ObjectReferencePatch>;
     /**
-     * Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      */
     declare public readonly reportingComponent: pulumi.Output<string>;
     /**
-     * ID of the controller instance, e.g. `kubelet-xyzf`.
+     * reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      */
     declare public readonly reportingInstance: pulumi.Output<string>;
     /**
-     * Data about the Event series this event represents or nil if it's a singleton Event.
+     * series is data about the Event series this event represents or nil if it's a singleton Event.
      */
     declare public readonly series: pulumi.Output<outputs.core.v1.EventSeriesPatch>;
     /**
-     * The component reporting this event. Should be a short machine understandable string.
+     * source is the component reporting this event. Should be a short machine understandable string.
      */
     declare public readonly source: pulumi.Output<outputs.core.v1.EventSourcePatch>;
     /**
-     * Type of this event (Normal, Warning), new types could be added in the future
+     * type is the type of this event (Normal, Warning), new types could be added in the future
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -181,7 +181,7 @@ export class EventPatch extends pulumi.CustomResource {
  */
 export interface EventPatchArgs {
     /**
-     * What action was taken/failed regarding to the Regarding object.
+     * action is what action was taken/failed regarding to the Regarding object.
      */
     action?: pulumi.Input<string | undefined>;
     /**
@@ -189,19 +189,19 @@ export interface EventPatchArgs {
      */
     apiVersion?: pulumi.Input<"v1" | undefined>;
     /**
-     * The number of times this event has occurred.
+     * count is the number of times this event has occurred.
      */
     count?: pulumi.Input<number | undefined>;
     /**
-     * Time when this Event was first observed.
+     * eventTime is the time when this Event was first observed.
      */
     eventTime?: pulumi.Input<string | undefined>;
     /**
-     * The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+     * firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
      */
     firstTimestamp?: pulumi.Input<string | undefined>;
     /**
-     * The object that this event is about.
+     * involvedObject is the object that this event is about.
      */
     involvedObject?: pulumi.Input<inputs.core.v1.ObjectReferencePatch | undefined>;
     /**
@@ -209,43 +209,43 @@ export interface EventPatchArgs {
      */
     kind?: pulumi.Input<"Event" | undefined>;
     /**
-     * The time at which the most recent occurrence of this event was recorded.
+     * lastTimestamp is the time at which the most recent occurrence of this event was recorded.
      */
     lastTimestamp?: pulumi.Input<string | undefined>;
     /**
-     * A human-readable description of the status of this operation.
+     * message is a human-readable description of the status of this operation.
      */
     message?: pulumi.Input<string | undefined>;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMetaPatch | undefined>;
     /**
-     * This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+     * reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
      */
     reason?: pulumi.Input<string | undefined>;
     /**
-     * Optional secondary object for more complex actions.
+     * related is an optional secondary object for more complex actions.
      */
     related?: pulumi.Input<inputs.core.v1.ObjectReferencePatch | undefined>;
     /**
-     * Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      */
     reportingComponent?: pulumi.Input<string | undefined>;
     /**
-     * ID of the controller instance, e.g. `kubelet-xyzf`.
+     * reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      */
     reportingInstance?: pulumi.Input<string | undefined>;
     /**
-     * Data about the Event series this event represents or nil if it's a singleton Event.
+     * series is data about the Event series this event represents or nil if it's a singleton Event.
      */
     series?: pulumi.Input<inputs.core.v1.EventSeriesPatch | undefined>;
     /**
-     * The component reporting this event. Should be a short machine understandable string.
+     * source is the component reporting this event. Should be a short machine understandable string.
      */
     source?: pulumi.Input<inputs.core.v1.EventSourcePatch | undefined>;
     /**
-     * Type of this event (Normal, Warning), new types could be added in the future
+     * type is the type of this event (Normal, Warning), new types could be added in the future
      */
     type?: pulumi.Input<string | undefined>;
 }

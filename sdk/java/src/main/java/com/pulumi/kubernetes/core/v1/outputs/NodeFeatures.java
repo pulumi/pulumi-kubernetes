@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeFeatures {
     /**
-     * @return SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
+     * @return supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
      * 
      */
     private @Nullable Boolean supplementalGroupsPolicy;
 
     private NodeFeatures() {}
     /**
-     * @return SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
+     * @return supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
      * 
      */
     public Optional<Boolean> supplementalGroupsPolicy() {

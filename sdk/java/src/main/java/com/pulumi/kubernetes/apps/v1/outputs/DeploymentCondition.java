@@ -13,74 +13,74 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeploymentCondition {
     /**
-     * @return Last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     private @Nullable String lastTransitionTime;
     /**
-     * @return The last time this condition was updated.
+     * @return lastUpdateTime is the last time this condition was updated.
      * 
      */
     private @Nullable String lastUpdateTime;
     /**
-     * @return A human readable message indicating details about the transition.
+     * @return message is a human readable string indicating details about the transition.
      * 
      */
     private @Nullable String message;
     /**
-     * @return The reason for the condition&#39;s last transition.
+     * @return reason for the condition&#39;s last transition.
      * 
      */
     private @Nullable String reason;
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status of the condition, one of True, False, Unknown.
      * 
      */
     private String status;
     /**
-     * @return Type of deployment condition.
+     * @return type of deployment condition.
      * 
      */
     private String type;
 
     private DeploymentCondition() {}
     /**
-     * @return Last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     public Optional<String> lastTransitionTime() {
         return Optional.ofNullable(this.lastTransitionTime);
     }
     /**
-     * @return The last time this condition was updated.
+     * @return lastUpdateTime is the last time this condition was updated.
      * 
      */
     public Optional<String> lastUpdateTime() {
         return Optional.ofNullable(this.lastUpdateTime);
     }
     /**
-     * @return A human readable message indicating details about the transition.
+     * @return message is a human readable string indicating details about the transition.
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return The reason for the condition&#39;s last transition.
+     * @return reason for the condition&#39;s last transition.
      * 
      */
     public Optional<String> reason() {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status of the condition, one of True, False, Unknown.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Type of deployment condition.
+     * @return type of deployment condition.
      * 
      */
     public String type() {

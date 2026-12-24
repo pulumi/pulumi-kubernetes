@@ -25,13 +25,13 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta1
         /// <summary>
         /// BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
         /// 
-        /// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+        /// This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
         /// </summary>
         public readonly ImmutableArray<string> BindingConditions;
         /// <summary>
         /// BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
         /// 
-        /// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+        /// This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
         /// </summary>
         public readonly ImmutableArray<string> BindingFailureConditions;
         /// <summary>
@@ -69,15 +69,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta1
         /// </summary>
         public readonly string ShareID;
         /// <summary>
-        /// SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
-        /// </summary>
-        public readonly ImmutableArray<string> SkipNodeOperations;
-        /// <summary>
         /// A copy of all tolerations specified in the request at the time when the device got allocated.
         /// 
         /// The maximum number of tolerations is 16.
         /// 
-        /// This is a beta field and requires enabling the DRADeviceTaints feature gate.
+        /// This is an alpha field and requires enabling the DRADeviceTaints feature gate.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta1.DeviceToleration> Tolerations;
 
@@ -101,8 +97,6 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta1
 
             string shareID,
 
-            ImmutableArray<string> skipNodeOperations,
-
             ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta1.DeviceToleration> tolerations)
         {
             AdminAccess = adminAccess;
@@ -114,7 +108,6 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta1
             Pool = pool;
             Request = request;
             ShareID = shareID;
-            SkipNodeOperations = skipNodeOperations;
             Tolerations = tolerations;
         }
     }

@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SysctlPatch {
     /**
-     * @return Name of a property to set
+     * @return name of a property to set
      * 
      */
     private @Nullable String name;
     /**
-     * @return Value of a property to set
+     * @return value of a property to set
      * 
      */
     private @Nullable String value;
 
     private SysctlPatch() {}
     /**
-     * @return Name of a property to set
+     * @return name of a property to set
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Value of a property to set
+     * @return value of a property to set
      * 
      */
     public Optional<String> value() {

@@ -29,6 +29,10 @@ __all__ = [
     'CSINodeDriverArgsDict',
     'CSINodeDriverPatchArgs',
     'CSINodeDriverPatchArgsDict',
+    'CSINodeDriverRegistrationArgs',
+    'CSINodeDriverRegistrationArgsDict',
+    'CSINodeDriverRegistrationPatchArgs',
+    'CSINodeDriverRegistrationPatchArgsDict',
     'CSINodeSpecArgs',
     'CSINodeSpecArgsDict',
     'CSINodeSpecPatchArgs',
@@ -998,7 +1002,7 @@ class CSIDriverSpecPatchArgs:
 
 class CSINodeArgsDict(TypedDict):
     """
-    CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+    CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. For a driver in spec.driverRegistrations, the kubelet only adds the registration, and external-attacher populates its spec.drivers entry. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
     """
     spec: pulumi.Input['CSINodeSpecArgsDict']
     """
@@ -1030,7 +1034,7 @@ class CSINodeArgs:
                  metadata: pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']] = None,
                  status: pulumi.Input[Optional['CSINodeStatusArgs']] = None):
         """
-        CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+        CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. For a driver in spec.driverRegistrations, the kubelet only adds the registration, and external-attacher populates its spec.drivers entry. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
 
         :param pulumi.Input['CSINodeSpecArgs'] spec: spec is the specification of CSINode
         :param pulumi.Input[Literal['storage.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -1127,7 +1131,7 @@ class CSINodeDriverArgsDict(TypedDict):
     """
     topology_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+    topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
     """
 
 @pulumi.input_type
@@ -1143,7 +1147,7 @@ class CSINodeDriverArgs:
         :param pulumi.Input[_builtins.str] name: name represents the name of the CSI driver that this object refers to. This MUST be the same name returned by the CSI GetPluginName() call for that driver.
         :param pulumi.Input[_builtins.str] node_id: nodeID of the node from the driver point of view. This field enables Kubernetes to communicate with storage systems that do not share the same nomenclature for nodes. For example, Kubernetes may refer to a given node as "node1", but the storage system may refer to the same node as "nodeA". When Kubernetes issues a command to the storage system to attach a volume to a specific node, it can use this field to refer to the node name using the ID that the storage system will understand, e.g. "nodeA" instead of "node1". This field is required.
         :param pulumi.Input['VolumeNodeResourcesArgs'] allocatable: allocatable represents the volume resources of a node that are available for scheduling. This field is beta.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] topology_keys: topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] topology_keys: topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "node_id", node_id)
@@ -1192,7 +1196,7 @@ class CSINodeDriverArgs:
     @pulumi.getter(name="topologyKeys")
     def topology_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+        topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
         """
         return pulumi.get(self, "topology_keys")
 
@@ -1219,7 +1223,7 @@ class CSINodeDriverPatchArgsDict(TypedDict):
     """
     topology_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+    topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
     """
 
 @pulumi.input_type
@@ -1235,7 +1239,7 @@ class CSINodeDriverPatchArgs:
         :param pulumi.Input['VolumeNodeResourcesPatchArgs'] allocatable: allocatable represents the volume resources of a node that are available for scheduling. This field is beta.
         :param pulumi.Input[_builtins.str] name: name represents the name of the CSI driver that this object refers to. This MUST be the same name returned by the CSI GetPluginName() call for that driver.
         :param pulumi.Input[_builtins.str] node_id: nodeID of the node from the driver point of view. This field enables Kubernetes to communicate with storage systems that do not share the same nomenclature for nodes. For example, Kubernetes may refer to a given node as "node1", but the storage system may refer to the same node as "nodeA". When Kubernetes issues a command to the storage system to attach a volume to a specific node, it can use this field to refer to the node name using the ID that the storage system will understand, e.g. "nodeA" instead of "node1". This field is required.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] topology_keys: topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] topology_keys: topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
         """
         if allocatable is not None:
             pulumi.set(__self__, "allocatable", allocatable)
@@ -1286,7 +1290,7 @@ class CSINodeDriverPatchArgs:
     @pulumi.getter(name="topologyKeys")
     def topology_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+        topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
         """
         return pulumi.get(self, "topology_keys")
 
@@ -1295,31 +1299,145 @@ class CSINodeDriverPatchArgs:
         pulumi.set(self, "topology_keys", value)
 
 
+class CSINodeDriverRegistrationArgsDict(TypedDict):
+    """
+    CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+    """
+    node_id: pulumi.Input[_builtins.str]
+    """
+    nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+    """
+
+@pulumi.input_type
+class CSINodeDriverRegistrationArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 node_id: pulumi.Input[_builtins.str]):
+        """
+        CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+
+        :param pulumi.Input[_builtins.str] name: name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+        :param pulumi.Input[_builtins.str] node_id: nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "node_id", node_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeID")
+    def node_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+        """
+        return pulumi.get(self, "node_id")
+
+    @node_id.setter
+    def node_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "node_id", value)
+
+
+class CSINodeDriverRegistrationPatchArgsDict(TypedDict):
+    """
+    CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+    """
+    node_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+    """
+
+@pulumi.input_type
+class CSINodeDriverRegistrationPatchArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+
+        :param pulumi.Input[_builtins.str] name: name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+        :param pulumi.Input[_builtins.str] node_id: nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if node_id is not None:
+            pulumi.set(__self__, "node_id", node_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeID")
+    def node_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+        """
+        return pulumi.get(self, "node_id")
+
+    @node_id.setter
+    def node_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "node_id", value)
+
+
 class CSINodeSpecArgsDict(TypedDict):
     """
     CSINodeSpec holds information about the specification of all CSI drivers installed on a node
     """
     drivers: pulumi.Input[Sequence[pulumi.Input['CSINodeDriverArgsDict']]]
     """
-    drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+    drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
+    """
+    driver_registrations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverRegistrationArgsDict']]]]]
+    """
+    driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
     """
 
 @pulumi.input_type
 class CSINodeSpecArgs:
     def __init__(__self__, *,
-                 drivers: pulumi.Input[Sequence[pulumi.Input['CSINodeDriverArgs']]]):
+                 drivers: pulumi.Input[Sequence[pulumi.Input['CSINodeDriverArgs']]],
+                 driver_registrations: pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverRegistrationArgs']]]] = None):
         """
         CSINodeSpec holds information about the specification of all CSI drivers installed on a node
 
-        :param pulumi.Input[Sequence[pulumi.Input['CSINodeDriverArgs']]] drivers: drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+        :param pulumi.Input[Sequence[pulumi.Input['CSINodeDriverArgs']]] drivers: drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
+        :param pulumi.Input[Sequence[pulumi.Input['CSINodeDriverRegistrationArgs']]] driver_registrations: driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
         """
         pulumi.set(__self__, "drivers", drivers)
+        if driver_registrations is not None:
+            pulumi.set(__self__, "driver_registrations", driver_registrations)
 
     @_builtins.property
     @pulumi.getter
     def drivers(self) -> pulumi.Input[Sequence[pulumi.Input['CSINodeDriverArgs']]]:
         """
-        drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+        drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
         """
         return pulumi.get(self, "drivers")
 
@@ -1327,33 +1445,65 @@ class CSINodeSpecArgs:
     def drivers(self, value: pulumi.Input[Sequence[pulumi.Input['CSINodeDriverArgs']]]):
         pulumi.set(self, "drivers", value)
 
+    @_builtins.property
+    @pulumi.getter(name="driverRegistrations")
+    def driver_registrations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverRegistrationArgs']]]]:
+        """
+        driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+        """
+        return pulumi.get(self, "driver_registrations")
+
+    @driver_registrations.setter
+    def driver_registrations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverRegistrationArgs']]]]):
+        pulumi.set(self, "driver_registrations", value)
+
 
 class CSINodeSpecPatchArgsDict(TypedDict):
     """
     CSINodeSpec holds information about the specification of all CSI drivers installed on a node
     """
+    driver_registrations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverRegistrationPatchArgsDict']]]]]
+    """
+    driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+    """
     drivers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverPatchArgsDict']]]]]
     """
-    drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+    drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
     """
 
 @pulumi.input_type
 class CSINodeSpecPatchArgs:
     def __init__(__self__, *,
+                 driver_registrations: pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverRegistrationPatchArgs']]]] = None,
                  drivers: pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverPatchArgs']]]] = None):
         """
         CSINodeSpec holds information about the specification of all CSI drivers installed on a node
 
-        :param pulumi.Input[Sequence[pulumi.Input['CSINodeDriverPatchArgs']]] drivers: drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+        :param pulumi.Input[Sequence[pulumi.Input['CSINodeDriverRegistrationPatchArgs']]] driver_registrations: driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+        :param pulumi.Input[Sequence[pulumi.Input['CSINodeDriverPatchArgs']]] drivers: drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
         """
+        if driver_registrations is not None:
+            pulumi.set(__self__, "driver_registrations", driver_registrations)
         if drivers is not None:
             pulumi.set(__self__, "drivers", drivers)
+
+    @_builtins.property
+    @pulumi.getter(name="driverRegistrations")
+    def driver_registrations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverRegistrationPatchArgs']]]]:
+        """
+        driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+        """
+        return pulumi.get(self, "driver_registrations")
+
+    @driver_registrations.setter
+    def driver_registrations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverRegistrationPatchArgs']]]]):
+        pulumi.set(self, "driver_registrations", value)
 
     @_builtins.property
     @pulumi.getter
     def drivers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CSINodeDriverPatchArgs']]]]:
         """
-        drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+        drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
         """
         return pulumi.get(self, "drivers")
 
@@ -1368,7 +1518,7 @@ class CSINodeStatusArgsDict(TypedDict):
     """
     storage_health: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['StorageHealthArgsDict']]]]]
     """
-    storageHealth contains backend health reports for CSI drivers registered on the node.
+    storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
     """
 
 @pulumi.input_type
@@ -1378,7 +1528,7 @@ class CSINodeStatusArgs:
         """
         CSINodeStatus contains health and status information for storage on a node.
 
-        :param pulumi.Input[Sequence[pulumi.Input['StorageHealthArgs']]] storage_health: storageHealth contains backend health reports for CSI drivers registered on the node.
+        :param pulumi.Input[Sequence[pulumi.Input['StorageHealthArgs']]] storage_health: storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
         """
         if storage_health is not None:
             pulumi.set(__self__, "storage_health", storage_health)
@@ -1387,7 +1537,7 @@ class CSINodeStatusArgs:
     @pulumi.getter(name="storageHealth")
     def storage_health(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StorageHealthArgs']]]]:
         """
-        storageHealth contains backend health reports for CSI drivers registered on the node.
+        storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
         """
         return pulumi.get(self, "storage_health")
 
@@ -1816,7 +1966,7 @@ class StorageHealthArgsDict(TypedDict):
     """
     health_conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['StorageHealthConditionArgsDict']]]]]
     """
-    healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+    healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
     """
 
 @pulumi.input_type
@@ -1828,7 +1978,7 @@ class StorageHealthArgs:
         StorageHealth contains storage backend health reported by a CSI driver on a node.
 
         :param pulumi.Input[_builtins.str] name: name is the CSI driver name, matching CSINodeDriver.name.
-        :param pulumi.Input[Sequence[pulumi.Input['StorageHealthConditionArgs']]] health_conditions: healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+        :param pulumi.Input[Sequence[pulumi.Input['StorageHealthConditionArgs']]] health_conditions: healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
         """
         pulumi.set(__self__, "name", name)
         if health_conditions is not None:
@@ -1850,7 +2000,7 @@ class StorageHealthArgs:
     @pulumi.getter(name="healthConditions")
     def health_conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StorageHealthConditionArgs']]]]:
         """
-        healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+        healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
         """
         return pulumi.get(self, "health_conditions")
 
@@ -1861,15 +2011,17 @@ class StorageHealthArgs:
 
 class StorageHealthConditionArgsDict(TypedDict):
     """
-    StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+    StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
     """
     reason: pulumi.Input[_builtins.str]
     """
-    reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+    reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
     """
     status: pulumi.Input[_builtins.str]
     """
-    status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+    status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.
+
+    Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
     """
     access_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1877,11 +2029,11 @@ class StorageHealthConditionArgsDict(TypedDict):
     """
     last_transition_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    lastTransitionTime is when this condition first appeared at its current state.
+    lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+    message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
     """
     volume_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1898,13 +2050,15 @@ class StorageHealthConditionArgs:
                  message: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_mode: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        StorageHealthCondition represents an adverse health condition reported by a CSI driver for its storage backend on a node.
+        StorageHealthCondition represents a health condition reported by a CSI driver for its storage backend on a node.
 
-        :param pulumi.Input[_builtins.str] reason: reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
-        :param pulumi.Input[_builtins.str] status: status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+        :param pulumi.Input[_builtins.str] reason: reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
+        :param pulumi.Input[_builtins.str] status: status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.
+               
+               Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
         :param pulumi.Input[_builtins.str] access_mode: accessMode is the access mode affected. Nil means all access modes are affected.
-        :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is when this condition first appeared at its current state.
-        :param pulumi.Input[_builtins.str] message: message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+        :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
+        :param pulumi.Input[_builtins.str] message: message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
         :param pulumi.Input[_builtins.str] volume_mode: volumeMode is the volume mode affected. Nil means both are affected.
         """
         pulumi.set(__self__, "reason", reason)
@@ -1922,7 +2076,7 @@ class StorageHealthConditionArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[_builtins.str]:
         """
-        reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters.
+        reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 bytes.
         """
         return pulumi.get(self, "reason")
 
@@ -1934,7 +2088,9 @@ class StorageHealthConditionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[_builtins.str]:
         """
-        status is the health status category. One of "StorageUnreachable", "StorageDegraded".
+        status is the health status category. Possible values are: - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy. - "StorageUnreachable": the storage backend is unreachable. - "StorageDegraded": the storage backend is functioning with reduced capability. - "StorageHealthy": the storage backend is healthy as seen from this node.
+
+        Additional values may be introduced as the CSI specification evolves. Writers that do not recognize a status may classify it as StorageHealthUnknown. Readers that do not recognize a status must use it only for health reporting and observability.
         """
         return pulumi.get(self, "status")
 
@@ -1958,7 +2114,7 @@ class StorageHealthConditionArgs:
     @pulumi.getter(name="lastTransitionTime")
     def last_transition_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        lastTransitionTime is when this condition first appeared at its current state.
+        lastTransitionTime is when this condition first appeared at its current state. lastTransitionTime remains unchanged when only the message changes.
         """
         return pulumi.get(self, "last_transition_time")
 
@@ -1970,7 +2126,7 @@ class StorageHealthConditionArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        message is a human-readable description. Maximum permitted length of a message is 1024 characters.
+        message is a human-readable description. Maximum permitted length of a message is 1024 bytes.
         """
         return pulumi.get(self, "message")
 
@@ -2569,6 +2725,12 @@ class VolumeAttributesClassArgsDict(TypedDict):
     """
     driverName is the name of the CSI driver This field is immutable.
     """
+    parameters: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
+    """
+    parameters hold volume attributes defined by the CSI driver. These values are opaque to the Kubernetes and are passed directly to the CSI driver. The underlying storage provider supports changing these attributes on an existing volume, however the parameters field itself is immutable. To invoke a volume update, a new VolumeAttributesClass should be created with new parameters, and the PersistentVolumeClaim should be updated to reference the new VolumeAttributesClass.
+
+    This field is required and must contain at least one key/value pair. The keys cannot be empty, and the maximum number of parameters is 512, with a cumulative max size of 256K. If the CSI driver rejects invalid parameters, the target PersistentVolumeClaim will be set to an "Infeasible" state in the modifyVolumeStatus field.
+    """
     api_version: NotRequired[pulumi.Input[Optional[Literal['storage.k8s.io/v1']]]]
     """
     APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -2581,41 +2743,34 @@ class VolumeAttributesClassArgsDict(TypedDict):
     """
     metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
-    parameters: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    parameters hold volume attributes defined by the CSI driver. These values are opaque to the Kubernetes and are passed directly to the CSI driver. The underlying storage provider supports changing these attributes on an existing volume, however the parameters field itself is immutable. To invoke a volume update, a new VolumeAttributesClass should be created with new parameters, and the PersistentVolumeClaim should be updated to reference the new VolumeAttributesClass.
-
-    This field is required and must contain at least one key/value pair. The keys cannot be empty, and the maximum number of parameters is 512, with a cumulative max size of 256K. If the CSI driver rejects invalid parameters, the target PersistentVolumeClaim will be set to an "Infeasible" state in the modifyVolumeStatus field.
-    """
 
 @pulumi.input_type
 class VolumeAttributesClassArgs:
     def __init__(__self__, *,
                  driver_name: pulumi.Input[_builtins.str],
+                 parameters: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
                  api_version: pulumi.Input[Optional[Literal['storage.k8s.io/v1']]] = None,
                  kind: pulumi.Input[Optional[Literal['VolumeAttributesClass']]] = None,
-                 metadata: pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']] = None,
-                 parameters: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 metadata: pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']] = None):
         """
         VolumeAttributesClass represents a specification of mutable volume attributes defined by the CSI driver. The class can be specified during dynamic provisioning of PersistentVolumeClaims, and changed in the PersistentVolumeClaim spec after provisioning.
 
         :param pulumi.Input[_builtins.str] driver_name: driverName is the name of the CSI driver This field is immutable.
-        :param pulumi.Input[Literal['storage.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-        :param pulumi.Input[Literal['VolumeAttributesClass']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: parameters hold volume attributes defined by the CSI driver. These values are opaque to the Kubernetes and are passed directly to the CSI driver. The underlying storage provider supports changing these attributes on an existing volume, however the parameters field itself is immutable. To invoke a volume update, a new VolumeAttributesClass should be created with new parameters, and the PersistentVolumeClaim should be updated to reference the new VolumeAttributesClass.
                
                This field is required and must contain at least one key/value pair. The keys cannot be empty, and the maximum number of parameters is 512, with a cumulative max size of 256K. If the CSI driver rejects invalid parameters, the target PersistentVolumeClaim will be set to an "Infeasible" state in the modifyVolumeStatus field.
+        :param pulumi.Input[Literal['storage.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+        :param pulumi.Input[Literal['VolumeAttributesClass']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         pulumi.set(__self__, "driver_name", driver_name)
+        pulumi.set(__self__, "parameters", parameters)
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'storage.k8s.io/v1')
         if kind is not None:
             pulumi.set(__self__, "kind", 'VolumeAttributesClass')
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
-        if parameters is not None:
-            pulumi.set(__self__, "parameters", parameters)
 
     @_builtins.property
     @pulumi.getter(name="driverName")
@@ -2628,6 +2783,20 @@ class VolumeAttributesClassArgs:
     @driver_name.setter
     def driver_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "driver_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def parameters(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
+        """
+        parameters hold volume attributes defined by the CSI driver. These values are opaque to the Kubernetes and are passed directly to the CSI driver. The underlying storage provider supports changing these attributes on an existing volume, however the parameters field itself is immutable. To invoke a volume update, a new VolumeAttributesClass should be created with new parameters, and the PersistentVolumeClaim should be updated to reference the new VolumeAttributesClass.
+
+        This field is required and must contain at least one key/value pair. The keys cannot be empty, and the maximum number of parameters is 512, with a cumulative max size of 256K. If the CSI driver rejects invalid parameters, the target PersistentVolumeClaim will be set to an "Infeasible" state in the modifyVolumeStatus field.
+        """
+        return pulumi.get(self, "parameters")
+
+    @parameters.setter
+    def parameters(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "parameters", value)
 
     @_builtins.property
     @pulumi.getter(name="apiVersion")
@@ -2664,20 +2833,6 @@ class VolumeAttributesClassArgs:
     @metadata.setter
     def metadata(self, value: pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]):
         pulumi.set(self, "metadata", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def parameters(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        parameters hold volume attributes defined by the CSI driver. These values are opaque to the Kubernetes and are passed directly to the CSI driver. The underlying storage provider supports changing these attributes on an existing volume, however the parameters field itself is immutable. To invoke a volume update, a new VolumeAttributesClass should be created with new parameters, and the PersistentVolumeClaim should be updated to reference the new VolumeAttributesClass.
-
-        This field is required and must contain at least one key/value pair. The keys cannot be empty, and the maximum number of parameters is 512, with a cumulative max size of 256K. If the CSI driver rejects invalid parameters, the target PersistentVolumeClaim will be set to an "Infeasible" state in the modifyVolumeStatus field.
-        """
-        return pulumi.get(self, "parameters")
-
-    @parameters.setter
-    def parameters(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "parameters", value)
 
 
 class VolumeErrorArgsDict(TypedDict):

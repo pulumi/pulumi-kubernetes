@@ -58,9 +58,17 @@ public class CertificateSigningRequest extends com.pulumi.resources.CustomResour
     public Output<String> kind() {
         return this.kind;
     }
+    /**
+     * metadata is the standard object&#39;s metadata.
+     * 
+     */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
+    /**
+     * @return metadata is the standard object&#39;s metadata.
+     * 
+     */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }

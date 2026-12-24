@@ -21,14 +21,14 @@ public final class EventSeriesPatchArgs extends com.pulumi.resources.ResourceArg
     public static final EventSeriesPatchArgs Empty = new EventSeriesPatchArgs();
 
     /**
-     * Number of occurrences in this series up to the last heartbeat time
+     * count is the number of occurrences in this series up to the last heartbeat time
      * 
      */
     @Import(name="count")
     private @Nullable Output<Integer> count;
 
     /**
-     * @return Number of occurrences in this series up to the last heartbeat time
+     * @return count is the number of occurrences in this series up to the last heartbeat time
      * 
      */
     public Optional<Output<Integer>> count() {
@@ -36,14 +36,14 @@ public final class EventSeriesPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Time of the last occurrence observed
+     * lastObservedTime is the time of the last occurrence observed
      * 
      */
     @Import(name="lastObservedTime")
     private @Nullable Output<String> lastObservedTime;
 
     /**
-     * @return Time of the last occurrence observed
+     * @return lastObservedTime is the time of the last occurrence observed
      * 
      */
     public Optional<Output<String>> lastObservedTime() {
@@ -92,7 +92,7 @@ public final class EventSeriesPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param count Number of occurrences in this series up to the last heartbeat time
+         * @param count count is the number of occurrences in this series up to the last heartbeat time
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class EventSeriesPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param count Number of occurrences in this series up to the last heartbeat time
+         * @param count count is the number of occurrences in this series up to the last heartbeat time
          * 
          * @return builder
          * 
@@ -113,7 +113,7 @@ public final class EventSeriesPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param lastObservedTime Time of the last occurrence observed
+         * @param lastObservedTime lastObservedTime is the time of the last occurrence observed
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class EventSeriesPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param lastObservedTime Time of the last occurrence observed
+         * @param lastObservedTime lastObservedTime is the time of the last occurrence observed
          * 
          * @return builder
          * 

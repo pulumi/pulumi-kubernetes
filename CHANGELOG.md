@@ -11,6 +11,7 @@
 
 ### Changed
 - Upgrade Kubernetes schema and libraries to v1.37.4.
+- Upgrade Kubernetes schema and libraries to v1.38.0.
 
 ## 4.35.1 (December 9, 2026)
 

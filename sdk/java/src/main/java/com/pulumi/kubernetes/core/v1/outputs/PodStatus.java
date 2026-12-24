@@ -5,13 +5,14 @@ package com.pulumi.kubernetes.core.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.kubernetes.core.v1.outputs.ContainerStatus;
+import com.pulumi.kubernetes.core.v1.outputs.ExtraNodeAllocatableResource;
 import com.pulumi.kubernetes.core.v1.outputs.HostIP;
 import com.pulumi.kubernetes.core.v1.outputs.NodeAllocatableResourceClaimStatus;
 import com.pulumi.kubernetes.core.v1.outputs.PodCondition;
 import com.pulumi.kubernetes.core.v1.outputs.PodExtendedResourceClaimStatus;
 import com.pulumi.kubernetes.core.v1.outputs.PodIP;
 import com.pulumi.kubernetes.core.v1.outputs.PodResourceClaimStatus;
-import com.pulumi.kubernetes.core.v1.outputs.PodVolumeHealth;
+import com.pulumi.kubernetes.core.v1.outputs.PodVolumeStatus;
 import com.pulumi.kubernetes.core.v1.outputs.ResourceRequirements;
 import java.lang.Integer;
 import java.lang.String;
@@ -24,7 +25,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodStatus {
     /**
-     * @return AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.
+     * @return AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod, plus pod.spec.overhead if specified.
      * 
      */
     private @Nullable Map<String,String> allocatedResources;
@@ -48,6 +49,13 @@ public final class PodStatus {
      * 
      */
     private @Nullable PodExtendedResourceClaimStatus extendedResourceClaimStatus;
+    /**
+     * @return extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod&#39;s DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and &#34;hugepages-&lt;size&gt;&#34;.
+     * 
+     * The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod&#39;s total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.
+     * 
+     */
+    private @Nullable List<ExtraNodeAllocatableResource> extraNodeAllocatableResources;
     /**
      * @return hostIP holds the IP address of the host to which the pod is assigned. Empty if the pod has not started yet. A pod can be assigned to a node that has a problem in kubelet which in turns mean that HostIP will not be updated even if there is a node is assigned to pod
      * 
@@ -113,7 +121,9 @@ public final class PodStatus {
      */
     private @Nullable String reason;
     /**
-     * @return Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34; Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
+     * @return Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34;
+     * 
+     * Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
      * 
      */
     private @Nullable String resize;
@@ -123,7 +133,7 @@ public final class PodStatus {
      */
     private @Nullable List<PodResourceClaimStatus> resourceClaimStatuses;
     /**
-     * @return Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources
+     * @return Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources, plus pod.spec.overhead if specified (for limits, only added to non-zero limits; kubelets prior to v1.38 may omit overhead from memory and hugepages requests when set in PodSpec.Resources).
      * 
      */
     private @Nullable ResourceRequirements resources;
@@ -133,14 +143,14 @@ public final class PodStatus {
      */
     private @Nullable String startTime;
     /**
-     * @return volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod&#39;s node.
+     * @return VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
      * 
      */
-    private @Nullable List<PodVolumeHealth> volumeHealth;
+    private @Nullable List<PodVolumeStatus> volumeStatuses;
 
     private PodStatus() {}
     /**
-     * @return AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.
+     * @return AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod, plus pod.spec.overhead if specified.
      * 
      */
     public Map<String,String> allocatedResources() {
@@ -173,6 +183,15 @@ public final class PodStatus {
      */
     public Optional<PodExtendedResourceClaimStatus> extendedResourceClaimStatus() {
         return Optional.ofNullable(this.extendedResourceClaimStatus);
+    }
+    /**
+     * @return extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod&#39;s DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and &#34;hugepages-&lt;size&gt;&#34;.
+     * 
+     * The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod&#39;s total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.
+     * 
+     */
+    public List<ExtraNodeAllocatableResource> extraNodeAllocatableResources() {
+        return this.extraNodeAllocatableResources == null ? List.of() : this.extraNodeAllocatableResources;
     }
     /**
      * @return hostIP holds the IP address of the host to which the pod is assigned. Empty if the pod has not started yet. A pod can be assigned to a node that has a problem in kubelet which in turns mean that HostIP will not be updated even if there is a node is assigned to pod
@@ -263,7 +282,9 @@ public final class PodStatus {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34; Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
+     * @return Status of resources resize desired for pod&#39;s containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to &#34;Proposed&#34;
+     * 
+     * Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
      * 
      */
     public Optional<String> resize() {
@@ -277,7 +298,7 @@ public final class PodStatus {
         return this.resourceClaimStatuses == null ? List.of() : this.resourceClaimStatuses;
     }
     /**
-     * @return Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources
+     * @return Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources, plus pod.spec.overhead if specified (for limits, only added to non-zero limits; kubelets prior to v1.38 may omit overhead from memory and hugepages requests when set in PodSpec.Resources).
      * 
      */
     public Optional<ResourceRequirements> resources() {
@@ -291,11 +312,11 @@ public final class PodStatus {
         return Optional.ofNullable(this.startTime);
     }
     /**
-     * @return volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod&#39;s node.
+     * @return VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
      * 
      */
-    public List<PodVolumeHealth> volumeHealth() {
-        return this.volumeHealth == null ? List.of() : this.volumeHealth;
+    public List<PodVolumeStatus> volumeStatuses() {
+        return this.volumeStatuses == null ? List.of() : this.volumeStatuses;
     }
 
     public static Builder builder() {
@@ -312,6 +333,7 @@ public final class PodStatus {
         private @Nullable List<ContainerStatus> containerStatuses;
         private @Nullable List<ContainerStatus> ephemeralContainerStatuses;
         private @Nullable PodExtendedResourceClaimStatus extendedResourceClaimStatus;
+        private @Nullable List<ExtraNodeAllocatableResource> extraNodeAllocatableResources;
         private @Nullable String hostIP;
         private @Nullable List<HostIP> hostIPs;
         private @Nullable List<ContainerStatus> initContainerStatuses;
@@ -328,7 +350,7 @@ public final class PodStatus {
         private @Nullable List<PodResourceClaimStatus> resourceClaimStatuses;
         private @Nullable ResourceRequirements resources;
         private @Nullable String startTime;
-        private @Nullable List<PodVolumeHealth> volumeHealth;
+        private @Nullable List<PodVolumeStatus> volumeStatuses;
         public Builder() {}
         public Builder(PodStatus defaults) {
     	      Objects.requireNonNull(defaults);
@@ -337,6 +359,7 @@ public final class PodStatus {
     	      this.containerStatuses = defaults.containerStatuses;
     	      this.ephemeralContainerStatuses = defaults.ephemeralContainerStatuses;
     	      this.extendedResourceClaimStatus = defaults.extendedResourceClaimStatus;
+    	      this.extraNodeAllocatableResources = defaults.extraNodeAllocatableResources;
     	      this.hostIP = defaults.hostIP;
     	      this.hostIPs = defaults.hostIPs;
     	      this.initContainerStatuses = defaults.initContainerStatuses;
@@ -353,7 +376,7 @@ public final class PodStatus {
     	      this.resourceClaimStatuses = defaults.resourceClaimStatuses;
     	      this.resources = defaults.resources;
     	      this.startTime = defaults.startTime;
-    	      this.volumeHealth = defaults.volumeHealth;
+    	      this.volumeStatuses = defaults.volumeStatuses;
         }
 
         @CustomType.Setter
@@ -394,6 +417,15 @@ public final class PodStatus {
 
             this.extendedResourceClaimStatus = extendedResourceClaimStatus;
             return this;
+        }
+        @CustomType.Setter
+        public Builder extraNodeAllocatableResources(@Nullable List<ExtraNodeAllocatableResource> extraNodeAllocatableResources) {
+
+            this.extraNodeAllocatableResources = extraNodeAllocatableResources;
+            return this;
+        }
+        public Builder extraNodeAllocatableResources(ExtraNodeAllocatableResource... extraNodeAllocatableResources) {
+            return extraNodeAllocatableResources(List.of(extraNodeAllocatableResources));
         }
         @CustomType.Setter
         public Builder hostIP(@Nullable String hostIP) {
@@ -507,13 +539,13 @@ public final class PodStatus {
             return this;
         }
         @CustomType.Setter
-        public Builder volumeHealth(@Nullable List<PodVolumeHealth> volumeHealth) {
+        public Builder volumeStatuses(@Nullable List<PodVolumeStatus> volumeStatuses) {
 
-            this.volumeHealth = volumeHealth;
+            this.volumeStatuses = volumeStatuses;
             return this;
         }
-        public Builder volumeHealth(PodVolumeHealth... volumeHealth) {
-            return volumeHealth(List.of(volumeHealth));
+        public Builder volumeStatuses(PodVolumeStatus... volumeStatuses) {
+            return volumeStatuses(List.of(volumeStatuses));
         }
         public PodStatus build() {
             final var _resultValue = new PodStatus();
@@ -522,6 +554,7 @@ public final class PodStatus {
             _resultValue.containerStatuses = containerStatuses;
             _resultValue.ephemeralContainerStatuses = ephemeralContainerStatuses;
             _resultValue.extendedResourceClaimStatus = extendedResourceClaimStatus;
+            _resultValue.extraNodeAllocatableResources = extraNodeAllocatableResources;
             _resultValue.hostIP = hostIP;
             _resultValue.hostIPs = hostIPs;
             _resultValue.initContainerStatuses = initContainerStatuses;
@@ -538,7 +571,7 @@ public final class PodStatus {
             _resultValue.resourceClaimStatuses = resourceClaimStatuses;
             _resultValue.resources = resources;
             _resultValue.startTime = startTime;
-            _resultValue.volumeHealth = volumeHealth;
+            _resultValue.volumeStatuses = volumeStatuses;
             return _resultValue;
         }
     }

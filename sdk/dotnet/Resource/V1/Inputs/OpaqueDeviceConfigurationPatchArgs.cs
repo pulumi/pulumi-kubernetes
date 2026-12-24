@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
     public class OpaqueDeviceConfigurationPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+        /// driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
         /// 
         /// An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
         /// 
@@ -26,7 +26,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         public Input<string>? Driver { get; set; }
 
         /// <summary>
-        /// Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+        /// parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
         /// 
         /// The length of the raw data must be smaller or equal to 10 Ki.
         /// </summary>

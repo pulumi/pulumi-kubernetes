@@ -19,14 +19,14 @@ public final class ImageVolumeStatusArgs extends com.pulumi.resources.ResourceAr
     public static final ImageVolumeStatusArgs Empty = new ImageVolumeStatusArgs();
 
     /**
-     * ImageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
+     * imageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
      * 
      */
     @Import(name="imageRef", required=true)
     private Output<String> imageRef;
 
     /**
-     * @return ImageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
+     * @return imageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
      * 
      */
     public Output<String> imageRef() {
@@ -58,7 +58,7 @@ public final class ImageVolumeStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param imageRef ImageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
+         * @param imageRef imageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
          * 
          * @return builder
          * 
@@ -69,7 +69,7 @@ public final class ImageVolumeStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param imageRef ImageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
+         * @param imageRef imageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
          * 
          * @return builder
          * 

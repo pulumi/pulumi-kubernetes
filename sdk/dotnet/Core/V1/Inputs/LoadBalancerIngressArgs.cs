@@ -16,19 +16,19 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class LoadBalancerIngressArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
+        /// hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
         /// </summary>
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }
 
         /// <summary>
-        /// IP is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
+        /// ip is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
         /// </summary>
         [Input("ip")]
         public Input<string>? Ip { get; set; }
 
         /// <summary>
-        /// IPMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to "VIP" indicates that traffic is delivered to the node with the destination set to the load-balancer's IP and port. Setting this to "Proxy" indicates that traffic is delivered to the node or pod with the destination set to the node's IP and node port or the pod's IP and port. Service implementations may use this information to adjust traffic routing.
+        /// ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to "VIP" indicates that traffic is delivered to the node with the destination set to the load-balancer's IP and port. Setting this to "Proxy" indicates that traffic is delivered to the node or pod with the destination set to the node's IP and node port or the pod's IP and port. Service implementations may use this information to adjust traffic routing.
         /// </summary>
         [Input("ipMode")]
         public Input<string>? IpMode { get; set; }
@@ -37,7 +37,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.PortStatusArgs>? _ports;
 
         /// <summary>
-        /// Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
+        /// ports is a list of records of service ports If used, every port defined in the service should have an entry in it
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.PortStatusArgs> Ports
         {

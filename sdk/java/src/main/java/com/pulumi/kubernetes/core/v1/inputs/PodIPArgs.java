@@ -19,14 +19,14 @@ public final class PodIPArgs extends com.pulumi.resources.ResourceArgs {
     public static final PodIPArgs Empty = new PodIPArgs();
 
     /**
-     * IP is the IP address assigned to the pod
+     * ip is the IP address assigned to the pod
      * 
      */
     @Import(name="ip", required=true)
     private Output<String> ip;
 
     /**
-     * @return IP is the IP address assigned to the pod
+     * @return ip is the IP address assigned to the pod
      * 
      */
     public Output<String> ip() {
@@ -58,7 +58,7 @@ public final class PodIPArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ip IP is the IP address assigned to the pod
+         * @param ip ip is the IP address assigned to the pod
          * 
          * @return builder
          * 
@@ -69,7 +69,7 @@ public final class PodIPArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ip IP is the IP address assigned to the pod
+         * @param ip ip is the IP address assigned to the pod
          * 
          * @return builder
          * 

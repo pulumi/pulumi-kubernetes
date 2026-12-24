@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Storage.V1
     public sealed class CSINodeStatus
     {
         /// <summary>
-        /// storageHealth contains backend health reports for CSI drivers registered on the node.
+        /// storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Storage.V1.StorageHealth> StorageHealth;
 

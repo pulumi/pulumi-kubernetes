@@ -22,7 +22,7 @@ namespace Pulumi.Kubernetes.Apps.V1
         public Output<string> ApiVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Items is the list of Deployments.
+        /// items is the list of Deployments.
         /// </summary>
         [Output("items")]
         public Output<ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Apps.V1.Deployment>> Items { get; private set; } = null!;
@@ -34,7 +34,7 @@ namespace Pulumi.Kubernetes.Apps.V1
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard list metadata.
+        /// metadata is the standard list metadata.
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ListMeta> Metadata { get; private set; } = null!;
@@ -109,7 +109,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Apps.V1.DeploymentArgs>? _items;
 
         /// <summary>
-        /// Items is the list of Deployments.
+        /// items is the list of Deployments.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Apps.V1.DeploymentArgs> Items
         {
@@ -124,7 +124,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard list metadata.
+        /// metadata is the standard list metadata.
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ListMetaArgs>? Metadata { get; set; }

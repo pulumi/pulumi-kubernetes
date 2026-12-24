@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PartitionTypeStatusPatch {
     /**
-     * @return Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+     * @return allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
      * 
      */
     private @Nullable Integer allocatable;
     /**
-     * @return Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
+     * @return attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
      * 
      */
     private @Nullable String attribute;
     /**
-     * @return Total is the number of devices of this partition type in the pool.
+     * @return total is the number of devices of this partition type in the pool.
      * 
      */
     private @Nullable Integer total;
     /**
-     * @return Type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
+     * @return type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
      * 
      */
     private @Nullable String type;
 
     private PartitionTypeStatusPatch() {}
     /**
-     * @return Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+     * @return allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
      * 
      */
     public Optional<Integer> allocatable() {
         return Optional.ofNullable(this.allocatable);
     }
     /**
-     * @return Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
+     * @return attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
      * 
      */
     public Optional<String> attribute() {
         return Optional.ofNullable(this.attribute);
     }
     /**
-     * @return Total is the number of devices of this partition type in the pool.
+     * @return total is the number of devices of this partition type in the pool.
      * 
      */
     public Optional<Integer> total() {
         return Optional.ofNullable(this.total);
     }
     /**
-     * @return Type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
+     * @return type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
      * 
      */
     public Optional<String> type() {

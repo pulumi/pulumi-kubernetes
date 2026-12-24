@@ -17,23 +17,23 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
     public sealed class StatefulSetConditionPatch
     {
         /// <summary>
-        /// Last time the condition transitioned from one status to another.
+        /// lastTransitionTime is the last time the condition transitioned from one status to another.
         /// </summary>
         public readonly string LastTransitionTime;
         /// <summary>
-        /// A human readable message indicating details about the transition.
+        /// message is a human readable string indicating details about the transition.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// The reason for the condition's last transition.
+        /// reason for the condition's last transition.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// Status of the condition, one of True, False, Unknown.
+        /// status of the condition, one of True, False, Unknown.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Type of statefulset condition.
+        /// type of statefulset condition.
         /// </summary>
         public readonly string Type;
 

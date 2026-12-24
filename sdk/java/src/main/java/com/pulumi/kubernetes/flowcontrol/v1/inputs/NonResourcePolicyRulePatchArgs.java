@@ -21,7 +21,7 @@ public final class NonResourcePolicyRulePatchArgs extends com.pulumi.resources.R
     public static final NonResourcePolicyRulePatchArgs Empty = new NonResourcePolicyRulePatchArgs();
 
     /**
-     * `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+     * nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
      *   - &#34;/healthz&#34; is legal
      *   - &#34;/hea*&#34; is illegal
      *   - &#34;/hea&#34; is legal but matches nothing
@@ -34,7 +34,7 @@ public final class NonResourcePolicyRulePatchArgs extends com.pulumi.resources.R
     private @Nullable Output<List<String>> nonResourceURLs;
 
     /**
-     * @return `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+     * @return nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
      *   - &#34;/healthz&#34; is legal
      *   - &#34;/hea*&#34; is illegal
      *   - &#34;/hea&#34; is legal but matches nothing
@@ -48,14 +48,14 @@ public final class NonResourcePolicyRulePatchArgs extends com.pulumi.resources.R
     }
 
     /**
-     * `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
+     * verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
      * 
      */
     @Import(name="verbs")
     private @Nullable Output<List<String>> verbs;
 
     /**
-     * @return `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
+     * @return verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
      * 
      */
     public Optional<Output<List<String>>> verbs() {
@@ -88,7 +88,7 @@ public final class NonResourcePolicyRulePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param nonResourceURLs `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+         * @param nonResourceURLs nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
          *   - &#34;/healthz&#34; is legal
          *   - &#34;/hea*&#34; is illegal
          *   - &#34;/hea&#34; is legal but matches nothing
@@ -105,7 +105,7 @@ public final class NonResourcePolicyRulePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param nonResourceURLs `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+         * @param nonResourceURLs nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
          *   - &#34;/healthz&#34; is legal
          *   - &#34;/hea*&#34; is illegal
          *   - &#34;/hea&#34; is legal but matches nothing
@@ -121,7 +121,7 @@ public final class NonResourcePolicyRulePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param nonResourceURLs `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+         * @param nonResourceURLs nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
          *   - &#34;/healthz&#34; is legal
          *   - &#34;/hea*&#34; is illegal
          *   - &#34;/hea&#34; is legal but matches nothing
@@ -137,7 +137,7 @@ public final class NonResourcePolicyRulePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param verbs `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
+         * @param verbs verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class NonResourcePolicyRulePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param verbs `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
+         * @param verbs verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class NonResourcePolicyRulePatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param verbs `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
+         * @param verbs verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
          * 
          * @return builder
          * 

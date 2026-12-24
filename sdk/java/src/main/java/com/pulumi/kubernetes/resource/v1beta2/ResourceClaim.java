@@ -21,8 +21,6 @@ import javax.annotation.Nullable;
 /**
  * ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
  * 
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- * 
  */
 @ResourceType(type="kubernetes:resource.k8s.io/v1beta2:ResourceClaim")
 public class ResourceClaim extends com.pulumi.resources.CustomResource {
@@ -55,42 +53,42 @@ public class ResourceClaim extends com.pulumi.resources.CustomResource {
         return this.kind;
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * Spec describes what is being requested and how to configure it. The spec is immutable.
+     * spec describes what is being requested and how to configure it. The spec is immutable.
      * 
      */
     @Export(name="spec", refs={ResourceClaimSpec.class}, tree="[0]")
     private Output<ResourceClaimSpec> spec;
 
     /**
-     * @return Spec describes what is being requested and how to configure it. The spec is immutable.
+     * @return spec describes what is being requested and how to configure it. The spec is immutable.
      * 
      */
     public Output<ResourceClaimSpec> spec() {
         return this.spec;
     }
     /**
-     * Status describes whether the claim is ready to use and what has been allocated.
+     * status describes whether the claim is ready to use and what has been allocated.
      * 
      */
     @Export(name="status", refs={ResourceClaimStatus.class}, tree="[0]")
     private Output</* @Nullable */ ResourceClaimStatus> status;
 
     /**
-     * @return Status describes whether the claim is ready to use and what has been allocated.
+     * @return status describes whether the claim is ready to use and what has been allocated.
      * 
      */
     public Output<Optional<ResourceClaimStatus>> status() {

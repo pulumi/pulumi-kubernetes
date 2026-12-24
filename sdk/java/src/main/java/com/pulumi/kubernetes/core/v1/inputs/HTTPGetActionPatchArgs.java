@@ -24,14 +24,14 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
     public static final HTTPGetActionPatchArgs Empty = new HTTPGetActionPatchArgs();
 
     /**
-     * Host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
+     * host is the host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
      * 
      */
     @Import(name="host")
     private @Nullable Output<String> host;
 
     /**
-     * @return Host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
+     * @return host is the host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
      * 
      */
     public Optional<Output<String>> host() {
@@ -39,14 +39,14 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Custom headers to set in the request. HTTP allows repeated headers.
+     * httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
      * 
      */
     @Import(name="httpHeaders")
     private @Nullable Output<List<HTTPHeaderPatchArgs>> httpHeaders;
 
     /**
-     * @return Custom headers to set in the request. HTTP allows repeated headers.
+     * @return httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
      * 
      */
     public Optional<Output<List<HTTPHeaderPatchArgs>>> httpHeaders() {
@@ -54,14 +54,14 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Path to access on the HTTP server.
+     * path is the path to access on the HTTP server.
      * 
      */
     @Import(name="path")
     private @Nullable Output<String> path;
 
     /**
-     * @return Path to access on the HTTP server.
+     * @return path is the path to access on the HTTP server.
      * 
      */
     public Optional<Output<String>> path() {
@@ -69,14 +69,14 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+     * port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Either<Integer,String>> port;
 
     /**
-     * @return Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+     * @return port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
      * 
      */
     public Optional<Output<Either<Integer,String>>> port() {
@@ -84,14 +84,14 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
+     * protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
+     * @return protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -99,14 +99,14 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Scheme to use for connecting to the host. Defaults to HTTP.
+     * scheme is the scheme to use for connecting to the host. Defaults to HTTP.
      * 
      */
     @Import(name="scheme")
     private @Nullable Output<String> scheme;
 
     /**
-     * @return Scheme to use for connecting to the host. Defaults to HTTP.
+     * @return scheme is the scheme to use for connecting to the host. Defaults to HTTP.
      * 
      */
     public Optional<Output<String>> scheme() {
@@ -143,7 +143,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param host Host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
+         * @param host host is the host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
          * 
          * @return builder
          * 
@@ -154,7 +154,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param host Host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
+         * @param host host is the host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param httpHeaders Custom headers to set in the request. HTTP allows repeated headers.
+         * @param httpHeaders httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param httpHeaders Custom headers to set in the request. HTTP allows repeated headers.
+         * @param httpHeaders httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param httpHeaders Custom headers to set in the request. HTTP allows repeated headers.
+         * @param httpHeaders httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param path Path to access on the HTTP server.
+         * @param path path is the path to access on the HTTP server.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param path Path to access on the HTTP server.
+         * @param path path is the path to access on the HTTP server.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param port Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param port Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param port Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param port Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param protocol Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
+         * @param protocol protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param protocol Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
+         * @param protocol protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param scheme Scheme to use for connecting to the host. Defaults to HTTP.
+         * @param scheme scheme is the scheme to use for connecting to the host. Defaults to HTTP.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class HTTPGetActionPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param scheme Scheme to use for connecting to the host. Defaults to HTTP.
+         * @param scheme scheme is the scheme to use for connecting to the host. Defaults to HTTP.
          * 
          * @return builder
          * 

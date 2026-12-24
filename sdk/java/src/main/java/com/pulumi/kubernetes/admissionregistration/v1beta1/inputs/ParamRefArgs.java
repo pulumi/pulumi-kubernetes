@@ -5,6 +5,7 @@ package com.pulumi.kubernetes.admissionregistration.v1beta1.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.meta.v1.inputs.LabelSelectorArgs;
 import java.lang.String;
 import java.util.Objects;
@@ -78,8 +79,8 @@ public final class ParamRefArgs extends com.pulumi.resources.ResourceArgs {
      * Required
      * 
      */
-    @Import(name="parameterNotFoundAction")
-    private @Nullable Output<String> parameterNotFoundAction;
+    @Import(name="parameterNotFoundAction", required=true)
+    private Output<String> parameterNotFoundAction;
 
     /**
      * @return parameterNotFoundAction controls the behavior of the binding when the resource exists, and name or selector is valid, but there are no parameters matched by the binding. If the value is set to `Allow`, then no matched parameters will be treated as successful validation by the binding. If set to `Deny`, then no matched parameters will be subject to the `failurePolicy` of the policy.
@@ -89,8 +90,8 @@ public final class ParamRefArgs extends com.pulumi.resources.ResourceArgs {
      * Required
      * 
      */
-    public Optional<Output<String>> parameterNotFoundAction() {
-        return Optional.ofNullable(this.parameterNotFoundAction);
+    public Output<String> parameterNotFoundAction() {
+        return this.parameterNotFoundAction;
     }
 
     /**
@@ -215,7 +216,7 @@ public final class ParamRefArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder parameterNotFoundAction(@Nullable Output<String> parameterNotFoundAction) {
+        public Builder parameterNotFoundAction(Output<String> parameterNotFoundAction) {
             $.parameterNotFoundAction = parameterNotFoundAction;
             return this;
         }
@@ -264,6 +265,9 @@ public final class ParamRefArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         public ParamRefArgs build() {
+            if ($.parameterNotFoundAction == null) {
+                throw new MissingRequiredPropertyException("ParamRefArgs", "parameterNotFoundAction");
+            }
             return $;
         }
     }

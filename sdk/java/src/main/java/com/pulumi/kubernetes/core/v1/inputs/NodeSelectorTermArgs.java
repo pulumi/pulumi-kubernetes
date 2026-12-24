@@ -21,14 +21,14 @@ public final class NodeSelectorTermArgs extends com.pulumi.resources.ResourceArg
     public static final NodeSelectorTermArgs Empty = new NodeSelectorTermArgs();
 
     /**
-     * A list of node selector requirements by node&#39;s labels.
+     * matchExpressions is a list of node selector requirements by node&#39;s labels.
      * 
      */
     @Import(name="matchExpressions")
     private @Nullable Output<List<NodeSelectorRequirementArgs>> matchExpressions;
 
     /**
-     * @return A list of node selector requirements by node&#39;s labels.
+     * @return matchExpressions is a list of node selector requirements by node&#39;s labels.
      * 
      */
     public Optional<Output<List<NodeSelectorRequirementArgs>>> matchExpressions() {
@@ -36,14 +36,14 @@ public final class NodeSelectorTermArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * A list of node selector requirements by node&#39;s fields.
+     * matchFields is a list of node selector requirements by node&#39;s fields.
      * 
      */
     @Import(name="matchFields")
     private @Nullable Output<List<NodeSelectorRequirementArgs>> matchFields;
 
     /**
-     * @return A list of node selector requirements by node&#39;s fields.
+     * @return matchFields is a list of node selector requirements by node&#39;s fields.
      * 
      */
     public Optional<Output<List<NodeSelectorRequirementArgs>>> matchFields() {
@@ -76,7 +76,7 @@ public final class NodeSelectorTermArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchExpressions A list of node selector requirements by node&#39;s labels.
+         * @param matchExpressions matchExpressions is a list of node selector requirements by node&#39;s labels.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class NodeSelectorTermArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchExpressions A list of node selector requirements by node&#39;s labels.
+         * @param matchExpressions matchExpressions is a list of node selector requirements by node&#39;s labels.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class NodeSelectorTermArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchExpressions A list of node selector requirements by node&#39;s labels.
+         * @param matchExpressions matchExpressions is a list of node selector requirements by node&#39;s labels.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class NodeSelectorTermArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchFields A list of node selector requirements by node&#39;s fields.
+         * @param matchFields matchFields is a list of node selector requirements by node&#39;s fields.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class NodeSelectorTermArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchFields A list of node selector requirements by node&#39;s fields.
+         * @param matchFields matchFields is a list of node selector requirements by node&#39;s fields.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class NodeSelectorTermArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param matchFields A list of node selector requirements by node&#39;s fields.
+         * @param matchFields matchFields is a list of node selector requirements by node&#39;s fields.
          * 
          * @return builder
          * 

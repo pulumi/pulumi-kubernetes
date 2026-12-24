@@ -16,25 +16,25 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3
     public class PartitionTypeStatusArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+        /// allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
         /// </summary>
         [Input("allocatable", required: true)]
         public Input<int> Allocatable { get; set; } = null!;
 
         /// <summary>
-        /// Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+        /// attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
         /// </summary>
         [Input("attribute", required: true)]
         public Input<string> Attribute { get; set; } = null!;
 
         /// <summary>
-        /// Total is the number of devices of this partition type in the pool.
+        /// total is the number of devices of this partition type in the pool.
         /// </summary>
         [Input("total", required: true)]
         public Input<int> Total { get; set; } = null!;
 
         /// <summary>
-        /// Type is the partition type value (e.g. "Full" or "Half").
+        /// type is the partition type value (e.g. "Full" or "Half").
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

@@ -22,14 +22,14 @@ public final class DeviceTaintRuleSpecArgs extends com.pulumi.resources.Resource
     public static final DeviceTaintRuleSpecArgs Empty = new DeviceTaintRuleSpecArgs();
 
     /**
-     * DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+     * deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
      * 
      */
     @Import(name="deviceSelector")
     private @Nullable Output<DeviceTaintSelectorArgs> deviceSelector;
 
     /**
-     * @return DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+     * @return deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
      * 
      */
     public Optional<Output<DeviceTaintSelectorArgs>> deviceSelector() {
@@ -37,14 +37,14 @@ public final class DeviceTaintRuleSpecArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The taint that gets applied to matching devices.
+     * taint is the taint that gets applied to matching devices.
      * 
      */
     @Import(name="taint", required=true)
     private Output<DeviceTaintArgs> taint;
 
     /**
-     * @return The taint that gets applied to matching devices.
+     * @return taint is the taint that gets applied to matching devices.
      * 
      */
     public Output<DeviceTaintArgs> taint() {
@@ -77,7 +77,7 @@ public final class DeviceTaintRuleSpecArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param deviceSelector DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+         * @param deviceSelector deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
          * 
          * @return builder
          * 
@@ -88,7 +88,7 @@ public final class DeviceTaintRuleSpecArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param deviceSelector DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+         * @param deviceSelector deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class DeviceTaintRuleSpecArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param taint The taint that gets applied to matching devices.
+         * @param taint taint is the taint that gets applied to matching devices.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class DeviceTaintRuleSpecArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param taint The taint that gets applied to matching devices.
+         * @param taint taint is the taint that gets applied to matching devices.
          * 
          * @return builder
          * 
