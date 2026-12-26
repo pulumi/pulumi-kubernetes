@@ -13,6 +13,15 @@ import (
 )
 
 // Role is a namespaced, logical grouping of PolicyRules that can be referenced as a unit by a RoleBinding. Deprecated in v1.17 in favor of rbac.authorization.k8s.io/v1 Role, and will no longer be served in v1.20.
+//
+// ## Import
+//
+// An existing Role can be imported using its type token, a name for the resource in your Pulumi program,
+// and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+//
+// ```sh
+// $ pulumi import kubernetes:rbac.authorization.k8s.io/v1beta1:Role myRole my-namespace/my-role
+// ```
 type Role struct {
 	pulumi.CustomResourceState
 

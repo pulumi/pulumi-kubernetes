@@ -32,6 +32,15 @@ import * as utilities from "../../utilities";
  * time out and mark the resource update as Failed. You can override the default timeout value
  * by setting the 'customTimeouts' option on the resource.
  *
+ * ## Import
+ *
+ * An existing Deployment can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:apps/v1beta1:Deployment myDeployment my-namespace/my-deployment
+ * ```
+ *
  * @deprecated apps/v1beta1/Deployment is deprecated by apps/v1/Deployment and not supported by Kubernetes v1.16+ clusters.
  */
 export class Deployment extends pulumi.CustomResource {

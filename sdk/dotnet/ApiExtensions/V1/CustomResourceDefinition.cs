@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.ApiExtensions.V1
 {
     /// <summary>
     /// CustomResourceDefinition represents a resource that should be exposed on the API server.  Its name MUST be in the format &lt;.spec.name&gt;.&lt;.spec.group&gt;.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing CustomResourceDefinition can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:apiextensions.k8s.io/v1:CustomResourceDefinition myCustomResourceDefinition my-customresourcedefinition
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:apiextensions.k8s.io/v1:CustomResourceDefinition")]
     public partial class CustomResourceDefinition : KubernetesResource

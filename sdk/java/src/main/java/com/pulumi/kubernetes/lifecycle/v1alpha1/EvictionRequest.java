@@ -29,6 +29,15 @@ import javax.annotation.Nullable;
  * 
  * If all requesters withdraw their eviction intent for a common target, the eviction will be canceled. Deleting an EvictionRequest also counts as a withdrawal. Once all EvictionRequest of a target are removed, the corresponding Evictions are eventually garbage collected.
  * 
+ * ## Import
+ * 
+ * An existing EvictionRequest can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:lifecycle.k8s.io/v1alpha1:EvictionRequest myEvictionRequest my-namespace/my-evictionrequest
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:lifecycle.k8s.io/v1alpha1:EvictionRequest")
 public class EvictionRequest extends com.pulumi.resources.CustomResource {

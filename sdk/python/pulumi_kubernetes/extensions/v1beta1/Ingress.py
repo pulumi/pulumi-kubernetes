@@ -121,6 +121,15 @@ class Ingress(pulumi.CustomResource):
         time out and mark the resource update as Failed. You can override the default timeout value
         by setting the 'customTimeouts' option on the resource.
 
+        ## Import
+
+        An existing Ingress can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+
+        ```sh
+        $ pulumi import kubernetes:extensions/v1beta1:Ingress myIngress my-namespace/my-ingress
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['extensions/v1beta1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -150,6 +159,15 @@ class Ingress(pulumi.CustomResource):
         If the Ingress has not reached a Ready state after 10 minutes, it will
         time out and mark the resource update as Failed. You can override the default timeout value
         by setting the 'customTimeouts' option on the resource.
+
+        ## Import
+
+        An existing Ingress can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+
+        ```sh
+        $ pulumi import kubernetes:extensions/v1beta1:Ingress myIngress my-namespace/my-ingress
+        ```
 
         :param str resource_name: The name of the resource.
         :param IngressInitArgs args: The arguments to use to populate this resource's properties.

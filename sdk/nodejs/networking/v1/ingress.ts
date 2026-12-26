@@ -90,6 +90,15 @@ import * as utilities from "../../utilities";
  *     },
  * });
  * ```
+ *
+ * ## Import
+ *
+ * An existing Ingress can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:networking.k8s.io/v1:Ingress myIngress my-namespace/my-ingress
+ * ```
  */
 export class Ingress extends pulumi.CustomResource {
     /**

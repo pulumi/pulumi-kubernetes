@@ -17,6 +17,15 @@ import javax.annotation.Nullable;
 /**
  * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
  * 
+ * ## Import
+ * 
+ * An existing Binding can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:core/v1:Binding myBinding my-namespace/my-binding
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:core/v1:Binding")
 public class Binding extends com.pulumi.resources.CustomResource {

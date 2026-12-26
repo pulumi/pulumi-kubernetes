@@ -106,6 +106,15 @@ class RuntimeClass(pulumi.CustomResource):
         """
         RuntimeClass defines a class of container runtime supported in the cluster. The RuntimeClass is used to determine which container runtime is used to run all containers in a pod. RuntimeClasses are (currently) manually defined by a user or cluster provisioner, and referenced in the PodSpec. The Kubelet is responsible for resolving the RuntimeClassName reference before running the pod.  For more details, see https://git.k8s.io/enhancements/keps/sig-node/runtime-class.md
 
+        ## Import
+
+        An existing RuntimeClass can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:node.k8s.io/v1alpha1:RuntimeClass myRuntimeClass my-runtimeclass
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['node.k8s.io/v1alpha1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -121,6 +130,15 @@ class RuntimeClass(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         RuntimeClass defines a class of container runtime supported in the cluster. The RuntimeClass is used to determine which container runtime is used to run all containers in a pod. RuntimeClasses are (currently) manually defined by a user or cluster provisioner, and referenced in the PodSpec. The Kubelet is responsible for resolving the RuntimeClassName reference before running the pod.  For more details, see https://git.k8s.io/enhancements/keps/sig-node/runtime-class.md
+
+        ## Import
+
+        An existing RuntimeClass can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:node.k8s.io/v1alpha1:RuntimeClass myRuntimeClass my-runtimeclass
+        ```
 
         :param str resource_name: The name of the resource.
         :param RuntimeClassInitArgs args: The arguments to use to populate this resource's properties.

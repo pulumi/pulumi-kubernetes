@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * PodSecurityPolicy governs the ability to make requests that affect the Security Context that will be applied to a pod and container.
+ *
+ * ## Import
+ *
+ * An existing PodSecurityPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:policy/v1beta1:PodSecurityPolicy myPodSecurityPolicy my-podsecuritypolicy
+ * ```
  */
 export class PodSecurityPolicy extends pulumi.CustomResource {
     /**

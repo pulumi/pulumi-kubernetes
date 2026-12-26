@@ -21,6 +21,15 @@ import javax.annotation.Nullable;
 /**
  * PodGroup represents a runtime instance of pods grouped together. PodGroups are created by workload controllers (Job, LWS, JobSet, etc...) from Workload.podGroupTemplates. PodGroup API enablement is toggled by the GenericWorkload feature gate.
  * 
+ * ## Import
+ * 
+ * An existing PodGroup can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:scheduling.k8s.io/v1beta1:PodGroup myPodGroup my-namespace/my-podgroup
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:scheduling.k8s.io/v1beta1:PodGroup")
 public class PodGroup extends com.pulumi.resources.CustomResource {

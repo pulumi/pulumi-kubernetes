@@ -26,6 +26,15 @@ import * as utilities from "../../utilities";
  * time out and mark the resource update as Failed. You can override the default timeout value
  * by setting the 'customTimeouts' option on the resource.
  *
+ * ## Import
+ *
+ * An existing StatefulSet can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:apps/v1beta1:StatefulSet myStatefulSet my-namespace/my-statefulset
+ * ```
+ *
  * @deprecated apps/v1beta1/StatefulSet is deprecated by apps/v1/StatefulSet and not supported by Kubernetes v1.16+ clusters.
  */
 export class StatefulSet extends pulumi.CustomResource {

@@ -21,6 +21,15 @@ import javax.annotation.Nullable;
  * 
  * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
  * 
+ * ## Import
+ * 
+ * An existing DeviceClass can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:resource.k8s.io/v1beta2:DeviceClass myDeviceClass my-namespace/my-deviceclass
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:resource.k8s.io/v1beta2:DeviceClass")
 public class DeviceClass extends com.pulumi.resources.CustomResource {

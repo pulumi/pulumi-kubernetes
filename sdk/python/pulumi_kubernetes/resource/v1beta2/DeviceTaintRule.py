@@ -109,6 +109,15 @@ class DeviceTaintRule(pulumi.CustomResource):
         """
         DeviceTaintRule adds one taint to all devices which match the selector. This has the same effect as if the taint was specified directly in the ResourceSlice by the DRA driver.
 
+        ## Import
+
+        An existing DeviceTaintRule can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:resource.k8s.io/v1beta2:DeviceTaintRule myDeviceTaintRule my-namespace/my-devicetaintrule
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['resource.k8s.io/v1beta2']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -126,6 +135,15 @@ class DeviceTaintRule(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         DeviceTaintRule adds one taint to all devices which match the selector. This has the same effect as if the taint was specified directly in the ResourceSlice by the DRA driver.
+
+        ## Import
+
+        An existing DeviceTaintRule can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:resource.k8s.io/v1beta2:DeviceTaintRule myDeviceTaintRule my-namespace/my-devicetaintrule
+        ```
 
         :param str resource_name: The name of the resource.
         :param DeviceTaintRuleInitArgs args: The arguments to use to populate this resource's properties.

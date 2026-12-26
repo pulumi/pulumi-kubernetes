@@ -106,6 +106,15 @@ class MutatingWebhookConfiguration(pulumi.CustomResource):
         """
         MutatingWebhookConfiguration describes the configuration of and admission webhook that accept or reject and may change the object.
 
+        ## Import
+
+        An existing MutatingWebhookConfiguration can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:admissionregistration.k8s.io/v1:MutatingWebhookConfiguration myMutatingWebhookConfiguration my-mutatingwebhookconfiguration
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['admissionregistration.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -121,6 +130,15 @@ class MutatingWebhookConfiguration(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         MutatingWebhookConfiguration describes the configuration of and admission webhook that accept or reject and may change the object.
+
+        ## Import
+
+        An existing MutatingWebhookConfiguration can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:admissionregistration.k8s.io/v1:MutatingWebhookConfiguration myMutatingWebhookConfiguration my-mutatingwebhookconfiguration
+        ```
 
         :param str resource_name: The name of the resource.
         :param MutatingWebhookConfigurationInitArgs args: The arguments to use to populate this resource's properties.

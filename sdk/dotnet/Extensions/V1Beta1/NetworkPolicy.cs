@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Extensions.V1Beta1
 {
     /// <summary>
     /// DEPRECATED 1.9 - This group version of NetworkPolicy is deprecated by networking/v1/NetworkPolicy. NetworkPolicy describes what network traffic is allowed for a set of Pods
+    /// 
+    /// ## Import
+    /// 
+    /// An existing NetworkPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:extensions/v1beta1:NetworkPolicy myNetworkPolicy my-namespace/my-networkpolicy
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:extensions/v1beta1:NetworkPolicy")]
     public partial class NetworkPolicy : KubernetesResource

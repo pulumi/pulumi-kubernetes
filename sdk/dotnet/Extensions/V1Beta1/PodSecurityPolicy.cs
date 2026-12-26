@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Extensions.V1Beta1
 {
     /// <summary>
     /// PodSecurityPolicy governs the ability to make requests that affect the Security Context that will be applied to a pod and container. Deprecated: use PodSecurityPolicy from policy API Group instead.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing PodSecurityPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:extensions/v1beta1:PodSecurityPolicy myPodSecurityPolicy my-podsecuritypolicy
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:extensions/v1beta1:PodSecurityPolicy")]
     public partial class PodSecurityPolicy : KubernetesResource

@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * EndpointSlice represents a subset of the endpoints that implement a service. For a given service there may be multiple EndpointSlice objects, selected by labels, which must be joined to produce the full set of endpoints.
+ *
+ * ## Import
+ *
+ * An existing EndpointSlice can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:discovery.k8s.io/v1beta1:EndpointSlice myEndpointSlice my-namespace/my-endpointslice
+ * ```
  */
 export class EndpointSlice extends pulumi.CustomResource {
     /**

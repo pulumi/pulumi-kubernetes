@@ -22,6 +22,15 @@ import javax.annotation.Nullable;
 /**
  * Event is a report of an event somewhere in the cluster. It generally denotes some state change in the system.
  * 
+ * ## Import
+ * 
+ * An existing Event can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:events.k8s.io/v1beta1:Event myEvent my-namespace/my-event
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:events.k8s.io/v1beta1:Event")
 public class Event extends com.pulumi.resources.CustomResource {

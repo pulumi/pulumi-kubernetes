@@ -33,6 +33,15 @@ namespace Pulumi.Kubernetes.Extensions.V1Beta1
     /// If the Deployment has not reached a Ready state after 10 minutes, it will
     /// time out and mark the resource update as Failed. You can override the default timeout value
     /// by setting the 'customTimeouts' option on the resource.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing Deployment can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:extensions/v1beta1:Deployment myDeployment my-namespace/my-deployment
+    /// ```
     /// </summary>
     [Obsolete(@"extensions/v1beta1/Deployment is deprecated by apps/v1/Deployment and not supported by Kubernetes v1.16+ clusters.")]
     [KubernetesResourceType("kubernetes:extensions/v1beta1:Deployment")]

@@ -43,6 +43,15 @@ import javax.annotation.Nullable;
  * time out and mark the resource update as Failed. You can override the default timeout value
  * by setting the &#39;customTimeouts&#39; option on the resource.
  * 
+ * ## Import
+ * 
+ * An existing Deployment can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:extensions/v1beta1:Deployment myDeployment my-namespace/my-deployment
+ * ```
+ * 
  * @deprecated extensions/v1beta1/Deployment is deprecated by apps/v1/Deployment and not supported by Kubernetes v1.16+ clusters.
  * 
  */

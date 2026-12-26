@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Resource.V1Alpha2
 {
     /// <summary>
     /// ResourceSlice provides information about available resources on individual nodes.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing ResourceSlice can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:resource.k8s.io/v1alpha2:ResourceSlice myResourceSlice my-namespace/my-resourceslice
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:resource.k8s.io/v1alpha2:ResourceSlice")]
     public partial class ResourceSlice : KubernetesResource
