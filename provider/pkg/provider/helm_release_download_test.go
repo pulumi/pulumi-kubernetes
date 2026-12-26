@@ -19,14 +19,20 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"helm.sh/helm/v3/pkg/action"
 	helmchart "helm.sh/helm/v3/pkg/chart"
+	"helm.sh/helm/v3/pkg/chart/loader"
 	"helm.sh/helm/v3/pkg/chartutil"
+	"helm.sh/helm/v3/pkg/cli"
 	"helm.sh/helm/v3/pkg/downloader"
 	"helm.sh/helm/v3/pkg/getter"
 )
@@ -185,6 +191,116 @@ func TestDownloadChartWithGitHubReleaseAssetRetry(t *testing.T) {
 			assert.Equal(t, chartBytes, downloaded)
 		})
 	}
+}
+
+func TestLocateChartCachesPinnedVersions(t *testing.T) {
+	const index = `apiVersion: v1
+entries:
+  chart:
+  - apiVersion: v2
+    name: chart
+    version: 1.0.0
+    urls: [chart-1.0.0.tgz]
+  - apiVersion: v2
+    name: chart
+    version: v2.0.0
+    urls: [chart-v2.0.0.tgz]
+`
+	archives := map[string][]byte{}
+	for _, repo := range []string{"a", "b"} {
+		archive, err := chartutil.Save(&helmchart.Chart{Metadata: &helmchart.Metadata{
+			APIVersion:  "v2",
+			Name:        "chart",
+			Version:     "1.0.0",
+			Description: repo,
+		}}, t.TempDir())
+		require.NoError(t, err)
+		archives[repo], err = os.ReadFile(archive)
+		require.NoError(t, err)
+	}
+	vArchive, err := chartutil.Save(&helmchart.Chart{Metadata: &helmchart.Metadata{
+		APIVersion: "v2",
+		Name:       "chart",
+		Version:    "v2.0.0",
+	}}, t.TempDir())
+	require.NoError(t, err)
+	vBytes, err := os.ReadFile(vArchive)
+	require.NoError(t, err)
+
+	var requests atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requests.Add(1)
+		repo, file, _ := strings.Cut(strings.TrimPrefix(r.URL.Path, "/"), "/")
+		switch file {
+		case "index.yaml":
+			_, _ = w.Write([]byte(index))
+		case "chart-1.0.0.tgz":
+			_, _ = w.Write(archives[repo])
+		case "chart-v2.0.0.tgz":
+			_, _ = w.Write(vBytes)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	t.Cleanup(srv.Close)
+
+	t.Setenv("HELM_CACHE_HOME", t.TempDir())
+	t.Setenv("HELM_PLUGINS", t.TempDir())
+	settings := cli.New()
+	settings.RepositoryCache = t.TempDir()
+	settings.RepositoryConfig = filepath.Join(t.TempDir(), "repositories.yaml")
+
+	locate := func(t *testing.T, repo, version string, verify bool) (string, int32, error) {
+		t.Helper()
+		before := requests.Load()
+		cpo := &action.ChartPathOptions{RepoURL: srv.URL + "/" + repo, Version: version, Verify: verify}
+		path, err := locateChart(cpo, nil, "chart", settings)
+		return path, requests.Load() - before, err
+	}
+
+	pathA, n, err := locate(t, "a", "1.0.0", false)
+	require.NoError(t, err)
+	assert.Positive(t, n)
+
+	t.Run("exact version is served from the cache", func(t *testing.T) {
+		path, n, err := locate(t, "a", "1.0.0", false)
+		require.NoError(t, err)
+		assert.Zero(t, n)
+		assert.Equal(t, pathA, path)
+		assert.True(t, filepath.IsAbs(path))
+	})
+
+	t.Run("v-prefixed exact version is served from the cache", func(t *testing.T) {
+		first, n, err := locate(t, "a", "v2.0.0", false)
+		require.NoError(t, err)
+		assert.Positive(t, n)
+		second, n, err := locate(t, "a", "v2.0.0", false)
+		require.NoError(t, err)
+		assert.Zero(t, n)
+		assert.Equal(t, first, second)
+	})
+
+	t.Run("version range is not cached", func(t *testing.T) {
+		_, n, err := locate(t, "a", "^1.0.0", false)
+		require.NoError(t, err)
+		assert.Positive(t, n)
+	})
+
+	t.Run("same chart from another repo gets its own entry", func(t *testing.T) {
+		pathB, _, err := locate(t, "b", "1.0.0", false)
+		require.NoError(t, err)
+		assert.NotEqual(t, pathA, pathB)
+		for path, repo := range map[string]string{pathA: "a", pathB: "b"} {
+			c, err := loader.Load(path)
+			require.NoError(t, err)
+			assert.Equal(t, repo, c.Metadata.Description)
+		}
+	})
+
+	t.Run("verify bypasses the cache", func(t *testing.T) {
+		_, n, _ := locate(t, "a", "1.0.0", true)
+		assert.Positive(t, n)
+	})
 }
 
 type chartDownloadRoundTripper func(*http.Request) (*http.Response, error)
