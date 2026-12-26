@@ -16,17 +16,21 @@ package provider
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
 	"net/url"
 	"os"
+	"path"
 	"path/filepath"
 	"reflect"
 	"strings"
 	"time"
 
+	"github.com/Masterminds/semver/v3"
 	pbempty "github.com/golang/protobuf/ptypes/empty"
 	"github.com/mitchellh/mapstructure"
 	"helm.sh/helm/v3/pkg/action"
@@ -1608,6 +1612,17 @@ func locateChart(cpo *action.ChartPathOptions, registryClient *registry.Client, 
 		}
 	}
 
+	var cachePath string
+	if _, err := semver.StrictNewVersion(strings.TrimPrefix(version, "v")); err == nil && !cpo.Verify {
+		cachePath, err = pinnedChartCachePath(settings.RepositoryCache, cpo.RepoURL, name, version)
+		if err != nil {
+			return "", err
+		}
+		if _, err := os.Stat(cachePath); err == nil {
+			return cachePath, nil
+		}
+	}
+
 	// If local chart not found, try to download it.
 	dl := downloader.ChartDownloader{
 		Out:     os.Stdout,
@@ -1667,8 +1682,27 @@ func locateChart(cpo *action.ChartPathOptions, registryClient *registry.Client, 
 		return "", err
 	}
 
-	filename, err := downloadChartWithGitHubReleaseAssetRetry(&dl, name, version, settings.RepositoryCache)
+	dest := settings.RepositoryCache
+	if cachePath != "" {
+		if err := os.MkdirAll(filepath.Dir(cachePath), 0o755); err != nil {
+			return "", err
+		}
+		tmp, err := os.MkdirTemp(filepath.Dir(cachePath), ".download-")
+		if err != nil {
+			return "", err
+		}
+		defer os.RemoveAll(tmp)
+		dest = tmp
+	}
+
+	filename, err := downloadChartWithGitHubReleaseAssetRetry(&dl, name, version, dest)
 	if err == nil {
+		if cachePath != "" {
+			if err := os.Rename(filename, cachePath); err != nil {
+				return "", err
+			}
+			return cachePath, nil
+		}
 		lname, err := filepath.Abs(filename)
 		if err != nil {
 			return filename, err
@@ -1684,6 +1718,15 @@ func locateChart(cpo *action.ChartPathOptions, registryClient *registry.Client, 
 	}
 
 	return filename, fmt.Errorf("failed to download %q%s", name, atVersion)
+}
+
+// pinnedChartCachePath keys the archive by repository as well as chart, since different
+// repositories can publish different charts under the same name and version.
+func pinnedChartCachePath(repositoryCache, repoURL, name, version string) (string, error) {
+	key := sha256.Sum256([]byte(repoURL + "\x00" + name))
+	p := filepath.Join(repositoryCache, "pulumi", hex.EncodeToString(key[:8]),
+		fmt.Sprintf("%s-%s.tgz", path.Base(name), version))
+	return filepath.Abs(p)
 }
 
 func downloadChartWithGitHubReleaseAssetRetry(
