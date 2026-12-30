@@ -10,6 +10,7 @@
 ### Fixed
 
 ### Changed
+- [#4786](https://github.com/pulumi/pulumi-kubernetes/issues/4786) `helm.v3.Release` reuses cached charts for exact versions instead of downloading them on every run.
 - Upgrade Kubernetes schema and libraries to v1.37.4.
 
 ## 4.35.1 (December 9, 2026)
