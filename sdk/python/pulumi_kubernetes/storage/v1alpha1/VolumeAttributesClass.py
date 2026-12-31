@@ -124,6 +124,15 @@ class VolumeAttributesClass(pulumi.CustomResource):
         """
         VolumeAttributesClass represents a specification of mutable volume attributes defined by the CSI driver. The class can be specified during dynamic provisioning of PersistentVolumeClaims, and changed in the PersistentVolumeClaim spec after provisioning.
 
+        ## Import
+
+        An existing VolumeAttributesClass can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:storage.k8s.io/v1alpha1:VolumeAttributesClass myVolumeAttributesClass my-namespace/my-volumeattributesclass
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['storage.k8s.io/v1alpha1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -142,6 +151,15 @@ class VolumeAttributesClass(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         VolumeAttributesClass represents a specification of mutable volume attributes defined by the CSI driver. The class can be specified during dynamic provisioning of PersistentVolumeClaims, and changed in the PersistentVolumeClaim spec after provisioning.
+
+        ## Import
+
+        An existing VolumeAttributesClass can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:storage.k8s.io/v1alpha1:VolumeAttributesClass myVolumeAttributesClass my-namespace/my-volumeattributesclass
+        ```
 
         :param str resource_name: The name of the resource.
         :param VolumeAttributesClassInitArgs args: The arguments to use to populate this resource's properties.

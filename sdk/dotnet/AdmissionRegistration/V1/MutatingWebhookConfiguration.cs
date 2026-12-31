@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.AdmissionRegistration.V1
 {
     /// <summary>
     /// MutatingWebhookConfiguration describes the configuration of and admission webhook that accept or reject and may change the object.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing MutatingWebhookConfiguration can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:admissionregistration.k8s.io/v1:MutatingWebhookConfiguration myMutatingWebhookConfiguration my-mutatingwebhookconfiguration
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:admissionregistration.k8s.io/v1:MutatingWebhookConfiguration")]
     public partial class MutatingWebhookConfiguration : KubernetesResource

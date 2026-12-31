@@ -208,6 +208,15 @@ class StorageClass(pulumi.CustomResource):
 
         StorageClasses are non-namespaced; the name of the storage class according to etcd is in ObjectMeta.Name.
 
+        ## Import
+
+        An existing StorageClass can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:storage.k8s.io/v1beta1:StorageClass myStorageClass my-storageclass
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] allow_volume_expansion: AllowVolumeExpansion shows whether the storage class allow volume expand
@@ -231,6 +240,15 @@ class StorageClass(pulumi.CustomResource):
         StorageClass describes the parameters for a class of storage for which PersistentVolumes can be dynamically provisioned.
 
         StorageClasses are non-namespaced; the name of the storage class according to etcd is in ObjectMeta.Name.
+
+        ## Import
+
+        An existing StorageClass can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:storage.k8s.io/v1beta1:StorageClass myStorageClass my-storageclass
+        ```
 
         :param str resource_name: The name of the resource.
         :param StorageClassInitArgs args: The arguments to use to populate this resource's properties.

@@ -6,6 +6,7 @@
 ### Added
 
 - [#3251](https://github.com/pulumi/pulumi-kubernetes/issues/3251) `helm.v4.Chart` has a new `resourceMap` output for looking up a resource the chart created, such as `resourceMap["v1/Service::monitoring/prometheus-server"]`. Keys use the same format as the v3 `Chart`'s `resources` output.
+- [#2835](https://github.com/pulumi/pulumi-kubernetes/issues/2835) Resource docs now have an Import section that shows the `pulumi import` ID format: `<namespace>/<name>` for namespaced resources, or `<name>` for cluster-scoped resources.
 
 ### Fixed
 

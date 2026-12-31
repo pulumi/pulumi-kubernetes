@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * Node is a worker node in Kubernetes. Each node will have a unique identifier in the cache (i.e. in etcd).
+ *
+ * ## Import
+ *
+ * An existing Node can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:core/v1:Node myNode my-node
+ * ```
  */
 export class Node extends pulumi.CustomResource {
     /**

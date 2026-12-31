@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * ReplicationController represents the configuration of a replication controller.
+ *
+ * ## Import
+ *
+ * An existing ReplicationController can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:core/v1:ReplicationController myReplicationController my-namespace/my-replicationcontroller
+ * ```
  */
 export class ReplicationController extends pulumi.CustomResource {
     /**

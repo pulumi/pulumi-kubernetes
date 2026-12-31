@@ -107,6 +107,15 @@ class PodSecurityPolicy(pulumi.CustomResource):
         """
         PodSecurityPolicy governs the ability to make requests that affect the Security Context that will be applied to a pod and container. Deprecated: use PodSecurityPolicy from policy API Group instead.
 
+        ## Import
+
+        An existing PodSecurityPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:extensions/v1beta1:PodSecurityPolicy myPodSecurityPolicy my-podsecuritypolicy
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['extensions/v1beta1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -122,6 +131,15 @@ class PodSecurityPolicy(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         PodSecurityPolicy governs the ability to make requests that affect the Security Context that will be applied to a pod and container. Deprecated: use PodSecurityPolicy from policy API Group instead.
+
+        ## Import
+
+        An existing PodSecurityPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:extensions/v1beta1:PodSecurityPolicy myPodSecurityPolicy my-podsecuritypolicy
+        ```
 
         :param str resource_name: The name of the resource.
         :param PodSecurityPolicyInitArgs args: The arguments to use to populate this resource's properties.

@@ -19,6 +19,15 @@ import javax.annotation.Nullable;
 /**
  * Role is a namespaced, logical grouping of PolicyRules that can be referenced as a unit by a RoleBinding.
  * 
+ * ## Import
+ * 
+ * An existing Role can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:rbac.authorization.k8s.io/v1:Role myRole my-namespace/my-role
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:rbac.authorization.k8s.io/v1:Role")
 public class Role extends com.pulumi.resources.CustomResource {

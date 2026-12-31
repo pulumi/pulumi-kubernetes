@@ -106,6 +106,15 @@ class PersistentVolume(pulumi.CustomResource):
         """
         PersistentVolume (PV) is a storage resource provisioned by an administrator. It is analogous to a node. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes
 
+        ## Import
+
+        An existing PersistentVolume can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:core/v1:PersistentVolume myPersistentVolume my-persistentvolume
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -121,6 +130,15 @@ class PersistentVolume(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         PersistentVolume (PV) is a storage resource provisioned by an administrator. It is analogous to a node. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes
+
+        ## Import
+
+        An existing PersistentVolume can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:core/v1:PersistentVolume myPersistentVolume my-persistentvolume
+        ```
 
         :param str resource_name: The name of the resource.
         :param PersistentVolumeInitArgs args: The arguments to use to populate this resource's properties.

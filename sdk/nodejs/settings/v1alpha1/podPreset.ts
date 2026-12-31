@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * PodPreset is a policy resource that defines additional runtime requirements for a Pod.
+ *
+ * ## Import
+ *
+ * An existing PodPreset can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:settings.k8s.io/v1alpha1:PodPreset myPodPreset my-namespace/my-podpreset
+ * ```
  */
 export class PodPreset extends pulumi.CustomResource {
     /**

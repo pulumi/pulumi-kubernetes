@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Policy.V1
 {
     /// <summary>
     /// PodDisruptionBudget is an object to define the max disruption that can be caused to a collection of pods
+    /// 
+    /// ## Import
+    /// 
+    /// An existing PodDisruptionBudget can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:policy/v1:PodDisruptionBudget myPodDisruptionBudget my-namespace/my-poddisruptionbudget
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:policy/v1:PodDisruptionBudget")]
     public partial class PodDisruptionBudget : KubernetesResource

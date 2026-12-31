@@ -19,6 +19,15 @@ import javax.annotation.Nullable;
 /**
  * Lease defines a lease concept.
  * 
+ * ## Import
+ * 
+ * An existing Lease can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:coordination.k8s.io/v1beta1:Lease myLease my-namespace/my-lease
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:coordination.k8s.io/v1beta1:Lease")
 public class Lease extends com.pulumi.resources.CustomResource {

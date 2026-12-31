@@ -19,6 +19,15 @@ import javax.annotation.Nullable;
 /**
  * ValidatingAdmissionPolicyBinding binds the ValidatingAdmissionPolicy with paramerized resources. ValidatingAdmissionPolicyBinding and parameter CRDs together define how cluster administrators configure policies for clusters.
  * 
+ * ## Import
+ * 
+ * An existing ValidatingAdmissionPolicyBinding can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:admissionregistration.k8s.io/v1alpha1:ValidatingAdmissionPolicyBinding myValidatingAdmissionPolicyBinding my-namespace/my-validatingadmissionpolicybinding
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:admissionregistration.k8s.io/v1alpha1:ValidatingAdmissionPolicyBinding")
 public class ValidatingAdmissionPolicyBinding extends com.pulumi.resources.CustomResource {

@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Rbac.V1Beta1
 {
     /// <summary>
     /// ClusterRoleBinding references a ClusterRole, but not contain it.  It can reference a ClusterRole in the global namespace, and adds who information via Subject. Deprecated in v1.17 in favor of rbac.authorization.k8s.io/v1 ClusterRoleBinding, and will no longer be served in v1.20.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing ClusterRoleBinding can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:rbac.authorization.k8s.io/v1beta1:ClusterRoleBinding myClusterRoleBinding my-clusterrolebinding
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:rbac.authorization.k8s.io/v1beta1:ClusterRoleBinding")]
     public partial class ClusterRoleBinding : KubernetesResource

@@ -23,6 +23,15 @@ import javax.annotation.Nullable;
  * 
  * Adding/removing policies, bindings, or params can not affect whether a given (policy, binding, param) combination is within its own CEL budget.
  * 
+ * ## Import
+ * 
+ * An existing MutatingAdmissionPolicyBinding can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:admissionregistration.k8s.io/v1alpha1:MutatingAdmissionPolicyBinding myMutatingAdmissionPolicyBinding my-namespace/my-mutatingadmissionpolicybinding
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:admissionregistration.k8s.io/v1alpha1:MutatingAdmissionPolicyBinding")
 public class MutatingAdmissionPolicyBinding extends com.pulumi.resources.CustomResource {

@@ -17,6 +17,15 @@ import * as utilities from "../../utilities";
  * The producer of these objects can decide which approach is more suitable.
  *
  * They are consumed by the kube-scheduler when a CSI driver opts into capacity-aware scheduling with CSIDriverSpec.StorageCapacity. The scheduler compares the MaximumVolumeSize against the requested size of pending volumes to filter out unsuitable nodes. If MaximumVolumeSize is unset, it falls back to a comparison against the less precise Capacity. If that is also unset, the scheduler assumes that capacity is insufficient and tries some other node.
+ *
+ * ## Import
+ *
+ * An existing CSIStorageCapacity can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:storage.k8s.io/v1beta1:CSIStorageCapacity myCSIStorageCapacity my-namespace/my-csistoragecapacity
+ * ```
  */
 export class CSIStorageCapacity extends pulumi.CustomResource {
     /**

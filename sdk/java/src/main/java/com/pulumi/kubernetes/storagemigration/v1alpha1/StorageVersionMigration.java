@@ -21,6 +21,15 @@ import javax.annotation.Nullable;
 /**
  * StorageVersionMigration represents a migration of stored data to the latest storage version.
  * 
+ * ## Import
+ * 
+ * An existing StorageVersionMigration can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:storagemigration.k8s.io/v1alpha1:StorageVersionMigration myStorageVersionMigration my-namespace/my-storageversionmigration
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:storagemigration.k8s.io/v1alpha1:StorageVersionMigration")
 public class StorageVersionMigration extends com.pulumi.resources.CustomResource {

@@ -35,6 +35,15 @@ import javax.annotation.Nullable;
  * time out and mark the resource update as Failed. You can override the default timeout value
  * by setting the &#39;customTimeouts&#39; option on the resource.
  * 
+ * ## Import
+ * 
+ * An existing Ingress can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:networking.k8s.io/v1beta1:Ingress myIngress my-namespace/my-ingress
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:networking.k8s.io/v1beta1:Ingress")
 public class Ingress extends com.pulumi.resources.CustomResource {

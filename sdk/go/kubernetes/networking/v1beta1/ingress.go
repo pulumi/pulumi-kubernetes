@@ -27,6 +27,15 @@ import (
 // If the Ingress has not reached a Ready state after 10 minutes, it will
 // time out and mark the resource update as Failed. You can override the default timeout value
 // by setting the 'customTimeouts' option on the resource.
+//
+// ## Import
+//
+// An existing Ingress can be imported using its type token, a name for the resource in your Pulumi program,
+// and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+//
+// ```sh
+// $ pulumi import kubernetes:networking.k8s.io/v1beta1:Ingress myIngress my-namespace/my-ingress
+// ```
 type Ingress struct {
 	pulumi.CustomResourceState
 

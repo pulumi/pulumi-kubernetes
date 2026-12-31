@@ -22,6 +22,15 @@ import javax.annotation.Nullable;
 /**
  * Event is a report of an event somewhere in the cluster.  Events have a limited retention time and triggers and messages may evolve with time.  Event consumers should not rely on the timing of an event with a given Reason reflecting a consistent underlying trigger, or the continued existence of events with that Reason.  Events should be treated as informative, best-effort, supplemental data.
  * 
+ * ## Import
+ * 
+ * An existing Event can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:core/v1:Event myEvent my-namespace/my-event
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:core/v1:Event")
 public class Event extends com.pulumi.resources.CustomResource {

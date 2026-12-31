@@ -20,6 +20,15 @@ import javax.annotation.Nullable;
 /**
  * RoleBinding references a role, but does not contain it.  It can reference a Role in the same namespace or a ClusterRole in the global namespace. It adds who information via Subjects and namespace information by which namespace it exists in.  RoleBindings in a given namespace only have effect in that namespace.
  * 
+ * ## Import
+ * 
+ * An existing RoleBinding can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:rbac.authorization.k8s.io/v1:RoleBinding myRoleBinding my-namespace/my-rolebinding
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:rbac.authorization.k8s.io/v1:RoleBinding")
 public class RoleBinding extends com.pulumi.resources.CustomResource {

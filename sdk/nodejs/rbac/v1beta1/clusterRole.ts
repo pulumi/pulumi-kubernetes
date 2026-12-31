@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * ClusterRole is a cluster level, logical grouping of PolicyRules that can be referenced as a unit by a RoleBinding or ClusterRoleBinding. Deprecated in v1.17 in favor of rbac.authorization.k8s.io/v1 ClusterRole, and will no longer be served in v1.20.
+ *
+ * ## Import
+ *
+ * An existing ClusterRole can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:rbac.authorization.k8s.io/v1beta1:ClusterRole myClusterRole my-clusterrole
+ * ```
  */
 export class ClusterRole extends pulumi.CustomResource {
     /**

@@ -17,6 +17,15 @@ import javax.annotation.Nullable;
 /**
  * LimitRange sets resource usage limits for each kind of resource in a Namespace.
  * 
+ * ## Import
+ * 
+ * An existing LimitRange can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:core/v1:LimitRange myLimitRange my-namespace/my-limitrange
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:core/v1:LimitRange")
 public class LimitRange extends com.pulumi.resources.CustomResource {

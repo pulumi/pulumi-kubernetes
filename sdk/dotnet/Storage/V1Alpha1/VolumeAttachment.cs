@@ -13,6 +13,15 @@ namespace Pulumi.Kubernetes.Storage.V1Alpha1
     /// VolumeAttachment captures the intent to attach or detach the specified volume to/from the specified node.
     /// 
     /// VolumeAttachment objects are non-namespaced.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing VolumeAttachment can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:storage.k8s.io/v1alpha1:VolumeAttachment myVolumeAttachment my-volumeattachment
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:storage.k8s.io/v1alpha1:VolumeAttachment")]
     public partial class VolumeAttachment : KubernetesResource

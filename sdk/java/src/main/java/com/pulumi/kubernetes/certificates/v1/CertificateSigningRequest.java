@@ -27,6 +27,15 @@ import javax.annotation.Nullable;
  * 
  * This API can be used to request client certificates to authenticate to kube-apiserver (with the &#34;kubernetes.io/kube-apiserver-client&#34; signerName), or to obtain certificates from custom non-Kubernetes signers.
  * 
+ * ## Import
+ * 
+ * An existing CertificateSigningRequest can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:certificates.k8s.io/v1:CertificateSigningRequest myCertificateSigningRequest my-certificatesigningrequest
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:certificates.k8s.io/v1:CertificateSigningRequest")
 public class CertificateSigningRequest extends com.pulumi.resources.CustomResource {

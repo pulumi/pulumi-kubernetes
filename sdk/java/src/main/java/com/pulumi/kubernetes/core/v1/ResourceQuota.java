@@ -19,6 +19,15 @@ import javax.annotation.Nullable;
 /**
  * ResourceQuota sets aggregate quota restrictions enforced per namespace
  * 
+ * ## Import
+ * 
+ * An existing ResourceQuota can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:core/v1:ResourceQuota myResourceQuota my-namespace/my-resourcequota
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:core/v1:ResourceQuota")
 public class ResourceQuota extends com.pulumi.resources.CustomResource {

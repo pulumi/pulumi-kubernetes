@@ -98,6 +98,15 @@ namespace Pulumi.Kubernetes.Core.V1
     /// });
     /// 
     /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// An existing Service can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:core/v1:Service myService my-namespace/my-service
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:core/v1:Service")]
     public partial class Service : KubernetesResource

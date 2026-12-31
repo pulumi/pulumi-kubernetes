@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+ *
+ * ## Import
+ *
+ * An existing ResourcePoolStatusRequest can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:resource.k8s.io/v1alpha3:ResourcePoolStatusRequest myResourcePoolStatusRequest my-namespace/my-resourcepoolstatusrequest
+ * ```
  */
 export class ResourcePoolStatusRequest extends pulumi.CustomResource {
     /**

@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Coordination.V1Alpha2
 {
     /// <summary>
     /// LeaseCandidate defines a candidate for a Lease object. Candidates are created such that coordinated leader election will pick the best leader from the list of candidates.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing LeaseCandidate can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:coordination.k8s.io/v1alpha2:LeaseCandidate myLeaseCandidate my-namespace/my-leasecandidate
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:coordination.k8s.io/v1alpha2:LeaseCandidate")]
     public partial class LeaseCandidate : KubernetesResource

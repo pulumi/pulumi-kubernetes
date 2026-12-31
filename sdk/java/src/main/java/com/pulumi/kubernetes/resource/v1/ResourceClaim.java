@@ -21,6 +21,15 @@ import javax.annotation.Nullable;
 /**
  * ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
  * 
+ * ## Import
+ * 
+ * An existing ResourceClaim can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:resource.k8s.io/v1:ResourceClaim myResourceClaim my-namespace/my-resourceclaim
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:resource.k8s.io/v1:ResourceClaim")
 public class ResourceClaim extends com.pulumi.resources.CustomResource {

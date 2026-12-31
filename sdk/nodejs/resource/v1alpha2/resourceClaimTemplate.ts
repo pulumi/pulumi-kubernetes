@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * ResourceClaimTemplate is used to produce ResourceClaim objects.
+ *
+ * ## Import
+ *
+ * An existing ResourceClaimTemplate can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:resource.k8s.io/v1alpha2:ResourceClaimTemplate myResourceClaimTemplate my-namespace/my-resourceclaimtemplate
+ * ```
  */
 export class ResourceClaimTemplate extends pulumi.CustomResource {
     /**

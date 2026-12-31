@@ -19,6 +19,15 @@ import javax.annotation.Nullable;
 /**
  * Namespace provides a scope for Names. Use of multiple namespaces is optional.
  * 
+ * ## Import
+ * 
+ * An existing Namespace can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;name&gt;`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:core/v1:Namespace myNamespace my-namespace
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:core/v1:Namespace")
 public class Namespace extends com.pulumi.resources.CustomResource {

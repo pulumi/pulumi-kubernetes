@@ -122,6 +122,15 @@ class ClusterRoleBinding(pulumi.CustomResource):
         """
         ClusterRoleBinding references a ClusterRole, but not contain it.  It can reference a ClusterRole in the global namespace, and adds who information via Subject.
 
+        ## Import
+
+        An existing ClusterRoleBinding can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:rbac.authorization.k8s.io/v1:ClusterRoleBinding myClusterRoleBinding my-clusterrolebinding
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['rbac.authorization.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -138,6 +147,15 @@ class ClusterRoleBinding(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         ClusterRoleBinding references a ClusterRole, but not contain it.  It can reference a ClusterRole in the global namespace, and adds who information via Subject.
+
+        ## Import
+
+        An existing ClusterRoleBinding can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:rbac.authorization.k8s.io/v1:ClusterRoleBinding myClusterRoleBinding my-clusterrolebinding
+        ```
 
         :param str resource_name: The name of the resource.
         :param ClusterRoleBindingInitArgs args: The arguments to use to populate this resource's properties.

@@ -13,6 +13,15 @@ import (
 )
 
 // PersistentVolume (PV) is a storage resource provisioned by an administrator. It is analogous to a node. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes
+//
+// ## Import
+//
+// An existing PersistentVolume can be imported using its type token, a name for the resource in your Pulumi program,
+// and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+//
+// ```sh
+// $ pulumi import kubernetes:core/v1:PersistentVolume myPersistentVolume my-persistentvolume
+// ```
 type PersistentVolume struct {
 	pulumi.CustomResourceState
 

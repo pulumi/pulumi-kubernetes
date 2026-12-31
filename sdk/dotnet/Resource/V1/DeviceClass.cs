@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Resource.V1
 {
     /// <summary>
     /// DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing DeviceClass can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:resource.k8s.io/v1:DeviceClass myDeviceClass my-namespace/my-deviceclass
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:resource.k8s.io/v1:DeviceClass")]
     public partial class DeviceClass : KubernetesResource

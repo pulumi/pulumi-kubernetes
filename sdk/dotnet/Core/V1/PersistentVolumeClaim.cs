@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Core.V1
 {
     /// <summary>
     /// PersistentVolumeClaim is a user's request for and claim to a persistent volume
+    /// 
+    /// ## Import
+    /// 
+    /// An existing PersistentVolumeClaim can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:core/v1:PersistentVolumeClaim myPersistentVolumeClaim my-namespace/my-persistentvolumeclaim
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:core/v1:PersistentVolumeClaim")]
     public partial class PersistentVolumeClaim : KubernetesResource

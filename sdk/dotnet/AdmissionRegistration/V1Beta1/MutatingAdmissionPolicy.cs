@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.AdmissionRegistration.V1Beta1
 {
     /// <summary>
     /// MutatingAdmissionPolicy describes the definition of an admission mutation policy that mutates the object coming into admission chain.
+    /// 
+    /// ## Import
+    /// 
+    /// An existing MutatingAdmissionPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:admissionregistration.k8s.io/v1beta1:MutatingAdmissionPolicy myMutatingAdmissionPolicy my-namespace/my-mutatingadmissionpolicy
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:admissionregistration.k8s.io/v1beta1:MutatingAdmissionPolicy")]
     public partial class MutatingAdmissionPolicy : KubernetesResource

@@ -14,6 +14,15 @@ import (
 )
 
 // Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+//
+// ## Import
+//
+// An existing Binding can be imported using its type token, a name for the resource in your Pulumi program,
+// and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+//
+// ```sh
+// $ pulumi import kubernetes:core/v1:Binding myBinding my-namespace/my-binding
+// ```
 type Binding struct {
 	pulumi.CustomResourceState
 

@@ -107,6 +107,15 @@ class CertificateSigningRequest(pulumi.CustomResource):
 
         This API can be used to request client certificates to authenticate to kube-apiserver (with the "kubernetes.io/kube-apiserver-client" signerName), or to obtain certificates from custom non-Kubernetes signers.
 
+        ## Import
+
+        An existing CertificateSigningRequest can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:certificates.k8s.io/v1:CertificateSigningRequest myCertificateSigningRequest my-certificatesigningrequest
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['certificates.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -127,6 +136,15 @@ class CertificateSigningRequest(pulumi.CustomResource):
          2. serving certificates for TLS endpoints kube-apiserver can connect to securely (with the "kubernetes.io/kubelet-serving" signerName).
 
         This API can be used to request client certificates to authenticate to kube-apiserver (with the "kubernetes.io/kube-apiserver-client" signerName), or to obtain certificates from custom non-Kubernetes signers.
+
+        ## Import
+
+        An existing CertificateSigningRequest can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:certificates.k8s.io/v1:CertificateSigningRequest myCertificateSigningRequest my-certificatesigningrequest
+        ```
 
         :param str resource_name: The name of the resource.
         :param CertificateSigningRequestInitArgs args: The arguments to use to populate this resource's properties.

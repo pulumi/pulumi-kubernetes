@@ -19,6 +19,15 @@ import javax.annotation.Nullable;
 /**
  * MutatingAdmissionPolicy describes the definition of an admission mutation policy that mutates the object coming into admission chain.
  * 
+ * ## Import
+ * 
+ * An existing MutatingAdmissionPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:admissionregistration.k8s.io/v1alpha1:MutatingAdmissionPolicy myMutatingAdmissionPolicy my-namespace/my-mutatingadmissionpolicy
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:admissionregistration.k8s.io/v1alpha1:MutatingAdmissionPolicy")
 public class MutatingAdmissionPolicy extends com.pulumi.resources.CustomResource {

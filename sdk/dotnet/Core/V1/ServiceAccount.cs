@@ -11,6 +11,15 @@ namespace Pulumi.Kubernetes.Core.V1
 {
     /// <summary>
     /// ServiceAccount binds together: * a name, understood by users, and perhaps by peripheral systems, for an identity * a principal that can be authenticated and authorized * a set of secrets
+    /// 
+    /// ## Import
+    /// 
+    /// An existing ServiceAccount can be imported using its type token, a name for the resource in your Pulumi program,
+    /// and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+    /// 
+    /// ```sh
+    /// $ pulumi import kubernetes:core/v1:ServiceAccount myServiceAccount my-namespace/my-serviceaccount
+    /// ```
     /// </summary>
     [KubernetesResourceType("kubernetes:core/v1:ServiceAccount")]
     public partial class ServiceAccount : KubernetesResource

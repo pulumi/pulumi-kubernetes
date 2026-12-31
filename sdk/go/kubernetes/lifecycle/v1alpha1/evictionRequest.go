@@ -24,6 +24,15 @@ import (
 // There is many-to-many relationship between EvictionRequests and Evictions in general. And many-to-one if the target is a  pod.
 //
 // If all requesters withdraw their eviction intent for a common target, the eviction will be canceled. Deleting an EvictionRequest also counts as a withdrawal. Once all EvictionRequest of a target are removed, the corresponding Evictions are eventually garbage collected.
+//
+// ## Import
+//
+// An existing EvictionRequest can be imported using its type token, a name for the resource in your Pulumi program,
+// and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+//
+// ```sh
+// $ pulumi import kubernetes:lifecycle.k8s.io/v1alpha1:EvictionRequest myEvictionRequest my-namespace/my-evictionrequest
+// ```
 type EvictionRequest struct {
 	pulumi.CustomResourceState
 

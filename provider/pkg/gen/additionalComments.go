@@ -166,6 +166,40 @@ func PulumiComment(kind string) string {
 	}
 }
 
+// ImportComment returns an "## Import" section for the resource with the given type token and kind. The
+// registry docs show this section on the resource page. The import ID matches the provider's resource ID:
+// "<namespace>/<name>" for namespaced kinds and "<name>" for cluster-scoped kinds.
+func ImportComment(tok, kind string) string {
+	example := strings.ToLower(kind)
+	known, namespaced := kinds.Kind(kind).Namespaced()
+
+	var idFormat, id, note string
+	switch {
+	case known && !namespaced:
+		idFormat = "`<name>`"
+		id = "my-" + example
+		note = "This resource is cluster-scoped, so the ID is just its `.metadata.name`."
+	case known && namespaced:
+		idFormat = "`<namespace>/<name>`"
+		id = "my-namespace/my-" + example
+		note = "The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash."
+	default:
+		idFormat = "`<namespace>/<name>`, or `<name>` for cluster-scoped resources"
+		id = "my-namespace/my-" + example
+		note = "The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. " +
+			"For a cluster-scoped resource, use only the name."
+	}
+
+	return fmt.Sprintf(`
+
+## Import
+
+An existing %s can be imported using its type token, a name for the resource in your Pulumi program,
+and an ID of the form %s. %s
+
+`+"```sh\n$ pulumi import %s my%s %s\n```", kind, idFormat, note, tok, kind, id)
+}
+
 func APIVersionComment(gvk schema.GroupVersionKind) string {
 	const deprecatedTemplate = `%s is deprecated by %s`
 	const notSupportedTemplate = ` and not supported by Kubernetes v%v+ clusters.`

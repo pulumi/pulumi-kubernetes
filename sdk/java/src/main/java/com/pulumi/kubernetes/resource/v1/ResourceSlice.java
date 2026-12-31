@@ -27,6 +27,15 @@ import javax.annotation.Nullable;
  * 
  * For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
  * 
+ * ## Import
+ * 
+ * An existing ResourceSlice can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`, or `&lt;name&gt;` for cluster-scoped resources. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:resource.k8s.io/v1:ResourceSlice myResourceSlice my-namespace/my-resourceslice
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:resource.k8s.io/v1:ResourceSlice")
 public class ResourceSlice extends com.pulumi.resources.CustomResource {

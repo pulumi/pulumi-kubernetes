@@ -16,6 +16,15 @@ import (
 // VolumeAttachment captures the intent to attach or detach the specified volume to/from the specified node.
 //
 // VolumeAttachment objects are non-namespaced.
+//
+// ## Import
+//
+// An existing VolumeAttachment can be imported using its type token, a name for the resource in your Pulumi program,
+// and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+//
+// ```sh
+// $ pulumi import kubernetes:storage.k8s.io/v1beta1:VolumeAttachment myVolumeAttachment my-volumeattachment
+// ```
 type VolumeAttachment struct {
 	pulumi.CustomResourceState
 

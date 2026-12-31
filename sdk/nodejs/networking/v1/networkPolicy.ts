@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * NetworkPolicy describes what network traffic is allowed for a set of Pods
+ *
+ * ## Import
+ *
+ * An existing NetworkPolicy can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:networking.k8s.io/v1:NetworkPolicy myNetworkPolicy my-namespace/my-networkpolicy
+ * ```
  */
 export class NetworkPolicy extends pulumi.CustomResource {
     /**

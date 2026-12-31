@@ -11,6 +11,15 @@ import * as utilities from "../../utilities";
  * ResourceClass is used by administrators to influence how resources are allocated.
  *
  * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
+ *
+ * ## Import
+ *
+ * An existing ResourceClass can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:resource.k8s.io/v1alpha2:ResourceClass myResourceClass my-namespace/my-resourceclass
+ * ```
  */
 export class ResourceClass extends pulumi.CustomResource {
     /**

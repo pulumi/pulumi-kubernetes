@@ -106,6 +106,15 @@ class PriorityLevelConfiguration(pulumi.CustomResource):
         """
         PriorityLevelConfiguration represents the configuration of a priority level.
 
+        ## Import
+
+        An existing PriorityLevelConfiguration can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:flowcontrol.apiserver.k8s.io/v1beta2:PriorityLevelConfiguration myPriorityLevelConfiguration my-prioritylevelconfiguration
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['flowcontrol.apiserver.k8s.io/v1beta2']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -121,6 +130,15 @@ class PriorityLevelConfiguration(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         PriorityLevelConfiguration represents the configuration of a priority level.
+
+        ## Import
+
+        An existing PriorityLevelConfiguration can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:flowcontrol.apiserver.k8s.io/v1beta2:PriorityLevelConfiguration myPriorityLevelConfiguration my-prioritylevelconfiguration
+        ```
 
         :param str resource_name: The name of the resource.
         :param PriorityLevelConfigurationInitArgs args: The arguments to use to populate this resource's properties.

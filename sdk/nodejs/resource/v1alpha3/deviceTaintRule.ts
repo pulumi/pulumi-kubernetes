@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * DeviceTaintRule adds one taint to all devices which match the selector. This has the same effect as if the taint was specified directly in the ResourceSlice by the DRA driver.
+ *
+ * ## Import
+ *
+ * An existing DeviceTaintRule can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:resource.k8s.io/v1alpha3:DeviceTaintRule myDeviceTaintRule my-namespace/my-devicetaintrule
+ * ```
  */
 export class DeviceTaintRule extends pulumi.CustomResource {
     /**

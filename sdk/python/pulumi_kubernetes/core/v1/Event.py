@@ -325,6 +325,15 @@ class Event(pulumi.CustomResource):
         """
         Event is a report of an event somewhere in the cluster.  Events have a limited retention time and triggers and messages may evolve with time.  Event consumers should not rely on the timing of an event with a given Reason reflecting a consistent underlying trigger, or the continued existence of events with that Reason.  Events should be treated as informative, best-effort, supplemental data.
 
+        ## Import
+
+        An existing Event can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+
+        ```sh
+        $ pulumi import kubernetes:core/v1:Event myEvent my-namespace/my-event
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] action: What action was taken/failed regarding to the Regarding object.
@@ -353,6 +362,15 @@ class Event(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Event is a report of an event somewhere in the cluster.  Events have a limited retention time and triggers and messages may evolve with time.  Event consumers should not rely on the timing of an event with a given Reason reflecting a consistent underlying trigger, or the continued existence of events with that Reason.  Events should be treated as informative, best-effort, supplemental data.
+
+        ## Import
+
+        An existing Event can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+
+        ```sh
+        $ pulumi import kubernetes:core/v1:Event myEvent my-namespace/my-event
+        ```
 
         :param str resource_name: The name of the resource.
         :param EventInitArgs args: The arguments to use to populate this resource's properties.

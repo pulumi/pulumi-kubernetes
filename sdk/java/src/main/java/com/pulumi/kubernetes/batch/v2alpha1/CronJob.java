@@ -21,6 +21,15 @@ import javax.annotation.Nullable;
 /**
  * CronJob represents the configuration of a single cron job.
  * 
+ * ## Import
+ * 
+ * An existing CronJob can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:batch/v2alpha1:CronJob myCronJob my-namespace/my-cronjob
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:batch/v2alpha1:CronJob")
 public class CronJob extends com.pulumi.resources.CustomResource {

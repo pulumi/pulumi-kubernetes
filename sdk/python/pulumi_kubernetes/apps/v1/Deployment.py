@@ -203,6 +203,14 @@ class Deployment(pulumi.CustomResource):
             })
         ```
 
+        ## Import
+
+        An existing Deployment can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+
+        ```sh
+        $ pulumi import kubernetes:apps/v1:Deployment myDeployment my-namespace/my-deployment
+        ```
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -317,6 +325,14 @@ class Deployment(pulumi.CustomResource):
             })
         ```
 
+        ## Import
+
+        An existing Deployment can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash.
+
+        ```sh
+        $ pulumi import kubernetes:apps/v1:Deployment myDeployment my-namespace/my-deployment
+        ```
 
         :param str resource_name: The name of the resource.
         :param DeploymentInitArgs args: The arguments to use to populate this resource's properties.

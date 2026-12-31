@@ -123,6 +123,15 @@ class ClusterRole(pulumi.CustomResource):
         """
         ClusterRole is a cluster level, logical grouping of PolicyRules that can be referenced as a unit by a RoleBinding or ClusterRoleBinding. Deprecated in v1.17 in favor of rbac.authorization.k8s.io/v1 ClusterRole, and will no longer be served in v1.20.
 
+        ## Import
+
+        An existing ClusterRole can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:rbac.authorization.k8s.io/v1alpha1:ClusterRole myClusterRole my-clusterrole
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['AggregationRuleArgs', 'AggregationRuleArgsDict', 'outputs.AggregationRule']] aggregation_rule: AggregationRule is an optional field that describes how to build the Rules for this ClusterRole. If AggregationRule is set, then the Rules are controller managed and direct changes to Rules will be stomped by the controller.
@@ -139,6 +148,15 @@ class ClusterRole(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         ClusterRole is a cluster level, logical grouping of PolicyRules that can be referenced as a unit by a RoleBinding or ClusterRoleBinding. Deprecated in v1.17 in favor of rbac.authorization.k8s.io/v1 ClusterRole, and will no longer be served in v1.20.
+
+        ## Import
+
+        An existing ClusterRole can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<name>`. This resource is cluster-scoped, so the ID is just its `.metadata.name`.
+
+        ```sh
+        $ pulumi import kubernetes:rbac.authorization.k8s.io/v1alpha1:ClusterRole myClusterRole my-clusterrole
+        ```
 
         :param str resource_name: The name of the resource.
         :param ClusterRoleInitArgs args: The arguments to use to populate this resource's properties.

@@ -29,6 +29,15 @@ import javax.annotation.Nullable;
  * https://kubernetes.io/docs/concepts/configuration/secret/#security-properties
  * https://kubernetes.io/docs/concepts/configuration/secret/#risks
  * 
+ * ## Import
+ * 
+ * An existing Secret can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `&lt;namespace&gt;/&lt;name&gt;`. The ID is the object&#39;s `.metadata.namespace` and `.metadata.name`, separated by a slash.
+ * 
+ * ```sh
+ * $ pulumi import kubernetes:core/v1:Secret mySecret my-namespace/my-secret
+ * ```
+ * 
  */
 @ResourceType(type="kubernetes:core/v1:Secret")
 public class Secret extends com.pulumi.resources.CustomResource {

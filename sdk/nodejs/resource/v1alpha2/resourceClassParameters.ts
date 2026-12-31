@@ -9,6 +9,15 @@ import * as utilities from "../../utilities";
 
 /**
  * ResourceClassParameters defines resource requests for a ResourceClass in an in-tree format understood by Kubernetes.
+ *
+ * ## Import
+ *
+ * An existing ResourceClassParameters can be imported using its type token, a name for the resource in your Pulumi program,
+ * and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+ *
+ * ```sh
+ * $ pulumi import kubernetes:resource.k8s.io/v1alpha2:ResourceClassParameters myResourceClassParameters my-namespace/my-resourceclassparameters
+ * ```
  */
 export class ResourceClassParameters extends pulumi.CustomResource {
     /**

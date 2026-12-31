@@ -143,6 +143,15 @@ class ResourceSlice(pulumi.CustomResource):
         """
         ResourceSlice provides information about available resources on individual nodes.
 
+        ## Import
+
+        An existing ResourceSlice can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:resource.k8s.io/v1alpha2:ResourceSlice myResourceSlice my-namespace/my-resourceslice
+        ```
+
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['resource.k8s.io/v1alpha2']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -162,6 +171,15 @@ class ResourceSlice(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         ResourceSlice provides information about available resources on individual nodes.
+
+        ## Import
+
+        An existing ResourceSlice can be imported using its type token, a name for the resource in your Pulumi program,
+        and an ID of the form `<namespace>/<name>`, or `<name>` for cluster-scoped resources. The ID is the object's `.metadata.namespace` and `.metadata.name`, separated by a slash. For a cluster-scoped resource, use only the name.
+
+        ```sh
+        $ pulumi import kubernetes:resource.k8s.io/v1alpha2:ResourceSlice myResourceSlice my-namespace/my-resourceslice
+        ```
 
         :param str resource_name: The name of the resource.
         :param ResourceSliceInitArgs args: The arguments to use to populate this resource's properties.
