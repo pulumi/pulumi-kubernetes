@@ -32,6 +32,12 @@ $ make ensure build install
 $ yarn link @pulumi/kubernetes
 ```
 
+## Before you push
+
+Run `make lint` and fix everything it reports before committing Go changes.
+CI runs the same target, so code that fails it locally fails the `lint` check.
+`make lint.fix` fixes formatting and import order automatically.
+
 ## Running Integration Tests
 
 The examples and integration tests in this repository will create and destroy
