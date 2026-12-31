@@ -147,6 +147,13 @@ func skipRetry(gvk schema.GroupVersionKind, k8sVersion *cluster.ServerVersion, e
 	return false, nil
 }
 
+// objectExists reports whether the server holds an object of this name. Any error, including a
+// refused read, reports false.
+func objectExists(ctx context.Context, client dynamic.ResourceInterface, name string) bool {
+	_, err := client.Get(ctx, name, metav1.GetOptions{})
+	return err == nil
+}
+
 // Creation (as the usage, `await.Creation`, implies) will block until one of the following is true:
 // (1) the Kubernetes resource is reported to be initialized; (2) the initialization timeout has
 // occurred; or (3) an error has occurred while the resource was being initialized.
@@ -207,14 +214,22 @@ func Creation(c CreateConfig) (*unstructured.Unstructured, error) {
 				)
 
 				// Handle the preview scenario where we need to re-create the object due to immutable fields.
-				// To avoid the immutable field error reported by the API server, we append "-preview" to the name
-				// so that the dry-run operation can succeed. This is a workaround for the limitation of the
-				// server-side apply API, which does not support replacement dry-run operations.
+				// To avoid the immutable field error reported by the API server, we retry under a generated
+				// name so that the dry-run operation can succeed. This is a workaround for the limitation of
+				// the server-side apply API, which does not support replacement dry-run operations.
+				//
+				// The server validates an apply to an existing object as an update. Some kinds refuse a
+				// forbidden update without the immutable field message: a StatefulSet's spec ("updates to
+				// statefulset spec for fields other than ... are forbidden") and a PersistentVolumeClaim's
+				// spec ("spec is immutable after creation ..."). So any Invalid error on an existing object
+				// also retries. The retry validates the new object as a create, so an invalid new object still
+				// fails.
 				//
 				// Note that the AlreadyExists error does not occur since we always send a PATCH request during
 				// creates with SSA enabled. This means that we currently always upsert the object.
-				if c.Preview &&
-					(apierrors.IsInvalid(err) && strings.Contains(err.Error(), apivalidation.FieldImmutableErrorMsg)) {
+				if c.Preview && apierrors.IsInvalid(err) &&
+					(strings.Contains(err.Error(), apivalidation.FieldImmutableErrorMsg) ||
+						objectExists(c.Context, client, c.Inputs.GetName())) {
 					previewName := names.SimpleNameGenerator.GenerateName(c.Inputs.GetName())
 					_ = c.Host.Log(
 						c.Context,

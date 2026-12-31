@@ -33,6 +33,7 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/apimachinery/pkg/util/managedfields"
 	"k8s.io/apimachinery/pkg/util/managedfields/managedfieldstest"
+	"k8s.io/apimachinery/pkg/util/validation/field"
 	"k8s.io/apimachinery/pkg/watch"
 	"k8s.io/client-go/dynamic"
 	kfake "k8s.io/client-go/kubernetes/fake"
@@ -2198,4 +2199,126 @@ func TestUpdateIgnoresStaleEvents(t *testing.T) {
 	// Confirm that we discarded the stale (revision 1) event.
 	actualRevision := result.GetAnnotations()["deployment.kubernetes.io/revision"]
 	assert.Equal(t, "2", actualRevision)
+}
+
+// TestCreationPreviewRetriesARefusedReplacement checks the preview of a create that replaces an
+// existing object of the same name with server-side apply and upsertExistingObjects. The server
+// validates such an apply as an update, so it can refuse a valid new object with an error that does
+// not say "field is immutable". The preview then retries under a generated name, where the new
+// object is validated as a create.
+func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
+	t.Parallel()
+
+	forbiddenUpdate := func(name string) error {
+		return apierrors.NewInvalid(schema.GroupKind{Kind: "Pod"}, name, field.ErrorList{
+			field.Forbidden(field.NewPath("spec"), "pod updates may not change fields other than the allowed ones"),
+		})
+	}
+	invalidObject := func(name string) error {
+		return apierrors.NewInvalid(schema.GroupKind{Kind: "Pod"}, name, field.ErrorList{
+			field.Invalid(field.NewPath("spec", "containers").Index(0).Child("image"), " ",
+				"must not have leading or trailing whitespace"),
+		})
+	}
+
+	tests := []struct {
+		name string
+		// exists puts an object of the input's name on the server before the create.
+		exists bool
+		// refuse returns the server's answer to an apply of an object of this name, or nil to accept it.
+		refuse      func(original, name string) error
+		wantPatches int
+		wantError   string
+	}{
+		{
+			name:   "a replacement refused as an update retries and passes",
+			exists: true,
+			refuse: func(original, name string) error {
+				if name == original {
+					return forbiddenUpdate(name)
+				}
+				return nil
+			},
+			wantPatches: 2,
+		},
+		{
+			name:        "an invalid new object fails after the retry",
+			exists:      true,
+			refuse:      func(_, name string) error { return invalidObject(name) },
+			wantPatches: 2,
+			wantError:   "must not have leading or trailing whitespace",
+		},
+		{
+			name:        "an invalid object that does not exist fails without a retry",
+			exists:      false,
+			refuse:      func(_, name string) error { return invalidObject(name) },
+			wantPatches: 1,
+			wantError:   "must not have leading or trailing whitespace",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			inputs := withSkipAwait(validPodUnstructured)
+			original := inputs.GetName()
+			var objects []runtime.Object
+			if tt.exists {
+				objects = append(objects, validPodUnstructured.DeepCopy())
+			}
+			host := &fakehost.HostClient{}
+			client, disco, _, clientset := fake.NewSimpleDynamicClient(fake.WithObjects(objects...))
+			resources, err := openapi.GetResourceSchemasForClient(disco)
+			require.NoError(t, err)
+
+			var patched []string
+			clientset.PrependReactor("patch", "*",
+				func(action kubetesting.Action) (bool, runtime.Object, error) {
+					patchAction := action.(kubetesting.PatchAction)
+					patched = append(patched, patchAction.GetName())
+					if err := tt.refuse(original, patchAction.GetName()); err != nil {
+						return true, nil, err
+					}
+					obj := &unstructured.Unstructured{}
+					if err := yaml.Unmarshal(patchAction.GetPatch(), &obj.Object); err != nil {
+						return true, nil, err
+					}
+					return true, obj, nil
+				},
+			)
+
+			urn := resource.NewURN(tokens.QName("teststack"), tokens.PackageName("testproj"), tokens.Type(""),
+				tokens.Type("kubernetes:core/v1:Pod"), "testresource")
+			_, err = Creation(CreateConfig{
+				ProviderConfig: ProviderConfig{
+					Context:               context.Background(),
+					Host:                  host,
+					URN:                   urn,
+					FieldManager:          "test",
+					ClusterVersion:        testServerVersion,
+					ClientSet:             client,
+					DedupLogger:           logging.NewLogger(context.Background(), host, urn),
+					Resources:             resources,
+					ServerSideApply:       true,
+					UpsertExistingObjects: true,
+					awaiters:              map[string]awaitSpec{},
+					Factories:             informers.NewFactories(t.Context()),
+				},
+				Inputs:  inputs,
+				Preview: true,
+			})
+
+			assert.Len(t, patched, tt.wantPatches, "patches: %v", patched)
+			if len(patched) == 2 {
+				assert.Equal(t, original, patched[0])
+				assert.NotEqual(t, original, patched[1])
+			}
+			if tt.wantError != "" {
+				require.Error(t, err)
+				assert.Contains(t, err.Error(), tt.wantError)
+			} else {
+				require.NoError(t, err)
+			}
+		})
+	}
 }
