@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
     public sealed class DeviceSelector
     {
         /// <summary>
-        /// CEL contains a CEL expression for selecting a device.
+        /// cel contains a CEL expression for selecting a device.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.CELDeviceSelector Cel;
 

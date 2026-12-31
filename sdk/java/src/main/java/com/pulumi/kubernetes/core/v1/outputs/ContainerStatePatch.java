@@ -14,38 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerStatePatch {
     /**
-     * @return Details about a running container
+     * @return running is details about a running container
      * 
      */
     private @Nullable ContainerStateRunningPatch running;
     /**
-     * @return Details about a terminated container
+     * @return terminated is details about a terminated container
      * 
      */
     private @Nullable ContainerStateTerminatedPatch terminated;
     /**
-     * @return Details about a waiting container
+     * @return waiting is details about a waiting container
      * 
      */
     private @Nullable ContainerStateWaitingPatch waiting;
 
     private ContainerStatePatch() {}
     /**
-     * @return Details about a running container
+     * @return running is details about a running container
      * 
      */
     public Optional<ContainerStateRunningPatch> running() {
         return Optional.ofNullable(this.running);
     }
     /**
-     * @return Details about a terminated container
+     * @return terminated is details about a terminated container
      * 
      */
     public Optional<ContainerStateTerminatedPatch> terminated() {
         return Optional.ofNullable(this.terminated);
     }
     /**
-     * @return Details about a waiting container
+     * @return waiting is details about a waiting container
      * 
      */
     public Optional<ContainerStateWaitingPatch> waiting() {

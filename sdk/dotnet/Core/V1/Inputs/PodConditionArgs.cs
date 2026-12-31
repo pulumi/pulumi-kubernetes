@@ -16,43 +16,43 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class PodConditionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Last time we probed the condition.
+        /// lastProbeTime is the last time we probed the condition.
         /// </summary>
         [Input("lastProbeTime")]
         public Input<string>? LastProbeTime { get; set; }
 
         /// <summary>
-        /// Last time the condition transitioned from one status to another.
+        /// lastTransitionTime is the last time the condition transitioned from one status to another.
         /// </summary>
         [Input("lastTransitionTime")]
         public Input<string>? LastTransitionTime { get; set; }
 
         /// <summary>
-        /// Human-readable message indicating details about last transition.
+        /// message is a human-readable message indicating details about last transition.
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// If set, this represents the .metadata.generation that the pod condition was set based upon.
+        /// observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
         /// </summary>
         [Input("observedGeneration")]
         public Input<int>? ObservedGeneration { get; set; }
 
         /// <summary>
-        /// Unique, one-word, CamelCase reason for the condition's last transition.
+        /// reason is the unique, one-word, CamelCase reason for the condition's last transition.
         /// </summary>
         [Input("reason")]
         public Input<string>? Reason { get; set; }
 
         /// <summary>
-        /// Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+        /// status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
         /// </summary>
         [Input("status", required: true)]
         public Input<string> Status { get; set; } = null!;
 
         /// <summary>
-        /// Type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+        /// type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

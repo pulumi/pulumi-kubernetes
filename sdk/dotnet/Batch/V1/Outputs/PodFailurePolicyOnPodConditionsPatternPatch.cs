@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Batch.V1
     public sealed class PodFailurePolicyOnPodConditionsPatternPatch
     {
         /// <summary>
-        /// Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+        /// status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+        /// type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
         /// </summary>
         public readonly string Type;
 

@@ -9,8 +9,6 @@ import * as utilities from "../../utilities";
 
 /**
  * ResourceClaimTemplate is used to produce ResourceClaim objects.
- *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
  */
 export class ResourceClaimTemplate extends pulumi.CustomResource {
     /**
@@ -58,11 +56,11 @@ export class ResourceClaimTemplate extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"ResourceClaimTemplate">;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMeta>;
     /**
-     * Describes the ResourceClaim that is to be generated.
+     * spec describes the ResourceClaim that is to be generated.
      *
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      */
@@ -112,11 +110,11 @@ export interface ResourceClaimTemplateArgs {
      */
     kind?: pulumi.Input<"ResourceClaimTemplate" | undefined>;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMeta | undefined>;
     /**
-     * Describes the ResourceClaim that is to be generated.
+     * spec describes the ResourceClaim that is to be generated.
      *
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      */

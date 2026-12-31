@@ -23,14 +23,14 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
     public static final ClusterTrustBundleProjectionPatchArgs Empty = new ClusterTrustBundleProjectionPatchArgs();
 
     /**
-     * Select all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
+     * labelSelector selects all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
      * 
      */
     @Import(name="labelSelector")
     private @Nullable Output<LabelSelectorPatchArgs> labelSelector;
 
     /**
-     * @return Select all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
+     * @return labelSelector selects all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
      * 
      */
     public Optional<Output<LabelSelectorPatchArgs>> labelSelector() {
@@ -38,14 +38,14 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
     }
 
     /**
-     * Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
+     * name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
+     * @return name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
      * 
      */
     public Optional<Output<String>> name() {
@@ -53,14 +53,14 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
     }
 
     /**
-     * If true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
+     * optional indicates that if true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
      * 
      */
     @Import(name="optional")
     private @Nullable Output<Boolean> optional;
 
     /**
-     * @return If true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
+     * @return optional indicates that if true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
      * 
      */
     public Optional<Output<Boolean>> optional() {
@@ -68,14 +68,14 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
     }
 
     /**
-     * Relative path from the volume root to write the bundle.
+     * path is the relative path from the volume root to write the bundle.
      * 
      */
     @Import(name="path")
     private @Nullable Output<String> path;
 
     /**
-     * @return Relative path from the volume root to write the bundle.
+     * @return path is the relative path from the volume root to write the bundle.
      * 
      */
     public Optional<Output<String>> path() {
@@ -83,14 +83,14 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
     }
 
     /**
-     * Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
+     * signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
      * 
      */
     @Import(name="signerName")
     private @Nullable Output<String> signerName;
 
     /**
-     * @return Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
+     * @return signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
      * 
      */
     public Optional<Output<String>> signerName() {
@@ -98,14 +98,14 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
     }
 
     /**
-     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     @Import(name="user")
     private @Nullable Output<Integer> user;
 
     /**
-     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     public Optional<Output<Integer>> user() {
@@ -142,7 +142,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param labelSelector Select all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
+         * @param labelSelector labelSelector selects all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param labelSelector Select all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
+         * @param labelSelector labelSelector selects all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param name Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
+         * @param name name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param name Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
+         * @param name name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param optional If true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
+         * @param optional optional indicates that if true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param optional If true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
+         * @param optional optional indicates that if true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param path Relative path from the volume root to write the bundle.
+         * @param path path is the relative path from the volume root to write the bundle.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param path Relative path from the volume root to write the bundle.
+         * @param path path is the relative path from the volume root to write the bundle.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param signerName Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
+         * @param signerName signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param signerName Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
+         * @param signerName signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class ClusterTrustBundleProjectionPatchArgs extends com.pulumi.reso
         }
 
         /**
-         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
          * 
          * @return builder
          * 

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class ServiceAccountSubject {
     /**
-     * @return `name` is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
+     * @return name is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
      * 
      */
     private String name;
     /**
-     * @return `namespace` is the namespace of matching ServiceAccount objects. Required.
+     * @return namespace is the namespace of matching ServiceAccount objects. Required.
      * 
      */
     private String namespace;
 
     private ServiceAccountSubject() {}
     /**
-     * @return `name` is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
+     * @return name is the name of matching ServiceAccount objects, or &#34;*&#34; to match regardless of name. Required.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return `namespace` is the namespace of matching ServiceAccount objects. Required.
+     * @return namespace is the namespace of matching ServiceAccount objects. Required.
      * 
      */
     public String namespace() {

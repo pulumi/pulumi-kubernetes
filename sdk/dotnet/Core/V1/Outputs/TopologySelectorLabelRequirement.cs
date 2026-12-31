@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class TopologySelectorLabelRequirement
     {
         /// <summary>
-        /// The label key that the selector applies to.
+        /// key is the label key that the selector applies to.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+        /// values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
         /// </summary>
         public readonly ImmutableArray<string> Values;
 

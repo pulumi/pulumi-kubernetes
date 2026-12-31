@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
     public class ResourceClaimSpecPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Devices defines how to request devices.
+        /// devices defines how to request devices.
         /// </summary>
         [Input("devices")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.DeviceClaimPatchArgs>? Devices { get; set; }

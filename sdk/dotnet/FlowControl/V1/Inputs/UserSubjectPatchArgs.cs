@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.FlowControl.V1
     public class UserSubjectPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// `name` is the username that matches, or "*" to match all usernames. Required.
+        /// name is the username that matches, or "*" to match all usernames. Required.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

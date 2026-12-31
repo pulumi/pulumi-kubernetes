@@ -6,6 +6,9 @@ import builtins as _builtins
 from ... import _utilities
 import typing
 # Export this package's modules as members:
+from .CompositePodGroup import *
+from .CompositePodGroupList import *
+from .CompositePodGroupPatch import *
 from .PodGroup import *
 from .PodGroupList import *
 from .PodGroupPatch import *

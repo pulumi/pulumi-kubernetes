@@ -58,21 +58,21 @@ public class DeviceClassPatch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object&#39;s metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Spec defines what can be allocated and how to configure it.
+     * spec defines what can be allocated and how to configure it.
      * 
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      * 
@@ -83,7 +83,7 @@ public class DeviceClassPatch extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ DeviceClassSpecPatch> spec;
 
     /**
-     * @return Spec defines what can be allocated and how to configure it.
+     * @return spec defines what can be allocated and how to configure it.
      * 
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      * 

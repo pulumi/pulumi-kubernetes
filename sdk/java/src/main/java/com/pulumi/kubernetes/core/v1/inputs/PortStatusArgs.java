@@ -22,7 +22,7 @@ public final class PortStatusArgs extends com.pulumi.resources.ResourceArgs {
     public static final PortStatusArgs Empty = new PortStatusArgs();
 
     /**
-     * Error is to record the problem with the service port The format of the error shall comply with the following rules: - built-in error values shall be specified in this file and those shall use
+     * error is to record the problem with the service port The format of the error shall comply with the following rules: - built-in error values shall be specified in this file and those shall use
      *   CamelCase names
      * - cloud provider specific error values must have names that comply with the
      *   format foo.example.com/CamelCase.
@@ -32,7 +32,7 @@ public final class PortStatusArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> error;
 
     /**
-     * @return Error is to record the problem with the service port The format of the error shall comply with the following rules: - built-in error values shall be specified in this file and those shall use
+     * @return error is to record the problem with the service port The format of the error shall comply with the following rules: - built-in error values shall be specified in this file and those shall use
      *   CamelCase names
      * - cloud provider specific error values must have names that comply with the
      *   format foo.example.com/CamelCase.
@@ -43,14 +43,14 @@ public final class PortStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Port is the port number of the service port of which status is recorded here
+     * port is the port number of the service port of which status is recorded here
      * 
      */
     @Import(name="port", required=true)
     private Output<Integer> port;
 
     /**
-     * @return Port is the port number of the service port of which status is recorded here
+     * @return port is the port number of the service port of which status is recorded here
      * 
      */
     public Output<Integer> port() {
@@ -58,14 +58,14 @@ public final class PortStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Protocol is the protocol of the service port of which status is recorded here The supported values are: &#34;TCP&#34;, &#34;UDP&#34;, &#34;SCTP&#34;
+     * protocol is the protocol of the service port of which status is recorded here The supported values are: &#34;TCP&#34;, &#34;UDP&#34;, &#34;SCTP&#34;
      * 
      */
     @Import(name="protocol", required=true)
     private Output<String> protocol;
 
     /**
-     * @return Protocol is the protocol of the service port of which status is recorded here The supported values are: &#34;TCP&#34;, &#34;UDP&#34;, &#34;SCTP&#34;
+     * @return protocol is the protocol of the service port of which status is recorded here The supported values are: &#34;TCP&#34;, &#34;UDP&#34;, &#34;SCTP&#34;
      * 
      */
     public Output<String> protocol() {
@@ -99,7 +99,7 @@ public final class PortStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param error Error is to record the problem with the service port The format of the error shall comply with the following rules: - built-in error values shall be specified in this file and those shall use
+         * @param error error is to record the problem with the service port The format of the error shall comply with the following rules: - built-in error values shall be specified in this file and those shall use
          *   CamelCase names
          * - cloud provider specific error values must have names that comply with the
          *   format foo.example.com/CamelCase.
@@ -113,7 +113,7 @@ public final class PortStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param error Error is to record the problem with the service port The format of the error shall comply with the following rules: - built-in error values shall be specified in this file and those shall use
+         * @param error error is to record the problem with the service port The format of the error shall comply with the following rules: - built-in error values shall be specified in this file and those shall use
          *   CamelCase names
          * - cloud provider specific error values must have names that comply with the
          *   format foo.example.com/CamelCase.
@@ -126,7 +126,7 @@ public final class PortStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Port is the port number of the service port of which status is recorded here
+         * @param port port is the port number of the service port of which status is recorded here
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class PortStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Port is the port number of the service port of which status is recorded here
+         * @param port port is the port number of the service port of which status is recorded here
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class PortStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol Protocol is the protocol of the service port of which status is recorded here The supported values are: &#34;TCP&#34;, &#34;UDP&#34;, &#34;SCTP&#34;
+         * @param protocol protocol is the protocol of the service port of which status is recorded here The supported values are: &#34;TCP&#34;, &#34;UDP&#34;, &#34;SCTP&#34;
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class PortStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol Protocol is the protocol of the service port of which status is recorded here The supported values are: &#34;TCP&#34;, &#34;UDP&#34;, &#34;SCTP&#34;
+         * @param protocol protocol is the protocol of the service port of which status is recorded here The supported values are: &#34;TCP&#34;, &#34;UDP&#34;, &#34;SCTP&#34;
          * 
          * @return builder
          * 

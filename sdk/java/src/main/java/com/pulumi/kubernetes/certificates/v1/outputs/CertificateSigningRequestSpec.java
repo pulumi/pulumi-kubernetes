@@ -79,9 +79,9 @@ public final class CertificateSigningRequestSpec {
     /**
      * @return usages specifies a set of key usages requested in the issued certificate.
      * 
-     * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;key encipherment&#34;, &#34;client auth&#34;.
+     * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;client auth&#34;.
      * 
-     * Requests for TLS serving certificates typically request: &#34;key encipherment&#34;, &#34;digital signature&#34;, &#34;server auth&#34;.
+     * Requests for TLS serving certificates typically request: &#34;digital signature&#34;, &#34;server auth&#34;.
      * 
      * Valid values are:
      *  &#34;signing&#34;, &#34;digital signature&#34;, &#34;content commitment&#34;,
@@ -92,8 +92,10 @@ public final class CertificateSigningRequestSpec {
      *  &#34;ipsec end system&#34;, &#34;ipsec tunnel&#34;, &#34;ipsec user&#34;,
      *  &#34;timestamping&#34;, &#34;ocsp signing&#34;, &#34;microsoft sgc&#34;, &#34;netscape sgc&#34;
      * 
+     * When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of &#34;digital signature&#34;, &#34;content commitment&#34;, &#34;cert sign&#34;, or &#34;crl sign&#34; and must not contain &#34;key encipherment&#34;, &#34;key agreement&#34;, &#34;data encipherment&#34;, &#34;encipher only&#34;, or &#34;decipher only&#34;.
+     * 
      */
-    private @Nullable List<String> usages;
+    private List<String> usages;
     /**
      * @return username contains the name of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
      * 
@@ -177,9 +179,9 @@ public final class CertificateSigningRequestSpec {
     /**
      * @return usages specifies a set of key usages requested in the issued certificate.
      * 
-     * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;key encipherment&#34;, &#34;client auth&#34;.
+     * Requests for TLS client certificates typically request: &#34;digital signature&#34;, &#34;client auth&#34;.
      * 
-     * Requests for TLS serving certificates typically request: &#34;key encipherment&#34;, &#34;digital signature&#34;, &#34;server auth&#34;.
+     * Requests for TLS serving certificates typically request: &#34;digital signature&#34;, &#34;server auth&#34;.
      * 
      * Valid values are:
      *  &#34;signing&#34;, &#34;digital signature&#34;, &#34;content commitment&#34;,
@@ -190,9 +192,11 @@ public final class CertificateSigningRequestSpec {
      *  &#34;ipsec end system&#34;, &#34;ipsec tunnel&#34;, &#34;ipsec user&#34;,
      *  &#34;timestamping&#34;, &#34;ocsp signing&#34;, &#34;microsoft sgc&#34;, &#34;netscape sgc&#34;
      * 
+     * When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of &#34;digital signature&#34;, &#34;content commitment&#34;, &#34;cert sign&#34;, or &#34;crl sign&#34; and must not contain &#34;key encipherment&#34;, &#34;key agreement&#34;, &#34;data encipherment&#34;, &#34;encipher only&#34;, or &#34;decipher only&#34;.
+     * 
      */
     public List<String> usages() {
-        return this.usages == null ? List.of() : this.usages;
+        return this.usages;
     }
     /**
      * @return username contains the name of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
@@ -217,7 +221,7 @@ public final class CertificateSigningRequestSpec {
         private String request;
         private String signerName;
         private @Nullable String uid;
-        private @Nullable List<String> usages;
+        private List<String> usages;
         private @Nullable String username;
         public Builder() {}
         public Builder(CertificateSigningRequestSpec defaults) {
@@ -276,8 +280,10 @@ public final class CertificateSigningRequestSpec {
             return this;
         }
         @CustomType.Setter
-        public Builder usages(@Nullable List<String> usages) {
-
+        public Builder usages(List<String> usages) {
+            if (usages == null) {
+              throw new MissingRequiredPropertyException("CertificateSigningRequestSpec", "usages");
+            }
             this.usages = usages;
             return this;
         }

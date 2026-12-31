@@ -16,62 +16,62 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EnvVarSource {
     /**
-     * @return Selects a key of a ConfigMap.
+     * @return configMapKeyRef selects a key of a ConfigMap.
      * 
      */
     private @Nullable ConfigMapKeySelector configMapKeyRef;
     /**
-     * @return Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
+     * @return fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
      * 
      */
     private @Nullable ObjectFieldSelector fieldRef;
     /**
-     * @return FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
+     * @return fileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
      * 
      */
     private @Nullable FileKeySelector fileKeyRef;
     /**
-     * @return Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
+     * @return resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
      * 
      */
     private @Nullable ResourceFieldSelector resourceFieldRef;
     /**
-     * @return Selects a key of a secret in the pod&#39;s namespace
+     * @return secretKeyRef selects a key of a secret in the pod&#39;s namespace
      * 
      */
     private @Nullable SecretKeySelector secretKeyRef;
 
     private EnvVarSource() {}
     /**
-     * @return Selects a key of a ConfigMap.
+     * @return configMapKeyRef selects a key of a ConfigMap.
      * 
      */
     public Optional<ConfigMapKeySelector> configMapKeyRef() {
         return Optional.ofNullable(this.configMapKeyRef);
     }
     /**
-     * @return Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
+     * @return fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
      * 
      */
     public Optional<ObjectFieldSelector> fieldRef() {
         return Optional.ofNullable(this.fieldRef);
     }
     /**
-     * @return FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
+     * @return fileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
      * 
      */
     public Optional<FileKeySelector> fileKeyRef() {
         return Optional.ofNullable(this.fileKeyRef);
     }
     /**
-     * @return Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
+     * @return resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
      * 
      */
     public Optional<ResourceFieldSelector> resourceFieldRef() {
         return Optional.ofNullable(this.resourceFieldRef);
     }
     /**
-     * @return Selects a key of a secret in the pod&#39;s namespace
+     * @return secretKeyRef selects a key of a secret in the pod&#39;s namespace
      * 
      */
     public Optional<SecretKeySelector> secretKeyRef() {

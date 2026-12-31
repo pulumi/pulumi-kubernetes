@@ -21,6 +21,12 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroup":
+		r = &CompositePodGroup{}
+	case "kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroupList":
+		r = &CompositePodGroupList{}
+	case "kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroupPatch":
+		r = &CompositePodGroupPatch{}
 	case "kubernetes:scheduling.k8s.io/v1beta1:PodGroup":
 		r = &PodGroup{}
 	case "kubernetes:scheduling.k8s.io/v1beta1:PodGroupList":

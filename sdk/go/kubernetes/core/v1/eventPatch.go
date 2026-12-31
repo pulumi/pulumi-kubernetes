@@ -22,39 +22,39 @@ import (
 type EventPatch struct {
 	pulumi.CustomResourceState
 
-	// What action was taken/failed regarding to the Regarding object.
+	// action is what action was taken/failed regarding to the Regarding object.
 	Action pulumi.StringPtrOutput `pulumi:"action"`
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrOutput `pulumi:"apiVersion"`
-	// The number of times this event has occurred.
+	// count is the number of times this event has occurred.
 	Count pulumi.IntPtrOutput `pulumi:"count"`
-	// Time when this Event was first observed.
+	// eventTime is the time when this Event was first observed.
 	EventTime pulumi.StringPtrOutput `pulumi:"eventTime"`
-	// The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+	// firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
 	FirstTimestamp pulumi.StringPtrOutput `pulumi:"firstTimestamp"`
-	// The object that this event is about.
+	// involvedObject is the object that this event is about.
 	InvolvedObject ObjectReferencePatchPtrOutput `pulumi:"involvedObject"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
-	// The time at which the most recent occurrence of this event was recorded.
+	// lastTimestamp is the time at which the most recent occurrence of this event was recorded.
 	LastTimestamp pulumi.StringPtrOutput `pulumi:"lastTimestamp"`
-	// A human-readable description of the status of this operation.
+	// message is a human-readable description of the status of this operation.
 	Message pulumi.StringPtrOutput `pulumi:"message"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrOutput `pulumi:"metadata"`
-	// This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+	// reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
 	Reason pulumi.StringPtrOutput `pulumi:"reason"`
-	// Optional secondary object for more complex actions.
+	// related is an optional secondary object for more complex actions.
 	Related ObjectReferencePatchPtrOutput `pulumi:"related"`
-	// Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+	// reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
 	ReportingComponent pulumi.StringPtrOutput `pulumi:"reportingComponent"`
-	// ID of the controller instance, e.g. `kubelet-xyzf`.
+	// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
 	ReportingInstance pulumi.StringPtrOutput `pulumi:"reportingInstance"`
-	// Data about the Event series this event represents or nil if it's a singleton Event.
+	// series is data about the Event series this event represents or nil if it's a singleton Event.
 	Series EventSeriesPatchPtrOutput `pulumi:"series"`
-	// The component reporting this event. Should be a short machine understandable string.
+	// source is the component reporting this event. Should be a short machine understandable string.
 	Source EventSourcePatchPtrOutput `pulumi:"source"`
-	// Type of this event (Normal, Warning), new types could be added in the future
+	// type is the type of this event (Normal, Warning), new types could be added in the future
 	Type pulumi.StringPtrOutput `pulumi:"type"`
 }
 
@@ -115,77 +115,77 @@ func EventPatchExists(ctx *pulumi.Context,
 }
 
 type eventPatchArgs struct {
-	// What action was taken/failed regarding to the Regarding object.
+	// action is what action was taken/failed regarding to the Regarding object.
 	Action *string `pulumi:"action"`
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
-	// The number of times this event has occurred.
+	// count is the number of times this event has occurred.
 	Count *int `pulumi:"count"`
-	// Time when this Event was first observed.
+	// eventTime is the time when this Event was first observed.
 	EventTime *string `pulumi:"eventTime"`
-	// The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+	// firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
 	FirstTimestamp *string `pulumi:"firstTimestamp"`
-	// The object that this event is about.
+	// involvedObject is the object that this event is about.
 	InvolvedObject *ObjectReferencePatch `pulumi:"involvedObject"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// The time at which the most recent occurrence of this event was recorded.
+	// lastTimestamp is the time at which the most recent occurrence of this event was recorded.
 	LastTimestamp *string `pulumi:"lastTimestamp"`
-	// A human-readable description of the status of this operation.
+	// message is a human-readable description of the status of this operation.
 	Message *string `pulumi:"message"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+	// reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
 	Reason *string `pulumi:"reason"`
-	// Optional secondary object for more complex actions.
+	// related is an optional secondary object for more complex actions.
 	Related *ObjectReferencePatch `pulumi:"related"`
-	// Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+	// reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
 	ReportingComponent *string `pulumi:"reportingComponent"`
-	// ID of the controller instance, e.g. `kubelet-xyzf`.
+	// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
 	ReportingInstance *string `pulumi:"reportingInstance"`
-	// Data about the Event series this event represents or nil if it's a singleton Event.
+	// series is data about the Event series this event represents or nil if it's a singleton Event.
 	Series *EventSeriesPatch `pulumi:"series"`
-	// The component reporting this event. Should be a short machine understandable string.
+	// source is the component reporting this event. Should be a short machine understandable string.
 	Source *EventSourcePatch `pulumi:"source"`
-	// Type of this event (Normal, Warning), new types could be added in the future
+	// type is the type of this event (Normal, Warning), new types could be added in the future
 	Type *string `pulumi:"type"`
 }
 
 // The set of arguments for constructing a EventPatch resource.
 type EventPatchArgs struct {
-	// What action was taken/failed regarding to the Regarding object.
+	// action is what action was taken/failed regarding to the Regarding object.
 	Action pulumi.StringPtrInput
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput
-	// The number of times this event has occurred.
+	// count is the number of times this event has occurred.
 	Count pulumi.IntPtrInput
-	// Time when this Event was first observed.
+	// eventTime is the time when this Event was first observed.
 	EventTime pulumi.StringPtrInput
-	// The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+	// firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
 	FirstTimestamp pulumi.StringPtrInput
-	// The object that this event is about.
+	// involvedObject is the object that this event is about.
 	InvolvedObject ObjectReferencePatchPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// The time at which the most recent occurrence of this event was recorded.
+	// lastTimestamp is the time at which the most recent occurrence of this event was recorded.
 	LastTimestamp pulumi.StringPtrInput
-	// A human-readable description of the status of this operation.
+	// message is a human-readable description of the status of this operation.
 	Message pulumi.StringPtrInput
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput
-	// This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+	// reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
 	Reason pulumi.StringPtrInput
-	// Optional secondary object for more complex actions.
+	// related is an optional secondary object for more complex actions.
 	Related ObjectReferencePatchPtrInput
-	// Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+	// reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
 	ReportingComponent pulumi.StringPtrInput
-	// ID of the controller instance, e.g. `kubelet-xyzf`.
+	// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
 	ReportingInstance pulumi.StringPtrInput
-	// Data about the Event series this event represents or nil if it's a singleton Event.
+	// series is data about the Event series this event represents or nil if it's a singleton Event.
 	Series EventSeriesPatchPtrInput
-	// The component reporting this event. Should be a short machine understandable string.
+	// source is the component reporting this event. Should be a short machine understandable string.
 	Source EventSourcePatchPtrInput
-	// Type of this event (Normal, Warning), new types could be added in the future
+	// type is the type of this event (Normal, Warning), new types could be added in the future
 	Type pulumi.StringPtrInput
 }
 
@@ -276,7 +276,7 @@ func (o EventPatchOutput) ToEventPatchOutputWithContext(ctx context.Context) Eve
 	return o
 }
 
-// What action was taken/failed regarding to the Regarding object.
+// action is what action was taken/failed regarding to the Regarding object.
 func (o EventPatchOutput) Action() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.Action }).(pulumi.StringPtrOutput)
 }
@@ -286,22 +286,22 @@ func (o EventPatchOutput) ApiVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.ApiVersion }).(pulumi.StringPtrOutput)
 }
 
-// The number of times this event has occurred.
+// count is the number of times this event has occurred.
 func (o EventPatchOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.IntPtrOutput { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-// Time when this Event was first observed.
+// eventTime is the time when this Event was first observed.
 func (o EventPatchOutput) EventTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.EventTime }).(pulumi.StringPtrOutput)
 }
 
-// The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+// firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
 func (o EventPatchOutput) FirstTimestamp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.FirstTimestamp }).(pulumi.StringPtrOutput)
 }
 
-// The object that this event is about.
+// involvedObject is the object that this event is about.
 func (o EventPatchOutput) InvolvedObject() ObjectReferencePatchPtrOutput {
 	return o.ApplyT(func(v *EventPatch) ObjectReferencePatchPtrOutput { return v.InvolvedObject }).(ObjectReferencePatchPtrOutput)
 }
@@ -311,52 +311,52 @@ func (o EventPatchOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// The time at which the most recent occurrence of this event was recorded.
+// lastTimestamp is the time at which the most recent occurrence of this event was recorded.
 func (o EventPatchOutput) LastTimestamp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.LastTimestamp }).(pulumi.StringPtrOutput)
 }
 
-// A human-readable description of the status of this operation.
+// message is a human-readable description of the status of this operation.
 func (o EventPatchOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o EventPatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *EventPatch) metav1.ObjectMetaPatchPtrOutput { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+// reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
 func (o EventPatchOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Optional secondary object for more complex actions.
+// related is an optional secondary object for more complex actions.
 func (o EventPatchOutput) Related() ObjectReferencePatchPtrOutput {
 	return o.ApplyT(func(v *EventPatch) ObjectReferencePatchPtrOutput { return v.Related }).(ObjectReferencePatchPtrOutput)
 }
 
-// Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+// reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
 func (o EventPatchOutput) ReportingComponent() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.ReportingComponent }).(pulumi.StringPtrOutput)
 }
 
-// ID of the controller instance, e.g. `kubelet-xyzf`.
+// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
 func (o EventPatchOutput) ReportingInstance() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.ReportingInstance }).(pulumi.StringPtrOutput)
 }
 
-// Data about the Event series this event represents or nil if it's a singleton Event.
+// series is data about the Event series this event represents or nil if it's a singleton Event.
 func (o EventPatchOutput) Series() EventSeriesPatchPtrOutput {
 	return o.ApplyT(func(v *EventPatch) EventSeriesPatchPtrOutput { return v.Series }).(EventSeriesPatchPtrOutput)
 }
 
-// The component reporting this event. Should be a short machine understandable string.
+// source is the component reporting this event. Should be a short machine understandable string.
 func (o EventPatchOutput) Source() EventSourcePatchPtrOutput {
 	return o.ApplyT(func(v *EventPatch) EventSourcePatchPtrOutput { return v.Source }).(EventSourcePatchPtrOutput)
 }
 
-// Type of this event (Normal, Warning), new types could be added in the future
+// type is the type of this event (Normal, Warning), new types could be added in the future
 func (o EventPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EventPatch) pulumi.StringPtrOutput { return v.Type }).(pulumi.StringPtrOutput)
 }

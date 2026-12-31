@@ -33,14 +33,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="kubernetes:core/v1:EventPatch")
 public class EventPatch extends com.pulumi.resources.CustomResource {
     /**
-     * What action was taken/failed regarding to the Regarding object.
+     * action is what action was taken/failed regarding to the Regarding object.
      * 
      */
     @Export(name="action", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> action;
 
     /**
-     * @return What action was taken/failed regarding to the Regarding object.
+     * @return action is what action was taken/failed regarding to the Regarding object.
      * 
      */
     public Output<Optional<String>> action() {
@@ -61,56 +61,56 @@ public class EventPatch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.apiVersion);
     }
     /**
-     * The number of times this event has occurred.
+     * count is the number of times this event has occurred.
      * 
      */
     @Export(name="count", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> count;
 
     /**
-     * @return The number of times this event has occurred.
+     * @return count is the number of times this event has occurred.
      * 
      */
     public Output<Optional<Integer>> count() {
         return Codegen.optional(this.count);
     }
     /**
-     * Time when this Event was first observed.
+     * eventTime is the time when this Event was first observed.
      * 
      */
     @Export(name="eventTime", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> eventTime;
 
     /**
-     * @return Time when this Event was first observed.
+     * @return eventTime is the time when this Event was first observed.
      * 
      */
     public Output<Optional<String>> eventTime() {
         return Codegen.optional(this.eventTime);
     }
     /**
-     * The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+     * firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
      * 
      */
     @Export(name="firstTimestamp", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> firstTimestamp;
 
     /**
-     * @return The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+     * @return firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
      * 
      */
     public Output<Optional<String>> firstTimestamp() {
         return Codegen.optional(this.firstTimestamp);
     }
     /**
-     * The object that this event is about.
+     * involvedObject is the object that this event is about.
      * 
      */
     @Export(name="involvedObject", refs={ObjectReferencePatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectReferencePatch> involvedObject;
 
     /**
-     * @return The object that this event is about.
+     * @return involvedObject is the object that this event is about.
      * 
      */
     public Output<Optional<ObjectReferencePatch>> involvedObject() {
@@ -131,140 +131,140 @@ public class EventPatch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kind);
     }
     /**
-     * The time at which the most recent occurrence of this event was recorded.
+     * lastTimestamp is the time at which the most recent occurrence of this event was recorded.
      * 
      */
     @Export(name="lastTimestamp", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> lastTimestamp;
 
     /**
-     * @return The time at which the most recent occurrence of this event was recorded.
+     * @return lastTimestamp is the time at which the most recent occurrence of this event was recorded.
      * 
      */
     public Output<Optional<String>> lastTimestamp() {
         return Codegen.optional(this.lastTimestamp);
     }
     /**
-     * A human-readable description of the status of this operation.
+     * message is a human-readable description of the status of this operation.
      * 
      */
     @Export(name="message", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> message;
 
     /**
-     * @return A human-readable description of the status of this operation.
+     * @return message is a human-readable description of the status of this operation.
      * 
      */
     public Output<Optional<String>> message() {
         return Codegen.optional(this.message);
     }
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * This should be a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
+     * reason is a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
      * 
      */
     @Export(name="reason", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> reason;
 
     /**
-     * @return This should be a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
+     * @return reason is a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
      * 
      */
     public Output<Optional<String>> reason() {
         return Codegen.optional(this.reason);
     }
     /**
-     * Optional secondary object for more complex actions.
+     * related is an optional secondary object for more complex actions.
      * 
      */
     @Export(name="related", refs={ObjectReferencePatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectReferencePatch> related;
 
     /**
-     * @return Optional secondary object for more complex actions.
+     * @return related is an optional secondary object for more complex actions.
      * 
      */
     public Output<Optional<ObjectReferencePatch>> related() {
         return Codegen.optional(this.related);
     }
     /**
-     * Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      * 
      */
     @Export(name="reportingComponent", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> reportingComponent;
 
     /**
-     * @return Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * @return reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      * 
      */
     public Output<Optional<String>> reportingComponent() {
         return Codegen.optional(this.reportingComponent);
     }
     /**
-     * ID of the controller instance, e.g. `kubelet-xyzf`.
+     * reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      * 
      */
     @Export(name="reportingInstance", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> reportingInstance;
 
     /**
-     * @return ID of the controller instance, e.g. `kubelet-xyzf`.
+     * @return reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      * 
      */
     public Output<Optional<String>> reportingInstance() {
         return Codegen.optional(this.reportingInstance);
     }
     /**
-     * Data about the Event series this event represents or nil if it&#39;s a singleton Event.
+     * series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
      * 
      */
     @Export(name="series", refs={EventSeriesPatch.class}, tree="[0]")
     private Output</* @Nullable */ EventSeriesPatch> series;
 
     /**
-     * @return Data about the Event series this event represents or nil if it&#39;s a singleton Event.
+     * @return series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
      * 
      */
     public Output<Optional<EventSeriesPatch>> series() {
         return Codegen.optional(this.series);
     }
     /**
-     * The component reporting this event. Should be a short machine understandable string.
+     * source is the component reporting this event. Should be a short machine understandable string.
      * 
      */
     @Export(name="source", refs={EventSourcePatch.class}, tree="[0]")
     private Output</* @Nullable */ EventSourcePatch> source;
 
     /**
-     * @return The component reporting this event. Should be a short machine understandable string.
+     * @return source is the component reporting this event. Should be a short machine understandable string.
      * 
      */
     public Output<Optional<EventSourcePatch>> source() {
         return Codegen.optional(this.source);
     }
     /**
-     * Type of this event (Normal, Warning), new types could be added in the future
+     * type is the type of this event (Normal, Warning), new types could be added in the future
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> type;
 
     /**
-     * @return Type of this event (Normal, Warning), new types could be added in the future
+     * @return type is the type of this event (Normal, Warning), new types could be added in the future
      * 
      */
     public Output<Optional<String>> type() {

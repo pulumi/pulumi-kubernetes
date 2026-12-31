@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ResourceFieldSelectorPatch {
     /**
-     * @return Container name: required for volumes, optional for env vars
+     * @return containerName is the name of the container: required for volumes, optional for env vars
      * 
      */
     private @Nullable String containerName;
     /**
-     * @return Specifies the output format of the exposed resources, defaults to &#34;1&#34;
+     * @return divisor optionally indicates how the resource from the container should be scaled. If unset or 0, the resource is not scaled (divisor is treated as 1).
      * 
      */
     private @Nullable String divisor;
     /**
-     * @return Required: resource to select
+     * @return resource is the resource to select
      * 
      */
     private @Nullable String resource;
 
     private ResourceFieldSelectorPatch() {}
     /**
-     * @return Container name: required for volumes, optional for env vars
+     * @return containerName is the name of the container: required for volumes, optional for env vars
      * 
      */
     public Optional<String> containerName() {
         return Optional.ofNullable(this.containerName);
     }
     /**
-     * @return Specifies the output format of the exposed resources, defaults to &#34;1&#34;
+     * @return divisor optionally indicates how the resource from the container should be scaled. If unset or 0, the resource is not scaled (divisor is treated as 1).
      * 
      */
     public Optional<String> divisor() {
         return Optional.ofNullable(this.divisor);
     }
     /**
-     * @return Required: resource to select
+     * @return resource is the resource to select
      * 
      */
     public Optional<String> resource() {

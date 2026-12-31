@@ -8,7 +8,7 @@ import * as enums from "../../types/enums";
 import * as utilities from "../../utilities";
 
 /**
- * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+ * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
  */
 export class ResourcePoolStatusRequest extends pulumi.CustomResource {
     /**
@@ -56,15 +56,15 @@ export class ResourcePoolStatusRequest extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"ResourcePoolStatusRequest">;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMeta>;
     /**
-     * Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * spec defines the filters for which pools to include in the status. The spec is immutable once created.
      */
     declare public readonly spec: pulumi.Output<outputs.resource.v1alpha3.ResourcePoolStatusRequestSpec>;
     /**
-     * Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+     * status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
      */
     declare public /*out*/ readonly status: pulumi.Output<outputs.resource.v1alpha3.ResourcePoolStatusRequestStatus>;
 
@@ -115,11 +115,11 @@ export interface ResourcePoolStatusRequestArgs {
      */
     kind?: pulumi.Input<"ResourcePoolStatusRequest" | undefined>;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     metadata: pulumi.Input<inputs.meta.v1.ObjectMeta>;
     /**
-     * Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * spec defines the filters for which pools to include in the status. The spec is immutable once created.
      */
     spec: pulumi.Input<inputs.resource.v1alpha3.ResourcePoolStatusRequestSpec>;
 }

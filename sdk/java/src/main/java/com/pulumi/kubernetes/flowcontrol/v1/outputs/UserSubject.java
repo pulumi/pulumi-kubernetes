@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class UserSubject {
     /**
-     * @return `name` is the username that matches, or &#34;*&#34; to match all usernames. Required.
+     * @return name is the username that matches, or &#34;*&#34; to match all usernames. Required.
      * 
      */
     private String name;
 
     private UserSubject() {}
     /**
-     * @return `name` is the username that matches, or &#34;*&#34; to match all usernames. Required.
+     * @return name is the username that matches, or &#34;*&#34; to match all usernames. Required.
      * 
      */
     public String name() {

@@ -16,31 +16,31 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ReplicationControllerConditionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The last time the condition transitioned from one status to another.
+        /// lastTransitionTime is the last time the condition transitioned from one status to another.
         /// </summary>
         [Input("lastTransitionTime")]
         public Input<string>? LastTransitionTime { get; set; }
 
         /// <summary>
-        /// A human readable message indicating details about the transition.
+        /// message is a human readable message indicating details about the transition.
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// The reason for the condition's last transition.
+        /// reason is the reason for the condition's last transition.
         /// </summary>
         [Input("reason")]
         public Input<string>? Reason { get; set; }
 
         /// <summary>
-        /// Status of the condition, one of True, False, Unknown.
+        /// status of the condition, one of True, False, Unknown.
         /// </summary>
         [Input("status", required: true)]
         public Input<string> Status { get; set; } = null!;
 
         /// <summary>
-        /// Type of replication controller condition.
+        /// type is the type of replication controller condition.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

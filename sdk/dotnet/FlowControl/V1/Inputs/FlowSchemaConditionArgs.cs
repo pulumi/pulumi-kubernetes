@@ -16,31 +16,31 @@ namespace Pulumi.Kubernetes.Types.Inputs.FlowControl.V1
     public class FlowSchemaConditionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+        /// lastTransitionTime is the last time the condition transitioned from one status to another.
         /// </summary>
         [Input("lastTransitionTime")]
         public Input<string>? LastTransitionTime { get; set; }
 
         /// <summary>
-        /// `message` is a human-readable message indicating details about last transition.
+        /// message is a human-readable message indicating details about last transition.
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+        /// reason is a unique, one-word, CamelCase reason for the condition's last transition.
         /// </summary>
         [Input("reason")]
         public Input<string>? Reason { get; set; }
 
         /// <summary>
-        /// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+        /// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// `type` is the type of the condition. Required.
+        /// type is the type of the condition. Required.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

@@ -21,14 +21,14 @@ public final class PodResourceClaimStatusArgs extends com.pulumi.resources.Resou
     public static final PodResourceClaimStatusArgs Empty = new PodResourceClaimStatusArgs();
 
     /**
-     * Name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
+     * name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
+     * @return name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
      * 
      */
     public Output<String> name() {
@@ -36,7 +36,7 @@ public final class PodResourceClaimStatusArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      * 
      * When the DRAWorkloadResourceClaims feature is enabled and the corresponding PodResourceClaim matches a PodGroupResourceClaim made by the Pod&#39;s PodGroup, then this is the name of the ResourceClaim generated and reserved for the PodGroup.
      * 
@@ -47,7 +47,7 @@ public final class PodResourceClaimStatusArgs extends com.pulumi.resources.Resou
     private @Nullable Output<String> resourceClaimName;
 
     /**
-     * @return ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * @return resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      * 
      * When the DRAWorkloadResourceClaims feature is enabled and the corresponding PodResourceClaim matches a PodGroupResourceClaim made by the Pod&#39;s PodGroup, then this is the name of the ResourceClaim generated and reserved for the PodGroup.
      * 
@@ -84,7 +84,7 @@ public final class PodResourceClaimStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name Name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
+         * @param name name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
          * 
          * @return builder
          * 
@@ -95,7 +95,7 @@ public final class PodResourceClaimStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name Name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
+         * @param name name uniquely identifies this resource claim inside the pod. This must match the name of an entry in pod.spec.resourceClaims, which implies that the string must be a DNS_LABEL.
          * 
          * @return builder
          * 
@@ -105,7 +105,7 @@ public final class PodResourceClaimStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param resourceClaimName ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+         * @param resourceClaimName resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
          * 
          * When the DRAWorkloadResourceClaims feature is enabled and the corresponding PodResourceClaim matches a PodGroupResourceClaim made by the Pod&#39;s PodGroup, then this is the name of the ResourceClaim generated and reserved for the PodGroup.
          * 
@@ -120,7 +120,7 @@ public final class PodResourceClaimStatusArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param resourceClaimName ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+         * @param resourceClaimName resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
          * 
          * When the DRAWorkloadResourceClaims feature is enabled and the corresponding PodResourceClaim matches a PodGroupResourceClaim made by the Pod&#39;s PodGroup, then this is the name of the ResourceClaim generated and reserved for the PodGroup.
          * 

@@ -16,74 +16,74 @@ import javax.annotation.Nullable;
 @CustomType
 public final class HTTPGetActionPatch {
     /**
-     * @return Host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
+     * @return host is the host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
      * 
      */
     private @Nullable String host;
     /**
-     * @return Custom headers to set in the request. HTTP allows repeated headers.
+     * @return httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
      * 
      */
     private @Nullable List<HTTPHeaderPatch> httpHeaders;
     /**
-     * @return Path to access on the HTTP server.
+     * @return path is the path to access on the HTTP server.
      * 
      */
     private @Nullable String path;
     /**
-     * @return Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+     * @return port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
      * 
      */
     private @Nullable Either<Integer,String> port;
     /**
-     * @return Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
+     * @return protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
      * 
      */
     private @Nullable String protocol;
     /**
-     * @return Scheme to use for connecting to the host. Defaults to HTTP.
+     * @return scheme is the scheme to use for connecting to the host. Defaults to HTTP.
      * 
      */
     private @Nullable String scheme;
 
     private HTTPGetActionPatch() {}
     /**
-     * @return Host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
+     * @return host is the host name to connect to, defaults to the pod IP. You probably want to set &#34;Host&#34; in httpHeaders instead.
      * 
      */
     public Optional<String> host() {
         return Optional.ofNullable(this.host);
     }
     /**
-     * @return Custom headers to set in the request. HTTP allows repeated headers.
+     * @return httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
      * 
      */
     public List<HTTPHeaderPatch> httpHeaders() {
         return this.httpHeaders == null ? List.of() : this.httpHeaders;
     }
     /**
-     * @return Path to access on the HTTP server.
+     * @return path is the path to access on the HTTP server.
      * 
      */
     public Optional<String> path() {
         return Optional.ofNullable(this.path);
     }
     /**
-     * @return Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+     * @return port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
      * 
      */
     public Optional<Either<Integer,String>> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
+     * @return protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
      * 
      */
     public Optional<String> protocol() {
         return Optional.ofNullable(this.protocol);
     }
     /**
-     * @return Scheme to use for connecting to the host. Defaults to HTTP.
+     * @return scheme is the scheme to use for connecting to the host. Defaults to HTTP.
      * 
      */
     public Optional<String> scheme() {

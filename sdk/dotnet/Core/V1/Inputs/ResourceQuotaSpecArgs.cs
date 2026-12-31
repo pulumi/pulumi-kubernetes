@@ -37,7 +37,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<string>? _scopes;
 
         /// <summary>
-        /// A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+        /// scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
         /// </summary>
         public InputList<string> Scopes
         {

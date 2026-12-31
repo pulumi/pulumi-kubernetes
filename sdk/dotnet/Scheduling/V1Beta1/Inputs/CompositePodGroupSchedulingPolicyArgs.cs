@@ -11,18 +11,18 @@ namespace Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Beta1
 {
 
     /// <summary>
-    /// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+    /// CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
     /// </summary>
     public class CompositePodGroupSchedulingPolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+        /// basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
         /// </summary>
         [Input("basic")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Beta1.CompositeBasicSchedulingPolicyArgs>? Basic { get; set; }
 
         /// <summary>
-        /// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+        /// gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
         /// </summary>
         [Input("gang")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Beta1.CompositeGangSchedulingPolicyArgs>? Gang { get; set; }

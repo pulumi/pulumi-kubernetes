@@ -86,15 +86,15 @@ public final class ScaleIOVolumeSourceArgs extends com.pulumi.resources.Resource
      * secretRef references to the secret for ScaleIO user and other sensitive information. If this is not provided, Login operation will fail.
      * 
      */
-    @Import(name="secretRef", required=true)
-    private Output<LocalObjectReferenceArgs> secretRef;
+    @Import(name="secretRef")
+    private @Nullable Output<LocalObjectReferenceArgs> secretRef;
 
     /**
      * @return secretRef references to the secret for ScaleIO user and other sensitive information. If this is not provided, Login operation will fail.
      * 
      */
-    public Output<LocalObjectReferenceArgs> secretRef() {
-        return this.secretRef;
+    public Optional<Output<LocalObjectReferenceArgs>> secretRef() {
+        return Optional.ofNullable(this.secretRef);
     }
 
     /**
@@ -161,15 +161,15 @@ public final class ScaleIOVolumeSourceArgs extends com.pulumi.resources.Resource
      * volumeName is the name of a volume already created in the ScaleIO system that is associated with this volume source.
      * 
      */
-    @Import(name="volumeName")
-    private @Nullable Output<String> volumeName;
+    @Import(name="volumeName", required=true)
+    private Output<String> volumeName;
 
     /**
      * @return volumeName is the name of a volume already created in the ScaleIO system that is associated with this volume source.
      * 
      */
-    public Optional<Output<String>> volumeName() {
-        return Optional.ofNullable(this.volumeName);
+    public Output<String> volumeName() {
+        return this.volumeName;
     }
 
     private ScaleIOVolumeSourceArgs() {}
@@ -295,7 +295,7 @@ public final class ScaleIOVolumeSourceArgs extends com.pulumi.resources.Resource
          * @return builder
          * 
          */
-        public Builder secretRef(Output<LocalObjectReferenceArgs> secretRef) {
+        public Builder secretRef(@Nullable Output<LocalObjectReferenceArgs> secretRef) {
             $.secretRef = secretRef;
             return this;
         }
@@ -400,7 +400,7 @@ public final class ScaleIOVolumeSourceArgs extends com.pulumi.resources.Resource
          * @return builder
          * 
          */
-        public Builder volumeName(@Nullable Output<String> volumeName) {
+        public Builder volumeName(Output<String> volumeName) {
             $.volumeName = volumeName;
             return this;
         }
@@ -419,11 +419,11 @@ public final class ScaleIOVolumeSourceArgs extends com.pulumi.resources.Resource
             if ($.gateway == null) {
                 throw new MissingRequiredPropertyException("ScaleIOVolumeSourceArgs", "gateway");
             }
-            if ($.secretRef == null) {
-                throw new MissingRequiredPropertyException("ScaleIOVolumeSourceArgs", "secretRef");
-            }
             if ($.system == null) {
                 throw new MissingRequiredPropertyException("ScaleIOVolumeSourceArgs", "system");
+            }
+            if ($.volumeName == null) {
+                throw new MissingRequiredPropertyException("ScaleIOVolumeSourceArgs", "volumeName");
             }
             return $;
         }

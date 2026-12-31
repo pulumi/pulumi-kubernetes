@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Batch.V1
     public class PodFailurePolicyOnPodConditionsPatternArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+        /// status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+        /// type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

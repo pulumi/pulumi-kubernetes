@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class LimitRangeSpec {
     /**
-     * @return Limits is the list of LimitRangeItem objects that are enforced.
+     * @return limits is the list of LimitRangeItem objects that are enforced.
      * 
      */
     private List<LimitRangeItem> limits;
 
     private LimitRangeSpec() {}
     /**
-     * @return Limits is the list of LimitRangeItem objects that are enforced.
+     * @return limits is the list of LimitRangeItem objects that are enforced.
      * 
      */
     public List<LimitRangeItem> limits() {

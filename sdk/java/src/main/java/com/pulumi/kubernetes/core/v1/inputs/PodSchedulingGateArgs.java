@@ -19,14 +19,14 @@ public final class PodSchedulingGateArgs extends com.pulumi.resources.ResourceAr
     public static final PodSchedulingGateArgs Empty = new PodSchedulingGateArgs();
 
     /**
-     * Name of the scheduling gate. Each scheduling gate must have a unique name field.
+     * name of the scheduling gate. Each scheduling gate must have a unique name field.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name of the scheduling gate. Each scheduling gate must have a unique name field.
+     * @return name of the scheduling gate. Each scheduling gate must have a unique name field.
      * 
      */
     public Output<String> name() {
@@ -58,7 +58,7 @@ public final class PodSchedulingGateArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name Name of the scheduling gate. Each scheduling gate must have a unique name field.
+         * @param name name of the scheduling gate. Each scheduling gate must have a unique name field.
          * 
          * @return builder
          * 
@@ -69,7 +69,7 @@ public final class PodSchedulingGateArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name Name of the scheduling gate. Each scheduling gate must have a unique name field.
+         * @param name name of the scheduling gate. Each scheduling gate must have a unique name field.
          * 
          * @return builder
          * 

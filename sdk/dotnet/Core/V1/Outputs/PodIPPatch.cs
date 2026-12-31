@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class PodIPPatch
     {
         /// <summary>
-        /// IP is the IP address assigned to the pod
+        /// ip is the IP address assigned to the pod
         /// </summary>
         public readonly string Ip;
 

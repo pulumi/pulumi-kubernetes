@@ -37,14 +37,14 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Path within the container at which the volume should be mounted.
+     * mountPath is the path within the container at which the volume should be mounted.
      * 
      */
     @Import(name="mountPath")
     private @Nullable Output<String> mountPath;
 
     /**
-     * @return Path within the container at which the volume should be mounted.
+     * @return mountPath is the path within the container at which the volume should be mounted.
      * 
      */
     public Optional<Output<String>> mountPath() {
@@ -67,14 +67,14 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * This must match the Name of a Volume.
+     * name must match the Name of a Volume.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return This must match the Name of a Volume.
+     * @return name must match the Name of a Volume.
      * 
      */
     public Optional<Output<String>> name() {
@@ -82,14 +82,14 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
+     * readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
      * 
      */
     @Import(name="readOnly")
     private @Nullable Output<Boolean> readOnly;
 
     /**
-     * @return Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
+     * @return readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> readOnly() {
@@ -97,7 +97,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * RecursiveReadOnly specifies whether read-only mounts should be handled recursively.
+     * recursiveReadOnly specifies whether read-only mounts should be handled recursively.
      * 
      * If ReadOnly is false, this field has no meaning and must be unspecified.
      * 
@@ -112,7 +112,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> recursiveReadOnly;
 
     /**
-     * @return RecursiveReadOnly specifies whether read-only mounts should be handled recursively.
+     * @return recursiveReadOnly specifies whether read-only mounts should be handled recursively.
      * 
      * If ReadOnly is false, this field has no meaning and must be unspecified.
      * 
@@ -128,14 +128,14 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
+     * subPath is the path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
      * 
      */
     @Import(name="subPath")
     private @Nullable Output<String> subPath;
 
     /**
-     * @return Path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
+     * @return subPath is the path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
      * 
      */
     public Optional<Output<String>> subPath() {
@@ -143,14 +143,14 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
+     * subPathExpr is the expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
      * 
      */
     @Import(name="subPathExpr")
     private @Nullable Output<String> subPathExpr;
 
     /**
-     * @return Expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
+     * @return subPathExpr is the expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
      * 
      */
     public Optional<Output<String>> subPathExpr() {
@@ -220,7 +220,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param mountPath Path within the container at which the volume should be mounted.
+         * @param mountPath mountPath is the path within the container at which the volume should be mounted.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param mountPath Path within the container at which the volume should be mounted.
+         * @param mountPath mountPath is the path within the container at which the volume should be mounted.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name This must match the Name of a Volume.
+         * @param name name must match the Name of a Volume.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name This must match the Name of a Volume.
+         * @param name name must match the Name of a Volume.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param readOnly Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
+         * @param readOnly readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param readOnly Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
+         * @param readOnly readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
          * 
          * @return builder
          * 
@@ -304,7 +304,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param recursiveReadOnly RecursiveReadOnly specifies whether read-only mounts should be handled recursively.
+         * @param recursiveReadOnly recursiveReadOnly specifies whether read-only mounts should be handled recursively.
          * 
          * If ReadOnly is false, this field has no meaning and must be unspecified.
          * 
@@ -323,7 +323,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param recursiveReadOnly RecursiveReadOnly specifies whether read-only mounts should be handled recursively.
+         * @param recursiveReadOnly recursiveReadOnly specifies whether read-only mounts should be handled recursively.
          * 
          * If ReadOnly is false, this field has no meaning and must be unspecified.
          * 
@@ -341,7 +341,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param subPath Path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
+         * @param subPath subPath is the path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param subPath Path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
+         * @param subPath subPath is the path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param subPathExpr Expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
+         * @param subPathExpr subPathExpr is the expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class VolumeMountPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param subPathExpr Expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
+         * @param subPathExpr subPathExpr is the expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
          * 
          * @return builder
          * 

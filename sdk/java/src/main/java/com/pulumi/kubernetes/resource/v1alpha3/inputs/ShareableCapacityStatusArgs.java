@@ -19,14 +19,14 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
     public static final ShareableCapacityStatusArgs Empty = new ShareableCapacityStatusArgs();
 
     /**
-     * Available is Total minus Consumed, never negative.
+     * available is Total minus Consumed, never negative.
      * 
      */
     @Import(name="available", required=true)
     private Output<String> available;
 
     /**
-     * @return Available is Total minus Consumed, never negative.
+     * @return available is Total minus Consumed, never negative.
      * 
      */
     public Output<String> available() {
@@ -34,14 +34,14 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Consumed is the amount drawn by current allocations.
+     * consumed is the amount drawn by current allocations.
      * 
      */
     @Import(name="consumed", required=true)
     private Output<String> consumed;
 
     /**
-     * @return Consumed is the amount drawn by current allocations.
+     * @return consumed is the amount drawn by current allocations.
      * 
      */
     public Output<String> consumed() {
@@ -49,14 +49,14 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Name is the capacity name.
+     * name is the capacity name.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name is the capacity name.
+     * @return name is the capacity name.
      * 
      */
     public Output<String> name() {
@@ -64,14 +64,14 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Total is the sum of this capacity across shareable devices in the pool.
+     * total is the sum of this capacity across shareable devices in the pool.
      * 
      */
     @Import(name="total", required=true)
     private Output<String> total;
 
     /**
-     * @return Total is the sum of this capacity across shareable devices in the pool.
+     * @return total is the sum of this capacity across shareable devices in the pool.
      * 
      */
     public Output<String> total() {
@@ -106,7 +106,7 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param available Available is Total minus Consumed, never negative.
+         * @param available available is Total minus Consumed, never negative.
          * 
          * @return builder
          * 
@@ -117,7 +117,7 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param available Available is Total minus Consumed, never negative.
+         * @param available available is Total minus Consumed, never negative.
          * 
          * @return builder
          * 
@@ -127,7 +127,7 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param consumed Consumed is the amount drawn by current allocations.
+         * @param consumed consumed is the amount drawn by current allocations.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param consumed Consumed is the amount drawn by current allocations.
+         * @param consumed consumed is the amount drawn by current allocations.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name Name is the capacity name.
+         * @param name name is the capacity name.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name Name is the capacity name.
+         * @param name name is the capacity name.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param total Total is the sum of this capacity across shareable devices in the pool.
+         * @param total total is the sum of this capacity across shareable devices in the pool.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class ShareableCapacityStatusArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param total Total is the sum of this capacity across shareable devices in the pool.
+         * @param total total is the sum of this capacity across shareable devices in the pool.
          * 
          * @return builder
          * 

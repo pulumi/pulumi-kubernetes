@@ -17,15 +17,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class EnvFromSourcePatch
     {
         /// <summary>
-        /// The ConfigMap to select from
+        /// configMapRef is the ConfigMap to select from
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ConfigMapEnvSourcePatch ConfigMapRef;
         /// <summary>
-        /// Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='.
+        /// prefix is the text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='.
         /// </summary>
         public readonly string Prefix;
         /// <summary>
-        /// The Secret to select from
+        /// secretRef is the Secret to select from
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.SecretEnvSourcePatch SecretRef;
 

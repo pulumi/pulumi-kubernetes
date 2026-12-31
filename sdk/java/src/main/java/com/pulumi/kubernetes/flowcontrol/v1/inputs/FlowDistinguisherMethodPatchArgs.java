@@ -20,14 +20,14 @@ public final class FlowDistinguisherMethodPatchArgs extends com.pulumi.resources
     public static final FlowDistinguisherMethodPatchArgs Empty = new FlowDistinguisherMethodPatchArgs();
 
     /**
-     * `type` is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
+     * type is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return `type` is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
+     * @return type is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
      * 
      */
     public Optional<Output<String>> type() {
@@ -59,7 +59,7 @@ public final class FlowDistinguisherMethodPatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param type `type` is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
+         * @param type type is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class FlowDistinguisherMethodPatchArgs extends com.pulumi.resources
         }
 
         /**
-         * @param type `type` is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
+         * @param type type is the type of flow distinguisher method The supported types are &#34;ByUser&#34; and &#34;ByNamespace&#34;. Required.
          * 
          * @return builder
          * 

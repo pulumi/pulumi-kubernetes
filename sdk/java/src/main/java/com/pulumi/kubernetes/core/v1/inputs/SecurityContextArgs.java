@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.kubernetes.core.v1.inputs.AppArmorProfileArgs;
 import com.pulumi.kubernetes.core.v1.inputs.CapabilitiesArgs;
+import com.pulumi.kubernetes.core.v1.inputs.CgroupOptionsArgs;
 import com.pulumi.kubernetes.core.v1.inputs.SELinuxOptionsArgs;
 import com.pulumi.kubernetes.core.v1.inputs.SeccompProfileArgs;
 import com.pulumi.kubernetes.core.v1.inputs.WindowsSecurityContextOptionsArgs;
@@ -27,14 +28,14 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
     public static final SecurityContextArgs Empty = new SecurityContextArgs();
 
     /**
-     * AllowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
+     * allowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     @Import(name="allowPrivilegeEscalation")
     private @Nullable Output<Boolean> allowPrivilegeEscalation;
 
     /**
-     * @return AllowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
+     * @return allowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     public Optional<Output<Boolean>> allowPrivilegeEscalation() {
@@ -57,14 +58,14 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
+     * capabilities is the capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     @Import(name="capabilities")
     private @Nullable Output<CapabilitiesArgs> capabilities;
 
     /**
-     * @return The capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
+     * @return capabilities is the capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     public Optional<Output<CapabilitiesArgs>> capabilities() {
@@ -72,14 +73,29 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
+     * cgroupOptions holds the cgroup options for this container. If mountMode is specified, the scheduler only places the pod on a node whose status.declaredFeatures includes CgroupOptions. (Alpha) This field requires the CgroupOptions feature gate to be enabled. This field cannot be set for ephemeral containers or when spec.os.name is windows.
+     * 
+     */
+    @Import(name="cgroupOptions")
+    private @Nullable Output<CgroupOptionsArgs> cgroupOptions;
+
+    /**
+     * @return cgroupOptions holds the cgroup options for this container. If mountMode is specified, the scheduler only places the pod on a node whose status.declaredFeatures includes CgroupOptions. (Alpha) This field requires the CgroupOptions feature gate to be enabled. This field cannot be set for ephemeral containers or when spec.os.name is windows.
+     * 
+     */
+    public Optional<Output<CgroupOptionsArgs>> cgroupOptions() {
+        return Optional.ofNullable(this.cgroupOptions);
+    }
+
+    /**
+     * privileged indicates whether to run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     @Import(name="privileged")
     private @Nullable Output<Boolean> privileged;
 
     /**
-     * @return Run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
+     * @return privileged indicates whether to run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     public Optional<Output<Boolean>> privileged() {
@@ -102,14 +118,14 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
+     * readOnlyRootFilesystem indicates whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     @Import(name="readOnlyRootFilesystem")
     private @Nullable Output<Boolean> readOnlyRootFilesystem;
 
     /**
-     * @return Whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
+     * @return readOnlyRootFilesystem indicates whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     public Optional<Output<Boolean>> readOnlyRootFilesystem() {
@@ -117,14 +133,14 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+     * runAsGroup is the GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     @Import(name="runAsGroup")
     private @Nullable Output<Integer> runAsGroup;
 
     /**
-     * @return The GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+     * @return runAsGroup is the GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     public Optional<Output<Integer>> runAsGroup() {
@@ -132,14 +148,14 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+     * runAsNonRoot indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
      * 
      */
     @Import(name="runAsNonRoot")
     private @Nullable Output<Boolean> runAsNonRoot;
 
     /**
-     * @return Indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+     * @return runAsNonRoot indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
      * 
      */
     public Optional<Output<Boolean>> runAsNonRoot() {
@@ -147,14 +163,14 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+     * runAsUser is the UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     @Import(name="runAsUser")
     private @Nullable Output<Integer> runAsUser;
 
     /**
-     * @return The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+     * @return runAsUser is the UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     public Optional<Output<Integer>> runAsUser() {
@@ -162,14 +178,14 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+     * seLinuxOptions is the SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     @Import(name="seLinuxOptions")
     private @Nullable Output<SELinuxOptionsArgs> seLinuxOptions;
 
     /**
-     * @return The SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+     * @return seLinuxOptions is the SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     public Optional<Output<SELinuxOptionsArgs>> seLinuxOptions() {
@@ -177,14 +193,14 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The seccomp options to use by this container. If seccomp options are provided at both the pod &amp; container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.
+     * seccompProfile is the seccomp options to use by this container. If seccomp options are provided at both the pod &amp; container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     @Import(name="seccompProfile")
     private @Nullable Output<SeccompProfileArgs> seccompProfile;
 
     /**
-     * @return The seccomp options to use by this container. If seccomp options are provided at both the pod &amp; container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.
+     * @return seccompProfile is the seccomp options to use by this container. If seccomp options are provided at both the pod &amp; container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.
      * 
      */
     public Optional<Output<SeccompProfileArgs>> seccompProfile() {
@@ -192,14 +208,14 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
+     * windowsOptions is the Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
      * 
      */
     @Import(name="windowsOptions")
     private @Nullable Output<WindowsSecurityContextOptionsArgs> windowsOptions;
 
     /**
-     * @return The Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
+     * @return windowsOptions is the Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
      * 
      */
     public Optional<Output<WindowsSecurityContextOptionsArgs>> windowsOptions() {
@@ -212,6 +228,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         this.allowPrivilegeEscalation = $.allowPrivilegeEscalation;
         this.appArmorProfile = $.appArmorProfile;
         this.capabilities = $.capabilities;
+        this.cgroupOptions = $.cgroupOptions;
         this.privileged = $.privileged;
         this.procMount = $.procMount;
         this.readOnlyRootFilesystem = $.readOnlyRootFilesystem;
@@ -242,7 +259,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param allowPrivilegeEscalation AllowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
+         * @param allowPrivilegeEscalation allowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -253,7 +270,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param allowPrivilegeEscalation AllowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
+         * @param allowPrivilegeEscalation allowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -284,7 +301,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param capabilities The capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
+         * @param capabilities capabilities is the capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -295,7 +312,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param capabilities The capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
+         * @param capabilities capabilities is the capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -305,7 +322,28 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param privileged Run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
+         * @param cgroupOptions cgroupOptions holds the cgroup options for this container. If mountMode is specified, the scheduler only places the pod on a node whose status.declaredFeatures includes CgroupOptions. (Alpha) This field requires the CgroupOptions feature gate to be enabled. This field cannot be set for ephemeral containers or when spec.os.name is windows.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cgroupOptions(@Nullable Output<CgroupOptionsArgs> cgroupOptions) {
+            $.cgroupOptions = cgroupOptions;
+            return this;
+        }
+
+        /**
+         * @param cgroupOptions cgroupOptions holds the cgroup options for this container. If mountMode is specified, the scheduler only places the pod on a node whose status.declaredFeatures includes CgroupOptions. (Alpha) This field requires the CgroupOptions feature gate to be enabled. This field cannot be set for ephemeral containers or when spec.os.name is windows.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cgroupOptions(CgroupOptionsArgs cgroupOptions) {
+            return cgroupOptions(Output.of(cgroupOptions));
+        }
+
+        /**
+         * @param privileged privileged indicates whether to run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -316,7 +354,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param privileged Run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
+         * @param privileged privileged indicates whether to run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -347,7 +385,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param readOnlyRootFilesystem Whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
+         * @param readOnlyRootFilesystem readOnlyRootFilesystem indicates whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -358,7 +396,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param readOnlyRootFilesystem Whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
+         * @param readOnlyRootFilesystem readOnlyRootFilesystem indicates whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -368,7 +406,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param runAsGroup The GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+         * @param runAsGroup runAsGroup is the GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -379,7 +417,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param runAsGroup The GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+         * @param runAsGroup runAsGroup is the GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -389,7 +427,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param runAsNonRoot Indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+         * @param runAsNonRoot runAsNonRoot indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
          * 
          * @return builder
          * 
@@ -400,7 +438,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param runAsNonRoot Indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+         * @param runAsNonRoot runAsNonRoot indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
          * 
          * @return builder
          * 
@@ -410,7 +448,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param runAsUser The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+         * @param runAsUser runAsUser is the UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -421,7 +459,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param runAsUser The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+         * @param runAsUser runAsUser is the UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -431,7 +469,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param seLinuxOptions The SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+         * @param seLinuxOptions seLinuxOptions is the SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -442,7 +480,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param seLinuxOptions The SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+         * @param seLinuxOptions seLinuxOptions is the SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -452,7 +490,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param seccompProfile The seccomp options to use by this container. If seccomp options are provided at both the pod &amp; container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.
+         * @param seccompProfile seccompProfile is the seccomp options to use by this container. If seccomp options are provided at both the pod &amp; container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -463,7 +501,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param seccompProfile The seccomp options to use by this container. If seccomp options are provided at both the pod &amp; container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.
+         * @param seccompProfile seccompProfile is the seccomp options to use by this container. If seccomp options are provided at both the pod &amp; container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.
          * 
          * @return builder
          * 
@@ -473,7 +511,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param windowsOptions The Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
+         * @param windowsOptions windowsOptions is the Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
          * 
          * @return builder
          * 
@@ -484,7 +522,7 @@ public final class SecurityContextArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param windowsOptions The Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
+         * @param windowsOptions windowsOptions is the Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
          * 
          * @return builder
          * 

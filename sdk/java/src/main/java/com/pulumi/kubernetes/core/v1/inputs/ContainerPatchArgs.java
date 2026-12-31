@@ -33,14 +33,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     public static final ContainerPatchArgs Empty = new ContainerPatchArgs();
 
     /**
-     * Arguments to the entrypoint. The container image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * args are the arguments to the entrypoint. The container image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      * 
      */
     @Import(name="args")
     private @Nullable Output<List<String>> args;
 
     /**
-     * @return Arguments to the entrypoint. The container image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * @return args are the arguments to the entrypoint. The container image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      * 
      */
     public Optional<Output<List<String>>> args() {
@@ -48,14 +48,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Entrypoint array. Not executed within a shell. The container image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * command is the entrypoint array. Not executed within a shell. The container image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      * 
      */
     @Import(name="command")
     private @Nullable Output<List<String>> command;
 
     /**
-     * @return Entrypoint array. Not executed within a shell. The container image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * @return command is the entrypoint array. Not executed within a shell. The container image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      * 
      */
     public Optional<Output<List<String>>> command() {
@@ -63,14 +63,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * List of environment variables to set in the container. Cannot be updated.
+     * env is the list of environment variables to set in the container. Cannot be updated.
      * 
      */
     @Import(name="env")
     private @Nullable Output<List<EnvVarPatchArgs>> env;
 
     /**
-     * @return List of environment variables to set in the container. Cannot be updated.
+     * @return env is the list of environment variables to set in the container. Cannot be updated.
      * 
      */
     public Optional<Output<List<EnvVarPatchArgs>>> env() {
@@ -78,14 +78,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+     * envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
      * 
      */
     @Import(name="envFrom")
     private @Nullable Output<List<EnvFromSourcePatchArgs>> envFrom;
 
     /**
-     * @return List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+     * @return envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
      * 
      */
     public Optional<Output<List<EnvFromSourcePatchArgs>>> envFrom() {
@@ -93,14 +93,29 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
+     * hostCgroupNamespace specifies whether the container uses the host&#39;s cgroup namespace. If true, the container shares the cgroup namespace with the host, so cgroups other than the container&#39;s own cgroup are visible to the container. If false, a new cgroup namespace rooted at the container&#39;s own cgroup is created for the container. If unset, the container runtime selects the behavior. Must not be set to true when the pod uses user namespaces (spec.hostUsers is false). Must not be set to true with securityContext.cgroupOptions.mountMode set to ReadWrite, unless securityContext.privileged is true. Must not be set when spec.os.name is windows. The runtime handler must support cgroup namespaces, otherwise the container will fail to start. Cannot be updated.
+     * 
+     */
+    @Import(name="hostCgroupNamespace")
+    private @Nullable Output<Boolean> hostCgroupNamespace;
+
+    /**
+     * @return hostCgroupNamespace specifies whether the container uses the host&#39;s cgroup namespace. If true, the container shares the cgroup namespace with the host, so cgroups other than the container&#39;s own cgroup are visible to the container. If false, a new cgroup namespace rooted at the container&#39;s own cgroup is created for the container. If unset, the container runtime selects the behavior. Must not be set to true when the pod uses user namespaces (spec.hostUsers is false). Must not be set to true with securityContext.cgroupOptions.mountMode set to ReadWrite, unless securityContext.privileged is true. Must not be set when spec.os.name is windows. The runtime handler must support cgroup namespaces, otherwise the container will fail to start. Cannot be updated.
+     * 
+     */
+    public Optional<Output<Boolean>> hostCgroupNamespace() {
+        return Optional.ofNullable(this.hostCgroupNamespace);
+    }
+
+    /**
+     * image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
      * 
      */
     @Import(name="image")
     private @Nullable Output<String> image;
 
     /**
-     * @return Container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
+     * @return image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
      * 
      */
     public Optional<Output<String>> image() {
@@ -108,14 +123,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+     * imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
      * 
      */
     @Import(name="imagePullPolicy")
     private @Nullable Output<String> imagePullPolicy;
 
     /**
-     * @return Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+     * @return imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
      * 
      */
     public Optional<Output<String>> imagePullPolicy() {
@@ -123,14 +138,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Actions that the management system should take in response to container lifecycle events. Cannot be updated.
+     * lifecycle are the actions that the management system should take in response to container lifecycle events. Cannot be updated.
      * 
      */
     @Import(name="lifecycle")
     private @Nullable Output<LifecyclePatchArgs> lifecycle;
 
     /**
-     * @return Actions that the management system should take in response to container lifecycle events. Cannot be updated.
+     * @return lifecycle are the actions that the management system should take in response to container lifecycle events. Cannot be updated.
      * 
      */
     public Optional<Output<LifecyclePatchArgs>> lifecycle() {
@@ -138,14 +153,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * livenessProbe is the periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      * 
      */
     @Import(name="livenessProbe")
     private @Nullable Output<ProbePatchArgs> livenessProbe;
 
     /**
-     * @return Periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * @return livenessProbe is the periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      * 
      */
     public Optional<Output<ProbePatchArgs>> livenessProbe() {
@@ -153,14 +168,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
+     * name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
+     * @return name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
      * 
      */
     public Optional<Output<String>> name() {
@@ -168,14 +183,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * List of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default &#34;0.0.0.0&#34; address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
+     * ports is the list of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default &#34;0.0.0.0&#34; address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
      * 
      */
     @Import(name="ports")
     private @Nullable Output<List<ContainerPortPatchArgs>> ports;
 
     /**
-     * @return List of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default &#34;0.0.0.0&#34; address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
+     * @return ports is the list of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default &#34;0.0.0.0&#34; address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
      * 
      */
     public Optional<Output<List<ContainerPortPatchArgs>>> ports() {
@@ -183,14 +198,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * readinessProbe is the periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      * 
      */
     @Import(name="readinessProbe")
     private @Nullable Output<ProbePatchArgs> readinessProbe;
 
     /**
-     * @return Periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * @return readinessProbe is the periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      * 
      */
     public Optional<Output<ProbePatchArgs>> readinessProbe() {
@@ -198,14 +213,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Resources resize policy for the container. This field cannot be set on ephemeral containers.
+     * resizePolicy is the resize policy for the container. This field cannot be set on ephemeral containers.
      * 
      */
     @Import(name="resizePolicy")
     private @Nullable Output<List<ContainerResizePolicyPatchArgs>> resizePolicy;
 
     /**
-     * @return Resources resize policy for the container. This field cannot be set on ephemeral containers.
+     * @return resizePolicy is the resize policy for the container. This field cannot be set on ephemeral containers.
      * 
      */
     public Optional<Output<List<ContainerResizePolicyPatchArgs>>> resizePolicy() {
@@ -213,14 +228,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * resources is the compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     @Import(name="resources")
     private @Nullable Output<ResourceRequirementsPatchArgs> resources;
 
     /**
-     * @return Compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * @return resources is the compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     public Optional<Output<ResourceRequirementsPatchArgs>> resources() {
@@ -228,14 +243,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * RestartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod&#39;s restart policy and the container type. Additionally, setting the RestartPolicy as &#34;Always&#34; for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy &#34;Always&#34; will be shut down. This lifecycle differs from normal init containers and is often referred to as a &#34;sidecar&#34; container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
+     * restartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod&#39;s restart policy and the container type. Additionally, setting the RestartPolicy as &#34;Always&#34; for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy &#34;Always&#34; will be shut down. This lifecycle differs from normal init containers and is often referred to as a &#34;sidecar&#34; container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
      * 
      */
     @Import(name="restartPolicy")
     private @Nullable Output<String> restartPolicy;
 
     /**
-     * @return RestartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod&#39;s restart policy and the container type. Additionally, setting the RestartPolicy as &#34;Always&#34; for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy &#34;Always&#34; will be shut down. This lifecycle differs from normal init containers and is often referred to as a &#34;sidecar&#34; container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
+     * @return restartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod&#39;s restart policy and the container type. Additionally, setting the RestartPolicy as &#34;Always&#34; for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy &#34;Always&#34; will be shut down. This lifecycle differs from normal init containers and is often referred to as a &#34;sidecar&#34; container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
      * 
      */
     public Optional<Output<String>> restartPolicy() {
@@ -243,14 +258,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod&#39;s RestartPolicy.
+     * restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod&#39;s RestartPolicy.
      * 
      */
     @Import(name="restartPolicyRules")
     private @Nullable Output<List<ContainerRestartRulePatchArgs>> restartPolicyRules;
 
     /**
-     * @return Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod&#39;s RestartPolicy.
+     * @return restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod&#39;s RestartPolicy.
      * 
      */
     public Optional<Output<List<ContainerRestartRulePatchArgs>>> restartPolicyRules() {
@@ -258,14 +273,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * SecurityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+     * securityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
      * 
      */
     @Import(name="securityContext")
     private @Nullable Output<SecurityContextPatchArgs> securityContext;
 
     /**
-     * @return SecurityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+     * @return securityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
      * 
      */
     public Optional<Output<SecurityContextPatchArgs>> securityContext() {
@@ -273,14 +288,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * StartupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod&#39;s lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * startupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod&#39;s lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      * 
      */
     @Import(name="startupProbe")
     private @Nullable Output<ProbePatchArgs> startupProbe;
 
     /**
-     * @return StartupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod&#39;s lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * @return startupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod&#39;s lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      * 
      */
     public Optional<Output<ProbePatchArgs>> startupProbe() {
@@ -288,14 +303,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+     * stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
      * 
      */
     @Import(name="stdin")
     private @Nullable Output<Boolean> stdin;
 
     /**
-     * @return Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+     * @return stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
      * 
      */
     public Optional<Output<Boolean>> stdin() {
@@ -303,14 +318,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+     * stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
      * 
      */
     @Import(name="stdinOnce")
     private @Nullable Output<Boolean> stdinOnce;
 
     /**
-     * @return Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+     * @return stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
      * 
      */
     public Optional<Output<Boolean>> stdinOnce() {
@@ -318,14 +333,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Optional: Path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+     * terminationMessagePath is the optional path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
      * 
      */
     @Import(name="terminationMessagePath")
     private @Nullable Output<String> terminationMessagePath;
 
     /**
-     * @return Optional: Path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+     * @return terminationMessagePath is the optional path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
      * 
      */
     public Optional<Output<String>> terminationMessagePath() {
@@ -333,14 +348,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+     * terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
      * 
      */
     @Import(name="terminationMessagePolicy")
     private @Nullable Output<String> terminationMessagePolicy;
 
     /**
-     * @return Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+     * @return terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
      * 
      */
     public Optional<Output<String>> terminationMessagePolicy() {
@@ -348,14 +363,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
+     * tty indicates whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
      * 
      */
     @Import(name="tty")
     private @Nullable Output<Boolean> tty;
 
     /**
-     * @return Whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
+     * @return tty indicates whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
      * 
      */
     public Optional<Output<Boolean>> tty() {
@@ -378,14 +393,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Pod volumes to mount into the container&#39;s filesystem. Cannot be updated.
+     * volumeMounts are the pod volumes to mount into the container&#39;s filesystem. Cannot be updated.
      * 
      */
     @Import(name="volumeMounts")
     private @Nullable Output<List<VolumeMountPatchArgs>> volumeMounts;
 
     /**
-     * @return Pod volumes to mount into the container&#39;s filesystem. Cannot be updated.
+     * @return volumeMounts are the pod volumes to mount into the container&#39;s filesystem. Cannot be updated.
      * 
      */
     public Optional<Output<List<VolumeMountPatchArgs>>> volumeMounts() {
@@ -393,14 +408,14 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
+     * workingDir is the Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
      * 
      */
     @Import(name="workingDir")
     private @Nullable Output<String> workingDir;
 
     /**
-     * @return Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
+     * @return workingDir is the Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
      * 
      */
     public Optional<Output<String>> workingDir() {
@@ -414,6 +429,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         this.command = $.command;
         this.env = $.env;
         this.envFrom = $.envFrom;
+        this.hostCgroupNamespace = $.hostCgroupNamespace;
         this.image = $.image;
         this.imagePullPolicy = $.imagePullPolicy;
         this.lifecycle = $.lifecycle;
@@ -456,7 +472,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param args Arguments to the entrypoint. The container image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param args args are the arguments to the entrypoint. The container image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -467,7 +483,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param args Arguments to the entrypoint. The container image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param args args are the arguments to the entrypoint. The container image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -477,7 +493,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param args Arguments to the entrypoint. The container image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param args args are the arguments to the entrypoint. The container image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -487,7 +503,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param command Entrypoint array. Not executed within a shell. The container image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param command command is the entrypoint array. Not executed within a shell. The container image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -498,7 +514,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param command Entrypoint array. Not executed within a shell. The container image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param command command is the entrypoint array. Not executed within a shell. The container image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -508,7 +524,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param command Entrypoint array. Not executed within a shell. The container image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param command command is the entrypoint array. Not executed within a shell. The container image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -518,7 +534,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param env List of environment variables to set in the container. Cannot be updated.
+         * @param env env is the list of environment variables to set in the container. Cannot be updated.
          * 
          * @return builder
          * 
@@ -529,7 +545,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param env List of environment variables to set in the container. Cannot be updated.
+         * @param env env is the list of environment variables to set in the container. Cannot be updated.
          * 
          * @return builder
          * 
@@ -539,7 +555,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param env List of environment variables to set in the container. Cannot be updated.
+         * @param env env is the list of environment variables to set in the container. Cannot be updated.
          * 
          * @return builder
          * 
@@ -549,7 +565,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param envFrom List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+         * @param envFrom envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
          * 
          * @return builder
          * 
@@ -560,7 +576,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param envFrom List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+         * @param envFrom envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
          * 
          * @return builder
          * 
@@ -570,7 +586,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param envFrom List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+         * @param envFrom envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
          * 
          * @return builder
          * 
@@ -580,7 +596,28 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param image Container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
+         * @param hostCgroupNamespace hostCgroupNamespace specifies whether the container uses the host&#39;s cgroup namespace. If true, the container shares the cgroup namespace with the host, so cgroups other than the container&#39;s own cgroup are visible to the container. If false, a new cgroup namespace rooted at the container&#39;s own cgroup is created for the container. If unset, the container runtime selects the behavior. Must not be set to true when the pod uses user namespaces (spec.hostUsers is false). Must not be set to true with securityContext.cgroupOptions.mountMode set to ReadWrite, unless securityContext.privileged is true. Must not be set when spec.os.name is windows. The runtime handler must support cgroup namespaces, otherwise the container will fail to start. Cannot be updated.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hostCgroupNamespace(@Nullable Output<Boolean> hostCgroupNamespace) {
+            $.hostCgroupNamespace = hostCgroupNamespace;
+            return this;
+        }
+
+        /**
+         * @param hostCgroupNamespace hostCgroupNamespace specifies whether the container uses the host&#39;s cgroup namespace. If true, the container shares the cgroup namespace with the host, so cgroups other than the container&#39;s own cgroup are visible to the container. If false, a new cgroup namespace rooted at the container&#39;s own cgroup is created for the container. If unset, the container runtime selects the behavior. Must not be set to true when the pod uses user namespaces (spec.hostUsers is false). Must not be set to true with securityContext.cgroupOptions.mountMode set to ReadWrite, unless securityContext.privileged is true. Must not be set when spec.os.name is windows. The runtime handler must support cgroup namespaces, otherwise the container will fail to start. Cannot be updated.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hostCgroupNamespace(Boolean hostCgroupNamespace) {
+            return hostCgroupNamespace(Output.of(hostCgroupNamespace));
+        }
+
+        /**
+         * @param image image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
          * 
          * @return builder
          * 
@@ -591,7 +628,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param image Container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
+         * @param image image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
          * 
          * @return builder
          * 
@@ -601,7 +638,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param imagePullPolicy Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+         * @param imagePullPolicy imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
          * 
          * @return builder
          * 
@@ -612,7 +649,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param imagePullPolicy Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+         * @param imagePullPolicy imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
          * 
          * @return builder
          * 
@@ -622,7 +659,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param lifecycle Actions that the management system should take in response to container lifecycle events. Cannot be updated.
+         * @param lifecycle lifecycle are the actions that the management system should take in response to container lifecycle events. Cannot be updated.
          * 
          * @return builder
          * 
@@ -633,7 +670,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param lifecycle Actions that the management system should take in response to container lifecycle events. Cannot be updated.
+         * @param lifecycle lifecycle are the actions that the management system should take in response to container lifecycle events. Cannot be updated.
          * 
          * @return builder
          * 
@@ -643,7 +680,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param livenessProbe Periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+         * @param livenessProbe livenessProbe is the periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
          * 
          * @return builder
          * 
@@ -654,7 +691,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param livenessProbe Periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+         * @param livenessProbe livenessProbe is the periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
          * 
          * @return builder
          * 
@@ -664,7 +701,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name Name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
+         * @param name name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
          * 
          * @return builder
          * 
@@ -675,7 +712,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name Name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
+         * @param name name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
          * 
          * @return builder
          * 
@@ -685,7 +722,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ports List of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default &#34;0.0.0.0&#34; address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
+         * @param ports ports is the list of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default &#34;0.0.0.0&#34; address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
          * 
          * @return builder
          * 
@@ -696,7 +733,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ports List of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default &#34;0.0.0.0&#34; address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
+         * @param ports ports is the list of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default &#34;0.0.0.0&#34; address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
          * 
          * @return builder
          * 
@@ -706,7 +743,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ports List of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default &#34;0.0.0.0&#34; address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
+         * @param ports ports is the list of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default &#34;0.0.0.0&#34; address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
          * 
          * @return builder
          * 
@@ -716,7 +753,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param readinessProbe Periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+         * @param readinessProbe readinessProbe is the periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
          * 
          * @return builder
          * 
@@ -727,7 +764,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param readinessProbe Periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+         * @param readinessProbe readinessProbe is the periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
          * 
          * @return builder
          * 
@@ -737,7 +774,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resizePolicy Resources resize policy for the container. This field cannot be set on ephemeral containers.
+         * @param resizePolicy resizePolicy is the resize policy for the container. This field cannot be set on ephemeral containers.
          * 
          * @return builder
          * 
@@ -748,7 +785,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resizePolicy Resources resize policy for the container. This field cannot be set on ephemeral containers.
+         * @param resizePolicy resizePolicy is the resize policy for the container. This field cannot be set on ephemeral containers.
          * 
          * @return builder
          * 
@@ -758,7 +795,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resizePolicy Resources resize policy for the container. This field cannot be set on ephemeral containers.
+         * @param resizePolicy resizePolicy is the resize policy for the container. This field cannot be set on ephemeral containers.
          * 
          * @return builder
          * 
@@ -768,7 +805,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resources Compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+         * @param resources resources is the compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 
@@ -779,7 +816,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resources Compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+         * @param resources resources is the compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 
@@ -789,7 +826,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param restartPolicy RestartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod&#39;s restart policy and the container type. Additionally, setting the RestartPolicy as &#34;Always&#34; for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy &#34;Always&#34; will be shut down. This lifecycle differs from normal init containers and is often referred to as a &#34;sidecar&#34; container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
+         * @param restartPolicy restartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod&#39;s restart policy and the container type. Additionally, setting the RestartPolicy as &#34;Always&#34; for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy &#34;Always&#34; will be shut down. This lifecycle differs from normal init containers and is often referred to as a &#34;sidecar&#34; container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
          * 
          * @return builder
          * 
@@ -800,7 +837,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param restartPolicy RestartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod&#39;s restart policy and the container type. Additionally, setting the RestartPolicy as &#34;Always&#34; for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy &#34;Always&#34; will be shut down. This lifecycle differs from normal init containers and is often referred to as a &#34;sidecar&#34; container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
+         * @param restartPolicy restartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod&#39;s restart policy and the container type. Additionally, setting the RestartPolicy as &#34;Always&#34; for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy &#34;Always&#34; will be shut down. This lifecycle differs from normal init containers and is often referred to as a &#34;sidecar&#34; container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
          * 
          * @return builder
          * 
@@ -810,7 +847,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param restartPolicyRules Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod&#39;s RestartPolicy.
+         * @param restartPolicyRules restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod&#39;s RestartPolicy.
          * 
          * @return builder
          * 
@@ -821,7 +858,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param restartPolicyRules Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod&#39;s RestartPolicy.
+         * @param restartPolicyRules restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod&#39;s RestartPolicy.
          * 
          * @return builder
          * 
@@ -831,7 +868,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param restartPolicyRules Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod&#39;s RestartPolicy.
+         * @param restartPolicyRules restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod&#39;s RestartPolicy.
          * 
          * @return builder
          * 
@@ -841,7 +878,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param securityContext SecurityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+         * @param securityContext securityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
          * 
          * @return builder
          * 
@@ -852,7 +889,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param securityContext SecurityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+         * @param securityContext securityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
          * 
          * @return builder
          * 
@@ -862,7 +899,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param startupProbe StartupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod&#39;s lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+         * @param startupProbe startupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod&#39;s lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
          * 
          * @return builder
          * 
@@ -873,7 +910,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param startupProbe StartupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod&#39;s lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+         * @param startupProbe startupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod&#39;s lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
          * 
          * @return builder
          * 
@@ -883,7 +920,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param stdin Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+         * @param stdin stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
          * 
          * @return builder
          * 
@@ -894,7 +931,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param stdin Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+         * @param stdin stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
          * 
          * @return builder
          * 
@@ -904,7 +941,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param stdinOnce Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+         * @param stdinOnce stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
          * 
          * @return builder
          * 
@@ -915,7 +952,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param stdinOnce Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+         * @param stdinOnce stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
          * 
          * @return builder
          * 
@@ -925,7 +962,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param terminationMessagePath Optional: Path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+         * @param terminationMessagePath terminationMessagePath is the optional path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
          * 
          * @return builder
          * 
@@ -936,7 +973,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param terminationMessagePath Optional: Path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+         * @param terminationMessagePath terminationMessagePath is the optional path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
          * 
          * @return builder
          * 
@@ -946,7 +983,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param terminationMessagePolicy Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+         * @param terminationMessagePolicy terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
          * 
          * @return builder
          * 
@@ -957,7 +994,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param terminationMessagePolicy Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+         * @param terminationMessagePolicy terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
          * 
          * @return builder
          * 
@@ -967,7 +1004,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param tty Whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
+         * @param tty tty indicates whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
          * 
          * @return builder
          * 
@@ -978,7 +1015,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param tty Whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
+         * @param tty tty indicates whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
          * 
          * @return builder
          * 
@@ -1019,7 +1056,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param volumeMounts Pod volumes to mount into the container&#39;s filesystem. Cannot be updated.
+         * @param volumeMounts volumeMounts are the pod volumes to mount into the container&#39;s filesystem. Cannot be updated.
          * 
          * @return builder
          * 
@@ -1030,7 +1067,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param volumeMounts Pod volumes to mount into the container&#39;s filesystem. Cannot be updated.
+         * @param volumeMounts volumeMounts are the pod volumes to mount into the container&#39;s filesystem. Cannot be updated.
          * 
          * @return builder
          * 
@@ -1040,7 +1077,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param volumeMounts Pod volumes to mount into the container&#39;s filesystem. Cannot be updated.
+         * @param volumeMounts volumeMounts are the pod volumes to mount into the container&#39;s filesystem. Cannot be updated.
          * 
          * @return builder
          * 
@@ -1050,7 +1087,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param workingDir Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
+         * @param workingDir workingDir is the Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
          * 
          * @return builder
          * 
@@ -1061,7 +1098,7 @@ public final class ContainerPatchArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param workingDir Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
+         * @param workingDir workingDir is the Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
          * 
          * @return builder
          * 

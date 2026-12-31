@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ResourceClaimSpec {
     /**
-     * @return Devices defines how to request devices.
+     * @return devices defines how to request devices.
      * 
      */
     private @Nullable DeviceClaim devices;
 
     private ResourceClaimSpec() {}
     /**
-     * @return Devices defines how to request devices.
+     * @return devices defines how to request devices.
      * 
      */
     public Optional<DeviceClaim> devices() {

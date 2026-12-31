@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class TopologySelectorLabelRequirement {
     /**
-     * @return The label key that the selector applies to.
+     * @return key is the label key that the selector applies to.
      * 
      */
     private String key;
     /**
-     * @return An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+     * @return values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
      * 
      */
     private List<String> values;
 
     private TopologySelectorLabelRequirement() {}
     /**
-     * @return The label key that the selector applies to.
+     * @return key is the label key that the selector applies to.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+     * @return values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
      * 
      */
     public List<String> values() {

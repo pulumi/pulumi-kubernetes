@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 
 
 /**
- * VolumeHealthCondition represents an adverse health condition reported for a volume.
+ * VolumeHealthCondition represents a health condition reported for a volume. Both pod and PVC reuse this type to report volume health in their status fields.
  * 
  */
 public final class VolumeHealthConditionArgs extends com.pulumi.resources.ResourceArgs {
@@ -51,14 +51,26 @@ public final class VolumeHealthConditionArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * status is the machine-parseable health category. Possible values: - &#34;Inaccessible&#34;: the volume cannot be accessed. - &#34;DataLoss&#34;: data loss has been detected on the volume. - &#34;Degraded&#34;: the volume is functioning with reduced capability.
+     * status is the machine-parseable health category. Possible values are: - &#34;Unknown&#34;: the driver reported an unknown health status, or a status Kubernetes does not recognize. The volume must not be considered healthy. - &#34;Inaccessible&#34;: the volume cannot be accessed. - &#34;DataLoss&#34;: data loss has been detected on the volume. - &#34;Degraded&#34;: the volume is functioning with reduced capability. - &#34;Healthy&#34;: the volume is healthy.
+     * 
+     * This field allows additional enum values to be added to VolumeHealthStatusType via CSI spec change. A future version of a CSI driver may emit health conditions that Kubernetes components are not aware of.
+     * 
+     * A writer which does not know how to handle incoming new VolumeHealthStatusType may classify the status as unknown.
+     * 
+     * A reader which does not know how to handle new VolumeHealthStatusType MUST only use it for health reporting purposes.
      * 
      */
     @Import(name="status", required=true)
     private Output<String> status;
 
     /**
-     * @return status is the machine-parseable health category. Possible values: - &#34;Inaccessible&#34;: the volume cannot be accessed. - &#34;DataLoss&#34;: data loss has been detected on the volume. - &#34;Degraded&#34;: the volume is functioning with reduced capability.
+     * @return status is the machine-parseable health category. Possible values are: - &#34;Unknown&#34;: the driver reported an unknown health status, or a status Kubernetes does not recognize. The volume must not be considered healthy. - &#34;Inaccessible&#34;: the volume cannot be accessed. - &#34;DataLoss&#34;: data loss has been detected on the volume. - &#34;Degraded&#34;: the volume is functioning with reduced capability. - &#34;Healthy&#34;: the volume is healthy.
+     * 
+     * This field allows additional enum values to be added to VolumeHealthStatusType via CSI spec change. A future version of a CSI driver may emit health conditions that Kubernetes components are not aware of.
+     * 
+     * A writer which does not know how to handle incoming new VolumeHealthStatusType may classify the status as unknown.
+     * 
+     * A reader which does not know how to handle new VolumeHealthStatusType MUST only use it for health reporting purposes.
      * 
      */
     public Output<String> status() {
@@ -134,7 +146,13 @@ public final class VolumeHealthConditionArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status status is the machine-parseable health category. Possible values: - &#34;Inaccessible&#34;: the volume cannot be accessed. - &#34;DataLoss&#34;: data loss has been detected on the volume. - &#34;Degraded&#34;: the volume is functioning with reduced capability.
+         * @param status status is the machine-parseable health category. Possible values are: - &#34;Unknown&#34;: the driver reported an unknown health status, or a status Kubernetes does not recognize. The volume must not be considered healthy. - &#34;Inaccessible&#34;: the volume cannot be accessed. - &#34;DataLoss&#34;: data loss has been detected on the volume. - &#34;Degraded&#34;: the volume is functioning with reduced capability. - &#34;Healthy&#34;: the volume is healthy.
+         * 
+         * This field allows additional enum values to be added to VolumeHealthStatusType via CSI spec change. A future version of a CSI driver may emit health conditions that Kubernetes components are not aware of.
+         * 
+         * A writer which does not know how to handle incoming new VolumeHealthStatusType may classify the status as unknown.
+         * 
+         * A reader which does not know how to handle new VolumeHealthStatusType MUST only use it for health reporting purposes.
          * 
          * @return builder
          * 
@@ -145,7 +163,13 @@ public final class VolumeHealthConditionArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status status is the machine-parseable health category. Possible values: - &#34;Inaccessible&#34;: the volume cannot be accessed. - &#34;DataLoss&#34;: data loss has been detected on the volume. - &#34;Degraded&#34;: the volume is functioning with reduced capability.
+         * @param status status is the machine-parseable health category. Possible values are: - &#34;Unknown&#34;: the driver reported an unknown health status, or a status Kubernetes does not recognize. The volume must not be considered healthy. - &#34;Inaccessible&#34;: the volume cannot be accessed. - &#34;DataLoss&#34;: data loss has been detected on the volume. - &#34;Degraded&#34;: the volume is functioning with reduced capability. - &#34;Healthy&#34;: the volume is healthy.
+         * 
+         * This field allows additional enum values to be added to VolumeHealthStatusType via CSI spec change. A future version of a CSI driver may emit health conditions that Kubernetes components are not aware of.
+         * 
+         * A writer which does not know how to handle incoming new VolumeHealthStatusType may classify the status as unknown.
+         * 
+         * A reader which does not know how to handle new VolumeHealthStatusType MUST only use it for health reporting purposes.
          * 
          * @return builder
          * 

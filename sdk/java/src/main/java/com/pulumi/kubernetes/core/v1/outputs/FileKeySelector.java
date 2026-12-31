@@ -14,38 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FileKeySelector {
     /**
-     * @return The key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
+     * @return key is the key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
      * 
      */
     private String key;
     /**
-     * @return Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
+     * @return optional specifies whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
      * 
      * If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
      * 
      */
     private @Nullable Boolean optional;
     /**
-     * @return The path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
+     * @return path is the path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
      * 
      */
     private String path;
     /**
-     * @return The name of the volume mount containing the env file.
+     * @return volumeName is the name of the volume mount containing the env file.
      * 
      */
     private String volumeName;
 
     private FileKeySelector() {}
     /**
-     * @return The key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
+     * @return key is the key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
+     * @return optional specifies whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod&#39;s containers.
      * 
      * If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
      * 
@@ -54,14 +54,14 @@ public final class FileKeySelector {
         return Optional.ofNullable(this.optional);
     }
     /**
-     * @return The path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
+     * @return path is the path within the volume from which to select the file. Must be relative and may not contain the &#39;..&#39; path or start with &#39;..&#39;.
      * 
      */
     public String path() {
         return this.path;
     }
     /**
-     * @return The name of the volume mount containing the env file.
+     * @return volumeName is the name of the volume mount containing the env file.
      * 
      */
     public String volumeName() {

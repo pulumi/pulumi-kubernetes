@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputMap<string>? _allocatedResources;
 
         /// <summary>
-        /// AllocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
+        /// allocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
         /// </summary>
         public InputMap<string> AllocatedResources
         {
@@ -31,7 +31,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.ResourceStatusArgs>? _allocatedResourcesStatus;
 
         /// <summary>
-        /// AllocatedResourcesStatus represents the status of various resources allocated for this Pod.
+        /// allocatedResourcesStatus represents the status of various resources allocated for this Pod.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.ResourceStatusArgs> AllocatedResourcesStatus
         {
@@ -40,37 +40,37 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         }
 
         /// <summary>
-        /// ContainerID is the ID of the container in the format '&lt;type&gt;://&lt;container_id&gt;'. Where type is a container runtime identifier, returned from Version call of CRI API (for example "containerd").
+        /// containerID is the ID of the container in the format '&lt;type&gt;://&lt;container_id&gt;'. Where type is a container runtime identifier, returned from Version call of CRI API (for example "containerd").
         /// </summary>
         [Input("containerID")]
         public Input<string>? ContainerID { get; set; }
 
         /// <summary>
-        /// Image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
+        /// image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
         /// </summary>
         [Input("image", required: true)]
         public Input<string> Image { get; set; } = null!;
 
         /// <summary>
-        /// ImageID is the image ID of the container's image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
+        /// imageID is the image ID of the container's image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
         /// </summary>
         [Input("imageID", required: true)]
         public Input<string> ImageID { get; set; } = null!;
 
         /// <summary>
-        /// LastTerminationState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
+        /// lastState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
         /// </summary>
         [Input("lastState")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ContainerStateArgs>? LastState { get; set; }
 
         /// <summary>
-        /// Name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
+        /// name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
+        /// ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
         /// 
         /// The value is typically used to determine whether a container is ready to accept traffic.
         /// </summary>
@@ -78,37 +78,37 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<bool> Ready { get; set; } = null!;
 
         /// <summary>
-        /// Resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
+        /// resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
         /// </summary>
         [Input("resources")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ResourceRequirementsArgs>? Resources { get; set; }
 
         /// <summary>
-        /// RestartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
+        /// restartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
         /// </summary>
         [Input("restartCount", required: true)]
         public Input<int> RestartCount { get; set; } = null!;
 
         /// <summary>
-        /// Started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
+        /// started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
         /// </summary>
         [Input("started")]
         public Input<bool>? Started { get; set; }
 
         /// <summary>
-        /// State holds details about the container's current condition.
+        /// state holds details about the container's current condition.
         /// </summary>
         [Input("state")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ContainerStateArgs>? State { get; set; }
 
         /// <summary>
-        /// StopSignal reports the effective stop signal for this container
+        /// stopSignal reports the effective stop signal for this container
         /// </summary>
         [Input("stopSignal")]
         public Input<string>? StopSignal { get; set; }
 
         /// <summary>
-        /// User represents user identity information initially attached to the first process of the container
+        /// user represents user identity information initially attached to the first process of the container
         /// </summary>
         [Input("user")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ContainerUserArgs>? User { get; set; }
@@ -117,7 +117,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.VolumeMountStatusArgs>? _volumeMounts;
 
         /// <summary>
-        /// Status of volume mounts.
+        /// volumeMounts represents the status of volume mounts.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.VolumeMountStatusArgs> VolumeMounts
         {

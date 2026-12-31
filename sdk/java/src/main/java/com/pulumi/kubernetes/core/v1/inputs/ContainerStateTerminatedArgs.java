@@ -22,14 +22,14 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
     public static final ContainerStateTerminatedArgs Empty = new ContainerStateTerminatedArgs();
 
     /**
-     * Container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
+     * containerID is the container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
      * 
      */
     @Import(name="containerID")
     private @Nullable Output<String> containerID;
 
     /**
-     * @return Container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
+     * @return containerID is the container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
      * 
      */
     public Optional<Output<String>> containerID() {
@@ -37,14 +37,14 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Exit status from the last termination of the container
+     * exitCode is the exit status from the last termination of the container
      * 
      */
     @Import(name="exitCode", required=true)
     private Output<Integer> exitCode;
 
     /**
-     * @return Exit status from the last termination of the container
+     * @return exitCode is the exit status from the last termination of the container
      * 
      */
     public Output<Integer> exitCode() {
@@ -52,14 +52,14 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Time at which the container last terminated
+     * finishedAt is the time at which the container last terminated
      * 
      */
     @Import(name="finishedAt")
     private @Nullable Output<String> finishedAt;
 
     /**
-     * @return Time at which the container last terminated
+     * @return finishedAt is the time at which the container last terminated
      * 
      */
     public Optional<Output<String>> finishedAt() {
@@ -67,14 +67,14 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Message regarding the last termination of the container
+     * message regarding the last termination of the container
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return Message regarding the last termination of the container
+     * @return message regarding the last termination of the container
      * 
      */
     public Optional<Output<String>> message() {
@@ -82,14 +82,14 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * (brief) reason from the last termination of the container
+     * reason from the last termination of the container
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return (brief) reason from the last termination of the container
+     * @return reason from the last termination of the container
      * 
      */
     public Optional<Output<String>> reason() {
@@ -97,14 +97,14 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Signal from the last termination of the container
+     * signal from the last termination of the container
      * 
      */
     @Import(name="signal")
     private @Nullable Output<Integer> signal;
 
     /**
-     * @return Signal from the last termination of the container
+     * @return signal from the last termination of the container
      * 
      */
     public Optional<Output<Integer>> signal() {
@@ -112,14 +112,14 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Time at which previous execution of the container started
+     * startedAt is the time at which previous execution of the container started
      * 
      */
     @Import(name="startedAt")
     private @Nullable Output<String> startedAt;
 
     /**
-     * @return Time at which previous execution of the container started
+     * @return startedAt is the time at which previous execution of the container started
      * 
      */
     public Optional<Output<String>> startedAt() {
@@ -157,7 +157,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param containerID Container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
+         * @param containerID containerID is the container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param containerID Container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
+         * @param containerID containerID is the container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param exitCode Exit status from the last termination of the container
+         * @param exitCode exitCode is the exit status from the last termination of the container
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param exitCode Exit status from the last termination of the container
+         * @param exitCode exitCode is the exit status from the last termination of the container
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param finishedAt Time at which the container last terminated
+         * @param finishedAt finishedAt is the time at which the container last terminated
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param finishedAt Time at which the container last terminated
+         * @param finishedAt finishedAt is the time at which the container last terminated
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param message Message regarding the last termination of the container
+         * @param message message regarding the last termination of the container
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param message Message regarding the last termination of the container
+         * @param message message regarding the last termination of the container
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param reason (brief) reason from the last termination of the container
+         * @param reason reason from the last termination of the container
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param reason (brief) reason from the last termination of the container
+         * @param reason reason from the last termination of the container
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param signal Signal from the last termination of the container
+         * @param signal signal from the last termination of the container
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param signal Signal from the last termination of the container
+         * @param signal signal from the last termination of the container
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param startedAt Time at which previous execution of the container started
+         * @param startedAt startedAt is the time at which previous execution of the container started
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class ContainerStateTerminatedArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param startedAt Time at which previous execution of the container started
+         * @param startedAt startedAt is the time at which previous execution of the container started
          * 
          * @return builder
          * 

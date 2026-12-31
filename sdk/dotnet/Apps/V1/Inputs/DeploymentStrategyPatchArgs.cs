@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
     public class DeploymentStrategyPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+        /// rollingUpdate config params. Present only if type = RollingUpdate.
         /// </summary>
         [Input("rollingUpdate")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Apps.V1.RollingUpdateDeploymentPatchArgs>? RollingUpdate { get; set; }
 
         /// <summary>
-        /// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+        /// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.FlowControl.V1
     public sealed class FlowDistinguisherMethod
     {
         /// <summary>
-        /// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+        /// type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
         /// </summary>
         public readonly string Type;
 

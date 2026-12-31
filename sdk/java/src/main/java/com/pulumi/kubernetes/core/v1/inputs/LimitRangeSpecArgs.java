@@ -20,14 +20,14 @@ public final class LimitRangeSpecArgs extends com.pulumi.resources.ResourceArgs 
     public static final LimitRangeSpecArgs Empty = new LimitRangeSpecArgs();
 
     /**
-     * Limits is the list of LimitRangeItem objects that are enforced.
+     * limits is the list of LimitRangeItem objects that are enforced.
      * 
      */
     @Import(name="limits", required=true)
     private Output<List<LimitRangeItemArgs>> limits;
 
     /**
-     * @return Limits is the list of LimitRangeItem objects that are enforced.
+     * @return limits is the list of LimitRangeItem objects that are enforced.
      * 
      */
     public Output<List<LimitRangeItemArgs>> limits() {
@@ -59,7 +59,7 @@ public final class LimitRangeSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param limits Limits is the list of LimitRangeItem objects that are enforced.
+         * @param limits limits is the list of LimitRangeItem objects that are enforced.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class LimitRangeSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param limits Limits is the list of LimitRangeItem objects that are enforced.
+         * @param limits limits is the list of LimitRangeItem objects that are enforced.
          * 
          * @return builder
          * 
@@ -80,7 +80,7 @@ public final class LimitRangeSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param limits Limits is the list of LimitRangeItem objects that are enforced.
+         * @param limits limits is the list of LimitRangeItem objects that are enforced.
          * 
          * @return builder
          * 

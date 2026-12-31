@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class ContainerExtendedResourceRequest {
     /**
-     * @return The name of the container requesting resources.
+     * @return containerName is the name of the container requesting resources.
      * 
      */
     private String containerName;
     /**
-     * @return The name of the request in the special ResourceClaim which corresponds to the extended resource.
+     * @return requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
      * 
      */
     private String requestName;
     /**
-     * @return The name of the extended resource in that container which gets backed by DRA.
+     * @return resourceName is the name of the extended resource in that container which gets backed by DRA.
      * 
      */
     private String resourceName;
 
     private ContainerExtendedResourceRequest() {}
     /**
-     * @return The name of the container requesting resources.
+     * @return containerName is the name of the container requesting resources.
      * 
      */
     public String containerName() {
         return this.containerName;
     }
     /**
-     * @return The name of the request in the special ResourceClaim which corresponds to the extended resource.
+     * @return requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
      * 
      */
     public String requestName() {
         return this.requestName;
     }
     /**
-     * @return The name of the extended resource in that container which gets backed by DRA.
+     * @return resourceName is the name of the extended resource in that container which gets backed by DRA.
      * 
      */
     public String resourceName() {

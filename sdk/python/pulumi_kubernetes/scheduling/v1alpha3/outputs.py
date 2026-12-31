@@ -68,22 +68,6 @@ __all__ = [
     'TypedLocalObjectReference',
     'TypedLocalObjectReferencePatch',
     'Workload',
-    'WorkloadPodGroupAllDisruptionMode',
-    'WorkloadPodGroupAllDisruptionModePatch',
-    'WorkloadPodGroupBasicSchedulingPolicy',
-    'WorkloadPodGroupBasicSchedulingPolicyPatch',
-    'WorkloadPodGroupDisruptionMode',
-    'WorkloadPodGroupDisruptionModePatch',
-    'WorkloadPodGroupGangSchedulingPolicy',
-    'WorkloadPodGroupGangSchedulingPolicyPatch',
-    'WorkloadPodGroupResourceClaim',
-    'WorkloadPodGroupResourceClaimPatch',
-    'WorkloadPodGroupSchedulingConstraints',
-    'WorkloadPodGroupSchedulingConstraintsPatch',
-    'WorkloadPodGroupSchedulingPolicy',
-    'WorkloadPodGroupSchedulingPolicyPatch',
-    'WorkloadPodGroupSingleDisruptionMode',
-    'WorkloadPodGroupSingleDisruptionModePatch',
     'WorkloadReference',
     'WorkloadReferencePatch',
     'WorkloadSpec',
@@ -285,7 +269,9 @@ class CompositeGangSchedulingPolicy(dict):
         """
         CompositeGangSchedulingPolicy indicates that the groups belonging to the composite group should be scheduled using all-or-nothing semantics.
 
-        :param _builtins.int min_group_count: minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+        :param _builtins.int min_group_count: minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+               
+               Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
         """
         pulumi.set(__self__, "min_group_count", min_group_count)
 
@@ -293,7 +279,9 @@ class CompositeGangSchedulingPolicy(dict):
     @pulumi.getter(name="minGroupCount")
     def min_group_count(self) -> _builtins.int:
         """
-        minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+        minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+
+        Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
         """
         return pulumi.get(self, "min_group_count")
 
@@ -325,7 +313,9 @@ class CompositeGangSchedulingPolicyPatch(dict):
         """
         CompositeGangSchedulingPolicy indicates that the groups belonging to the composite group should be scheduled using all-or-nothing semantics.
 
-        :param _builtins.int min_group_count: minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+        :param _builtins.int min_group_count: minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+               
+               Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
         """
         if min_group_count is not None:
             pulumi.set(__self__, "min_group_count", min_group_count)
@@ -334,7 +324,9 @@ class CompositeGangSchedulingPolicyPatch(dict):
     @pulumi.getter(name="minGroupCount")
     def min_group_count(self) -> Optional[_builtins.int]:
         """
-        minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+        minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+
+        Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
         """
         return pulumi.get(self, "min_group_count")
 
@@ -478,16 +470,16 @@ class CompositePodGroupSchedulingConstraintsPatch(dict):
 @pulumi.output_type
 class CompositePodGroupSchedulingPolicy(dict):
     """
-    CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+    CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
     """
     def __init__(__self__, *,
                  basic: Optional['outputs.CompositeBasicSchedulingPolicy'] = None,
                  gang: Optional['outputs.CompositeGangSchedulingPolicy'] = None):
         """
-        CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+        CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
 
-        :param 'CompositeBasicSchedulingPolicyArgs' basic: basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
-        :param 'CompositeGangSchedulingPolicyArgs' gang: gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+        :param 'CompositeBasicSchedulingPolicyArgs' basic: basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
+        :param 'CompositeGangSchedulingPolicyArgs' gang: gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
         """
         if basic is not None:
             pulumi.set(__self__, "basic", basic)
@@ -498,7 +490,7 @@ class CompositePodGroupSchedulingPolicy(dict):
     @pulumi.getter
     def basic(self) -> Optional['outputs.CompositeBasicSchedulingPolicy']:
         """
-        basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+        basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
         """
         return pulumi.get(self, "basic")
 
@@ -506,7 +498,7 @@ class CompositePodGroupSchedulingPolicy(dict):
     @pulumi.getter
     def gang(self) -> Optional['outputs.CompositeGangSchedulingPolicy']:
         """
-        gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+        gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
         """
         return pulumi.get(self, "gang")
 
@@ -514,16 +506,16 @@ class CompositePodGroupSchedulingPolicy(dict):
 @pulumi.output_type
 class CompositePodGroupSchedulingPolicyPatch(dict):
     """
-    CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+    CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
     """
     def __init__(__self__, *,
                  basic: Optional['outputs.CompositeBasicSchedulingPolicyPatch'] = None,
                  gang: Optional['outputs.CompositeGangSchedulingPolicyPatch'] = None):
         """
-        CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+        CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
 
-        :param 'CompositeBasicSchedulingPolicyPatchArgs' basic: basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
-        :param 'CompositeGangSchedulingPolicyPatchArgs' gang: gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+        :param 'CompositeBasicSchedulingPolicyPatchArgs' basic: basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
+        :param 'CompositeGangSchedulingPolicyPatchArgs' gang: gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
         """
         if basic is not None:
             pulumi.set(__self__, "basic", basic)
@@ -534,7 +526,7 @@ class CompositePodGroupSchedulingPolicyPatch(dict):
     @pulumi.getter
     def basic(self) -> Optional['outputs.CompositeBasicSchedulingPolicyPatch']:
         """
-        basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+        basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
         """
         return pulumi.get(self, "basic")
 
@@ -542,7 +534,7 @@ class CompositePodGroupSchedulingPolicyPatch(dict):
     @pulumi.getter
     def gang(self) -> Optional['outputs.CompositeGangSchedulingPolicyPatch']:
         """
-        gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+        gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
         """
         return pulumi.get(self, "gang")
 
@@ -593,11 +585,11 @@ class CompositePodGroupSpec(dict):
         """
         CompositePodGroupSpec defines the desired state of CompositePodGroup.
 
-        :param 'CompositePodGroupSchedulingPolicyArgs' scheduling_policy: schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+        :param 'CompositePodGroupSchedulingPolicyArgs' scheduling_policy: schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
         :param 'WorkloadReferenceArgs' workload_ref: workloadRef references an optional CompositePodGroup template within the Workload object that was used to create the CompositePodGroup. This field is required. This field is immutable.
         :param 'CompositeDisruptionModeArgs' disruption_mode: disruptionMode defines the mode in which a given CompositePodGroup can be disrupted. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. One of Single, All. Defaults to Single if unset. This field is immutable.
         :param _builtins.str parent_composite_pod_group_name: parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this composite pod group. It must be a DNS name. If it's nil, then this composite pod group is a root of a workload's hierarchy. This field is immutable.
-        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
         :param _builtins.int priority: priority is the value of priority of this composite pod group. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
         :param _builtins.str priority_class_name: priorityClassName defines the priority that should be considered when scheduling this CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. If left unspecified, it is validated and resolved similarly to the PriorityClassName field in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the composite pod group's priority will be zero). This field is immutable.
         :param 'CompositePodGroupSchedulingConstraintsArgs' scheduling_constraints: schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
@@ -621,7 +613,7 @@ class CompositePodGroupSpec(dict):
     @pulumi.getter(name="schedulingPolicy")
     def scheduling_policy(self) -> 'outputs.CompositePodGroupSchedulingPolicy':
         """
-        schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+        schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
         """
         return pulumi.get(self, "scheduling_policy")
 
@@ -653,7 +645,7 @@ class CompositePodGroupSpec(dict):
     @pulumi.getter(name="preemptionPolicy")
     def preemption_policy(self) -> Optional[_builtins.str]:
         """
-        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
         """
         return pulumi.get(self, "preemption_policy")
 
@@ -730,11 +722,11 @@ class CompositePodGroupSpecPatch(dict):
 
         :param 'CompositeDisruptionModePatchArgs' disruption_mode: disruptionMode defines the mode in which a given CompositePodGroup can be disrupted. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. One of Single, All. Defaults to Single if unset. This field is immutable.
         :param _builtins.str parent_composite_pod_group_name: parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this composite pod group. It must be a DNS name. If it's nil, then this composite pod group is a root of a workload's hierarchy. This field is immutable.
-        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
         :param _builtins.int priority: priority is the value of priority of this composite pod group. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
         :param _builtins.str priority_class_name: priorityClassName defines the priority that should be considered when scheduling this CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. If left unspecified, it is validated and resolved similarly to the PriorityClassName field in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the composite pod group's priority will be zero). This field is immutable.
         :param 'CompositePodGroupSchedulingConstraintsPatchArgs' scheduling_constraints: schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
-        :param 'CompositePodGroupSchedulingPolicyPatchArgs' scheduling_policy: schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+        :param 'CompositePodGroupSchedulingPolicyPatchArgs' scheduling_policy: schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
         :param 'WorkloadReferencePatchArgs' workload_ref: workloadRef references an optional CompositePodGroup template within the Workload object that was used to create the CompositePodGroup. This field is required. This field is immutable.
         """
         if disruption_mode is not None:
@@ -774,7 +766,7 @@ class CompositePodGroupSpecPatch(dict):
     @pulumi.getter(name="preemptionPolicy")
     def preemption_policy(self) -> Optional[_builtins.str]:
         """
-        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
         """
         return pulumi.get(self, "preemption_policy")
 
@@ -806,7 +798,7 @@ class CompositePodGroupSpecPatch(dict):
     @pulumi.getter(name="schedulingPolicy")
     def scheduling_policy(self) -> Optional['outputs.CompositePodGroupSchedulingPolicyPatch']:
         """
-        schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+        schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
         """
         return pulumi.get(self, "scheduling_policy")
 
@@ -838,16 +830,16 @@ class CompositePodGroupStatus(dict):
                - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
                  due to disruption such as preemption.
                
-               Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
-                 affinity/anti-affinity, or topological constraints.
+               Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
+                 minGroupCount, placement constraints, or insufficient capacity for its child groups.
                - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
                  that occurred during scheduling.
-               - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-                 runtime validation. The `message` field details the specific layout violation (such as
-                 a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+               - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+                 detected during runtime validation. The `message` field details the specific layout violation (such as
+                 a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
                
-               Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
-                 to free up capacity for higher-priority preemptors.
+               Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
+                 higher-priority CompositePodGroups, PodGroups or Pods.
         """
         if conditions is not None:
             pulumi.set(__self__, "conditions", conditions)
@@ -865,16 +857,16 @@ class CompositePodGroupStatus(dict):
         - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
           due to disruption such as preemption.
 
-        Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
-          affinity/anti-affinity, or topological constraints.
+        Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
+          minGroupCount, placement constraints, or insufficient capacity for its child groups.
         - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
           that occurred during scheduling.
-        - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-          runtime validation. The `message` field details the specific layout violation (such as
-          a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+        - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+          detected during runtime validation. The `message` field details the specific layout violation (such as
+          a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
 
-        Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
-          to free up capacity for higher-priority preemptors.
+        Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
+          higher-priority CompositePodGroups, PodGroups or Pods.
         """
         return pulumi.get(self, "conditions")
 
@@ -898,16 +890,16 @@ class CompositePodGroupStatusPatch(dict):
                - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
                  due to disruption such as preemption.
                
-               Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
-                 affinity/anti-affinity, or topological constraints.
+               Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
+                 minGroupCount, placement constraints, or insufficient capacity for its child groups.
                - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
                  that occurred during scheduling.
-               - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-                 runtime validation. The `message` field details the specific layout violation (such as
-                 a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+               - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+                 detected during runtime validation. The `message` field details the specific layout violation (such as
+                 a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
                
-               Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
-                 to free up capacity for higher-priority preemptors.
+               Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
+                 higher-priority CompositePodGroups, PodGroups or Pods.
         """
         if conditions is not None:
             pulumi.set(__self__, "conditions", conditions)
@@ -925,16 +917,16 @@ class CompositePodGroupStatusPatch(dict):
         - "DisruptionTarget": Indicates whether the CompositePodGroup is about to be terminated
           due to disruption such as preemption.
 
-        Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Unschedulable": The CompositePodGroup's subtree could not be placed due to resource constraints,
-          affinity/anti-affinity, or topological constraints.
+        Known reasons for the CompositePodGroupInitiallyScheduled condition: - "Scheduled": All required child groups and pods under this CompositePodGroup have been successfully scheduled. - "Unschedulable": The CompositePodGroup's subtree could not be placed, for example due to unmet
+          minGroupCount, placement constraints, or insufficient capacity for its child groups.
         - "SchedulerError": The CompositePodGroup cannot be scheduled due to some internal error
           that occurred during scheduling.
-        - "Invalid": Set to True when kube-scheduler detects an invalid group layout during
-          runtime validation. The `message` field details the specific layout violation (such as
-          a detected cycle, exceeding the maximum depth of 4, or referencing multiple distinct Workloads).
+        - "CompositePodGroupError": The CompositePodGroup cannot be scheduled due to an invalid group layout
+          detected during runtime validation. The `message` field details the specific layout violation (such as
+          a detected cycle, exceeding the maximum depth of 5, or referencing multiple distinct Workloads).
 
-        Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was targeted by the scheduler's preemption loop
-          to free up capacity for higher-priority preemptors.
+        Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The CompositePodGroup was preempted by the scheduler to make room for
+          higher-priority CompositePodGroups, PodGroups or Pods.
         """
         return pulumi.get(self, "conditions")
 
@@ -991,9 +983,9 @@ class CompositePodGroupTemplate(dict):
         :param Sequence['CompositePodGroupTemplateArgs'] composite_pod_group_templates: compositePodGroupTemplates is the list of templates for children CompositePodGroups. The maximum number of templates is 8. At least one entry in CompositePodGroupTemplates or PodGroupTemplates must be set.
         :param 'CompositeDisruptionModeArgs' disruption_mode: disruptionMode defines the mode in which a given CompositePodGroup can be disrupted. One of Single, All. This field is immutable.
         :param Sequence['PodGroupTemplateArgs'] pod_group_templates: podGroupTemplates is the list of templates for children PodGroups. The maximum number of templates is 8. At least one entry in CompositePodGroupTemplates or PodGroupTemplates must be set.
-        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
-        :param _builtins.int priority: priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
-        :param _builtins.str priority_class_name: priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
+        :param _builtins.int priority: priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
+        :param _builtins.str priority_class_name: priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
         :param 'CompositePodGroupSchedulingConstraintsArgs' scheduling_constraints: schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroupTemplate. This field is immutable.
         """
         pulumi.set(__self__, "name", name)
@@ -1057,7 +1049,7 @@ class CompositePodGroupTemplate(dict):
     @pulumi.getter(name="preemptionPolicy")
     def preemption_policy(self) -> Optional[_builtins.str]:
         """
-        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
         """
         return pulumi.get(self, "preemption_policy")
 
@@ -1065,7 +1057,7 @@ class CompositePodGroupTemplate(dict):
     @pulumi.getter
     def priority(self) -> Optional[_builtins.int]:
         """
-        priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+        priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
         """
         return pulumi.get(self, "priority")
 
@@ -1073,7 +1065,7 @@ class CompositePodGroupTemplate(dict):
     @pulumi.getter(name="priorityClassName")
     def priority_class_name(self) -> Optional[_builtins.str]:
         """
-        priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+        priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
         """
         return pulumi.get(self, "priority_class_name")
 
@@ -1137,9 +1129,9 @@ class CompositePodGroupTemplatePatch(dict):
         :param 'CompositeDisruptionModePatchArgs' disruption_mode: disruptionMode defines the mode in which a given CompositePodGroup can be disrupted. One of Single, All. This field is immutable.
         :param _builtins.str name: name is a unique identifier for the CompositePodGroupTemplate within the Workload. It must be a DNS label. This field is required.
         :param Sequence['PodGroupTemplatePatchArgs'] pod_group_templates: podGroupTemplates is the list of templates for children PodGroups. The maximum number of templates is 8. At least one entry in CompositePodGroupTemplates or PodGroupTemplates must be set.
-        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
-        :param _builtins.int priority: priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
-        :param _builtins.str priority_class_name: priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
+        :param _builtins.int priority: priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
+        :param _builtins.str priority_class_name: priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
         :param 'CompositePodGroupSchedulingConstraintsPatchArgs' scheduling_constraints: schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroupTemplate. This field is immutable.
         :param 'CompositePodGroupSchedulingPolicyPatchArgs' scheduling_policy: schedulingPolicy defines the scheduling policy for this template.
         """
@@ -1198,7 +1190,7 @@ class CompositePodGroupTemplatePatch(dict):
     @pulumi.getter(name="preemptionPolicy")
     def preemption_policy(self) -> Optional[_builtins.str]:
         """
-        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
         """
         return pulumi.get(self, "preemption_policy")
 
@@ -1206,7 +1198,7 @@ class CompositePodGroupTemplatePatch(dict):
     @pulumi.getter
     def priority(self) -> Optional[_builtins.int]:
         """
-        priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+        priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
         """
         return pulumi.get(self, "priority")
 
@@ -1214,7 +1206,7 @@ class CompositePodGroupTemplatePatch(dict):
     @pulumi.getter(name="priorityClassName")
     def priority_class_name(self) -> Optional[_builtins.str]:
         """
-        priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+        priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
         """
         return pulumi.get(self, "priority_class_name")
 
@@ -1934,9 +1926,9 @@ class PodGroupSpec(dict):
         :param 'PodGroupSchedulingPolicyArgs' scheduling_policy: schedulingPolicy defines the scheduling policy for this instance of the PodGroup. Controllers are expected to fill this field by copying it from a PodGroupTemplate.
         :param 'DisruptionModeArgs' disruption_mode: disruptionMode defines the mode in which a given PodGroup can be disrupted. Controllers are expected to fill this field by copying it from a PodGroupTemplate. One of Single, All. Defaults to Single if unset. This field is immutable.
         :param _builtins.str parent_composite_pod_group_name: parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this pod group. If it's nil, then this pod group is a root of a workload's hierarchy. This field is used only when the CompositePodGroup feature gate is enabled. This field is immutable.
-        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
         :param _builtins.int priority: priority is the value of priority of this pod group. Various system components use this field to find the priority of the pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
-        :param _builtins.str priority_class_name: priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+        :param _builtins.str priority_class_name: priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
         :param Sequence['PodGroupResourceClaimArgs'] resource_claims: resourceClaims defines which ResourceClaims may be shared among Pods in the group. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate.
                
                This is a beta-level field and requires that the DRAWorkloadResourceClaims feature gate is enabled.
@@ -1991,7 +1983,7 @@ class PodGroupSpec(dict):
     @pulumi.getter(name="preemptionPolicy")
     def preemption_policy(self) -> Optional[_builtins.str]:
         """
-        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
         """
         return pulumi.get(self, "preemption_policy")
 
@@ -2007,7 +1999,7 @@ class PodGroupSpec(dict):
     @pulumi.getter(name="priorityClassName")
     def priority_class_name(self) -> Optional[_builtins.str]:
         """
-        priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+        priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
         """
         return pulumi.get(self, "priority_class_name")
 
@@ -2091,9 +2083,9 @@ class PodGroupSpecPatch(dict):
 
         :param 'DisruptionModePatchArgs' disruption_mode: disruptionMode defines the mode in which a given PodGroup can be disrupted. Controllers are expected to fill this field by copying it from a PodGroupTemplate. One of Single, All. Defaults to Single if unset. This field is immutable.
         :param _builtins.str parent_composite_pod_group_name: parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this pod group. If it's nil, then this pod group is a root of a workload's hierarchy. This field is used only when the CompositePodGroup feature gate is enabled. This field is immutable.
-        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
         :param _builtins.int priority: priority is the value of priority of this pod group. Various system components use this field to find the priority of the pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
-        :param _builtins.str priority_class_name: priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+        :param _builtins.str priority_class_name: priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
         :param Sequence['PodGroupResourceClaimPatchArgs'] resource_claims: resourceClaims defines which ResourceClaims may be shared among Pods in the group. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate.
                
                This is a beta-level field and requires that the DRAWorkloadResourceClaims feature gate is enabled.
@@ -2142,7 +2134,7 @@ class PodGroupSpecPatch(dict):
     @pulumi.getter(name="preemptionPolicy")
     def preemption_policy(self) -> Optional[_builtins.str]:
         """
-        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
         """
         return pulumi.get(self, "preemption_policy")
 
@@ -2158,7 +2150,7 @@ class PodGroupSpecPatch(dict):
     @pulumi.getter(name="priorityClassName")
     def priority_class_name(self) -> Optional[_builtins.str]:
         """
-        priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+        priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
         """
         return pulumi.get(self, "priority_class_name")
 
@@ -2229,16 +2221,21 @@ class PodGroupStatus(dict):
 
         :param Sequence['_meta.v1.ConditionArgs'] conditions: conditions represent the latest observations of the PodGroup's state.
                
-               Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+               Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
+                 Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+                 even if pods are subsequently evicted and group constraints are no longer met.
+               - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
                  due to disruption such as preemption.
                
-               Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+               Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
                  affinity/anti-affinity rules, or insufficient capacity for the gang.
                - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
                  that happened during scheduling, for example due to nodeAffinity parsing errors.
+               - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+                 detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
                
                Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
-                 higher-priority PodGroups or Pods.
+                 higher-priority CompositePodGroups, PodGroups or Pods.
         :param Sequence['PodGroupResourceClaimStatusArgs'] resource_claim_statuses: resourceClaimStatuses is status of resource claims.
         """
         if conditions is not None:
@@ -2252,16 +2249,21 @@ class PodGroupStatus(dict):
         """
         conditions represent the latest observations of the PodGroup's state.
 
-        Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+        Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
+          Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+          even if pods are subsequently evicted and group constraints are no longer met.
+        - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
           due to disruption such as preemption.
 
-        Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+        Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
           affinity/anti-affinity rules, or insufficient capacity for the gang.
         - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
           that happened during scheduling, for example due to nodeAffinity parsing errors.
+        - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+          detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
 
         Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
-          higher-priority PodGroups or Pods.
+          higher-priority CompositePodGroups, PodGroups or Pods.
         """
         return pulumi.get(self, "conditions")
 
@@ -2304,16 +2306,21 @@ class PodGroupStatusPatch(dict):
 
         :param Sequence['_meta.v1.ConditionPatchArgs'] conditions: conditions represent the latest observations of the PodGroup's state.
                
-               Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+               Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
+                 Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+                 even if pods are subsequently evicted and group constraints are no longer met.
+               - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
                  due to disruption such as preemption.
                
-               Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+               Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
                  affinity/anti-affinity rules, or insufficient capacity for the gang.
                - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
                  that happened during scheduling, for example due to nodeAffinity parsing errors.
+               - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+                 detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
                
                Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
-                 higher-priority PodGroups or Pods.
+                 higher-priority CompositePodGroups, PodGroups or Pods.
         :param Sequence['PodGroupResourceClaimStatusPatchArgs'] resource_claim_statuses: resourceClaimStatuses is status of resource claims.
         """
         if conditions is not None:
@@ -2327,16 +2334,21 @@ class PodGroupStatusPatch(dict):
         """
         conditions represent the latest observations of the PodGroup's state.
 
-        Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied. Once this condition transitions to True, it serves as a terminal state and will never revert to False, even if pods are subsequently evicted and group constraints are no longer met. - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
+        Known condition types: - "PodGroupInitiallyScheduled": Indicates whether the scheduling requirement has been satisfied.
+          Once this condition transitions to True, it serves as a terminal state and will never revert to False,
+          even if pods are subsequently evicted and group constraints are no longer met.
+        - "DisruptionTarget": Indicates whether the PodGroup is about to be terminated
           due to disruption such as preemption.
 
-        Known reasons for the PodGroupInitiallyScheduled condition: - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
+        Known reasons for the PodGroupInitiallyScheduled condition: - "Scheduled": All required pods in the PodGroup have been successfully scheduled. - "Unschedulable": The PodGroup cannot be scheduled due to resource constraints,
           affinity/anti-affinity rules, or insufficient capacity for the gang.
         - "SchedulerError": The PodGroup cannot be scheduled due to some internal error
           that happened during scheduling, for example due to nodeAffinity parsing errors.
+        - "PodGroupError": The PodGroup cannot be scheduled due to an invalid group configuration
+          detected during runtime validation (such as conflicting scheduler names, or priority/preemption policy conflicts).
 
         Known reasons for the DisruptionTarget condition: - "PreemptionByScheduler": The PodGroup was preempted by the scheduler to make room for
-          higher-priority PodGroups or Pods.
+          higher-priority CompositePodGroups, PodGroups or Pods.
         """
         return pulumi.get(self, "conditions")
 
@@ -2396,7 +2408,7 @@ class PodGroupTemplate(dict):
         :param _builtins.str name: name is a unique identifier for the PodGroupTemplate within the Workload. It must be a DNS label. This field is immutable.
         :param 'PodGroupSchedulingPolicyArgs' scheduling_policy: schedulingPolicy defines the scheduling policy for this PodGroupTemplate.
         :param 'DisruptionModeArgs' disruption_mode: disruptionMode defines the mode in which a given PodGroup can be disrupted. One of Single, All. This field is immutable.
-        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
         :param _builtins.int priority: priority is the value of priority of pod groups created from this template. Various system components use this field to find the priority of the pod group. The higher the value, the higher the priority. This field is immutable.
         :param _builtins.str priority_class_name: priorityClassName indicates the priority that should be considered when scheduling a pod group created from this template. This field is immutable.
         :param Sequence['PodGroupResourceClaimArgs'] resource_claims: resourceClaims defines which ResourceClaims may be shared among Pods in the group. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate.
@@ -2449,7 +2461,7 @@ class PodGroupTemplate(dict):
     @pulumi.getter(name="preemptionPolicy")
     def preemption_policy(self) -> Optional[_builtins.str]:
         """
-        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
         """
         return pulumi.get(self, "preemption_policy")
 
@@ -2536,7 +2548,7 @@ class PodGroupTemplatePatch(dict):
 
         :param 'DisruptionModePatchArgs' disruption_mode: disruptionMode defines the mode in which a given PodGroup can be disrupted. One of Single, All. This field is immutable.
         :param _builtins.str name: name is a unique identifier for the PodGroupTemplate within the Workload. It must be a DNS label. This field is immutable.
-        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        :param _builtins.str preemption_policy: preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
         :param _builtins.int priority: priority is the value of priority of pod groups created from this template. Various system components use this field to find the priority of the pod group. The higher the value, the higher the priority. This field is immutable.
         :param _builtins.str priority_class_name: priorityClassName indicates the priority that should be considered when scheduling a pod group created from this template. This field is immutable.
         :param Sequence['PodGroupResourceClaimPatchArgs'] resource_claims: resourceClaims defines which ResourceClaims may be shared among Pods in the group. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate.
@@ -2584,7 +2596,7 @@ class PodGroupTemplatePatch(dict):
     @pulumi.getter(name="preemptionPolicy")
     def preemption_policy(self) -> Optional[_builtins.str]:
         """
-        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
         """
         return pulumi.get(self, "preemption_policy")
 
@@ -2691,7 +2703,7 @@ class TopologyConstraint(dict):
         """
         TopologyConstraint defines a topology constraint for a PodGroup.
 
-        :param _builtins.str key: key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+        :param _builtins.str key: key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
         """
         pulumi.set(__self__, "key", key)
 
@@ -2699,7 +2711,7 @@ class TopologyConstraint(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+        key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
         """
         return pulumi.get(self, "key")
 
@@ -2714,7 +2726,7 @@ class TopologyConstraintPatch(dict):
         """
         TopologyConstraint defines a topology constraint for a PodGroup.
 
-        :param _builtins.str key: key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+        :param _builtins.str key: key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -2723,7 +2735,7 @@ class TopologyConstraintPatch(dict):
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
-        key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+        key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
         """
         return pulumi.get(self, "key")
 
@@ -2933,485 +2945,6 @@ class Workload(dict):
 
 
 @pulumi.output_type
-class WorkloadPodGroupAllDisruptionMode(dict):
-    """
-    WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
-    """
-    def __init__(__self__):
-        """
-        WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
-        """
-        pass
-
-
-@pulumi.output_type
-class WorkloadPodGroupAllDisruptionModePatch(dict):
-    """
-    WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
-    """
-    def __init__(__self__):
-        """
-        WorkloadPodGroupAllDisruptionMode indicates that all pods in the group must be disrupted together.
-        """
-        pass
-
-
-@pulumi.output_type
-class WorkloadPodGroupBasicSchedulingPolicy(dict):
-    """
-    WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
-    """
-    def __init__(__self__):
-        """
-        WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
-        """
-        pass
-
-
-@pulumi.output_type
-class WorkloadPodGroupBasicSchedulingPolicyPatch(dict):
-    """
-    WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
-    """
-    def __init__(__self__):
-        """
-        WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes scheduling behavior.
-        """
-        pass
-
-
-@pulumi.output_type
-class WorkloadPodGroupDisruptionMode(dict):
-    """
-    WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
-    """
-    def __init__(__self__, *,
-                 all: Optional['outputs.WorkloadPodGroupAllDisruptionMode'] = None,
-                 single: Optional['outputs.WorkloadPodGroupSingleDisruptionMode'] = None):
-        """
-        WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
-
-        :param 'WorkloadPodGroupAllDisruptionModeArgs' all: all specifies that all pods in the group must be disrupted together.
-        :param 'WorkloadPodGroupSingleDisruptionModeArgs' single: single specifies that pods can be disrupted independently from each other.
-        """
-        if all is not None:
-            pulumi.set(__self__, "all", all)
-        if single is not None:
-            pulumi.set(__self__, "single", single)
-
-    @_builtins.property
-    @pulumi.getter
-    def all(self) -> Optional['outputs.WorkloadPodGroupAllDisruptionMode']:
-        """
-        all specifies that all pods in the group must be disrupted together.
-        """
-        return pulumi.get(self, "all")
-
-    @_builtins.property
-    @pulumi.getter
-    def single(self) -> Optional['outputs.WorkloadPodGroupSingleDisruptionMode']:
-        """
-        single specifies that pods can be disrupted independently from each other.
-        """
-        return pulumi.get(self, "single")
-
-
-@pulumi.output_type
-class WorkloadPodGroupDisruptionModePatch(dict):
-    """
-    WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
-    """
-    def __init__(__self__, *,
-                 all: Optional['outputs.WorkloadPodGroupAllDisruptionModePatch'] = None,
-                 single: Optional['outputs.WorkloadPodGroupSingleDisruptionModePatch'] = None):
-        """
-        WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
-
-        :param 'WorkloadPodGroupAllDisruptionModePatchArgs' all: all specifies that all pods in the group must be disrupted together.
-        :param 'WorkloadPodGroupSingleDisruptionModePatchArgs' single: single specifies that pods can be disrupted independently from each other.
-        """
-        if all is not None:
-            pulumi.set(__self__, "all", all)
-        if single is not None:
-            pulumi.set(__self__, "single", single)
-
-    @_builtins.property
-    @pulumi.getter
-    def all(self) -> Optional['outputs.WorkloadPodGroupAllDisruptionModePatch']:
-        """
-        all specifies that all pods in the group must be disrupted together.
-        """
-        return pulumi.get(self, "all")
-
-    @_builtins.property
-    @pulumi.getter
-    def single(self) -> Optional['outputs.WorkloadPodGroupSingleDisruptionModePatch']:
-        """
-        single specifies that pods can be disrupted independently from each other.
-        """
-        return pulumi.get(self, "single")
-
-
-@pulumi.output_type
-class WorkloadPodGroupGangSchedulingPolicy(dict):
-    """
-    WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "minCount":
-            suggest = "min_count"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in WorkloadPodGroupGangSchedulingPolicy. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        WorkloadPodGroupGangSchedulingPolicy.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        WorkloadPodGroupGangSchedulingPolicy.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 min_count: Optional[_builtins.int] = None):
-        """
-        WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
-
-        :param _builtins.int min_count: minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-        """
-        if min_count is not None:
-            pulumi.set(__self__, "min_count", min_count)
-
-    @_builtins.property
-    @pulumi.getter(name="minCount")
-    def min_count(self) -> Optional[_builtins.int]:
-        """
-        minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-        """
-        return pulumi.get(self, "min_count")
-
-
-@pulumi.output_type
-class WorkloadPodGroupGangSchedulingPolicyPatch(dict):
-    """
-    WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "minCount":
-            suggest = "min_count"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in WorkloadPodGroupGangSchedulingPolicyPatch. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        WorkloadPodGroupGangSchedulingPolicyPatch.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        WorkloadPodGroupGangSchedulingPolicyPatch.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 min_count: Optional[_builtins.int] = None):
-        """
-        WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
-
-        :param _builtins.int min_count: minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-        """
-        if min_count is not None:
-            pulumi.set(__self__, "min_count", min_count)
-
-    @_builtins.property
-    @pulumi.getter(name="minCount")
-    def min_count(self) -> Optional[_builtins.int]:
-        """
-        minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-        """
-        return pulumi.get(self, "min_count")
-
-
-@pulumi.output_type
-class WorkloadPodGroupResourceClaim(dict):
-    """
-    WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "resourceClaimName":
-            suggest = "resource_claim_name"
-        elif key == "resourceClaimTemplateName":
-            suggest = "resource_claim_template_name"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in WorkloadPodGroupResourceClaim. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        WorkloadPodGroupResourceClaim.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        WorkloadPodGroupResourceClaim.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 resource_claim_name: Optional[_builtins.str] = None,
-                 resource_claim_template_name: Optional[_builtins.str] = None):
-        """
-        WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
-
-        :param _builtins.str name: name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-        :param _builtins.str resource_claim_name: resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-        :param _builtins.str resource_claim_template_name: resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-        """
-        pulumi.set(__self__, "name", name)
-        if resource_claim_name is not None:
-            pulumi.set(__self__, "resource_claim_name", resource_claim_name)
-        if resource_claim_template_name is not None:
-            pulumi.set(__self__, "resource_claim_template_name", resource_claim_template_name)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter(name="resourceClaimName")
-    def resource_claim_name(self) -> Optional[_builtins.str]:
-        """
-        resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-        """
-        return pulumi.get(self, "resource_claim_name")
-
-    @_builtins.property
-    @pulumi.getter(name="resourceClaimTemplateName")
-    def resource_claim_template_name(self) -> Optional[_builtins.str]:
-        """
-        resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-        """
-        return pulumi.get(self, "resource_claim_template_name")
-
-
-@pulumi.output_type
-class WorkloadPodGroupResourceClaimPatch(dict):
-    """
-    WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "resourceClaimName":
-            suggest = "resource_claim_name"
-        elif key == "resourceClaimTemplateName":
-            suggest = "resource_claim_template_name"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in WorkloadPodGroupResourceClaimPatch. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        WorkloadPodGroupResourceClaimPatch.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        WorkloadPodGroupResourceClaimPatch.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 name: Optional[_builtins.str] = None,
-                 resource_claim_name: Optional[_builtins.str] = None,
-                 resource_claim_template_name: Optional[_builtins.str] = None):
-        """
-        WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
-
-        :param _builtins.str name: name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-        :param _builtins.str resource_claim_name: resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-        :param _builtins.str resource_claim_template_name: resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-        """
-        if name is not None:
-            pulumi.set(__self__, "name", name)
-        if resource_claim_name is not None:
-            pulumi.set(__self__, "resource_claim_name", resource_claim_name)
-        if resource_claim_template_name is not None:
-            pulumi.set(__self__, "resource_claim_template_name", resource_claim_template_name)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
-        """
-        name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter(name="resourceClaimName")
-    def resource_claim_name(self) -> Optional[_builtins.str]:
-        """
-        resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-        """
-        return pulumi.get(self, "resource_claim_name")
-
-    @_builtins.property
-    @pulumi.getter(name="resourceClaimTemplateName")
-    def resource_claim_template_name(self) -> Optional[_builtins.str]:
-        """
-        resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-        """
-        return pulumi.get(self, "resource_claim_template_name")
-
-
-@pulumi.output_type
-class WorkloadPodGroupSchedulingConstraints(dict):
-    """
-    WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
-    """
-    def __init__(__self__, *,
-                 topology: Optional[Sequence['outputs.TopologyConstraint']] = None):
-        """
-        WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
-
-        :param Sequence['TopologyConstraintArgs'] topology: topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-        """
-        if topology is not None:
-            pulumi.set(__self__, "topology", topology)
-
-    @_builtins.property
-    @pulumi.getter
-    def topology(self) -> Optional[Sequence['outputs.TopologyConstraint']]:
-        """
-        topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-        """
-        return pulumi.get(self, "topology")
-
-
-@pulumi.output_type
-class WorkloadPodGroupSchedulingConstraintsPatch(dict):
-    """
-    WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
-    """
-    def __init__(__self__, *,
-                 topology: Optional[Sequence['outputs.TopologyConstraintPatch']] = None):
-        """
-        WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
-
-        :param Sequence['TopologyConstraintPatchArgs'] topology: topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-        """
-        if topology is not None:
-            pulumi.set(__self__, "topology", topology)
-
-    @_builtins.property
-    @pulumi.getter
-    def topology(self) -> Optional[Sequence['outputs.TopologyConstraintPatch']]:
-        """
-        topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-        """
-        return pulumi.get(self, "topology")
-
-
-@pulumi.output_type
-class WorkloadPodGroupSchedulingPolicy(dict):
-    """
-    WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
-    """
-    def __init__(__self__, *,
-                 basic: Optional['outputs.WorkloadPodGroupBasicSchedulingPolicy'] = None,
-                 gang: Optional['outputs.WorkloadPodGroupGangSchedulingPolicy'] = None):
-        """
-        WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
-
-        :param 'WorkloadPodGroupBasicSchedulingPolicyArgs' basic: basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-        :param 'WorkloadPodGroupGangSchedulingPolicyArgs' gang: gang specifies all-or-nothing scheduling semantics.
-        """
-        if basic is not None:
-            pulumi.set(__self__, "basic", basic)
-        if gang is not None:
-            pulumi.set(__self__, "gang", gang)
-
-    @_builtins.property
-    @pulumi.getter
-    def basic(self) -> Optional['outputs.WorkloadPodGroupBasicSchedulingPolicy']:
-        """
-        basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-        """
-        return pulumi.get(self, "basic")
-
-    @_builtins.property
-    @pulumi.getter
-    def gang(self) -> Optional['outputs.WorkloadPodGroupGangSchedulingPolicy']:
-        """
-        gang specifies all-or-nothing scheduling semantics.
-        """
-        return pulumi.get(self, "gang")
-
-
-@pulumi.output_type
-class WorkloadPodGroupSchedulingPolicyPatch(dict):
-    """
-    WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
-    """
-    def __init__(__self__, *,
-                 basic: Optional['outputs.WorkloadPodGroupBasicSchedulingPolicyPatch'] = None,
-                 gang: Optional['outputs.WorkloadPodGroupGangSchedulingPolicyPatch'] = None):
-        """
-        WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
-
-        :param 'WorkloadPodGroupBasicSchedulingPolicyPatchArgs' basic: basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-        :param 'WorkloadPodGroupGangSchedulingPolicyPatchArgs' gang: gang specifies all-or-nothing scheduling semantics.
-        """
-        if basic is not None:
-            pulumi.set(__self__, "basic", basic)
-        if gang is not None:
-            pulumi.set(__self__, "gang", gang)
-
-    @_builtins.property
-    @pulumi.getter
-    def basic(self) -> Optional['outputs.WorkloadPodGroupBasicSchedulingPolicyPatch']:
-        """
-        basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-        """
-        return pulumi.get(self, "basic")
-
-    @_builtins.property
-    @pulumi.getter
-    def gang(self) -> Optional['outputs.WorkloadPodGroupGangSchedulingPolicyPatch']:
-        """
-        gang specifies all-or-nothing scheduling semantics.
-        """
-        return pulumi.get(self, "gang")
-
-
-@pulumi.output_type
-class WorkloadPodGroupSingleDisruptionMode(dict):
-    """
-    WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
-    """
-    def __init__(__self__):
-        """
-        WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
-        """
-        pass
-
-
-@pulumi.output_type
-class WorkloadPodGroupSingleDisruptionModePatch(dict):
-    """
-    WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
-    """
-    def __init__(__self__):
-        """
-        WorkloadPodGroupSingleDisruptionMode indicates that individual pods can be disrupted independently.
-        """
-        pass
-
-
-@pulumi.output_type
 class WorkloadReference(dict):
     """
     WorkloadReference references the Workload object together with the template that was used to create a particular PodGroup.
@@ -3552,7 +3085,7 @@ class WorkloadSpec(dict):
         """
         WorkloadSpec defines the desired state of a Workload.
 
-        :param Sequence['CompositePodGroupTemplateArgs'] composite_pod_group_templates: compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+        :param Sequence['CompositePodGroupTemplateArgs'] composite_pod_group_templates: compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
                
                This field is used only when the CompositePodGroup feature gate is enabled.
         :param 'TypedLocalObjectReferenceArgs' controller_ref: controllerRef is an optional reference to the controlling object, such as a Deployment or Job. This field is intended for use by tools like CLIs to provide a link back to the original workload definition. This field is immutable.
@@ -3569,7 +3102,7 @@ class WorkloadSpec(dict):
     @pulumi.getter(name="compositePodGroupTemplates")
     def composite_pod_group_templates(self) -> Optional[Sequence['outputs.CompositePodGroupTemplate']]:
         """
-        compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+        compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
 
         This field is used only when the CompositePodGroup feature gate is enabled.
         """
@@ -3625,7 +3158,7 @@ class WorkloadSpecPatch(dict):
         """
         WorkloadSpec defines the desired state of a Workload.
 
-        :param Sequence['CompositePodGroupTemplatePatchArgs'] composite_pod_group_templates: compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+        :param Sequence['CompositePodGroupTemplatePatchArgs'] composite_pod_group_templates: compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
                
                This field is used only when the CompositePodGroup feature gate is enabled.
         :param 'TypedLocalObjectReferencePatchArgs' controller_ref: controllerRef is an optional reference to the controlling object, such as a Deployment or Job. This field is intended for use by tools like CLIs to provide a link back to the original workload definition. This field is immutable.
@@ -3642,7 +3175,7 @@ class WorkloadSpecPatch(dict):
     @pulumi.getter(name="compositePodGroupTemplates")
     def composite_pod_group_templates(self) -> Optional[Sequence['outputs.CompositePodGroupTemplatePatch']]:
         """
-        compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+        compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
 
         This field is used only when the CompositePodGroup feature gate is enabled.
         """

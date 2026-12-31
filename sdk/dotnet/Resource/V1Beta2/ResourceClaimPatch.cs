@@ -17,8 +17,6 @@ namespace Pulumi.Kubernetes.Resource.V1Beta2
     /// [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
     /// additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
     /// ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-    /// 
-    /// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
     /// </summary>
     [KubernetesResourceType("kubernetes:resource.k8s.io/v1beta2:ResourceClaimPatch")]
     public partial class ResourceClaimPatch : KubernetesResource
@@ -36,19 +34,19 @@ namespace Pulumi.Kubernetes.Resource.V1Beta2
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMetaPatch> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Spec describes what is being requested and how to configure it. The spec is immutable.
+        /// spec describes what is being requested and how to configure it. The spec is immutable.
         /// </summary>
         [Output("spec")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.ResourceClaimSpecPatch> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// Status describes whether the claim is ready to use and what has been allocated.
+        /// status describes whether the claim is ready to use and what has been allocated.
         /// </summary>
         [Output("status")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.ResourceClaimStatusPatch> Status { get; private set; } = null!;
@@ -134,13 +132,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaPatchArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// Spec describes what is being requested and how to configure it. The spec is immutable.
+        /// spec describes what is being requested and how to configure it. The spec is immutable.
         /// </summary>
         [Input("spec")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.ResourceClaimSpecPatchArgs>? Spec { get; set; }

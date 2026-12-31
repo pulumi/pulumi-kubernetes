@@ -20,14 +20,14 @@ public final class PreferredSchedulingTermArgs extends com.pulumi.resources.Reso
     public static final PreferredSchedulingTermArgs Empty = new PreferredSchedulingTermArgs();
 
     /**
-     * A node selector term, associated with the corresponding weight.
+     * preference is a node selector term, associated with the corresponding weight.
      * 
      */
     @Import(name="preference", required=true)
     private Output<NodeSelectorTermArgs> preference;
 
     /**
-     * @return A node selector term, associated with the corresponding weight.
+     * @return preference is a node selector term, associated with the corresponding weight.
      * 
      */
     public Output<NodeSelectorTermArgs> preference() {
@@ -35,14 +35,14 @@ public final class PreferredSchedulingTermArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+     * weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
      * 
      */
     @Import(name="weight", required=true)
     private Output<Integer> weight;
 
     /**
-     * @return Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+     * @return weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
      * 
      */
     public Output<Integer> weight() {
@@ -75,7 +75,7 @@ public final class PreferredSchedulingTermArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param preference A node selector term, associated with the corresponding weight.
+         * @param preference preference is a node selector term, associated with the corresponding weight.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class PreferredSchedulingTermArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param preference A node selector term, associated with the corresponding weight.
+         * @param preference preference is a node selector term, associated with the corresponding weight.
          * 
          * @return builder
          * 
@@ -96,7 +96,7 @@ public final class PreferredSchedulingTermArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param weight Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+         * @param weight weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class PreferredSchedulingTermArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param weight Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+         * @param weight weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
          * 
          * @return builder
          * 

@@ -22,14 +22,14 @@ public final class StorageVersionMigrationStatusArgs extends com.pulumi.resource
     public static final StorageVersionMigrationStatusArgs Empty = new StorageVersionMigrationStatusArgs();
 
     /**
-     * The latest available observations of the migration&#39;s current state.
+     * conditions is the latest available observations of the migration&#39;s current state.
      * 
      */
     @Import(name="conditions")
     private @Nullable Output<List<ConditionArgs>> conditions;
 
     /**
-     * @return The latest available observations of the migration&#39;s current state.
+     * @return conditions is the latest available observations of the migration&#39;s current state.
      * 
      */
     public Optional<Output<List<ConditionArgs>>> conditions() {
@@ -37,14 +37,14 @@ public final class StorageVersionMigrationStatusArgs extends com.pulumi.resource
     }
 
     /**
-     * ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+     * resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
      * 
      */
     @Import(name="resourceVersion")
     private @Nullable Output<String> resourceVersion;
 
     /**
-     * @return ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+     * @return resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
      * 
      */
     public Optional<Output<String>> resourceVersion() {
@@ -77,7 +77,7 @@ public final class StorageVersionMigrationStatusArgs extends com.pulumi.resource
         }
 
         /**
-         * @param conditions The latest available observations of the migration&#39;s current state.
+         * @param conditions conditions is the latest available observations of the migration&#39;s current state.
          * 
          * @return builder
          * 
@@ -88,7 +88,7 @@ public final class StorageVersionMigrationStatusArgs extends com.pulumi.resource
         }
 
         /**
-         * @param conditions The latest available observations of the migration&#39;s current state.
+         * @param conditions conditions is the latest available observations of the migration&#39;s current state.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class StorageVersionMigrationStatusArgs extends com.pulumi.resource
         }
 
         /**
-         * @param conditions The latest available observations of the migration&#39;s current state.
+         * @param conditions conditions is the latest available observations of the migration&#39;s current state.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class StorageVersionMigrationStatusArgs extends com.pulumi.resource
         }
 
         /**
-         * @param resourceVersion ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+         * @param resourceVersion resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class StorageVersionMigrationStatusArgs extends com.pulumi.resource
         }
 
         /**
-         * @param resourceVersion ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+         * @param resourceVersion resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
          * 
          * @return builder
          * 

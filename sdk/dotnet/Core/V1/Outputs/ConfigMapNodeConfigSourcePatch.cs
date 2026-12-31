@@ -17,23 +17,23 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ConfigMapNodeConfigSourcePatch
     {
         /// <summary>
-        /// KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+        /// kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
         /// </summary>
         public readonly string KubeletConfigKey;
         /// <summary>
-        /// Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+        /// name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+        /// namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+        /// resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
         /// </summary>
         public readonly string ResourceVersion;
         /// <summary>
-        /// UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+        /// uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
         /// </summary>
         public readonly string Uid;
 

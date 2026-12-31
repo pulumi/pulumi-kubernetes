@@ -18,12 +18,12 @@ public final class GRPCActionPatch {
      */
     private @Nullable String mode;
     /**
-     * @return Port number of the gRPC service. Number must be in the range 1 to 65535.
+     * @return port is the number of the gRPC service. Number must be in the range 1 to 65535.
      * 
      */
     private @Nullable Integer port;
     /**
-     * @return Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
+     * @return service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
      * 
      * If this is not specified, the default behavior is defined by gRPC.
      * 
@@ -39,14 +39,14 @@ public final class GRPCActionPatch {
         return Optional.ofNullable(this.mode);
     }
     /**
-     * @return Port number of the gRPC service. Number must be in the range 1 to 65535.
+     * @return port is the number of the gRPC service. Number must be in the range 1 to 65535.
      * 
      */
     public Optional<Integer> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
+     * @return service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
      * 
      * If this is not specified, the default behavior is defined by gRPC.
      * 

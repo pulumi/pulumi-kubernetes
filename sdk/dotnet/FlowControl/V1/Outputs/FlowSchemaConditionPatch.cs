@@ -17,23 +17,23 @@ namespace Pulumi.Kubernetes.Types.Outputs.FlowControl.V1
     public sealed class FlowSchemaConditionPatch
     {
         /// <summary>
-        /// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+        /// lastTransitionTime is the last time the condition transitioned from one status to another.
         /// </summary>
         public readonly string LastTransitionTime;
         /// <summary>
-        /// `message` is a human-readable message indicating details about last transition.
+        /// message is a human-readable message indicating details about last transition.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+        /// reason is a unique, one-word, CamelCase reason for the condition's last transition.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+        /// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// `type` is the type of the condition. Required.
+        /// type is the type of the condition. Required.
         /// </summary>
         public readonly string Type;
 

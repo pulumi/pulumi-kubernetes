@@ -21,14 +21,14 @@ public final class EnvVarPatchArgs extends com.pulumi.resources.ResourceArgs {
     public static final EnvVarPatchArgs Empty = new EnvVarPatchArgs();
 
     /**
-     * Name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+     * name is the name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+     * @return name is the name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
      * 
      */
     public Optional<Output<String>> name() {
@@ -36,14 +36,14 @@ public final class EnvVarPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
+     * value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
+     * @return value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
      * 
      */
     public Optional<Output<String>> value() {
@@ -51,14 +51,14 @@ public final class EnvVarPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Source for the environment variable&#39;s value. Cannot be used if value is not empty.
+     * valueFrom is the source for the environment variable&#39;s value. Cannot be used if value is not empty.
      * 
      */
     @Import(name="valueFrom")
     private @Nullable Output<EnvVarSourcePatchArgs> valueFrom;
 
     /**
-     * @return Source for the environment variable&#39;s value. Cannot be used if value is not empty.
+     * @return valueFrom is the source for the environment variable&#39;s value. Cannot be used if value is not empty.
      * 
      */
     public Optional<Output<EnvVarSourcePatchArgs>> valueFrom() {
@@ -92,7 +92,7 @@ public final class EnvVarPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+         * @param name name is the name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class EnvVarPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+         * @param name name is the name of the environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
          * 
          * @return builder
          * 
@@ -113,7 +113,7 @@ public final class EnvVarPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
+         * @param value value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class EnvVarPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
+         * @param value value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to &#34;&#34;.
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class EnvVarPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param valueFrom Source for the environment variable&#39;s value. Cannot be used if value is not empty.
+         * @param valueFrom valueFrom is the source for the environment variable&#39;s value. Cannot be used if value is not empty.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class EnvVarPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param valueFrom Source for the environment variable&#39;s value. Cannot be used if value is not empty.
+         * @param valueFrom valueFrom is the source for the environment variable&#39;s value. Cannot be used if value is not empty.
          * 
          * @return builder
          * 

@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerStateWaitingPatch {
     /**
-     * @return Message regarding why the container is not yet running.
+     * @return message regarding why the container is not yet running.
      * 
      */
     private @Nullable String message;
     /**
-     * @return (brief) reason the container is not yet running.
+     * @return reason the container is not yet running.
      * 
      */
     private @Nullable String reason;
 
     private ContainerStateWaitingPatch() {}
     /**
-     * @return Message regarding why the container is not yet running.
+     * @return message regarding why the container is not yet running.
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return (brief) reason the container is not yet running.
+     * @return reason the container is not yet running.
      * 
      */
     public Optional<String> reason() {

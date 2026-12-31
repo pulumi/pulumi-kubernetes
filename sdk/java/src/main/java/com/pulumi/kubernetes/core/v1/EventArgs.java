@@ -23,14 +23,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     public static final EventArgs Empty = new EventArgs();
 
     /**
-     * What action was taken/failed regarding to the Regarding object.
+     * action is what action was taken/failed regarding to the Regarding object.
      * 
      */
     @Import(name="action")
     private @Nullable Output<String> action;
 
     /**
-     * @return What action was taken/failed regarding to the Regarding object.
+     * @return action is what action was taken/failed regarding to the Regarding object.
      * 
      */
     public Optional<Output<String>> action() {
@@ -53,14 +53,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of times this event has occurred.
+     * count is the number of times this event has occurred.
      * 
      */
     @Import(name="count")
     private @Nullable Output<Integer> count;
 
     /**
-     * @return The number of times this event has occurred.
+     * @return count is the number of times this event has occurred.
      * 
      */
     public Optional<Output<Integer>> count() {
@@ -68,14 +68,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Time when this Event was first observed.
+     * eventTime is the time when this Event was first observed.
      * 
      */
     @Import(name="eventTime")
     private @Nullable Output<String> eventTime;
 
     /**
-     * @return Time when this Event was first observed.
+     * @return eventTime is the time when this Event was first observed.
      * 
      */
     public Optional<Output<String>> eventTime() {
@@ -83,14 +83,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+     * firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
      * 
      */
     @Import(name="firstTimestamp")
     private @Nullable Output<String> firstTimestamp;
 
     /**
-     * @return The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+     * @return firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
      * 
      */
     public Optional<Output<String>> firstTimestamp() {
@@ -98,14 +98,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The object that this event is about.
+     * involvedObject is the object that this event is about.
      * 
      */
     @Import(name="involvedObject", required=true)
     private Output<ObjectReferenceArgs> involvedObject;
 
     /**
-     * @return The object that this event is about.
+     * @return involvedObject is the object that this event is about.
      * 
      */
     public Output<ObjectReferenceArgs> involvedObject() {
@@ -128,14 +128,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time at which the most recent occurrence of this event was recorded.
+     * lastTimestamp is the time at which the most recent occurrence of this event was recorded.
      * 
      */
     @Import(name="lastTimestamp")
     private @Nullable Output<String> lastTimestamp;
 
     /**
-     * @return The time at which the most recent occurrence of this event was recorded.
+     * @return lastTimestamp is the time at which the most recent occurrence of this event was recorded.
      * 
      */
     public Optional<Output<String>> lastTimestamp() {
@@ -143,14 +143,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A human-readable description of the status of this operation.
+     * message is a human-readable description of the status of this operation.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return A human-readable description of the status of this operation.
+     * @return message is a human-readable description of the status of this operation.
      * 
      */
     public Optional<Output<String>> message() {
@@ -158,14 +158,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Import(name="metadata", required=true)
     private Output<ObjectMetaArgs> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<ObjectMetaArgs> metadata() {
@@ -173,14 +173,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * This should be a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
+     * reason is a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return This should be a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
+     * @return reason is a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
      * 
      */
     public Optional<Output<String>> reason() {
@@ -188,14 +188,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Optional secondary object for more complex actions.
+     * related is an optional secondary object for more complex actions.
      * 
      */
     @Import(name="related")
     private @Nullable Output<ObjectReferenceArgs> related;
 
     /**
-     * @return Optional secondary object for more complex actions.
+     * @return related is an optional secondary object for more complex actions.
      * 
      */
     public Optional<Output<ObjectReferenceArgs>> related() {
@@ -203,14 +203,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      * 
      */
     @Import(name="reportingComponent")
     private @Nullable Output<String> reportingComponent;
 
     /**
-     * @return Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * @return reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      * 
      */
     public Optional<Output<String>> reportingComponent() {
@@ -218,14 +218,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ID of the controller instance, e.g. `kubelet-xyzf`.
+     * reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      * 
      */
     @Import(name="reportingInstance")
     private @Nullable Output<String> reportingInstance;
 
     /**
-     * @return ID of the controller instance, e.g. `kubelet-xyzf`.
+     * @return reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      * 
      */
     public Optional<Output<String>> reportingInstance() {
@@ -233,14 +233,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Data about the Event series this event represents or nil if it&#39;s a singleton Event.
+     * series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
      * 
      */
     @Import(name="series")
     private @Nullable Output<EventSeriesArgs> series;
 
     /**
-     * @return Data about the Event series this event represents or nil if it&#39;s a singleton Event.
+     * @return series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
      * 
      */
     public Optional<Output<EventSeriesArgs>> series() {
@@ -248,14 +248,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The component reporting this event. Should be a short machine understandable string.
+     * source is the component reporting this event. Should be a short machine understandable string.
      * 
      */
     @Import(name="source")
     private @Nullable Output<EventSourceArgs> source;
 
     /**
-     * @return The component reporting this event. Should be a short machine understandable string.
+     * @return source is the component reporting this event. Should be a short machine understandable string.
      * 
      */
     public Optional<Output<EventSourceArgs>> source() {
@@ -263,14 +263,14 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type of this event (Normal, Warning), new types could be added in the future
+     * type is the type of this event (Normal, Warning), new types could be added in the future
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Type of this event (Normal, Warning), new types could be added in the future
+     * @return type is the type of this event (Normal, Warning), new types could be added in the future
      * 
      */
     public Optional<Output<String>> type() {
@@ -318,7 +318,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param action What action was taken/failed regarding to the Regarding object.
+         * @param action action is what action was taken/failed regarding to the Regarding object.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param action What action was taken/failed regarding to the Regarding object.
+         * @param action action is what action was taken/failed regarding to the Regarding object.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param count The number of times this event has occurred.
+         * @param count count is the number of times this event has occurred.
          * 
          * @return builder
          * 
@@ -377,7 +377,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param count The number of times this event has occurred.
+         * @param count count is the number of times this event has occurred.
          * 
          * @return builder
          * 
@@ -387,7 +387,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param eventTime Time when this Event was first observed.
+         * @param eventTime eventTime is the time when this Event was first observed.
          * 
          * @return builder
          * 
@@ -398,7 +398,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param eventTime Time when this Event was first observed.
+         * @param eventTime eventTime is the time when this Event was first observed.
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firstTimestamp The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+         * @param firstTimestamp firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
          * 
          * @return builder
          * 
@@ -419,7 +419,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firstTimestamp The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+         * @param firstTimestamp firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
          * 
          * @return builder
          * 
@@ -429,7 +429,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param involvedObject The object that this event is about.
+         * @param involvedObject involvedObject is the object that this event is about.
          * 
          * @return builder
          * 
@@ -440,7 +440,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param involvedObject The object that this event is about.
+         * @param involvedObject involvedObject is the object that this event is about.
          * 
          * @return builder
          * 
@@ -477,7 +477,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastTimestamp The time at which the most recent occurrence of this event was recorded.
+         * @param lastTimestamp lastTimestamp is the time at which the most recent occurrence of this event was recorded.
          * 
          * @return builder
          * 
@@ -488,7 +488,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastTimestamp The time at which the most recent occurrence of this event was recorded.
+         * @param lastTimestamp lastTimestamp is the time at which the most recent occurrence of this event was recorded.
          * 
          * @return builder
          * 
@@ -498,7 +498,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param message A human-readable description of the status of this operation.
+         * @param message message is a human-readable description of the status of this operation.
          * 
          * @return builder
          * 
@@ -509,7 +509,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param message A human-readable description of the status of this operation.
+         * @param message message is a human-readable description of the status of this operation.
          * 
          * @return builder
          * 
@@ -519,7 +519,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -530,7 +530,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -540,7 +540,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reason This should be a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
+         * @param reason reason is a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
          * 
          * @return builder
          * 
@@ -551,7 +551,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reason This should be a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
+         * @param reason reason is a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
          * 
          * @return builder
          * 
@@ -561,7 +561,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param related Optional secondary object for more complex actions.
+         * @param related related is an optional secondary object for more complex actions.
          * 
          * @return builder
          * 
@@ -572,7 +572,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param related Optional secondary object for more complex actions.
+         * @param related related is an optional secondary object for more complex actions.
          * 
          * @return builder
          * 
@@ -582,7 +582,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reportingComponent Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+         * @param reportingComponent reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
          * 
          * @return builder
          * 
@@ -593,7 +593,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reportingComponent Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+         * @param reportingComponent reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
          * 
          * @return builder
          * 
@@ -603,7 +603,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reportingInstance ID of the controller instance, e.g. `kubelet-xyzf`.
+         * @param reportingInstance reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
          * 
          * @return builder
          * 
@@ -614,7 +614,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reportingInstance ID of the controller instance, e.g. `kubelet-xyzf`.
+         * @param reportingInstance reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
          * 
          * @return builder
          * 
@@ -624,7 +624,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param series Data about the Event series this event represents or nil if it&#39;s a singleton Event.
+         * @param series series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
          * 
          * @return builder
          * 
@@ -635,7 +635,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param series Data about the Event series this event represents or nil if it&#39;s a singleton Event.
+         * @param series series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
          * 
          * @return builder
          * 
@@ -645,7 +645,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param source The component reporting this event. Should be a short machine understandable string.
+         * @param source source is the component reporting this event. Should be a short machine understandable string.
          * 
          * @return builder
          * 
@@ -656,7 +656,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param source The component reporting this event. Should be a short machine understandable string.
+         * @param source source is the component reporting this event. Should be a short machine understandable string.
          * 
          * @return builder
          * 
@@ -666,7 +666,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type of this event (Normal, Warning), new types could be added in the future
+         * @param type type is the type of this event (Normal, Warning), new types could be added in the future
          * 
          * @return builder
          * 
@@ -677,7 +677,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type of this event (Normal, Warning), new types could be added in the future
+         * @param type type is the type of this event (Normal, Warning), new types could be added in the future
          * 
          * @return builder
          * 

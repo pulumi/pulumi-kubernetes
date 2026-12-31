@@ -42,14 +42,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     public static final PodSpecPatchArgs Empty = new PodSpecPatchArgs();
 
     /**
-     * Optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
+     * activeDeadlineSeconds is the optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
      * 
      */
     @Import(name="activeDeadlineSeconds")
     private @Nullable Output<Integer> activeDeadlineSeconds;
 
     /**
-     * @return Optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
+     * @return activeDeadlineSeconds is the optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
      * 
      */
     public Optional<Output<Integer>> activeDeadlineSeconds() {
@@ -57,14 +57,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If specified, the pod&#39;s scheduling constraints
+     * affinity specifies the pod&#39;s scheduling constraints
      * 
      */
     @Import(name="affinity")
     private @Nullable Output<AffinityPatchArgs> affinity;
 
     /**
-     * @return If specified, the pod&#39;s scheduling constraints
+     * @return affinity specifies the pod&#39;s scheduling constraints
      * 
      */
     public Optional<Output<AffinityPatchArgs>> affinity() {
@@ -72,14 +72,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * AutomountServiceAccountToken indicates whether a service account token should be automatically mounted.
+     * automountServiceAccountToken indicates whether a service account token should be automatically mounted.
      * 
      */
     @Import(name="automountServiceAccountToken")
     private @Nullable Output<Boolean> automountServiceAccountToken;
 
     /**
-     * @return AutomountServiceAccountToken indicates whether a service account token should be automatically mounted.
+     * @return automountServiceAccountToken indicates whether a service account token should be automatically mounted.
      * 
      */
     public Optional<Output<Boolean>> automountServiceAccountToken() {
@@ -87,14 +87,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * List of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
+     * containers is the list of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
      * 
      */
     @Import(name="containers")
     private @Nullable Output<List<ContainerPatchArgs>> containers;
 
     /**
-     * @return List of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
+     * @return containers is the list of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
      * 
      */
     public Optional<Output<List<ContainerPatchArgs>>> containers() {
@@ -102,14 +102,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.
+     * dnsConfig specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.
      * 
      */
     @Import(name="dnsConfig")
     private @Nullable Output<PodDNSConfigPatchArgs> dnsConfig;
 
     /**
-     * @return Specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.
+     * @return dnsConfig specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.
      * 
      */
     public Optional<Output<PodDNSConfigPatchArgs>> dnsConfig() {
@@ -117,14 +117,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Set DNS policy for the pod. Defaults to &#34;ClusterFirst&#34;. Valid values are &#39;ClusterFirstWithHostNet&#39;, &#39;ClusterFirst&#39;, &#39;Default&#39; or &#39;None&#39;. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to &#39;ClusterFirstWithHostNet&#39;.
+     * dnsPolicy sets the DNS policy for the pod. Defaults to &#34;ClusterFirst&#34;. Valid values are &#39;ClusterFirstWithHostNet&#39;, &#39;ClusterFirst&#39;, &#39;Default&#39; or &#39;None&#39;. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to &#39;ClusterFirstWithHostNet&#39;.
      * 
      */
     @Import(name="dnsPolicy")
     private @Nullable Output<String> dnsPolicy;
 
     /**
-     * @return Set DNS policy for the pod. Defaults to &#34;ClusterFirst&#34;. Valid values are &#39;ClusterFirstWithHostNet&#39;, &#39;ClusterFirst&#39;, &#39;Default&#39; or &#39;None&#39;. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to &#39;ClusterFirstWithHostNet&#39;.
+     * @return dnsPolicy sets the DNS policy for the pod. Defaults to &#34;ClusterFirst&#34;. Valid values are &#39;ClusterFirstWithHostNet&#39;, &#39;ClusterFirst&#39;, &#39;Default&#39; or &#39;None&#39;. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to &#39;ClusterFirstWithHostNet&#39;.
      * 
      */
     public Optional<Output<String>> dnsPolicy() {
@@ -132,14 +132,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * EnableServiceLinks indicates whether information about services should be injected into pod&#39;s environment variables, matching the syntax of Docker links. Optional: Defaults to true.
+     * enableServiceLinks indicates whether information about services should be injected into pod&#39;s environment variables, matching the syntax of Docker links. Optional: Defaults to true.
      * 
      */
     @Import(name="enableServiceLinks")
     private @Nullable Output<Boolean> enableServiceLinks;
 
     /**
-     * @return EnableServiceLinks indicates whether information about services should be injected into pod&#39;s environment variables, matching the syntax of Docker links. Optional: Defaults to true.
+     * @return enableServiceLinks indicates whether information about services should be injected into pod&#39;s environment variables, matching the syntax of Docker links. Optional: Defaults to true.
      * 
      */
     public Optional<Output<Boolean>> enableServiceLinks() {
@@ -147,14 +147,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod&#39;s ephemeralcontainers subresource.
+     * ephemeralContainers is the list of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod&#39;s ephemeralcontainers subresource.
      * 
      */
     @Import(name="ephemeralContainers")
     private @Nullable Output<List<EphemeralContainerPatchArgs>> ephemeralContainers;
 
     /**
-     * @return List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod&#39;s ephemeralcontainers subresource.
+     * @return ephemeralContainers is the list of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod&#39;s ephemeralcontainers subresource.
      * 
      */
     public Optional<Output<List<EphemeralContainerPatchArgs>>> ephemeralContainers() {
@@ -185,14 +185,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * HostAliases is an optional list of hosts and IPs that will be injected into the pod&#39;s hosts file if specified.
+     * hostAliases is an optional list of hosts and IPs that will be injected into the pod&#39;s hosts file if specified.
      * 
      */
     @Import(name="hostAliases")
     private @Nullable Output<List<HostAliasPatchArgs>> hostAliases;
 
     /**
-     * @return HostAliases is an optional list of hosts and IPs that will be injected into the pod&#39;s hosts file if specified.
+     * @return hostAliases is an optional list of hosts and IPs that will be injected into the pod&#39;s hosts file if specified.
      * 
      */
     public Optional<Output<List<HostAliasPatchArgs>>> hostAliases() {
@@ -200,14 +200,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Use the host&#39;s ipc namespace. Optional: Default to false.
+     * hostIPC uses the host&#39;s ipc namespace. Optional: Default to false.
      * 
      */
     @Import(name="hostIPC")
     private @Nullable Output<Boolean> hostIPC;
 
     /**
-     * @return Use the host&#39;s ipc namespace. Optional: Default to false.
+     * @return hostIPC uses the host&#39;s ipc namespace. Optional: Default to false.
      * 
      */
     public Optional<Output<Boolean>> hostIPC() {
@@ -215,14 +215,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Host networking requested for this pod. Use the host&#39;s network namespace. When using HostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false.
+     * hostNetwork indicates that the pod should use the host&#39;s network namespace. When using hostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false. When true, podNetwork may not be set: the pod has no network namespace of its own.
      * 
      */
     @Import(name="hostNetwork")
     private @Nullable Output<Boolean> hostNetwork;
 
     /**
-     * @return Host networking requested for this pod. Use the host&#39;s network namespace. When using HostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false.
+     * @return hostNetwork indicates that the pod should use the host&#39;s network namespace. When using hostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false. When true, podNetwork may not be set: the pod has no network namespace of its own.
      * 
      */
     public Optional<Output<Boolean>> hostNetwork() {
@@ -230,14 +230,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Use the host&#39;s pid namespace. Optional: Default to false.
+     * hostPID uses the host&#39;s pid namespace. Optional: Default to false.
      * 
      */
     @Import(name="hostPID")
     private @Nullable Output<Boolean> hostPID;
 
     /**
-     * @return Use the host&#39;s pid namespace. Optional: Default to false.
+     * @return hostPID uses the host&#39;s pid namespace. Optional: Default to false.
      * 
      */
     public Optional<Output<Boolean>> hostPID() {
@@ -245,14 +245,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Use the host&#39;s user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
+     * hostUsers specifies whether to use the host&#39;s user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
      * 
      */
     @Import(name="hostUsers")
     private @Nullable Output<Boolean> hostUsers;
 
     /**
-     * @return Use the host&#39;s user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
+     * @return hostUsers specifies whether to use the host&#39;s user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
      * 
      */
     public Optional<Output<Boolean>> hostUsers() {
@@ -260,14 +260,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the hostname of the Pod If not specified, the pod&#39;s hostname will be set to a system-defined value.
+     * hostname specifies the hostname of the Pod If not specified, the pod&#39;s hostname will be set to a system-defined value.
      * 
      */
     @Import(name="hostname")
     private @Nullable Output<String> hostname;
 
     /**
-     * @return Specifies the hostname of the Pod If not specified, the pod&#39;s hostname will be set to a system-defined value.
+     * @return hostname specifies the hostname of the Pod If not specified, the pod&#39;s hostname will be set to a system-defined value.
      * 
      */
     public Optional<Output<String>> hostname() {
@@ -275,7 +275,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * HostnameOverride specifies an explicit override for the pod&#39;s hostname as perceived by the pod. This field only specifies the pod&#39;s hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod&#39;s hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
+     * hostnameOverride specifies an explicit override for the pod&#39;s hostname as perceived by the pod. This field only specifies the pod&#39;s hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod&#39;s hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
      * 
      * This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.
      * 
@@ -284,7 +284,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> hostnameOverride;
 
     /**
-     * @return HostnameOverride specifies an explicit override for the pod&#39;s hostname as perceived by the pod. This field only specifies the pod&#39;s hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod&#39;s hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
+     * @return hostnameOverride specifies an explicit override for the pod&#39;s hostname as perceived by the pod. This field only specifies the pod&#39;s hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod&#39;s hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
      * 
      * This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.
      * 
@@ -294,14 +294,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
+     * imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
      * 
      */
     @Import(name="imagePullSecrets")
     private @Nullable Output<List<LocalObjectReferencePatchArgs>> imagePullSecrets;
 
     /**
-     * @return ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
+     * @return imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
      * 
      */
     public Optional<Output<List<LocalObjectReferencePatchArgs>>> imagePullSecrets() {
@@ -309,14 +309,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * List of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+     * initContainers is the list of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
      * 
      */
     @Import(name="initContainers")
     private @Nullable Output<List<ContainerPatchArgs>> initContainers;
 
     /**
-     * @return List of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+     * @return initContainers is the list of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
      * 
      */
     public Optional<Output<List<ContainerPatchArgs>>> initContainers() {
@@ -324,14 +324,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * NodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
+     * nodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
      * 
      */
     @Import(name="nodeName")
     private @Nullable Output<String> nodeName;
 
     /**
-     * @return NodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
+     * @return nodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
      * 
      */
     public Optional<Output<String>> nodeName() {
@@ -339,14 +339,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node&#39;s labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
+     * nodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node&#39;s labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
      * 
      */
     @Import(name="nodeSelector")
     private @Nullable Output<Map<String,String>> nodeSelector;
 
     /**
-     * @return NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node&#39;s labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
+     * @return nodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node&#39;s labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
      * 
      */
     public Optional<Output<Map<String,String>>> nodeSelector() {
@@ -354,22 +354,22 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.
+     * os specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.
      * 
      * If the OS field is set to linux, the following fields must be unset: -securityContext.windowsOptions
      * 
-     * If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup
+     * If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup - spec.containers[*].securityContext.cgroupOptions
      * 
      */
     @Import(name="os")
     private @Nullable Output<PodOSPatchArgs> os;
 
     /**
-     * @return Specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.
+     * @return os specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.
      * 
      * If the OS field is set to linux, the following fields must be unset: -securityContext.windowsOptions
      * 
-     * If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup
+     * If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup - spec.containers[*].securityContext.cgroupOptions
      * 
      */
     public Optional<Output<PodOSPatchArgs>> os() {
@@ -377,14 +377,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
+     * overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
      * 
      */
     @Import(name="overhead")
     private @Nullable Output<Map<String,String>> overhead;
 
     /**
-     * @return Overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
+     * @return overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
      * 
      */
     public Optional<Output<Map<String,String>>> overhead() {
@@ -392,14 +392,29 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
+     * podNetwork selects whether a non-hostNetwork pod is attached to the pod network. &#34;Default&#34; attaches the pod to the pod network. &#34;Isolated&#34; gives the pod an isolated network namespace with only the loopback interface configured, not attached to the pod network. This field must be unset if hostNetwork is true. For non-hostNetwork pods, this behaves as if it was set to &#34;Default&#34; if it is not set. If a pod is &#34;Isolated&#34;, hostPort and network-based probes and lifecycle handlers are not allowed. This field is immutable on Pods.
+     * 
+     */
+    @Import(name="podNetwork")
+    private @Nullable Output<String> podNetwork;
+
+    /**
+     * @return podNetwork selects whether a non-hostNetwork pod is attached to the pod network. &#34;Default&#34; attaches the pod to the pod network. &#34;Isolated&#34; gives the pod an isolated network namespace with only the loopback interface configured, not attached to the pod network. This field must be unset if hostNetwork is true. For non-hostNetwork pods, this behaves as if it was set to &#34;Default&#34; if it is not set. If a pod is &#34;Isolated&#34;, hostPort and network-based probes and lifecycle handlers are not allowed. This field is immutable on Pods.
+     * 
+     */
+    public Optional<Output<String>> podNetwork() {
+        return Optional.ofNullable(this.podNetwork);
+    }
+
+    /**
+     * preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
      * 
      */
     @Import(name="preemptionPolicy")
     private @Nullable Output<String> preemptionPolicy;
 
     /**
-     * @return PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
+     * @return preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
      * 
      */
     public Optional<Output<String>> preemptionPolicy() {
@@ -407,14 +422,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
+     * priority specifies the priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
      * 
      */
     @Import(name="priority")
     private @Nullable Output<Integer> priority;
 
     /**
-     * @return The priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
+     * @return priority specifies the priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
      * 
      */
     public Optional<Output<Integer>> priority() {
@@ -422,14 +437,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If specified, indicates the pod&#39;s priority. &#34;system-node-critical&#34; and &#34;system-cluster-critical&#34; are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
+     * priorityClassName if specified, indicates the pod&#39;s priority. &#34;system-node-critical&#34; and &#34;system-cluster-critical&#34; are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
      * 
      */
     @Import(name="priorityClassName")
     private @Nullable Output<String> priorityClassName;
 
     /**
-     * @return If specified, indicates the pod&#39;s priority. &#34;system-node-critical&#34; and &#34;system-cluster-critical&#34; are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
+     * @return priorityClassName if specified, indicates the pod&#39;s priority. &#34;system-node-critical&#34; and &#34;system-cluster-critical&#34; are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
      * 
      */
     public Optional<Output<String>> priorityClassName() {
@@ -437,14 +452,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to &#34;True&#34; More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
+     * readinessGates if specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to &#34;True&#34; More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
      * 
      */
     @Import(name="readinessGates")
     private @Nullable Output<List<PodReadinessGatePatchArgs>> readinessGates;
 
     /**
-     * @return If specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to &#34;True&#34; More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
+     * @return readinessGates if specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to &#34;True&#34; More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
      * 
      */
     public Optional<Output<List<PodReadinessGatePatchArgs>>> readinessGates() {
@@ -452,22 +467,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name.
-     * 
-     * This is a stable field but requires that the DynamicResourceAllocation feature gate is enabled.
-     * 
-     * This field is immutable.
+     * resourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. This field is immutable.
      * 
      */
     @Import(name="resourceClaims")
     private @Nullable Output<List<PodResourceClaimPatchArgs>> resourceClaims;
 
     /**
-     * @return ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name.
-     * 
-     * This is a stable field but requires that the DynamicResourceAllocation feature gate is enabled.
-     * 
-     * This field is immutable.
+     * @return resourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. This field is immutable.
      * 
      */
     public Optional<Output<List<PodResourceClaimPatchArgs>>> resourceClaims() {
@@ -475,22 +482,30 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for &#34;cpu&#34;, &#34;memory&#34; and &#34;hugepages-&#34; resource names only. ResourceClaims are not supported.
+     * resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for &#34;cpu&#34;, &#34;memory&#34; and &#34;hugepages-&#34; resource names only. ResourceClaims are not supported.
      * 
      * This field enables fine-grained control over resource allocation for the entire pod, allowing resource sharing among containers in a pod.
      * 
-     * This is an alpha field and requires enabling the PodLevelResources feature gate.
+     * If a limit is not specified at the pod level, the pod is limited by the aggregate of its container limits: - For cpu and memory, the aggregate is used only if every init and regular container
+     *   specifies a limit; otherwise the pod is not limited for that resource.
+     * - For hugepages, the container limits are summed and unspecified values are treated as 0.
+     * 
+     * More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     @Import(name="resources")
     private @Nullable Output<ResourceRequirementsPatchArgs> resources;
 
     /**
-     * @return Resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for &#34;cpu&#34;, &#34;memory&#34; and &#34;hugepages-&#34; resource names only. ResourceClaims are not supported.
+     * @return resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for &#34;cpu&#34;, &#34;memory&#34; and &#34;hugepages-&#34; resource names only. ResourceClaims are not supported.
      * 
      * This field enables fine-grained control over resource allocation for the entire pod, allowing resource sharing among containers in a pod.
      * 
-     * This is an alpha field and requires enabling the PodLevelResources feature gate.
+     * If a limit is not specified at the pod level, the pod is limited by the aggregate of its container limits: - For cpu and memory, the aggregate is used only if every init and regular container
+     *   specifies a limit; otherwise the pod is not limited for that resource.
+     * - For hugepages, the container limits are summed and unspecified values are treated as 0.
+     * 
+     * More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     public Optional<Output<ResourceRequirementsPatchArgs>> resources() {
@@ -498,14 +513,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
+     * restartPolicy is the restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
      * 
      */
     @Import(name="restartPolicy")
     private @Nullable Output<String> restartPolicy;
 
     /**
-     * @return Restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
+     * @return restartPolicy is the restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
      * 
      */
     public Optional<Output<String>> restartPolicy() {
@@ -513,14 +528,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the &#34;legacy&#34; RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
+     * runtimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the &#34;legacy&#34; RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
      * 
      */
     @Import(name="runtimeClassName")
     private @Nullable Output<String> runtimeClassName;
 
     /**
-     * @return RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the &#34;legacy&#34; RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
+     * @return runtimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the &#34;legacy&#34; RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
      * 
      */
     public Optional<Output<String>> runtimeClassName() {
@@ -528,14 +543,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If specified, the pod will be dispatched by specified scheduler. If not specified, the pod will be dispatched by default scheduler.
+     * schedulerName specifies the scheduler to dispatch the pod. If not specified, the pod will be dispatched by default scheduler.
      * 
      */
     @Import(name="schedulerName")
     private @Nullable Output<String> schedulerName;
 
     /**
-     * @return If specified, the pod will be dispatched by specified scheduler. If not specified, the pod will be dispatched by default scheduler.
+     * @return schedulerName specifies the scheduler to dispatch the pod. If not specified, the pod will be dispatched by default scheduler.
      * 
      */
     public Optional<Output<String>> schedulerName() {
@@ -543,7 +558,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
+     * schedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
      * 
      * SchedulingGates can only be set at pod creation time, and be removed only afterwards.
      * 
@@ -552,7 +567,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<PodSchedulingGatePatchArgs>> schedulingGates;
 
     /**
-     * @return SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
+     * @return schedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
      * 
      * SchedulingGates can only be set at pod creation time, and be removed only afterwards.
      * 
@@ -562,14 +577,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * SchedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable, but a group object with the same name may be recreated with different policies. Doing this during pod scheduling may result in the placement not conforming to the expected policies.
+     * schedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable. The scheduler cannot distinguish PodGroup runtime instances that reuse the same namespace and name. Controllers should use a new PodGroup name for each runtime instance. Reusing a name for a PodGroup with different policies may result in Pod placement not conforming to the expected policies.
      * 
      */
     @Import(name="schedulingGroup")
     private @Nullable Output<PodSchedulingGroupPatchArgs> schedulingGroup;
 
     /**
-     * @return SchedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable, but a group object with the same name may be recreated with different policies. Doing this during pod scheduling may result in the placement not conforming to the expected policies.
+     * @return schedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable. The scheduler cannot distinguish PodGroup runtime instances that reuse the same namespace and name. Controllers should use a new PodGroup name for each runtime instance. Reusing a name for a PodGroup with different policies may result in Pod placement not conforming to the expected policies.
      * 
      */
     public Optional<Output<PodSchedulingGroupPatchArgs>> schedulingGroup() {
@@ -577,14 +592,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * SecurityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.
+     * securityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.
      * 
      */
     @Import(name="securityContext")
     private @Nullable Output<PodSecurityContextPatchArgs> securityContext;
 
     /**
-     * @return SecurityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.
+     * @return securityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.
      * 
      */
     public Optional<Output<PodSecurityContextPatchArgs>> securityContext() {
@@ -592,14 +607,18 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * DeprecatedServiceAccount is a deprecated alias for ServiceAccountName. Deprecated: Use serviceAccountName instead.
+     * serviceAccount is a deprecated alias for ServiceAccountName.
+     * 
+     * Deprecated: Use serviceAccountName instead.
      * 
      */
     @Import(name="serviceAccount")
     private @Nullable Output<String> serviceAccount;
 
     /**
-     * @return DeprecatedServiceAccount is a deprecated alias for ServiceAccountName. Deprecated: Use serviceAccountName instead.
+     * @return serviceAccount is a deprecated alias for ServiceAccountName.
+     * 
+     * Deprecated: Use serviceAccountName instead.
      * 
      */
     public Optional<Output<String>> serviceAccount() {
@@ -607,14 +626,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ServiceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+     * serviceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
      * 
      */
     @Import(name="serviceAccountName")
     private @Nullable Output<String> serviceAccountName;
 
     /**
-     * @return ServiceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+     * @return serviceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
      * 
      */
     public Optional<Output<String>> serviceAccountName() {
@@ -622,14 +641,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE&#92;&#92;SYSTEM&#92;&#92;CurrentControlSet&#92;&#92;Services&#92;&#92;Tcpip&#92;&#92;Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
+     * setHostnameAsFQDN if true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE&#92;&#92;SYSTEM&#92;&#92;CurrentControlSet&#92;&#92;Services&#92;&#92;Tcpip&#92;&#92;Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
      * 
      */
     @Import(name="setHostnameAsFQDN")
     private @Nullable Output<Boolean> setHostnameAsFQDN;
 
     /**
-     * @return If true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE&#92;&#92;SYSTEM&#92;&#92;CurrentControlSet&#92;&#92;Services&#92;&#92;Tcpip&#92;&#92;Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
+     * @return setHostnameAsFQDN if true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE&#92;&#92;SYSTEM&#92;&#92;CurrentControlSet&#92;&#92;Services&#92;&#92;Tcpip&#92;&#92;Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
      * 
      */
     public Optional<Output<Boolean>> setHostnameAsFQDN() {
@@ -637,14 +656,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
+     * shareProcessNamespace indicates whether to share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
      * 
      */
     @Import(name="shareProcessNamespace")
     private @Nullable Output<Boolean> shareProcessNamespace;
 
     /**
-     * @return Share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
+     * @return shareProcessNamespace indicates whether to share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
      * 
      */
     public Optional<Output<Boolean>> shareProcessNamespace() {
@@ -652,14 +671,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If specified, the fully qualified Pod hostname will be &#34;&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;&#34;. If not specified, the pod will not have a domainname at all.
+     * subdomain specifies the subdomain of the Pod. If specified, the fully qualified Pod hostname will be &#34;&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;&#34;. If not specified, the pod will not have a domainname at all.
      * 
      */
     @Import(name="subdomain")
     private @Nullable Output<String> subdomain;
 
     /**
-     * @return If specified, the fully qualified Pod hostname will be &#34;&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;&#34;. If not specified, the pod will not have a domainname at all.
+     * @return subdomain specifies the subdomain of the Pod. If specified, the fully qualified Pod hostname will be &#34;&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;&#34;. If not specified, the pod will not have a domainname at all.
      * 
      */
     public Optional<Output<String>> subdomain() {
@@ -667,14 +686,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
+     * terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
      * 
      */
     @Import(name="terminationGracePeriodSeconds")
     private @Nullable Output<Integer> terminationGracePeriodSeconds;
 
     /**
-     * @return Optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
+     * @return terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
      * 
      */
     public Optional<Output<Integer>> terminationGracePeriodSeconds() {
@@ -682,14 +701,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If specified, the pod&#39;s tolerations.
+     * tolerations specifies the pod&#39;s tolerations.
      * 
      */
     @Import(name="tolerations")
     private @Nullable Output<List<TolerationPatchArgs>> tolerations;
 
     /**
-     * @return If specified, the pod&#39;s tolerations.
+     * @return tolerations specifies the pod&#39;s tolerations.
      * 
      */
     public Optional<Output<List<TolerationPatchArgs>>> tolerations() {
@@ -697,14 +716,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * TopologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
+     * topologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
      * 
      */
     @Import(name="topologySpreadConstraints")
     private @Nullable Output<List<TopologySpreadConstraintPatchArgs>> topologySpreadConstraints;
 
     /**
-     * @return TopologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
+     * @return topologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
      * 
      */
     public Optional<Output<List<TopologySpreadConstraintPatchArgs>>> topologySpreadConstraints() {
@@ -712,14 +731,14 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
+     * volumes is the list of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
      * 
      */
     @Import(name="volumes")
     private @Nullable Output<List<VolumePatchArgs>> volumes;
 
     /**
-     * @return List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
+     * @return volumes is the list of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
      * 
      */
     public Optional<Output<List<VolumePatchArgs>>> volumes() {
@@ -766,6 +785,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         this.nodeSelector = $.nodeSelector;
         this.os = $.os;
         this.overhead = $.overhead;
+        this.podNetwork = $.podNetwork;
         this.preemptionPolicy = $.preemptionPolicy;
         this.priority = $.priority;
         this.priorityClassName = $.priorityClassName;
@@ -809,7 +829,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param activeDeadlineSeconds Optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
+         * @param activeDeadlineSeconds activeDeadlineSeconds is the optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
          * 
          * @return builder
          * 
@@ -820,7 +840,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param activeDeadlineSeconds Optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
+         * @param activeDeadlineSeconds activeDeadlineSeconds is the optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
          * 
          * @return builder
          * 
@@ -830,7 +850,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param affinity If specified, the pod&#39;s scheduling constraints
+         * @param affinity affinity specifies the pod&#39;s scheduling constraints
          * 
          * @return builder
          * 
@@ -841,7 +861,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param affinity If specified, the pod&#39;s scheduling constraints
+         * @param affinity affinity specifies the pod&#39;s scheduling constraints
          * 
          * @return builder
          * 
@@ -851,7 +871,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param automountServiceAccountToken AutomountServiceAccountToken indicates whether a service account token should be automatically mounted.
+         * @param automountServiceAccountToken automountServiceAccountToken indicates whether a service account token should be automatically mounted.
          * 
          * @return builder
          * 
@@ -862,7 +882,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param automountServiceAccountToken AutomountServiceAccountToken indicates whether a service account token should be automatically mounted.
+         * @param automountServiceAccountToken automountServiceAccountToken indicates whether a service account token should be automatically mounted.
          * 
          * @return builder
          * 
@@ -872,7 +892,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param containers List of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
+         * @param containers containers is the list of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
          * 
          * @return builder
          * 
@@ -883,7 +903,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param containers List of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
+         * @param containers containers is the list of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
          * 
          * @return builder
          * 
@@ -893,7 +913,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param containers List of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
+         * @param containers containers is the list of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
          * 
          * @return builder
          * 
@@ -903,7 +923,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsConfig Specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.
+         * @param dnsConfig dnsConfig specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.
          * 
          * @return builder
          * 
@@ -914,7 +934,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsConfig Specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.
+         * @param dnsConfig dnsConfig specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.
          * 
          * @return builder
          * 
@@ -924,7 +944,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsPolicy Set DNS policy for the pod. Defaults to &#34;ClusterFirst&#34;. Valid values are &#39;ClusterFirstWithHostNet&#39;, &#39;ClusterFirst&#39;, &#39;Default&#39; or &#39;None&#39;. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to &#39;ClusterFirstWithHostNet&#39;.
+         * @param dnsPolicy dnsPolicy sets the DNS policy for the pod. Defaults to &#34;ClusterFirst&#34;. Valid values are &#39;ClusterFirstWithHostNet&#39;, &#39;ClusterFirst&#39;, &#39;Default&#39; or &#39;None&#39;. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to &#39;ClusterFirstWithHostNet&#39;.
          * 
          * @return builder
          * 
@@ -935,7 +955,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dnsPolicy Set DNS policy for the pod. Defaults to &#34;ClusterFirst&#34;. Valid values are &#39;ClusterFirstWithHostNet&#39;, &#39;ClusterFirst&#39;, &#39;Default&#39; or &#39;None&#39;. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to &#39;ClusterFirstWithHostNet&#39;.
+         * @param dnsPolicy dnsPolicy sets the DNS policy for the pod. Defaults to &#34;ClusterFirst&#34;. Valid values are &#39;ClusterFirstWithHostNet&#39;, &#39;ClusterFirst&#39;, &#39;Default&#39; or &#39;None&#39;. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to &#39;ClusterFirstWithHostNet&#39;.
          * 
          * @return builder
          * 
@@ -945,7 +965,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableServiceLinks EnableServiceLinks indicates whether information about services should be injected into pod&#39;s environment variables, matching the syntax of Docker links. Optional: Defaults to true.
+         * @param enableServiceLinks enableServiceLinks indicates whether information about services should be injected into pod&#39;s environment variables, matching the syntax of Docker links. Optional: Defaults to true.
          * 
          * @return builder
          * 
@@ -956,7 +976,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enableServiceLinks EnableServiceLinks indicates whether information about services should be injected into pod&#39;s environment variables, matching the syntax of Docker links. Optional: Defaults to true.
+         * @param enableServiceLinks enableServiceLinks indicates whether information about services should be injected into pod&#39;s environment variables, matching the syntax of Docker links. Optional: Defaults to true.
          * 
          * @return builder
          * 
@@ -966,7 +986,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ephemeralContainers List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod&#39;s ephemeralcontainers subresource.
+         * @param ephemeralContainers ephemeralContainers is the list of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod&#39;s ephemeralcontainers subresource.
          * 
          * @return builder
          * 
@@ -977,7 +997,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ephemeralContainers List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod&#39;s ephemeralcontainers subresource.
+         * @param ephemeralContainers ephemeralContainers is the list of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod&#39;s ephemeralcontainers subresource.
          * 
          * @return builder
          * 
@@ -987,7 +1007,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ephemeralContainers List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod&#39;s ephemeralcontainers subresource.
+         * @param ephemeralContainers ephemeralContainers is the list of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod&#39;s ephemeralcontainers subresource.
          * 
          * @return builder
          * 
@@ -1040,7 +1060,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostAliases HostAliases is an optional list of hosts and IPs that will be injected into the pod&#39;s hosts file if specified.
+         * @param hostAliases hostAliases is an optional list of hosts and IPs that will be injected into the pod&#39;s hosts file if specified.
          * 
          * @return builder
          * 
@@ -1051,7 +1071,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostAliases HostAliases is an optional list of hosts and IPs that will be injected into the pod&#39;s hosts file if specified.
+         * @param hostAliases hostAliases is an optional list of hosts and IPs that will be injected into the pod&#39;s hosts file if specified.
          * 
          * @return builder
          * 
@@ -1061,7 +1081,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostAliases HostAliases is an optional list of hosts and IPs that will be injected into the pod&#39;s hosts file if specified.
+         * @param hostAliases hostAliases is an optional list of hosts and IPs that will be injected into the pod&#39;s hosts file if specified.
          * 
          * @return builder
          * 
@@ -1071,7 +1091,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostIPC Use the host&#39;s ipc namespace. Optional: Default to false.
+         * @param hostIPC hostIPC uses the host&#39;s ipc namespace. Optional: Default to false.
          * 
          * @return builder
          * 
@@ -1082,7 +1102,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostIPC Use the host&#39;s ipc namespace. Optional: Default to false.
+         * @param hostIPC hostIPC uses the host&#39;s ipc namespace. Optional: Default to false.
          * 
          * @return builder
          * 
@@ -1092,7 +1112,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostNetwork Host networking requested for this pod. Use the host&#39;s network namespace. When using HostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false.
+         * @param hostNetwork hostNetwork indicates that the pod should use the host&#39;s network namespace. When using hostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false. When true, podNetwork may not be set: the pod has no network namespace of its own.
          * 
          * @return builder
          * 
@@ -1103,7 +1123,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostNetwork Host networking requested for this pod. Use the host&#39;s network namespace. When using HostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false.
+         * @param hostNetwork hostNetwork indicates that the pod should use the host&#39;s network namespace. When using hostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false. When true, podNetwork may not be set: the pod has no network namespace of its own.
          * 
          * @return builder
          * 
@@ -1113,7 +1133,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostPID Use the host&#39;s pid namespace. Optional: Default to false.
+         * @param hostPID hostPID uses the host&#39;s pid namespace. Optional: Default to false.
          * 
          * @return builder
          * 
@@ -1124,7 +1144,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostPID Use the host&#39;s pid namespace. Optional: Default to false.
+         * @param hostPID hostPID uses the host&#39;s pid namespace. Optional: Default to false.
          * 
          * @return builder
          * 
@@ -1134,7 +1154,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostUsers Use the host&#39;s user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
+         * @param hostUsers hostUsers specifies whether to use the host&#39;s user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
          * 
          * @return builder
          * 
@@ -1145,7 +1165,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostUsers Use the host&#39;s user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
+         * @param hostUsers hostUsers specifies whether to use the host&#39;s user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
          * 
          * @return builder
          * 
@@ -1155,7 +1175,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostname Specifies the hostname of the Pod If not specified, the pod&#39;s hostname will be set to a system-defined value.
+         * @param hostname hostname specifies the hostname of the Pod If not specified, the pod&#39;s hostname will be set to a system-defined value.
          * 
          * @return builder
          * 
@@ -1166,7 +1186,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostname Specifies the hostname of the Pod If not specified, the pod&#39;s hostname will be set to a system-defined value.
+         * @param hostname hostname specifies the hostname of the Pod If not specified, the pod&#39;s hostname will be set to a system-defined value.
          * 
          * @return builder
          * 
@@ -1176,7 +1196,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostnameOverride HostnameOverride specifies an explicit override for the pod&#39;s hostname as perceived by the pod. This field only specifies the pod&#39;s hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod&#39;s hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
+         * @param hostnameOverride hostnameOverride specifies an explicit override for the pod&#39;s hostname as perceived by the pod. This field only specifies the pod&#39;s hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod&#39;s hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
          * 
          * This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.
          * 
@@ -1189,7 +1209,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostnameOverride HostnameOverride specifies an explicit override for the pod&#39;s hostname as perceived by the pod. This field only specifies the pod&#39;s hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod&#39;s hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
+         * @param hostnameOverride hostnameOverride specifies an explicit override for the pod&#39;s hostname as perceived by the pod. This field only specifies the pod&#39;s hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod&#39;s hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
          * 
          * This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.
          * 
@@ -1201,7 +1221,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imagePullSecrets ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
+         * @param imagePullSecrets imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
          * 
          * @return builder
          * 
@@ -1212,7 +1232,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imagePullSecrets ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
+         * @param imagePullSecrets imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
          * 
          * @return builder
          * 
@@ -1222,7 +1242,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imagePullSecrets ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
+         * @param imagePullSecrets imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
          * 
          * @return builder
          * 
@@ -1232,7 +1252,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param initContainers List of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+         * @param initContainers initContainers is the list of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
          * 
          * @return builder
          * 
@@ -1243,7 +1263,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param initContainers List of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+         * @param initContainers initContainers is the list of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
          * 
          * @return builder
          * 
@@ -1253,7 +1273,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param initContainers List of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+         * @param initContainers initContainers is the list of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
          * 
          * @return builder
          * 
@@ -1263,7 +1283,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeName NodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
+         * @param nodeName nodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
          * 
          * @return builder
          * 
@@ -1274,7 +1294,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeName NodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
+         * @param nodeName nodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
          * 
          * @return builder
          * 
@@ -1284,7 +1304,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeSelector NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node&#39;s labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
+         * @param nodeSelector nodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node&#39;s labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
          * 
          * @return builder
          * 
@@ -1295,7 +1315,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeSelector NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node&#39;s labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
+         * @param nodeSelector nodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node&#39;s labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
          * 
          * @return builder
          * 
@@ -1305,11 +1325,11 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param os Specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.
+         * @param os os specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.
          * 
          * If the OS field is set to linux, the following fields must be unset: -securityContext.windowsOptions
          * 
-         * If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup
+         * If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup - spec.containers[*].securityContext.cgroupOptions
          * 
          * @return builder
          * 
@@ -1320,11 +1340,11 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param os Specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.
+         * @param os os specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.
          * 
          * If the OS field is set to linux, the following fields must be unset: -securityContext.windowsOptions
          * 
-         * If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup
+         * If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup - spec.containers[*].securityContext.cgroupOptions
          * 
          * @return builder
          * 
@@ -1334,7 +1354,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param overhead Overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
+         * @param overhead overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
          * 
          * @return builder
          * 
@@ -1345,7 +1365,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param overhead Overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
+         * @param overhead overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
          * 
          * @return builder
          * 
@@ -1355,7 +1375,28 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preemptionPolicy PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
+         * @param podNetwork podNetwork selects whether a non-hostNetwork pod is attached to the pod network. &#34;Default&#34; attaches the pod to the pod network. &#34;Isolated&#34; gives the pod an isolated network namespace with only the loopback interface configured, not attached to the pod network. This field must be unset if hostNetwork is true. For non-hostNetwork pods, this behaves as if it was set to &#34;Default&#34; if it is not set. If a pod is &#34;Isolated&#34;, hostPort and network-based probes and lifecycle handlers are not allowed. This field is immutable on Pods.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder podNetwork(@Nullable Output<String> podNetwork) {
+            $.podNetwork = podNetwork;
+            return this;
+        }
+
+        /**
+         * @param podNetwork podNetwork selects whether a non-hostNetwork pod is attached to the pod network. &#34;Default&#34; attaches the pod to the pod network. &#34;Isolated&#34; gives the pod an isolated network namespace with only the loopback interface configured, not attached to the pod network. This field must be unset if hostNetwork is true. For non-hostNetwork pods, this behaves as if it was set to &#34;Default&#34; if it is not set. If a pod is &#34;Isolated&#34;, hostPort and network-based probes and lifecycle handlers are not allowed. This field is immutable on Pods.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder podNetwork(String podNetwork) {
+            return podNetwork(Output.of(podNetwork));
+        }
+
+        /**
+         * @param preemptionPolicy preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
          * 
          * @return builder
          * 
@@ -1366,7 +1407,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preemptionPolicy PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
+         * @param preemptionPolicy preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
          * 
          * @return builder
          * 
@@ -1376,7 +1417,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priority The priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
+         * @param priority priority specifies the priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
          * 
          * @return builder
          * 
@@ -1387,7 +1428,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priority The priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
+         * @param priority priority specifies the priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
          * 
          * @return builder
          * 
@@ -1397,7 +1438,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priorityClassName If specified, indicates the pod&#39;s priority. &#34;system-node-critical&#34; and &#34;system-cluster-critical&#34; are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
+         * @param priorityClassName priorityClassName if specified, indicates the pod&#39;s priority. &#34;system-node-critical&#34; and &#34;system-cluster-critical&#34; are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
          * 
          * @return builder
          * 
@@ -1408,7 +1449,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param priorityClassName If specified, indicates the pod&#39;s priority. &#34;system-node-critical&#34; and &#34;system-cluster-critical&#34; are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
+         * @param priorityClassName priorityClassName if specified, indicates the pod&#39;s priority. &#34;system-node-critical&#34; and &#34;system-cluster-critical&#34; are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
          * 
          * @return builder
          * 
@@ -1418,7 +1459,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param readinessGates If specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to &#34;True&#34; More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
+         * @param readinessGates readinessGates if specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to &#34;True&#34; More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
          * 
          * @return builder
          * 
@@ -1429,7 +1470,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param readinessGates If specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to &#34;True&#34; More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
+         * @param readinessGates readinessGates if specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to &#34;True&#34; More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
          * 
          * @return builder
          * 
@@ -1439,7 +1480,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param readinessGates If specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to &#34;True&#34; More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
+         * @param readinessGates readinessGates if specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to &#34;True&#34; More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
          * 
          * @return builder
          * 
@@ -1449,11 +1490,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceClaims ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name.
-         * 
-         * This is a stable field but requires that the DynamicResourceAllocation feature gate is enabled.
-         * 
-         * This field is immutable.
+         * @param resourceClaims resourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. This field is immutable.
          * 
          * @return builder
          * 
@@ -1464,11 +1501,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceClaims ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name.
-         * 
-         * This is a stable field but requires that the DynamicResourceAllocation feature gate is enabled.
-         * 
-         * This field is immutable.
+         * @param resourceClaims resourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. This field is immutable.
          * 
          * @return builder
          * 
@@ -1478,11 +1511,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceClaims ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name.
-         * 
-         * This is a stable field but requires that the DynamicResourceAllocation feature gate is enabled.
-         * 
-         * This field is immutable.
+         * @param resourceClaims resourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. This field is immutable.
          * 
          * @return builder
          * 
@@ -1492,11 +1521,15 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resources Resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for &#34;cpu&#34;, &#34;memory&#34; and &#34;hugepages-&#34; resource names only. ResourceClaims are not supported.
+         * @param resources resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for &#34;cpu&#34;, &#34;memory&#34; and &#34;hugepages-&#34; resource names only. ResourceClaims are not supported.
          * 
          * This field enables fine-grained control over resource allocation for the entire pod, allowing resource sharing among containers in a pod.
          * 
-         * This is an alpha field and requires enabling the PodLevelResources feature gate.
+         * If a limit is not specified at the pod level, the pod is limited by the aggregate of its container limits: - For cpu and memory, the aggregate is used only if every init and regular container
+         *   specifies a limit; otherwise the pod is not limited for that resource.
+         * - For hugepages, the container limits are summed and unspecified values are treated as 0.
+         * 
+         * More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 
@@ -1507,11 +1540,15 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resources Resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for &#34;cpu&#34;, &#34;memory&#34; and &#34;hugepages-&#34; resource names only. ResourceClaims are not supported.
+         * @param resources resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for &#34;cpu&#34;, &#34;memory&#34; and &#34;hugepages-&#34; resource names only. ResourceClaims are not supported.
          * 
          * This field enables fine-grained control over resource allocation for the entire pod, allowing resource sharing among containers in a pod.
          * 
-         * This is an alpha field and requires enabling the PodLevelResources feature gate.
+         * If a limit is not specified at the pod level, the pod is limited by the aggregate of its container limits: - For cpu and memory, the aggregate is used only if every init and regular container
+         *   specifies a limit; otherwise the pod is not limited for that resource.
+         * - For hugepages, the container limits are summed and unspecified values are treated as 0.
+         * 
+         * More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 
@@ -1521,7 +1558,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param restartPolicy Restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
+         * @param restartPolicy restartPolicy is the restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
          * 
          * @return builder
          * 
@@ -1532,7 +1569,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param restartPolicy Restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
+         * @param restartPolicy restartPolicy is the restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
          * 
          * @return builder
          * 
@@ -1542,7 +1579,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtimeClassName RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the &#34;legacy&#34; RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
+         * @param runtimeClassName runtimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the &#34;legacy&#34; RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
          * 
          * @return builder
          * 
@@ -1553,7 +1590,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtimeClassName RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the &#34;legacy&#34; RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
+         * @param runtimeClassName runtimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the &#34;legacy&#34; RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
          * 
          * @return builder
          * 
@@ -1563,7 +1600,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schedulerName If specified, the pod will be dispatched by specified scheduler. If not specified, the pod will be dispatched by default scheduler.
+         * @param schedulerName schedulerName specifies the scheduler to dispatch the pod. If not specified, the pod will be dispatched by default scheduler.
          * 
          * @return builder
          * 
@@ -1574,7 +1611,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schedulerName If specified, the pod will be dispatched by specified scheduler. If not specified, the pod will be dispatched by default scheduler.
+         * @param schedulerName schedulerName specifies the scheduler to dispatch the pod. If not specified, the pod will be dispatched by default scheduler.
          * 
          * @return builder
          * 
@@ -1584,7 +1621,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schedulingGates SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
+         * @param schedulingGates schedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
          * 
          * SchedulingGates can only be set at pod creation time, and be removed only afterwards.
          * 
@@ -1597,7 +1634,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schedulingGates SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
+         * @param schedulingGates schedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
          * 
          * SchedulingGates can only be set at pod creation time, and be removed only afterwards.
          * 
@@ -1609,7 +1646,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schedulingGates SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
+         * @param schedulingGates schedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
          * 
          * SchedulingGates can only be set at pod creation time, and be removed only afterwards.
          * 
@@ -1621,7 +1658,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schedulingGroup SchedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable, but a group object with the same name may be recreated with different policies. Doing this during pod scheduling may result in the placement not conforming to the expected policies.
+         * @param schedulingGroup schedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable. The scheduler cannot distinguish PodGroup runtime instances that reuse the same namespace and name. Controllers should use a new PodGroup name for each runtime instance. Reusing a name for a PodGroup with different policies may result in Pod placement not conforming to the expected policies.
          * 
          * @return builder
          * 
@@ -1632,7 +1669,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schedulingGroup SchedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable, but a group object with the same name may be recreated with different policies. Doing this during pod scheduling may result in the placement not conforming to the expected policies.
+         * @param schedulingGroup schedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable. The scheduler cannot distinguish PodGroup runtime instances that reuse the same namespace and name. Controllers should use a new PodGroup name for each runtime instance. Reusing a name for a PodGroup with different policies may result in Pod placement not conforming to the expected policies.
          * 
          * @return builder
          * 
@@ -1642,7 +1679,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityContext SecurityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.
+         * @param securityContext securityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.
          * 
          * @return builder
          * 
@@ -1653,7 +1690,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityContext SecurityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.
+         * @param securityContext securityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.
          * 
          * @return builder
          * 
@@ -1663,7 +1700,9 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceAccount DeprecatedServiceAccount is a deprecated alias for ServiceAccountName. Deprecated: Use serviceAccountName instead.
+         * @param serviceAccount serviceAccount is a deprecated alias for ServiceAccountName.
+         * 
+         * Deprecated: Use serviceAccountName instead.
          * 
          * @return builder
          * 
@@ -1674,7 +1713,9 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceAccount DeprecatedServiceAccount is a deprecated alias for ServiceAccountName. Deprecated: Use serviceAccountName instead.
+         * @param serviceAccount serviceAccount is a deprecated alias for ServiceAccountName.
+         * 
+         * Deprecated: Use serviceAccountName instead.
          * 
          * @return builder
          * 
@@ -1684,7 +1725,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceAccountName ServiceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+         * @param serviceAccountName serviceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
          * 
          * @return builder
          * 
@@ -1695,7 +1736,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceAccountName ServiceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+         * @param serviceAccountName serviceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
          * 
          * @return builder
          * 
@@ -1705,7 +1746,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param setHostnameAsFQDN If true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE&#92;&#92;SYSTEM&#92;&#92;CurrentControlSet&#92;&#92;Services&#92;&#92;Tcpip&#92;&#92;Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
+         * @param setHostnameAsFQDN setHostnameAsFQDN if true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE&#92;&#92;SYSTEM&#92;&#92;CurrentControlSet&#92;&#92;Services&#92;&#92;Tcpip&#92;&#92;Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
          * 
          * @return builder
          * 
@@ -1716,7 +1757,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param setHostnameAsFQDN If true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE&#92;&#92;SYSTEM&#92;&#92;CurrentControlSet&#92;&#92;Services&#92;&#92;Tcpip&#92;&#92;Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
+         * @param setHostnameAsFQDN setHostnameAsFQDN if true the pod&#39;s hostname will be configured as the pod&#39;s FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE&#92;&#92;SYSTEM&#92;&#92;CurrentControlSet&#92;&#92;Services&#92;&#92;Tcpip&#92;&#92;Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
          * 
          * @return builder
          * 
@@ -1726,7 +1767,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shareProcessNamespace Share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
+         * @param shareProcessNamespace shareProcessNamespace indicates whether to share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
          * 
          * @return builder
          * 
@@ -1737,7 +1778,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shareProcessNamespace Share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
+         * @param shareProcessNamespace shareProcessNamespace indicates whether to share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
          * 
          * @return builder
          * 
@@ -1747,7 +1788,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subdomain If specified, the fully qualified Pod hostname will be &#34;&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;&#34;. If not specified, the pod will not have a domainname at all.
+         * @param subdomain subdomain specifies the subdomain of the Pod. If specified, the fully qualified Pod hostname will be &#34;&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;&#34;. If not specified, the pod will not have a domainname at all.
          * 
          * @return builder
          * 
@@ -1758,7 +1799,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subdomain If specified, the fully qualified Pod hostname will be &#34;&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;&#34;. If not specified, the pod will not have a domainname at all.
+         * @param subdomain subdomain specifies the subdomain of the Pod. If specified, the fully qualified Pod hostname will be &#34;&lt;hostname&gt;.&lt;subdomain&gt;.&lt;pod namespace&gt;.svc.&lt;cluster domain&gt;&#34;. If not specified, the pod will not have a domainname at all.
          * 
          * @return builder
          * 
@@ -1768,7 +1809,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param terminationGracePeriodSeconds Optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
+         * @param terminationGracePeriodSeconds terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
          * 
          * @return builder
          * 
@@ -1779,7 +1820,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param terminationGracePeriodSeconds Optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
+         * @param terminationGracePeriodSeconds terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
          * 
          * @return builder
          * 
@@ -1789,7 +1830,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tolerations If specified, the pod&#39;s tolerations.
+         * @param tolerations tolerations specifies the pod&#39;s tolerations.
          * 
          * @return builder
          * 
@@ -1800,7 +1841,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tolerations If specified, the pod&#39;s tolerations.
+         * @param tolerations tolerations specifies the pod&#39;s tolerations.
          * 
          * @return builder
          * 
@@ -1810,7 +1851,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tolerations If specified, the pod&#39;s tolerations.
+         * @param tolerations tolerations specifies the pod&#39;s tolerations.
          * 
          * @return builder
          * 
@@ -1820,7 +1861,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topologySpreadConstraints TopologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
+         * @param topologySpreadConstraints topologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
          * 
          * @return builder
          * 
@@ -1831,7 +1872,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topologySpreadConstraints TopologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
+         * @param topologySpreadConstraints topologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
          * 
          * @return builder
          * 
@@ -1841,7 +1882,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topologySpreadConstraints TopologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
+         * @param topologySpreadConstraints topologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
          * 
          * @return builder
          * 
@@ -1851,7 +1892,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param volumes List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
+         * @param volumes volumes is the list of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
          * 
          * @return builder
          * 
@@ -1862,7 +1903,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param volumes List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
+         * @param volumes volumes is the list of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
          * 
          * @return builder
          * 
@@ -1872,7 +1913,7 @@ public final class PodSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param volumes List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
+         * @param volumes volumes is the list of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
          * 
          * @return builder
          * 

@@ -18,8 +18,6 @@ import javax.annotation.Nullable;
 /**
  * DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
  * 
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- * 
  */
 public final class DeviceClassArgs extends com.pulumi.resources.ResourceArgs {
 
@@ -56,14 +54,14 @@ public final class DeviceClassArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaArgs> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Optional<Output<ObjectMetaArgs>> metadata() {
@@ -71,7 +69,7 @@ public final class DeviceClassArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Spec defines what can be allocated and how to configure it.
+     * spec defines what can be allocated and how to configure it.
      * 
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      * 
@@ -82,7 +80,7 @@ public final class DeviceClassArgs extends com.pulumi.resources.ResourceArgs {
     private Output<DeviceClassSpecArgs> spec;
 
     /**
-     * @return Spec defines what can be allocated and how to configure it.
+     * @return spec defines what can be allocated and how to configure it.
      * 
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      * 
@@ -175,7 +173,7 @@ public final class DeviceClassArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -186,7 +184,7 @@ public final class DeviceClassArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -196,7 +194,7 @@ public final class DeviceClassArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Spec defines what can be allocated and how to configure it.
+         * @param spec spec defines what can be allocated and how to configure it.
          * 
          * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
          * 
@@ -211,7 +209,7 @@ public final class DeviceClassArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Spec defines what can be allocated and how to configure it.
+         * @param spec spec defines what can be allocated and how to configure it.
          * 
          * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
          * 

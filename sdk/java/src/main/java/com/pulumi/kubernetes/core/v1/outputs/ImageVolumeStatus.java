@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class ImageVolumeStatus {
     /**
-     * @return ImageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
+     * @return imageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
      * 
      */
     private String imageRef;
 
     private ImageVolumeStatus() {}
     /**
-     * @return ImageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
+     * @return imageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
      * 
      */
     public String imageRef() {

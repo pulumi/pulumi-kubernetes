@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
  * Conflicts will result in an error by default, but can be forced using the &#34;pulumi.com/patchForce&#34; annotation. See the
  * [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
  * additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
- * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+ * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
  * 
  */
 @ResourceType(type="kubernetes:resource.k8s.io/v1alpha3:ResourcePoolStatusRequestPatch")
@@ -57,42 +57,42 @@ public class ResourcePoolStatusRequestPatch extends com.pulumi.resources.CustomR
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * spec defines the filters for which pools to include in the status. The spec is immutable once created.
      * 
      */
     @Export(name="spec", refs={ResourcePoolStatusRequestSpecPatch.class}, tree="[0]")
     private Output</* @Nullable */ ResourcePoolStatusRequestSpecPatch> spec;
 
     /**
-     * @return Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * @return spec defines the filters for which pools to include in the status. The spec is immutable once created.
      * 
      */
     public Output<Optional<ResourcePoolStatusRequestSpecPatch>> spec() {
         return Codegen.optional(this.spec);
     }
     /**
-     * Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+     * status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
      * 
      */
     @Export(name="status", refs={ResourcePoolStatusRequestStatusPatch.class}, tree="[0]")
     private Output</* @Nullable */ ResourcePoolStatusRequestStatusPatch> status;
 
     /**
-     * @return Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+     * @return status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
      * 
      */
     public Output<Optional<ResourcePoolStatusRequestStatusPatch>> status() {

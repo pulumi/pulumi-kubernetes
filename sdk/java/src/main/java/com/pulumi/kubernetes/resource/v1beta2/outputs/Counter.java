@@ -5,20 +5,43 @@ package com.pulumi.kubernetes.resource.v1beta2.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.kubernetes.resource.v1beta2.outputs.CapacityRequestPolicy;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class Counter {
     /**
-     * @return Value defines how much of a certain device counter is available.
+     * @return consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+     * 
+     * If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+     * 
+     * Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy&#39;s limits.
+     * 
+     */
+    private @Nullable CapacityRequestPolicy consumptionPolicy;
+    /**
+     * @return value defines how much of a certain device counter is available.
      * 
      */
     private String value;
 
     private Counter() {}
     /**
-     * @return Value defines how much of a certain device counter is available.
+     * @return consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+     * 
+     * If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+     * 
+     * Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy&#39;s limits.
+     * 
+     */
+    public Optional<CapacityRequestPolicy> consumptionPolicy() {
+        return Optional.ofNullable(this.consumptionPolicy);
+    }
+    /**
+     * @return value defines how much of a certain device counter is available.
      * 
      */
     public String value() {
@@ -34,13 +57,21 @@ public final class Counter {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable CapacityRequestPolicy consumptionPolicy;
         private String value;
         public Builder() {}
         public Builder(Counter defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.consumptionPolicy = defaults.consumptionPolicy;
     	      this.value = defaults.value;
         }
 
+        @CustomType.Setter
+        public Builder consumptionPolicy(@Nullable CapacityRequestPolicy consumptionPolicy) {
+
+            this.consumptionPolicy = consumptionPolicy;
+            return this;
+        }
         @CustomType.Setter
         public Builder value(String value) {
             if (value == null) {
@@ -51,6 +82,7 @@ public final class Counter {
         }
         public Counter build() {
             final var _resultValue = new Counter();
+            _resultValue.consumptionPolicy = consumptionPolicy;
             _resultValue.value = value;
             return _resultValue;
         }

@@ -6,6 +6,7 @@ package com.pulumi.kubernetes.networking.v1.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.core.internal.Codegen;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.meta.v1.inputs.ObjectMetaArgs;
 import com.pulumi.kubernetes.networking.v1.inputs.IngressClassSpecArgs;
 import java.lang.String;
@@ -71,15 +72,15 @@ public final class IngressClassArgs extends com.pulumi.resources.ResourceArgs {
      * spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
      * 
      */
-    @Import(name="spec")
-    private @Nullable Output<IngressClassSpecArgs> spec;
+    @Import(name="spec", required=true)
+    private Output<IngressClassSpecArgs> spec;
 
     /**
      * @return spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
      * 
      */
-    public Optional<Output<IngressClassSpecArgs>> spec() {
-        return Optional.ofNullable(this.spec);
+    public Output<IngressClassSpecArgs> spec() {
+        return this.spec;
     }
 
     private IngressClassArgs() {}
@@ -190,7 +191,7 @@ public final class IngressClassArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder spec(@Nullable Output<IngressClassSpecArgs> spec) {
+        public Builder spec(Output<IngressClassSpecArgs> spec) {
             $.spec = spec;
             return this;
         }
@@ -208,6 +209,9 @@ public final class IngressClassArgs extends com.pulumi.resources.ResourceArgs {
         public IngressClassArgs build() {
             $.apiVersion = Codegen.stringProp("apiVersion").output().arg($.apiVersion).def("networking.k8s.io/v1").getNullable();
             $.kind = Codegen.stringProp("kind").output().arg($.kind).def("IngressClass").getNullable();
+            if ($.spec == null) {
+                throw new MissingRequiredPropertyException("IngressClassArgs", "spec");
+            }
             return $;
         }
     }

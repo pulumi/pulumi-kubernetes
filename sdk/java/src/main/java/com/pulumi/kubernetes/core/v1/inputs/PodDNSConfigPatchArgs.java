@@ -22,14 +22,14 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
     public static final PodDNSConfigPatchArgs Empty = new PodDNSConfigPatchArgs();
 
     /**
-     * A list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
+     * nameservers is a list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
      * 
      */
     @Import(name="nameservers")
     private @Nullable Output<List<String>> nameservers;
 
     /**
-     * @return A list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
+     * @return nameservers is a list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
      * 
      */
     public Optional<Output<List<String>>> nameservers() {
@@ -37,14 +37,14 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * A list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
+     * options is a list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
      * 
      */
     @Import(name="options")
     private @Nullable Output<List<PodDNSConfigOptionPatchArgs>> options;
 
     /**
-     * @return A list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
+     * @return options is a list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
      * 
      */
     public Optional<Output<List<PodDNSConfigOptionPatchArgs>>> options() {
@@ -52,14 +52,14 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * A list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
+     * searches is a list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
      * 
      */
     @Import(name="searches")
     private @Nullable Output<List<String>> searches;
 
     /**
-     * @return A list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
+     * @return searches is a list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
      * 
      */
     public Optional<Output<List<String>>> searches() {
@@ -93,7 +93,7 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param nameservers A list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
+         * @param nameservers nameservers is a list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param nameservers A list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
+         * @param nameservers nameservers is a list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param nameservers A list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
+         * @param nameservers nameservers is a list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param options A list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
+         * @param options options is a list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param options A list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
+         * @param options options is a list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param options A list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
+         * @param options options is a list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
          * 
          * @return builder
          * 
@@ -155,7 +155,7 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param searches A list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
+         * @param searches searches is a list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param searches A list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
+         * @param searches searches is a list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class PodDNSConfigPatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param searches A list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
+         * @param searches searches is a list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
          * 
          * @return builder
          * 

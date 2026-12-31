@@ -26,15 +26,15 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
      * action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    @Import(name="action")
-    private @Nullable Output<String> action;
+    @Import(name="action", required=true)
+    private Output<String> action;
 
     /**
      * @return action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    public Optional<Output<String>> action() {
-        return Optional.ofNullable(this.action);
+    public Output<String> action() {
+        return this.action;
     }
 
     /**
@@ -176,15 +176,15 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
      * reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    @Import(name="reason")
-    private @Nullable Output<String> reason;
+    @Import(name="reason", required=true)
+    private Output<String> reason;
 
     /**
      * @return reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    public Optional<Output<String>> reason() {
-        return Optional.ofNullable(this.reason);
+    public Output<String> reason() {
+        return this.reason;
     }
 
     /**
@@ -221,30 +221,30 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
      * reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
      * 
      */
-    @Import(name="reportingController")
-    private @Nullable Output<String> reportingController;
+    @Import(name="reportingController", required=true)
+    private Output<String> reportingController;
 
     /**
      * @return reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
      * 
      */
-    public Optional<Output<String>> reportingController() {
-        return Optional.ofNullable(this.reportingController);
+    public Output<String> reportingController() {
+        return this.reportingController;
     }
 
     /**
      * reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    @Import(name="reportingInstance")
-    private @Nullable Output<String> reportingInstance;
+    @Import(name="reportingInstance", required=true)
+    private Output<String> reportingInstance;
 
     /**
      * @return reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    public Optional<Output<String>> reportingInstance() {
-        return Optional.ofNullable(this.reportingInstance);
+    public Output<String> reportingInstance() {
+        return this.reportingInstance;
     }
 
     /**
@@ -266,15 +266,15 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
      * type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
      * 
      */
-    @Import(name="type")
-    private @Nullable Output<String> type;
+    @Import(name="type", required=true)
+    private Output<String> type;
 
     /**
      * @return type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
      * 
      */
-    public Optional<Output<String>> type() {
-        return Optional.ofNullable(this.type);
+    public Output<String> type() {
+        return this.type;
     }
 
     private EventArgs() {}
@@ -323,7 +323,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder action(@Nullable Output<String> action) {
+        public Builder action(Output<String> action) {
             $.action = action;
             return this;
         }
@@ -545,7 +545,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder reason(@Nullable Output<String> reason) {
+        public Builder reason(Output<String> reason) {
             $.reason = reason;
             return this;
         }
@@ -608,7 +608,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder reportingController(@Nullable Output<String> reportingController) {
+        public Builder reportingController(Output<String> reportingController) {
             $.reportingController = reportingController;
             return this;
         }
@@ -629,7 +629,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder reportingInstance(@Nullable Output<String> reportingInstance) {
+        public Builder reportingInstance(Output<String> reportingInstance) {
             $.reportingInstance = reportingInstance;
             return this;
         }
@@ -671,7 +671,7 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder type(@Nullable Output<String> type) {
+        public Builder type(Output<String> type) {
             $.type = type;
             return this;
         }
@@ -687,11 +687,26 @@ public final class EventArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         public EventArgs build() {
+            if ($.action == null) {
+                throw new MissingRequiredPropertyException("EventArgs", "action");
+            }
             $.apiVersion = Codegen.stringProp("apiVersion").output().arg($.apiVersion).def("events.k8s.io/v1").getNullable();
             if ($.eventTime == null) {
                 throw new MissingRequiredPropertyException("EventArgs", "eventTime");
             }
             $.kind = Codegen.stringProp("kind").output().arg($.kind).def("Event").getNullable();
+            if ($.reason == null) {
+                throw new MissingRequiredPropertyException("EventArgs", "reason");
+            }
+            if ($.reportingController == null) {
+                throw new MissingRequiredPropertyException("EventArgs", "reportingController");
+            }
+            if ($.reportingInstance == null) {
+                throw new MissingRequiredPropertyException("EventArgs", "reportingInstance");
+            }
+            if ($.type == null) {
+                throw new MissingRequiredPropertyException("EventArgs", "type");
+            }
             return $;
         }
     }

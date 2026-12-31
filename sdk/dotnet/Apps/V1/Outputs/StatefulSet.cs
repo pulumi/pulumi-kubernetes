@@ -42,15 +42,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta Metadata;
         /// <summary>
-        /// Spec defines the desired identities of pods in this set.
+        /// spec defines the desired identities of pods in this set.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Apps.V1.StatefulSetSpec Spec;
         /// <summary>
-        /// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+        /// status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Apps.V1.StatefulSetStatus Status;
 

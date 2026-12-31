@@ -78,7 +78,7 @@ class CronJobArgsDict(TypedDict):
     """
     spec: pulumi.Input['CronJobSpecArgsDict']
     """
-    Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    spec is the specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
     api_version: NotRequired[pulumi.Input[Optional[Literal['batch/v1']]]]
     """
@@ -90,11 +90,11 @@ class CronJobArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+    metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
     status: NotRequired[pulumi.Input[Optional['CronJobStatusArgsDict']]]
     """
-    Current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    status is the current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
 
 @pulumi.input_type
@@ -108,11 +108,11 @@ class CronJobArgs:
         """
         CronJob represents the configuration of a single cron job.
 
-        :param pulumi.Input['CronJobSpecArgs'] spec: Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['CronJobSpecArgs'] spec: spec is the specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         :param pulumi.Input[Literal['batch/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['CronJob']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['CronJobStatusArgs'] status: Current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['CronJobStatusArgs'] status: status is the current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -128,7 +128,7 @@ class CronJobArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['CronJobSpecArgs']:
         """
-        Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        spec is the specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "spec")
 
@@ -164,7 +164,7 @@ class CronJobArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -176,7 +176,7 @@ class CronJobArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['CronJobStatusArgs']]:
         """
-        Current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        status is the current status of a cron job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "status")
 
@@ -191,37 +191,37 @@ class CronJobSpecArgsDict(TypedDict):
     """
     job_template: pulumi.Input['JobTemplateSpecArgsDict']
     """
-    Specifies the job that will be created when executing a CronJob.
+    jobTemplate specifies the job that will be created when executing a CronJob.
     """
     schedule: pulumi.Input[_builtins.str]
     """
-    The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+    schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
     """
     concurrency_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies how to treat concurrent executions of a Job. Valid values are:
+    concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 
     - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
     """
     failed_jobs_history_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+    failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
     """
     starting_deadline_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+    startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
     """
     successful_jobs_history_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+    successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
     """
     suspend: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+    suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
     """
     time_zone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+    timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
     """
 
 @pulumi.input_type
@@ -238,16 +238,16 @@ class CronJobSpecArgs:
         """
         CronJobSpec describes how the job execution will look like and when it will actually run.
 
-        :param pulumi.Input['JobTemplateSpecArgs'] job_template: Specifies the job that will be created when executing a CronJob.
-        :param pulumi.Input[_builtins.str] schedule: The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
-        :param pulumi.Input[_builtins.str] concurrency_policy: Specifies how to treat concurrent executions of a Job. Valid values are:
+        :param pulumi.Input['JobTemplateSpecArgs'] job_template: jobTemplate specifies the job that will be created when executing a CronJob.
+        :param pulumi.Input[_builtins.str] schedule: schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+        :param pulumi.Input[_builtins.str] concurrency_policy: concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
                
                - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
-        :param pulumi.Input[_builtins.int] failed_jobs_history_limit: The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
-        :param pulumi.Input[_builtins.int] starting_deadline_seconds: Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
-        :param pulumi.Input[_builtins.int] successful_jobs_history_limit: The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
-        :param pulumi.Input[_builtins.bool] suspend: This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
-        :param pulumi.Input[_builtins.str] time_zone: The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+        :param pulumi.Input[_builtins.int] failed_jobs_history_limit: failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+        :param pulumi.Input[_builtins.int] starting_deadline_seconds: startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+        :param pulumi.Input[_builtins.int] successful_jobs_history_limit: successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+        :param pulumi.Input[_builtins.bool] suspend: suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+        :param pulumi.Input[_builtins.str] time_zone: timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
         """
         pulumi.set(__self__, "job_template", job_template)
         pulumi.set(__self__, "schedule", schedule)
@@ -268,7 +268,7 @@ class CronJobSpecArgs:
     @pulumi.getter(name="jobTemplate")
     def job_template(self) -> pulumi.Input['JobTemplateSpecArgs']:
         """
-        Specifies the job that will be created when executing a CronJob.
+        jobTemplate specifies the job that will be created when executing a CronJob.
         """
         return pulumi.get(self, "job_template")
 
@@ -280,7 +280,7 @@ class CronJobSpecArgs:
     @pulumi.getter
     def schedule(self) -> pulumi.Input[_builtins.str]:
         """
-        The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+        schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
         """
         return pulumi.get(self, "schedule")
 
@@ -292,7 +292,7 @@ class CronJobSpecArgs:
     @pulumi.getter(name="concurrencyPolicy")
     def concurrency_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies how to treat concurrent executions of a Job. Valid values are:
+        concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 
         - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
         """
@@ -306,7 +306,7 @@ class CronJobSpecArgs:
     @pulumi.getter(name="failedJobsHistoryLimit")
     def failed_jobs_history_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+        failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
         """
         return pulumi.get(self, "failed_jobs_history_limit")
 
@@ -318,7 +318,7 @@ class CronJobSpecArgs:
     @pulumi.getter(name="startingDeadlineSeconds")
     def starting_deadline_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+        startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
         """
         return pulumi.get(self, "starting_deadline_seconds")
 
@@ -330,7 +330,7 @@ class CronJobSpecArgs:
     @pulumi.getter(name="successfulJobsHistoryLimit")
     def successful_jobs_history_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+        successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
         """
         return pulumi.get(self, "successful_jobs_history_limit")
 
@@ -342,7 +342,7 @@ class CronJobSpecArgs:
     @pulumi.getter
     def suspend(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+        suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
         """
         return pulumi.get(self, "suspend")
 
@@ -354,7 +354,7 @@ class CronJobSpecArgs:
     @pulumi.getter(name="timeZone")
     def time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+        timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
         """
         return pulumi.get(self, "time_zone")
 
@@ -369,37 +369,37 @@ class CronJobSpecPatchArgsDict(TypedDict):
     """
     concurrency_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies how to treat concurrent executions of a Job. Valid values are:
+    concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 
     - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
     """
     failed_jobs_history_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+    failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
     """
     job_template: NotRequired[pulumi.Input[Optional['JobTemplateSpecPatchArgsDict']]]
     """
-    Specifies the job that will be created when executing a CronJob.
+    jobTemplate specifies the job that will be created when executing a CronJob.
     """
     schedule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+    schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
     """
     starting_deadline_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+    startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
     """
     successful_jobs_history_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+    successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
     """
     suspend: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+    suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
     """
     time_zone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+    timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
     """
 
 @pulumi.input_type
@@ -416,16 +416,16 @@ class CronJobSpecPatchArgs:
         """
         CronJobSpec describes how the job execution will look like and when it will actually run.
 
-        :param pulumi.Input[_builtins.str] concurrency_policy: Specifies how to treat concurrent executions of a Job. Valid values are:
+        :param pulumi.Input[_builtins.str] concurrency_policy: concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
                
                - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
-        :param pulumi.Input[_builtins.int] failed_jobs_history_limit: The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
-        :param pulumi.Input['JobTemplateSpecPatchArgs'] job_template: Specifies the job that will be created when executing a CronJob.
-        :param pulumi.Input[_builtins.str] schedule: The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
-        :param pulumi.Input[_builtins.int] starting_deadline_seconds: Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
-        :param pulumi.Input[_builtins.int] successful_jobs_history_limit: The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
-        :param pulumi.Input[_builtins.bool] suspend: This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
-        :param pulumi.Input[_builtins.str] time_zone: The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+        :param pulumi.Input[_builtins.int] failed_jobs_history_limit: failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+        :param pulumi.Input['JobTemplateSpecPatchArgs'] job_template: jobTemplate specifies the job that will be created when executing a CronJob.
+        :param pulumi.Input[_builtins.str] schedule: schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+        :param pulumi.Input[_builtins.int] starting_deadline_seconds: startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+        :param pulumi.Input[_builtins.int] successful_jobs_history_limit: successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+        :param pulumi.Input[_builtins.bool] suspend: suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+        :param pulumi.Input[_builtins.str] time_zone: timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
         """
         if concurrency_policy is not None:
             pulumi.set(__self__, "concurrency_policy", concurrency_policy)
@@ -448,7 +448,7 @@ class CronJobSpecPatchArgs:
     @pulumi.getter(name="concurrencyPolicy")
     def concurrency_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies how to treat concurrent executions of a Job. Valid values are:
+        concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
 
         - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
         """
@@ -462,7 +462,7 @@ class CronJobSpecPatchArgs:
     @pulumi.getter(name="failedJobsHistoryLimit")
     def failed_jobs_history_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+        failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
         """
         return pulumi.get(self, "failed_jobs_history_limit")
 
@@ -474,7 +474,7 @@ class CronJobSpecPatchArgs:
     @pulumi.getter(name="jobTemplate")
     def job_template(self) -> pulumi.Input[Optional['JobTemplateSpecPatchArgs']]:
         """
-        Specifies the job that will be created when executing a CronJob.
+        jobTemplate specifies the job that will be created when executing a CronJob.
         """
         return pulumi.get(self, "job_template")
 
@@ -486,7 +486,7 @@ class CronJobSpecPatchArgs:
     @pulumi.getter
     def schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+        schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
         """
         return pulumi.get(self, "schedule")
 
@@ -498,7 +498,7 @@ class CronJobSpecPatchArgs:
     @pulumi.getter(name="startingDeadlineSeconds")
     def starting_deadline_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+        startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
         """
         return pulumi.get(self, "starting_deadline_seconds")
 
@@ -510,7 +510,7 @@ class CronJobSpecPatchArgs:
     @pulumi.getter(name="successfulJobsHistoryLimit")
     def successful_jobs_history_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+        successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
         """
         return pulumi.get(self, "successful_jobs_history_limit")
 
@@ -522,7 +522,7 @@ class CronJobSpecPatchArgs:
     @pulumi.getter
     def suspend(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+        suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
         """
         return pulumi.get(self, "suspend")
 
@@ -534,7 +534,7 @@ class CronJobSpecPatchArgs:
     @pulumi.getter(name="timeZone")
     def time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+        timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
         """
         return pulumi.get(self, "time_zone")
 
@@ -641,6 +641,10 @@ class JobArgsDict(TypedDict):
     to schedule a replacement for an unready resource on the next update, you can add the
     "pulumi.com/replaceUnready": "true" annotation to the resource definition.
     """
+    spec: pulumi.Input['JobSpecArgsDict']
+    """
+    spec is the specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    """
     api_version: NotRequired[pulumi.Input[Optional[Literal['batch/v1']]]]
     """
     APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -651,24 +655,20 @@ class JobArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-    """
-    spec: NotRequired[pulumi.Input[Optional['JobSpecArgsDict']]]
-    """
-    Specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
     status: NotRequired[pulumi.Input[Optional['JobStatusArgsDict']]]
     """
-    Current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    status is the current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
 
 @pulumi.input_type
 class JobArgs:
     def __init__(__self__, *,
+                 spec: pulumi.Input['JobSpecArgs'],
                  api_version: pulumi.Input[Optional[Literal['batch/v1']]] = None,
                  kind: pulumi.Input[Optional[Literal['Job']]] = None,
                  metadata: pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']] = None,
-                 spec: pulumi.Input[Optional['JobSpecArgs']] = None,
                  status: pulumi.Input[Optional['JobStatusArgs']] = None):
         """
         Job represents the configuration of a single job.
@@ -693,22 +693,33 @@ class JobArgs:
         to schedule a replacement for an unready resource on the next update, you can add the
         "pulumi.com/replaceUnready": "true" annotation to the resource definition.
 
+        :param pulumi.Input['JobSpecArgs'] spec: spec is the specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         :param pulumi.Input[Literal['batch/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['Job']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['JobSpecArgs'] spec: Specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-        :param pulumi.Input['JobStatusArgs'] status: Current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['JobStatusArgs'] status: status is the current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
+        pulumi.set(__self__, "spec", spec)
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'batch/v1')
         if kind is not None:
             pulumi.set(__self__, "kind", 'Job')
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
-        if spec is not None:
-            pulumi.set(__self__, "spec", spec)
         if status is not None:
             pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> pulumi.Input['JobSpecArgs']:
+        """
+        spec is the specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        """
+        return pulumi.get(self, "spec")
+
+    @spec.setter
+    def spec(self, value: pulumi.Input['JobSpecArgs']):
+        pulumi.set(self, "spec", value)
 
     @_builtins.property
     @pulumi.getter(name="apiVersion")
@@ -738,7 +749,7 @@ class JobArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -748,21 +759,9 @@ class JobArgs:
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> pulumi.Input[Optional['JobSpecArgs']]:
-        """
-        Specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-        """
-        return pulumi.get(self, "spec")
-
-    @spec.setter
-    def spec(self, value: pulumi.Input[Optional['JobSpecArgs']]):
-        pulumi.set(self, "spec", value)
-
-    @_builtins.property
-    @pulumi.getter
     def status(self) -> pulumi.Input[Optional['JobStatusArgs']]:
         """
-        Current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        status is the current status of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "status")
 
@@ -777,27 +776,27 @@ class JobConditionArgsDict(TypedDict):
     """
     status: pulumi.Input[_builtins.str]
     """
-    Status of the condition, one of True, False, Unknown.
+    status is the status of the condition, one of True, False, Unknown.
     """
     type: pulumi.Input[_builtins.str]
     """
-    Type of job condition, Complete or Failed.
+    type is the type of job condition, Complete or Failed.
     """
     last_probe_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Last time the condition was checked.
+    lastProbeTime is the last time the condition was checked.
     """
     last_transition_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Last time the condition transit from one status to another.
+    lastTransitionTime is the last time the condition transit from one status to another.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Human readable message indicating details about last transition.
+    message is human readable message indicating details about last transition.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    (brief) reason for the condition's last transition.
+    reason is the brief reason for the condition's last transition.
     """
 
 @pulumi.input_type
@@ -812,12 +811,12 @@ class JobConditionArgs:
         """
         JobCondition describes current state of a job.
 
-        :param pulumi.Input[_builtins.str] status: Status of the condition, one of True, False, Unknown.
-        :param pulumi.Input[_builtins.str] type: Type of job condition, Complete or Failed.
-        :param pulumi.Input[_builtins.str] last_probe_time: Last time the condition was checked.
-        :param pulumi.Input[_builtins.str] last_transition_time: Last time the condition transit from one status to another.
-        :param pulumi.Input[_builtins.str] message: Human readable message indicating details about last transition.
-        :param pulumi.Input[_builtins.str] reason: (brief) reason for the condition's last transition.
+        :param pulumi.Input[_builtins.str] status: status is the status of the condition, one of True, False, Unknown.
+        :param pulumi.Input[_builtins.str] type: type is the type of job condition, Complete or Failed.
+        :param pulumi.Input[_builtins.str] last_probe_time: lastProbeTime is the last time the condition was checked.
+        :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is the last time the condition transit from one status to another.
+        :param pulumi.Input[_builtins.str] message: message is human readable message indicating details about last transition.
+        :param pulumi.Input[_builtins.str] reason: reason is the brief reason for the condition's last transition.
         """
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "type", type)
@@ -834,7 +833,7 @@ class JobConditionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[_builtins.str]:
         """
-        Status of the condition, one of True, False, Unknown.
+        status is the status of the condition, one of True, False, Unknown.
         """
         return pulumi.get(self, "status")
 
@@ -846,7 +845,7 @@ class JobConditionArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of job condition, Complete or Failed.
+        type is the type of job condition, Complete or Failed.
         """
         return pulumi.get(self, "type")
 
@@ -858,7 +857,7 @@ class JobConditionArgs:
     @pulumi.getter(name="lastProbeTime")
     def last_probe_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last time the condition was checked.
+        lastProbeTime is the last time the condition was checked.
         """
         return pulumi.get(self, "last_probe_time")
 
@@ -870,7 +869,7 @@ class JobConditionArgs:
     @pulumi.getter(name="lastTransitionTime")
     def last_transition_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last time the condition transit from one status to another.
+        lastTransitionTime is the last time the condition transit from one status to another.
         """
         return pulumi.get(self, "last_transition_time")
 
@@ -882,7 +881,7 @@ class JobConditionArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable message indicating details about last transition.
+        message is human readable message indicating details about last transition.
         """
         return pulumi.get(self, "message")
 
@@ -894,7 +893,7 @@ class JobConditionArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (brief) reason for the condition's last transition.
+        reason is the brief reason for the condition's last transition.
         """
         return pulumi.get(self, "reason")
 
@@ -907,37 +906,37 @@ class JobSchedulingConfigurationArgsDict(TypedDict):
     """
     JobSchedulingConfiguration composes the reusable workload-aware scheduling building blocks.
     """
-    disruption_mode: NotRequired[pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupDisruptionModeArgsDict']]]
+    disruption_mode: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModeArgsDict']]]
     """
-    DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+    disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
     """
-    resource_claims: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupResourceClaimArgsDict']]]]]
+    resource_claims: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimArgsDict']]]]]
     """
-    ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+    resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
     """
-    scheduling_constraints: NotRequired[pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraintsArgsDict']]]
+    scheduling_constraints: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsArgsDict']]]
     """
-    SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+    schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
     """
-    scheduling_policy: NotRequired[pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicyArgsDict']]]
+    scheduling_policy: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyArgsDict']]]
     """
-    SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+    schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
     """
 
 @pulumi.input_type
 class JobSchedulingConfigurationArgs:
     def __init__(__self__, *,
-                 disruption_mode: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupDisruptionModeArgs']] = None,
-                 resource_claims: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupResourceClaimArgs']]]] = None,
-                 scheduling_constraints: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraintsArgs']] = None,
-                 scheduling_policy: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicyArgs']] = None):
+                 disruption_mode: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModeArgs']] = None,
+                 resource_claims: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimArgs']]]] = None,
+                 scheduling_constraints: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsArgs']] = None,
+                 scheduling_policy: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyArgs']] = None):
         """
         JobSchedulingConfiguration composes the reusable workload-aware scheduling building blocks.
 
-        :param pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupDisruptionModeArgs'] disruption_mode: DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
-        :param pulumi.Input[Sequence[pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupResourceClaimArgs']]] resource_claims: ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
-        :param pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraintsArgs'] scheduling_constraints: SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
-        :param pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicyArgs'] scheduling_policy: SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupDisruptionModeArgs'] disruption_mode: disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+        :param pulumi.Input[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimArgs']]] resource_claims: resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsArgs'] scheduling_constraints: schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupSchedulingPolicyArgs'] scheduling_policy: schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
         """
         if disruption_mode is not None:
             pulumi.set(__self__, "disruption_mode", disruption_mode)
@@ -950,50 +949,50 @@ class JobSchedulingConfigurationArgs:
 
     @_builtins.property
     @pulumi.getter(name="disruptionMode")
-    def disruption_mode(self) -> pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupDisruptionModeArgs']]:
+    def disruption_mode(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModeArgs']]:
         """
-        DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+        disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
         """
         return pulumi.get(self, "disruption_mode")
 
     @disruption_mode.setter
-    def disruption_mode(self, value: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupDisruptionModeArgs']]):
+    def disruption_mode(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModeArgs']]):
         pulumi.set(self, "disruption_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceClaims")
-    def resource_claims(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupResourceClaimArgs']]]]:
+    def resource_claims(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimArgs']]]]:
         """
-        ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+        resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
         """
         return pulumi.get(self, "resource_claims")
 
     @resource_claims.setter
-    def resource_claims(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupResourceClaimArgs']]]]):
+    def resource_claims(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimArgs']]]]):
         pulumi.set(self, "resource_claims", value)
 
     @_builtins.property
     @pulumi.getter(name="schedulingConstraints")
-    def scheduling_constraints(self) -> pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraintsArgs']]:
+    def scheduling_constraints(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsArgs']]:
         """
-        SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+        schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
         """
         return pulumi.get(self, "scheduling_constraints")
 
     @scheduling_constraints.setter
-    def scheduling_constraints(self, value: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraintsArgs']]):
+    def scheduling_constraints(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsArgs']]):
         pulumi.set(self, "scheduling_constraints", value)
 
     @_builtins.property
     @pulumi.getter(name="schedulingPolicy")
-    def scheduling_policy(self) -> pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicyArgs']]:
+    def scheduling_policy(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyArgs']]:
         """
-        SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+        schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
         """
         return pulumi.get(self, "scheduling_policy")
 
     @scheduling_policy.setter
-    def scheduling_policy(self, value: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicyArgs']]):
+    def scheduling_policy(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyArgs']]):
         pulumi.set(self, "scheduling_policy", value)
 
 
@@ -1001,37 +1000,37 @@ class JobSchedulingConfigurationPatchArgsDict(TypedDict):
     """
     JobSchedulingConfiguration composes the reusable workload-aware scheduling building blocks.
     """
-    disruption_mode: NotRequired[pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupDisruptionModePatchArgsDict']]]
+    disruption_mode: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModePatchArgsDict']]]
     """
-    DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+    disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
     """
-    resource_claims: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupResourceClaimPatchArgsDict']]]]]
+    resource_claims: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimPatchArgsDict']]]]]
     """
-    ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+    resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
     """
-    scheduling_constraints: NotRequired[pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraintsPatchArgsDict']]]
+    scheduling_constraints: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsPatchArgsDict']]]
     """
-    SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+    schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
     """
-    scheduling_policy: NotRequired[pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicyPatchArgsDict']]]
+    scheduling_policy: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyPatchArgsDict']]]
     """
-    SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+    schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
     """
 
 @pulumi.input_type
 class JobSchedulingConfigurationPatchArgs:
     def __init__(__self__, *,
-                 disruption_mode: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupDisruptionModePatchArgs']] = None,
-                 resource_claims: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupResourceClaimPatchArgs']]]] = None,
-                 scheduling_constraints: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraintsPatchArgs']] = None,
-                 scheduling_policy: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicyPatchArgs']] = None):
+                 disruption_mode: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModePatchArgs']] = None,
+                 resource_claims: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimPatchArgs']]]] = None,
+                 scheduling_constraints: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsPatchArgs']] = None,
+                 scheduling_policy: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyPatchArgs']] = None):
         """
         JobSchedulingConfiguration composes the reusable workload-aware scheduling building blocks.
 
-        :param pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupDisruptionModePatchArgs'] disruption_mode: DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
-        :param pulumi.Input[Sequence[pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupResourceClaimPatchArgs']]] resource_claims: ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
-        :param pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraintsPatchArgs'] scheduling_constraints: SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
-        :param pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicyPatchArgs'] scheduling_policy: SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupDisruptionModePatchArgs'] disruption_mode: disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+        :param pulumi.Input[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimPatchArgs']]] resource_claims: resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsPatchArgs'] scheduling_constraints: schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupSchedulingPolicyPatchArgs'] scheduling_policy: schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
         """
         if disruption_mode is not None:
             pulumi.set(__self__, "disruption_mode", disruption_mode)
@@ -1044,50 +1043,50 @@ class JobSchedulingConfigurationPatchArgs:
 
     @_builtins.property
     @pulumi.getter(name="disruptionMode")
-    def disruption_mode(self) -> pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupDisruptionModePatchArgs']]:
+    def disruption_mode(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModePatchArgs']]:
         """
-        DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+        disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
         """
         return pulumi.get(self, "disruption_mode")
 
     @disruption_mode.setter
-    def disruption_mode(self, value: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupDisruptionModePatchArgs']]):
+    def disruption_mode(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModePatchArgs']]):
         pulumi.set(self, "disruption_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceClaims")
-    def resource_claims(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupResourceClaimPatchArgs']]]]:
+    def resource_claims(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimPatchArgs']]]]:
         """
-        ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+        resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
         """
         return pulumi.get(self, "resource_claims")
 
     @resource_claims.setter
-    def resource_claims(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1alpha3.WorkloadPodGroupResourceClaimPatchArgs']]]]):
+    def resource_claims(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimPatchArgs']]]]):
         pulumi.set(self, "resource_claims", value)
 
     @_builtins.property
     @pulumi.getter(name="schedulingConstraints")
-    def scheduling_constraints(self) -> pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraintsPatchArgs']]:
+    def scheduling_constraints(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsPatchArgs']]:
         """
-        SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+        schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
         """
         return pulumi.get(self, "scheduling_constraints")
 
     @scheduling_constraints.setter
-    def scheduling_constraints(self, value: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraintsPatchArgs']]):
+    def scheduling_constraints(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsPatchArgs']]):
         pulumi.set(self, "scheduling_constraints", value)
 
     @_builtins.property
     @pulumi.getter(name="schedulingPolicy")
-    def scheduling_policy(self) -> pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicyPatchArgs']]:
+    def scheduling_policy(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyPatchArgs']]:
         """
-        SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+        schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
         """
         return pulumi.get(self, "scheduling_policy")
 
     @scheduling_policy.setter
-    def scheduling_policy(self, value: pulumi.Input[Optional['_scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicyPatchArgs']]):
+    def scheduling_policy(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyPatchArgs']]):
         pulumi.set(self, "scheduling_policy", value)
 
 
@@ -1097,19 +1096,19 @@ class JobSpecArgsDict(TypedDict):
     """
     template: pulumi.Input['_core.v1.PodTemplateSpecArgsDict']
     """
-    Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+    template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
     """
     active_deadline_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+    activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
     """
     backoff_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+    backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
     """
     backoff_limit_per_index: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+    backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
     """
     completion_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1123,11 +1122,11 @@ class JobSpecArgsDict(TypedDict):
     """
     completions: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+    completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
     """
     managed_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+    managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
     """
     manual_selector: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -1135,15 +1134,15 @@ class JobSpecArgsDict(TypedDict):
     """
     max_failed_indexes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+    maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
     """
     parallelism: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+    parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
     """
     pod_failure_policy: NotRequired[pulumi.Input[Optional['PodFailurePolicyArgsDict']]]
     """
-    Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+    podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
     """
     pod_replacement_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1156,11 +1155,13 @@ class JobSpecArgsDict(TypedDict):
     """
     scheduling: NotRequired[pulumi.Input[Optional['JobSchedulingConfigurationArgsDict']]]
     """
-    scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+    scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+
+    This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
     """
     selector: NotRequired[pulumi.Input[Optional['_meta.v1.LabelSelectorArgsDict']]]
     """
-    A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+    selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
     """
     success_policy: NotRequired[pulumi.Input[Optional['SuccessPolicyArgsDict']]]
     """
@@ -1198,10 +1199,10 @@ class JobSpecArgs:
         """
         JobSpec describes how the job execution will look like.
 
-        :param pulumi.Input['_core.v1.PodTemplateSpecArgs'] template: Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
-        :param pulumi.Input[_builtins.int] active_deadline_seconds: Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
-        :param pulumi.Input[_builtins.int] backoff_limit: Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
-        :param pulumi.Input[_builtins.int] backoff_limit_per_index: Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+        :param pulumi.Input['_core.v1.PodTemplateSpecArgs'] template: template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        :param pulumi.Input[_builtins.int] active_deadline_seconds: activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+        :param pulumi.Input[_builtins.int] backoff_limit: backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+        :param pulumi.Input[_builtins.int] backoff_limit_per_index: backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
         :param pulumi.Input[_builtins.str] completion_mode: completionMode specifies how Pod completions are tracked. It can be `NonIndexed` (default) or `Indexed`.
                
                `NonIndexed` means that the Job is considered complete when there have been .spec.completions successfully completed Pods. Each Pod completion is homologous to each other.
@@ -1209,20 +1210,22 @@ class JobSpecArgs:
                `Indexed` means that the Pods of a Job get an associated completion index from 0 to (.spec.completions - 1), available in the annotation batch.kubernetes.io/job-completion-index. The Job is considered complete when there is one successfully completed Pod for each index. When value is `Indexed`, .spec.completions must be specified and `.spec.parallelism` must be less than or equal to 10^5. In addition, The Pod name takes the form `$(job-name)-$(index)-$(random-string)`, the Pod hostname takes the form `$(job-name)-$(index)`.
                
                More completion modes can be added in the future. If the Job controller observes a mode that it doesn't recognize, which is possible during upgrades due to version skew, the controller skips updates for the Job.
-        :param pulumi.Input[_builtins.int] completions: Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
-        :param pulumi.Input[_builtins.str] managed_by: ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+        :param pulumi.Input[_builtins.int] completions: completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        :param pulumi.Input[_builtins.str] managed_by: managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
         :param pulumi.Input[_builtins.bool] manual_selector: manualSelector controls generation of pod labels and pod selectors. Leave `manualSelector` unset unless you are certain what you are doing. When false or unset, the system pick labels unique to this job and appends those labels to the pod template.  When true, the user is responsible for picking unique labels and specifying the selector.  Failure to pick a unique label may cause this and other jobs to not function correctly.  However, You may see `manualSelector=true` in jobs that were created with the old `extensions/v1beta1` API. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/#specifying-your-own-pod-selector
-        :param pulumi.Input[_builtins.int] max_failed_indexes: Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
-        :param pulumi.Input[_builtins.int] parallelism: Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
-        :param pulumi.Input['PodFailurePolicyArgs'] pod_failure_policy: Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+        :param pulumi.Input[_builtins.int] max_failed_indexes: maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+        :param pulumi.Input[_builtins.int] parallelism: parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        :param pulumi.Input['PodFailurePolicyArgs'] pod_failure_policy: podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
         :param pulumi.Input[_builtins.str] pod_replacement_policy: podReplacementPolicy specifies when to create replacement Pods. Possible values are: - TerminatingOrFailed means that we recreate pods
                  when they are terminating (has a metadata.deletionTimestamp) or failed.
                - Failed means to wait until a previously created Pod is fully terminated (has phase
                  Failed or Succeeded) before creating a replacement Pod.
                
                When using podFailurePolicy, Failed is the the only allowed value. TerminatingOrFailed and Failed are allowed values when podFailurePolicy is not in use.
-        :param pulumi.Input['JobSchedulingConfigurationArgs'] scheduling: scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
-        :param pulumi.Input['_meta.v1.LabelSelectorArgs'] selector: A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        :param pulumi.Input['JobSchedulingConfigurationArgs'] scheduling: scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+               
+               This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+        :param pulumi.Input['_meta.v1.LabelSelectorArgs'] selector: selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
         :param pulumi.Input['SuccessPolicyArgs'] success_policy: successPolicy specifies the policy when the Job can be declared as succeeded. If empty, the default behavior applies - the Job is declared as succeeded only when the number of succeeded pods equals to the completions. When the field is specified, it must be immutable and works only for the Indexed Jobs. Once the Job meets the SuccessPolicy, the lingering pods are terminated.
         :param pulumi.Input[_builtins.bool] suspend: suspend specifies whether the Job controller should create Pods or not. If a Job is created with suspend set to true, no Pods are created by the Job controller. If a Job is suspended after creation (i.e. the flag goes from false to true), the Job controller will delete all active Pods associated with this Job. Users must design their workload to gracefully handle this. Suspending a Job will reset the StartTime field of the Job, effectively resetting the ActiveDeadlineSeconds timer too. Defaults to false.
         :param pulumi.Input[_builtins.int] ttl_seconds_after_finished: ttlSecondsAfterFinished limits the lifetime of a Job that has finished execution (either Complete or Failed). If this field is set, ttlSecondsAfterFinished after the Job finishes, it is eligible to be automatically deleted. When the Job is being deleted, its lifecycle guarantees (e.g. finalizers) will be honored. If this field is unset, the Job won't be automatically deleted. If this field is set to zero, the Job becomes eligible to be deleted immediately after it finishes.
@@ -1265,7 +1268,7 @@ class JobSpecArgs:
     @pulumi.getter
     def template(self) -> pulumi.Input['_core.v1.PodTemplateSpecArgs']:
         """
-        Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
         """
         return pulumi.get(self, "template")
 
@@ -1277,7 +1280,7 @@ class JobSpecArgs:
     @pulumi.getter(name="activeDeadlineSeconds")
     def active_deadline_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+        activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
         """
         return pulumi.get(self, "active_deadline_seconds")
 
@@ -1289,7 +1292,7 @@ class JobSpecArgs:
     @pulumi.getter(name="backoffLimit")
     def backoff_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+        backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
         """
         return pulumi.get(self, "backoff_limit")
 
@@ -1301,7 +1304,7 @@ class JobSpecArgs:
     @pulumi.getter(name="backoffLimitPerIndex")
     def backoff_limit_per_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+        backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
         """
         return pulumi.get(self, "backoff_limit_per_index")
 
@@ -1331,7 +1334,7 @@ class JobSpecArgs:
     @pulumi.getter
     def completions(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
         """
         return pulumi.get(self, "completions")
 
@@ -1343,7 +1346,7 @@ class JobSpecArgs:
     @pulumi.getter(name="managedBy")
     def managed_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+        managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
         """
         return pulumi.get(self, "managed_by")
 
@@ -1367,7 +1370,7 @@ class JobSpecArgs:
     @pulumi.getter(name="maxFailedIndexes")
     def max_failed_indexes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+        maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
         """
         return pulumi.get(self, "max_failed_indexes")
 
@@ -1379,7 +1382,7 @@ class JobSpecArgs:
     @pulumi.getter
     def parallelism(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
         """
         return pulumi.get(self, "parallelism")
 
@@ -1391,7 +1394,7 @@ class JobSpecArgs:
     @pulumi.getter(name="podFailurePolicy")
     def pod_failure_policy(self) -> pulumi.Input[Optional['PodFailurePolicyArgs']]:
         """
-        Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+        podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
         """
         return pulumi.get(self, "pod_failure_policy")
 
@@ -1420,7 +1423,9 @@ class JobSpecArgs:
     @pulumi.getter
     def scheduling(self) -> pulumi.Input[Optional['JobSchedulingConfigurationArgs']]:
         """
-        scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+        scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+
+        This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
         """
         return pulumi.get(self, "scheduling")
 
@@ -1432,7 +1437,7 @@ class JobSpecArgs:
     @pulumi.getter
     def selector(self) -> pulumi.Input[Optional['_meta.v1.LabelSelectorArgs']]:
         """
-        A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
         """
         return pulumi.get(self, "selector")
 
@@ -1483,15 +1488,15 @@ class JobSpecPatchArgsDict(TypedDict):
     """
     active_deadline_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+    activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
     """
     backoff_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+    backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
     """
     backoff_limit_per_index: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+    backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
     """
     completion_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1505,11 +1510,11 @@ class JobSpecPatchArgsDict(TypedDict):
     """
     completions: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+    completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
     """
     managed_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+    managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
     """
     manual_selector: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -1517,15 +1522,15 @@ class JobSpecPatchArgsDict(TypedDict):
     """
     max_failed_indexes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+    maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
     """
     parallelism: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+    parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
     """
     pod_failure_policy: NotRequired[pulumi.Input[Optional['PodFailurePolicyPatchArgsDict']]]
     """
-    Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+    podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
     """
     pod_replacement_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1538,11 +1543,13 @@ class JobSpecPatchArgsDict(TypedDict):
     """
     scheduling: NotRequired[pulumi.Input[Optional['JobSchedulingConfigurationPatchArgsDict']]]
     """
-    scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+    scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+
+    This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
     """
     selector: NotRequired[pulumi.Input[Optional['_meta.v1.LabelSelectorPatchArgsDict']]]
     """
-    A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+    selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
     """
     success_policy: NotRequired[pulumi.Input[Optional['SuccessPolicyPatchArgsDict']]]
     """
@@ -1554,7 +1561,7 @@ class JobSpecPatchArgsDict(TypedDict):
     """
     template: NotRequired[pulumi.Input[Optional['_core.v1.PodTemplateSpecPatchArgsDict']]]
     """
-    Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+    template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
     """
     ttl_seconds_after_finished: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -1584,9 +1591,9 @@ class JobSpecPatchArgs:
         """
         JobSpec describes how the job execution will look like.
 
-        :param pulumi.Input[_builtins.int] active_deadline_seconds: Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
-        :param pulumi.Input[_builtins.int] backoff_limit: Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
-        :param pulumi.Input[_builtins.int] backoff_limit_per_index: Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+        :param pulumi.Input[_builtins.int] active_deadline_seconds: activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+        :param pulumi.Input[_builtins.int] backoff_limit: backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+        :param pulumi.Input[_builtins.int] backoff_limit_per_index: backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
         :param pulumi.Input[_builtins.str] completion_mode: completionMode specifies how Pod completions are tracked. It can be `NonIndexed` (default) or `Indexed`.
                
                `NonIndexed` means that the Job is considered complete when there have been .spec.completions successfully completed Pods. Each Pod completion is homologous to each other.
@@ -1594,23 +1601,25 @@ class JobSpecPatchArgs:
                `Indexed` means that the Pods of a Job get an associated completion index from 0 to (.spec.completions - 1), available in the annotation batch.kubernetes.io/job-completion-index. The Job is considered complete when there is one successfully completed Pod for each index. When value is `Indexed`, .spec.completions must be specified and `.spec.parallelism` must be less than or equal to 10^5. In addition, The Pod name takes the form `$(job-name)-$(index)-$(random-string)`, the Pod hostname takes the form `$(job-name)-$(index)`.
                
                More completion modes can be added in the future. If the Job controller observes a mode that it doesn't recognize, which is possible during upgrades due to version skew, the controller skips updates for the Job.
-        :param pulumi.Input[_builtins.int] completions: Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
-        :param pulumi.Input[_builtins.str] managed_by: ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+        :param pulumi.Input[_builtins.int] completions: completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        :param pulumi.Input[_builtins.str] managed_by: managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
         :param pulumi.Input[_builtins.bool] manual_selector: manualSelector controls generation of pod labels and pod selectors. Leave `manualSelector` unset unless you are certain what you are doing. When false or unset, the system pick labels unique to this job and appends those labels to the pod template.  When true, the user is responsible for picking unique labels and specifying the selector.  Failure to pick a unique label may cause this and other jobs to not function correctly.  However, You may see `manualSelector=true` in jobs that were created with the old `extensions/v1beta1` API. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/#specifying-your-own-pod-selector
-        :param pulumi.Input[_builtins.int] max_failed_indexes: Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
-        :param pulumi.Input[_builtins.int] parallelism: Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
-        :param pulumi.Input['PodFailurePolicyPatchArgs'] pod_failure_policy: Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+        :param pulumi.Input[_builtins.int] max_failed_indexes: maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+        :param pulumi.Input[_builtins.int] parallelism: parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        :param pulumi.Input['PodFailurePolicyPatchArgs'] pod_failure_policy: podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
         :param pulumi.Input[_builtins.str] pod_replacement_policy: podReplacementPolicy specifies when to create replacement Pods. Possible values are: - TerminatingOrFailed means that we recreate pods
                  when they are terminating (has a metadata.deletionTimestamp) or failed.
                - Failed means to wait until a previously created Pod is fully terminated (has phase
                  Failed or Succeeded) before creating a replacement Pod.
                
                When using podFailurePolicy, Failed is the the only allowed value. TerminatingOrFailed and Failed are allowed values when podFailurePolicy is not in use.
-        :param pulumi.Input['JobSchedulingConfigurationPatchArgs'] scheduling: scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
-        :param pulumi.Input['_meta.v1.LabelSelectorPatchArgs'] selector: A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        :param pulumi.Input['JobSchedulingConfigurationPatchArgs'] scheduling: scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+               
+               This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+        :param pulumi.Input['_meta.v1.LabelSelectorPatchArgs'] selector: selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
         :param pulumi.Input['SuccessPolicyPatchArgs'] success_policy: successPolicy specifies the policy when the Job can be declared as succeeded. If empty, the default behavior applies - the Job is declared as succeeded only when the number of succeeded pods equals to the completions. When the field is specified, it must be immutable and works only for the Indexed Jobs. Once the Job meets the SuccessPolicy, the lingering pods are terminated.
         :param pulumi.Input[_builtins.bool] suspend: suspend specifies whether the Job controller should create Pods or not. If a Job is created with suspend set to true, no Pods are created by the Job controller. If a Job is suspended after creation (i.e. the flag goes from false to true), the Job controller will delete all active Pods associated with this Job. Users must design their workload to gracefully handle this. Suspending a Job will reset the StartTime field of the Job, effectively resetting the ActiveDeadlineSeconds timer too. Defaults to false.
-        :param pulumi.Input['_core.v1.PodTemplateSpecPatchArgs'] template: Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        :param pulumi.Input['_core.v1.PodTemplateSpecPatchArgs'] template: template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
         :param pulumi.Input[_builtins.int] ttl_seconds_after_finished: ttlSecondsAfterFinished limits the lifetime of a Job that has finished execution (either Complete or Failed). If this field is set, ttlSecondsAfterFinished after the Job finishes, it is eligible to be automatically deleted. When the Job is being deleted, its lifecycle guarantees (e.g. finalizers) will be honored. If this field is unset, the Job won't be automatically deleted. If this field is set to zero, the Job becomes eligible to be deleted immediately after it finishes.
         """
         if active_deadline_seconds is not None:
@@ -1652,7 +1661,7 @@ class JobSpecPatchArgs:
     @pulumi.getter(name="activeDeadlineSeconds")
     def active_deadline_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+        activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
         """
         return pulumi.get(self, "active_deadline_seconds")
 
@@ -1664,7 +1673,7 @@ class JobSpecPatchArgs:
     @pulumi.getter(name="backoffLimit")
     def backoff_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+        backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
         """
         return pulumi.get(self, "backoff_limit")
 
@@ -1676,7 +1685,7 @@ class JobSpecPatchArgs:
     @pulumi.getter(name="backoffLimitPerIndex")
     def backoff_limit_per_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+        backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
         """
         return pulumi.get(self, "backoff_limit_per_index")
 
@@ -1706,7 +1715,7 @@ class JobSpecPatchArgs:
     @pulumi.getter
     def completions(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
         """
         return pulumi.get(self, "completions")
 
@@ -1718,7 +1727,7 @@ class JobSpecPatchArgs:
     @pulumi.getter(name="managedBy")
     def managed_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+        managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
         """
         return pulumi.get(self, "managed_by")
 
@@ -1742,7 +1751,7 @@ class JobSpecPatchArgs:
     @pulumi.getter(name="maxFailedIndexes")
     def max_failed_indexes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+        maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
         """
         return pulumi.get(self, "max_failed_indexes")
 
@@ -1754,7 +1763,7 @@ class JobSpecPatchArgs:
     @pulumi.getter
     def parallelism(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
         """
         return pulumi.get(self, "parallelism")
 
@@ -1766,7 +1775,7 @@ class JobSpecPatchArgs:
     @pulumi.getter(name="podFailurePolicy")
     def pod_failure_policy(self) -> pulumi.Input[Optional['PodFailurePolicyPatchArgs']]:
         """
-        Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+        podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
         """
         return pulumi.get(self, "pod_failure_policy")
 
@@ -1795,7 +1804,9 @@ class JobSpecPatchArgs:
     @pulumi.getter
     def scheduling(self) -> pulumi.Input[Optional['JobSchedulingConfigurationPatchArgs']]:
         """
-        scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+        scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+
+        This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
         """
         return pulumi.get(self, "scheduling")
 
@@ -1807,7 +1818,7 @@ class JobSpecPatchArgs:
     @pulumi.getter
     def selector(self) -> pulumi.Input[Optional['_meta.v1.LabelSelectorPatchArgs']]:
         """
-        A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
         """
         return pulumi.get(self, "selector")
 
@@ -1843,7 +1854,7 @@ class JobSpecPatchArgs:
     @pulumi.getter
     def template(self) -> pulumi.Input[Optional['_core.v1.PodTemplateSpecPatchArgs']]:
         """
-        Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+        template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
         """
         return pulumi.get(self, "template")
 
@@ -2141,54 +2152,53 @@ class JobTemplateSpecArgsDict(TypedDict):
     """
     JobTemplateSpec describes the data a Job should have when created from a template
     """
+    spec: pulumi.Input['JobSpecArgsDict']
+    """
+    spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-    """
-    spec: NotRequired[pulumi.Input[Optional['JobSpecArgsDict']]]
-    """
-    Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
 
 @pulumi.input_type
 class JobTemplateSpecArgs:
     def __init__(__self__, *,
-                 metadata: pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']] = None,
-                 spec: pulumi.Input[Optional['JobSpecArgs']] = None):
+                 spec: pulumi.Input['JobSpecArgs'],
+                 metadata: pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']] = None):
         """
         JobTemplateSpec describes the data a Job should have when created from a template
 
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['JobSpecArgs'] spec: Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['JobSpecArgs'] spec: spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
+        pulumi.set(__self__, "spec", spec)
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
-        if spec is not None:
-            pulumi.set(__self__, "spec", spec)
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> pulumi.Input['JobSpecArgs']:
+        """
+        spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        """
+        return pulumi.get(self, "spec")
+
+    @spec.setter
+    def spec(self, value: pulumi.Input['JobSpecArgs']):
+        pulumi.set(self, "spec", value)
 
     @_builtins.property
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
     def metadata(self, value: pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]):
         pulumi.set(self, "metadata", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def spec(self) -> pulumi.Input[Optional['JobSpecArgs']]:
-        """
-        Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-        """
-        return pulumi.get(self, "spec")
-
-    @spec.setter
-    def spec(self, value: pulumi.Input[Optional['JobSpecArgs']]):
-        pulumi.set(self, "spec", value)
 
 
 class JobTemplateSpecPatchArgsDict(TypedDict):
@@ -2197,11 +2207,11 @@ class JobTemplateSpecPatchArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaPatchArgsDict']]]
     """
-    Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+    metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
     spec: NotRequired[pulumi.Input[Optional['JobSpecPatchArgsDict']]]
     """
-    Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
 
 @pulumi.input_type
@@ -2212,8 +2222,8 @@ class JobTemplateSpecPatchArgs:
         """
         JobTemplateSpec describes the data a Job should have when created from a template
 
-        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['JobSpecPatchArgs'] spec: Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['JobSpecPatchArgs'] spec: spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
@@ -2224,7 +2234,7 @@ class JobTemplateSpecPatchArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaPatchArgs']]:
         """
-        Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -2236,7 +2246,7 @@ class JobTemplateSpecPatchArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional['JobSpecPatchArgs']]:
         """
-        Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "spec")
 
@@ -2251,7 +2261,7 @@ class PodFailurePolicyArgsDict(TypedDict):
     """
     rules: pulumi.Input[Sequence[pulumi.Input['PodFailurePolicyRuleArgsDict']]]
     """
-    A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+    rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
     """
 
 @pulumi.input_type
@@ -2261,7 +2271,7 @@ class PodFailurePolicyArgs:
         """
         PodFailurePolicy describes how failed pods influence the backoffLimit.
 
-        :param pulumi.Input[Sequence[pulumi.Input['PodFailurePolicyRuleArgs']]] rules: A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+        :param pulumi.Input[Sequence[pulumi.Input['PodFailurePolicyRuleArgs']]] rules: rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
         """
         pulumi.set(__self__, "rules", rules)
 
@@ -2269,7 +2279,7 @@ class PodFailurePolicyArgs:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Sequence[pulumi.Input['PodFailurePolicyRuleArgs']]]:
         """
-        A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+        rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
         """
         return pulumi.get(self, "rules")
 
@@ -2284,7 +2294,7 @@ class PodFailurePolicyOnExitCodesRequirementArgsDict(TypedDict):
     """
     operator: pulumi.Input[_builtins.str]
     """
-    Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+    operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 
     - In: the requirement is satisfied if at least one container exit code
       (might be multiple if there are multiple containers not restricted
@@ -2296,11 +2306,11 @@ class PodFailurePolicyOnExitCodesRequirementArgsDict(TypedDict):
     """
     values: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]
     """
-    Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+    values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
     """
     container_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+    containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
     """
 
 @pulumi.input_type
@@ -2312,7 +2322,7 @@ class PodFailurePolicyOnExitCodesRequirementArgs:
         """
         PodFailurePolicyOnExitCodesRequirement describes the requirement for handling a failed pod based on its container exit codes. In particular, it lookups the .state.terminated.exitCode for each app container and init container status, represented by the .status.containerStatuses and .status.initContainerStatuses fields in the Pod status, respectively. Containers completed with success (exit code 0) are excluded from the requirement check.
 
-        :param pulumi.Input[_builtins.str] operator: Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+        :param pulumi.Input[_builtins.str] operator: operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
                
                - In: the requirement is satisfied if at least one container exit code
                  (might be multiple if there are multiple containers not restricted
@@ -2321,8 +2331,8 @@ class PodFailurePolicyOnExitCodesRequirementArgs:
                  (might be multiple if there are multiple containers not restricted
                  by the 'containerName' field) is not in the set of specified values.
                  Additional values are considered to be added in the future. Clients should react to an unknown operator by assuming the requirement is not satisfied.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] values: Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
-        :param pulumi.Input[_builtins.str] container_name: Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] values: values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+        :param pulumi.Input[_builtins.str] container_name: containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
         """
         pulumi.set(__self__, "operator", operator)
         pulumi.set(__self__, "values", values)
@@ -2333,7 +2343,7 @@ class PodFailurePolicyOnExitCodesRequirementArgs:
     @pulumi.getter
     def operator(self) -> pulumi.Input[_builtins.str]:
         """
-        Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+        operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 
         - In: the requirement is satisfied if at least one container exit code
           (might be multiple if there are multiple containers not restricted
@@ -2353,7 +2363,7 @@ class PodFailurePolicyOnExitCodesRequirementArgs:
     @pulumi.getter
     def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]:
         """
-        Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+        values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
         """
         return pulumi.get(self, "values")
 
@@ -2365,7 +2375,7 @@ class PodFailurePolicyOnExitCodesRequirementArgs:
     @pulumi.getter(name="containerName")
     def container_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+        containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
         """
         return pulumi.get(self, "container_name")
 
@@ -2380,11 +2390,11 @@ class PodFailurePolicyOnExitCodesRequirementPatchArgsDict(TypedDict):
     """
     container_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+    containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
     """
     operator: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+    operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 
     - In: the requirement is satisfied if at least one container exit code
       (might be multiple if there are multiple containers not restricted
@@ -2396,7 +2406,7 @@ class PodFailurePolicyOnExitCodesRequirementPatchArgsDict(TypedDict):
     """
     values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
-    Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+    values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
     """
 
 @pulumi.input_type
@@ -2408,8 +2418,8 @@ class PodFailurePolicyOnExitCodesRequirementPatchArgs:
         """
         PodFailurePolicyOnExitCodesRequirement describes the requirement for handling a failed pod based on its container exit codes. In particular, it lookups the .state.terminated.exitCode for each app container and init container status, represented by the .status.containerStatuses and .status.initContainerStatuses fields in the Pod status, respectively. Containers completed with success (exit code 0) are excluded from the requirement check.
 
-        :param pulumi.Input[_builtins.str] container_name: Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
-        :param pulumi.Input[_builtins.str] operator: Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+        :param pulumi.Input[_builtins.str] container_name: containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+        :param pulumi.Input[_builtins.str] operator: operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
                
                - In: the requirement is satisfied if at least one container exit code
                  (might be multiple if there are multiple containers not restricted
@@ -2418,7 +2428,7 @@ class PodFailurePolicyOnExitCodesRequirementPatchArgs:
                  (might be multiple if there are multiple containers not restricted
                  by the 'containerName' field) is not in the set of specified values.
                  Additional values are considered to be added in the future. Clients should react to an unknown operator by assuming the requirement is not satisfied.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] values: Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] values: values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
         """
         if container_name is not None:
             pulumi.set(__self__, "container_name", container_name)
@@ -2431,7 +2441,7 @@ class PodFailurePolicyOnExitCodesRequirementPatchArgs:
     @pulumi.getter(name="containerName")
     def container_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+        containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
         """
         return pulumi.get(self, "container_name")
 
@@ -2443,7 +2453,7 @@ class PodFailurePolicyOnExitCodesRequirementPatchArgs:
     @pulumi.getter
     def operator(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+        operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
 
         - In: the requirement is satisfied if at least one container exit code
           (might be multiple if there are multiple containers not restricted
@@ -2463,7 +2473,7 @@ class PodFailurePolicyOnExitCodesRequirementPatchArgs:
     @pulumi.getter
     def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
-        Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+        values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
         """
         return pulumi.get(self, "values")
 
@@ -2478,11 +2488,11 @@ class PodFailurePolicyOnPodConditionsPatternArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.str]
     """
-    Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+    type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+    status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
     """
 
 @pulumi.input_type
@@ -2493,8 +2503,8 @@ class PodFailurePolicyOnPodConditionsPatternArgs:
         """
         PodFailurePolicyOnPodConditionsPattern describes a pattern for matching an actual pod condition type.
 
-        :param pulumi.Input[_builtins.str] type: Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
-        :param pulumi.Input[_builtins.str] status: Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+        :param pulumi.Input[_builtins.str] type: type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+        :param pulumi.Input[_builtins.str] status: status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
         """
         pulumi.set(__self__, "type", type)
         if status is not None:
@@ -2504,7 +2514,7 @@ class PodFailurePolicyOnPodConditionsPatternArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+        type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
         """
         return pulumi.get(self, "type")
 
@@ -2516,7 +2526,7 @@ class PodFailurePolicyOnPodConditionsPatternArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+        status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
         """
         return pulumi.get(self, "status")
 
@@ -2531,11 +2541,11 @@ class PodFailurePolicyOnPodConditionsPatternPatchArgsDict(TypedDict):
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+    status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+    type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
     """
 
 @pulumi.input_type
@@ -2546,8 +2556,8 @@ class PodFailurePolicyOnPodConditionsPatternPatchArgs:
         """
         PodFailurePolicyOnPodConditionsPattern describes a pattern for matching an actual pod condition type.
 
-        :param pulumi.Input[_builtins.str] status: Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
-        :param pulumi.Input[_builtins.str] type: Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+        :param pulumi.Input[_builtins.str] status: status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+        :param pulumi.Input[_builtins.str] type: type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -2558,7 +2568,7 @@ class PodFailurePolicyOnPodConditionsPatternPatchArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+        status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
         """
         return pulumi.get(self, "status")
 
@@ -2570,7 +2580,7 @@ class PodFailurePolicyOnPodConditionsPatternPatchArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+        type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
         """
         return pulumi.get(self, "type")
 
@@ -2585,7 +2595,7 @@ class PodFailurePolicyPatchArgsDict(TypedDict):
     """
     rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PodFailurePolicyRulePatchArgsDict']]]]]
     """
-    A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+    rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
     """
 
 @pulumi.input_type
@@ -2595,7 +2605,7 @@ class PodFailurePolicyPatchArgs:
         """
         PodFailurePolicy describes how failed pods influence the backoffLimit.
 
-        :param pulumi.Input[Sequence[pulumi.Input['PodFailurePolicyRulePatchArgs']]] rules: A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+        :param pulumi.Input[Sequence[pulumi.Input['PodFailurePolicyRulePatchArgs']]] rules: rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
         """
         if rules is not None:
             pulumi.set(__self__, "rules", rules)
@@ -2604,7 +2614,7 @@ class PodFailurePolicyPatchArgs:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PodFailurePolicyRulePatchArgs']]]]:
         """
-        A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+        rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
         """
         return pulumi.get(self, "rules")
 
@@ -2619,7 +2629,7 @@ class PodFailurePolicyRuleArgsDict(TypedDict):
     """
     action: pulumi.Input[_builtins.str]
     """
-    Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+    action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
 
     - FailJob: indicates that the pod's job is marked as Failed and all
       running pods are terminated.
@@ -2631,25 +2641,30 @@ class PodFailurePolicyRuleArgsDict(TypedDict):
       counter towards the .backoffLimit is incremented.
       Additional values are considered to be added in the future. Clients should react to an unknown action by skipping the rule.
     """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+    """
     on_exit_codes: NotRequired[pulumi.Input[Optional['PodFailurePolicyOnExitCodesRequirementArgsDict']]]
     """
-    Represents the requirement on the container exit codes.
+    onExitCodes represents the requirement on the container exit codes.
     """
     on_pod_conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PodFailurePolicyOnPodConditionsPatternArgsDict']]]]]
     """
-    Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+    onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
     """
 
 @pulumi.input_type
 class PodFailurePolicyRuleArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  on_exit_codes: pulumi.Input[Optional['PodFailurePolicyOnExitCodesRequirementArgs']] = None,
                  on_pod_conditions: pulumi.Input[Optional[Sequence[pulumi.Input['PodFailurePolicyOnPodConditionsPatternArgs']]]] = None):
         """
         PodFailurePolicyRule describes how a pod failure is handled when the requirements are met. One of onExitCodes and onPodConditions, but not both, can be used in each rule.
 
-        :param pulumi.Input[_builtins.str] action: Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+        :param pulumi.Input[_builtins.str] action: action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
                
                - FailJob: indicates that the pod's job is marked as Failed and all
                  running pods are terminated.
@@ -2660,10 +2675,13 @@ class PodFailurePolicyRuleArgs:
                - Count: indicates that the pod is handled in the default way - the
                  counter towards the .backoffLimit is incremented.
                  Additional values are considered to be added in the future. Clients should react to an unknown action by skipping the rule.
-        :param pulumi.Input['PodFailurePolicyOnExitCodesRequirementArgs'] on_exit_codes: Represents the requirement on the container exit codes.
-        :param pulumi.Input[Sequence[pulumi.Input['PodFailurePolicyOnPodConditionsPatternArgs']]] on_pod_conditions: Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+        :param pulumi.Input[_builtins.str] name: name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+        :param pulumi.Input['PodFailurePolicyOnExitCodesRequirementArgs'] on_exit_codes: onExitCodes represents the requirement on the container exit codes.
+        :param pulumi.Input[Sequence[pulumi.Input['PodFailurePolicyOnPodConditionsPatternArgs']]] on_pod_conditions: onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
         """
         pulumi.set(__self__, "action", action)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if on_exit_codes is not None:
             pulumi.set(__self__, "on_exit_codes", on_exit_codes)
         if on_pod_conditions is not None:
@@ -2673,7 +2691,7 @@ class PodFailurePolicyRuleArgs:
     @pulumi.getter
     def action(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+        action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
 
         - FailJob: indicates that the pod's job is marked as Failed and all
           running pods are terminated.
@@ -2692,10 +2710,22 @@ class PodFailurePolicyRuleArgs:
         pulumi.set(self, "action", value)
 
     @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
     @pulumi.getter(name="onExitCodes")
     def on_exit_codes(self) -> pulumi.Input[Optional['PodFailurePolicyOnExitCodesRequirementArgs']]:
         """
-        Represents the requirement on the container exit codes.
+        onExitCodes represents the requirement on the container exit codes.
         """
         return pulumi.get(self, "on_exit_codes")
 
@@ -2707,7 +2737,7 @@ class PodFailurePolicyRuleArgs:
     @pulumi.getter(name="onPodConditions")
     def on_pod_conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PodFailurePolicyOnPodConditionsPatternArgs']]]]:
         """
-        Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+        onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
         """
         return pulumi.get(self, "on_pod_conditions")
 
@@ -2722,7 +2752,7 @@ class PodFailurePolicyRulePatchArgsDict(TypedDict):
     """
     action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+    action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
 
     - FailJob: indicates that the pod's job is marked as Failed and all
       running pods are terminated.
@@ -2734,25 +2764,30 @@ class PodFailurePolicyRulePatchArgsDict(TypedDict):
       counter towards the .backoffLimit is incremented.
       Additional values are considered to be added in the future. Clients should react to an unknown action by skipping the rule.
     """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+    """
     on_exit_codes: NotRequired[pulumi.Input[Optional['PodFailurePolicyOnExitCodesRequirementPatchArgsDict']]]
     """
-    Represents the requirement on the container exit codes.
+    onExitCodes represents the requirement on the container exit codes.
     """
     on_pod_conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PodFailurePolicyOnPodConditionsPatternPatchArgsDict']]]]]
     """
-    Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+    onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
     """
 
 @pulumi.input_type
 class PodFailurePolicyRulePatchArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  on_exit_codes: pulumi.Input[Optional['PodFailurePolicyOnExitCodesRequirementPatchArgs']] = None,
                  on_pod_conditions: pulumi.Input[Optional[Sequence[pulumi.Input['PodFailurePolicyOnPodConditionsPatternPatchArgs']]]] = None):
         """
         PodFailurePolicyRule describes how a pod failure is handled when the requirements are met. One of onExitCodes and onPodConditions, but not both, can be used in each rule.
 
-        :param pulumi.Input[_builtins.str] action: Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+        :param pulumi.Input[_builtins.str] action: action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
                
                - FailJob: indicates that the pod's job is marked as Failed and all
                  running pods are terminated.
@@ -2763,11 +2798,14 @@ class PodFailurePolicyRulePatchArgs:
                - Count: indicates that the pod is handled in the default way - the
                  counter towards the .backoffLimit is incremented.
                  Additional values are considered to be added in the future. Clients should react to an unknown action by skipping the rule.
-        :param pulumi.Input['PodFailurePolicyOnExitCodesRequirementPatchArgs'] on_exit_codes: Represents the requirement on the container exit codes.
-        :param pulumi.Input[Sequence[pulumi.Input['PodFailurePolicyOnPodConditionsPatternPatchArgs']]] on_pod_conditions: Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+        :param pulumi.Input[_builtins.str] name: name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+        :param pulumi.Input['PodFailurePolicyOnExitCodesRequirementPatchArgs'] on_exit_codes: onExitCodes represents the requirement on the container exit codes.
+        :param pulumi.Input[Sequence[pulumi.Input['PodFailurePolicyOnPodConditionsPatternPatchArgs']]] on_pod_conditions: onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
         if on_exit_codes is not None:
             pulumi.set(__self__, "on_exit_codes", on_exit_codes)
         if on_pod_conditions is not None:
@@ -2777,7 +2815,7 @@ class PodFailurePolicyRulePatchArgs:
     @pulumi.getter
     def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+        action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
 
         - FailJob: indicates that the pod's job is marked as Failed and all
           running pods are terminated.
@@ -2796,10 +2834,22 @@ class PodFailurePolicyRulePatchArgs:
         pulumi.set(self, "action", value)
 
     @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
     @pulumi.getter(name="onExitCodes")
     def on_exit_codes(self) -> pulumi.Input[Optional['PodFailurePolicyOnExitCodesRequirementPatchArgs']]:
         """
-        Represents the requirement on the container exit codes.
+        onExitCodes represents the requirement on the container exit codes.
         """
         return pulumi.get(self, "on_exit_codes")
 
@@ -2811,7 +2861,7 @@ class PodFailurePolicyRulePatchArgs:
     @pulumi.getter(name="onPodConditions")
     def on_pod_conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PodFailurePolicyOnPodConditionsPatternPatchArgs']]]]:
         """
-        Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+        onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
         """
         return pulumi.get(self, "on_pod_conditions")
 

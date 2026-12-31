@@ -28,7 +28,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Alpha3
         public Input<string>? ParentCompositePodGroupName { get; set; }
 
         /// <summary>
-        /// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        /// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
         /// </summary>
         [Input("preemptionPolicy")]
         public Input<string>? PreemptionPolicy { get; set; }
@@ -52,7 +52,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Alpha3
         public Input<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Alpha3.CompositePodGroupSchedulingConstraintsPatchArgs>? SchedulingConstraints { get; set; }
 
         /// <summary>
-        /// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+        /// schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
         /// </summary>
         [Input("schedulingPolicy")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Alpha3.CompositePodGroupSchedulingPolicyPatchArgs>? SchedulingPolicy { get; set; }

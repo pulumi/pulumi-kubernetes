@@ -20,14 +20,14 @@ public final class ContainerResizePolicyPatchArgs extends com.pulumi.resources.R
     public static final ContainerResizePolicyPatchArgs Empty = new ContainerResizePolicyPatchArgs();
 
     /**
-     * Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+     * resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
      * 
      */
     @Import(name="resourceName")
     private @Nullable Output<String> resourceName;
 
     /**
-     * @return Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+     * @return resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
      * 
      */
     public Optional<Output<String>> resourceName() {
@@ -35,14 +35,14 @@ public final class ContainerResizePolicyPatchArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+     * restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
      * 
      */
     @Import(name="restartPolicy")
     private @Nullable Output<String> restartPolicy;
 
     /**
-     * @return Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+     * @return restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
      * 
      */
     public Optional<Output<String>> restartPolicy() {
@@ -75,7 +75,7 @@ public final class ContainerResizePolicyPatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param resourceName Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+         * @param resourceName resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class ContainerResizePolicyPatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param resourceName Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+         * @param resourceName resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
          * 
          * @return builder
          * 
@@ -96,7 +96,7 @@ public final class ContainerResizePolicyPatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param restartPolicy Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+         * @param restartPolicy restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class ContainerResizePolicyPatchArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param restartPolicy Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+         * @param restartPolicy restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
          * 
          * @return builder
          * 

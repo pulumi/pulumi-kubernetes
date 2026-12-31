@@ -25,12 +25,12 @@ public final class DeviceClass {
      */
     private @Nullable String kind;
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     private @Nullable ObjectMeta metadata;
     /**
-     * @return Spec defines what can be allocated and how to configure it.
+     * @return spec defines what can be allocated and how to configure it.
      * 
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      * 
@@ -55,14 +55,14 @@ public final class DeviceClass {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }
     /**
-     * @return Spec defines what can be allocated and how to configure it.
+     * @return spec defines what can be allocated and how to configure it.
      * 
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      * 

@@ -14,21 +14,21 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CounterSetPatch {
     /**
-     * @return Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+     * @return counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
      * 
      * The maximum number of counters is 32.
      * 
      */
     private @Nullable Map<String,Counter> counters;
     /**
-     * @return Name defines the name of the counter set. It must be a DNS label.
+     * @return name defines the name of the counter set. It must be a DNS label.
      * 
      */
     private @Nullable String name;
 
     private CounterSetPatch() {}
     /**
-     * @return Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+     * @return counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
      * 
      * The maximum number of counters is 32.
      * 
@@ -37,7 +37,7 @@ public final class CounterSetPatch {
         return this.counters == null ? Map.of() : this.counters;
     }
     /**
-     * @return Name defines the name of the counter set. It must be a DNS label.
+     * @return name defines the name of the counter set. It must be a DNS label.
      * 
      */
     public Optional<String> name() {

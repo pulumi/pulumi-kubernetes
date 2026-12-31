@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NamespaceSpecPatch {
     /**
-     * @return Finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+     * @return finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
      * 
      */
     private @Nullable List<String> finalizers;
 
     private NamespaceSpecPatch() {}
     /**
-     * @return Finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+     * @return finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
      * 
      */
     public List<String> finalizers() {

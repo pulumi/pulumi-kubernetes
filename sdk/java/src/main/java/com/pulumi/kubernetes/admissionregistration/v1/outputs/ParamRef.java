@@ -4,6 +4,7 @@
 package com.pulumi.kubernetes.admissionregistration.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.meta.v1.outputs.LabelSelector;
 import java.lang.String;
 import java.util.Objects;
@@ -40,7 +41,7 @@ public final class ParamRef {
      * Required
      * 
      */
-    private @Nullable String parameterNotFoundAction;
+    private String parameterNotFoundAction;
     /**
      * @return selector can be used to match multiple param objects based on their labels. Supply selector: {} to match all resources of the ParamKind.
      * 
@@ -84,8 +85,8 @@ public final class ParamRef {
      * Required
      * 
      */
-    public Optional<String> parameterNotFoundAction() {
-        return Optional.ofNullable(this.parameterNotFoundAction);
+    public String parameterNotFoundAction() {
+        return this.parameterNotFoundAction;
     }
     /**
      * @return selector can be used to match multiple param objects based on their labels. Supply selector: {} to match all resources of the ParamKind.
@@ -110,7 +111,7 @@ public final class ParamRef {
     public static final class Builder {
         private @Nullable String name;
         private @Nullable String namespace;
-        private @Nullable String parameterNotFoundAction;
+        private String parameterNotFoundAction;
         private @Nullable LabelSelector selector;
         public Builder() {}
         public Builder(ParamRef defaults) {
@@ -134,8 +135,10 @@ public final class ParamRef {
             return this;
         }
         @CustomType.Setter
-        public Builder parameterNotFoundAction(@Nullable String parameterNotFoundAction) {
-
+        public Builder parameterNotFoundAction(String parameterNotFoundAction) {
+            if (parameterNotFoundAction == null) {
+              throw new MissingRequiredPropertyException("ParamRef", "parameterNotFoundAction");
+            }
             this.parameterNotFoundAction = parameterNotFoundAction;
             return this;
         }

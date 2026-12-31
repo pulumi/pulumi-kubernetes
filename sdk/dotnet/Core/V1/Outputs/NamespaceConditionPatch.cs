@@ -17,23 +17,23 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class NamespaceConditionPatch
     {
         /// <summary>
-        /// Last time the condition transitioned from one status to another.
+        /// lastTransitionTime is the last time the condition transitioned from one status to another.
         /// </summary>
         public readonly string LastTransitionTime;
         /// <summary>
-        /// Human-readable message indicating details about last transition.
+        /// message is a human-readable message indicating details about last transition.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// Unique, one-word, CamelCase reason for the condition's last transition.
+        /// reason is the unique, one-word, CamelCase reason for the condition's last transition.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// Status of the condition, one of True, False, Unknown.
+        /// status of the condition, one of True, False, Unknown.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Type of namespace controller condition.
+        /// type of namespace controller condition.
         /// </summary>
         public readonly string Type;
 

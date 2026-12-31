@@ -20,14 +20,14 @@ public final class DeviceSelectorPatchArgs extends com.pulumi.resources.Resource
     public static final DeviceSelectorPatchArgs Empty = new DeviceSelectorPatchArgs();
 
     /**
-     * CEL contains a CEL expression for selecting a device.
+     * cel contains a CEL expression for selecting a device.
      * 
      */
     @Import(name="cel")
     private @Nullable Output<CELDeviceSelectorPatchArgs> cel;
 
     /**
-     * @return CEL contains a CEL expression for selecting a device.
+     * @return cel contains a CEL expression for selecting a device.
      * 
      */
     public Optional<Output<CELDeviceSelectorPatchArgs>> cel() {
@@ -59,7 +59,7 @@ public final class DeviceSelectorPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param cel CEL contains a CEL expression for selecting a device.
+         * @param cel cel contains a CEL expression for selecting a device.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class DeviceSelectorPatchArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param cel CEL contains a CEL expression for selecting a device.
+         * @param cel cel contains a CEL expression for selecting a device.
          * 
          * @return builder
          * 

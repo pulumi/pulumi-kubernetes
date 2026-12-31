@@ -29,10 +29,10 @@ class ControllerRevisionPatchArgs:
         The set of arguments for constructing a ControllerRevisionPatch resource.
 
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-        :param Any data: Data is the serialized representation of the state.
+        :param Any data: data is the serialized representation of the state.
         :param pulumi.Input[Literal['ControllerRevision']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input[_builtins.int] revision: Revision indicates the revision of the state represented by Data.
+        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input[_builtins.int] revision: revision indicates the revision of the state represented by Data.
         """
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'apps/v1')
@@ -61,7 +61,7 @@ class ControllerRevisionPatchArgs:
     @pulumi.getter
     def data(self) -> Optional[Any]:
         """
-        Data is the serialized representation of the state.
+        data is the serialized representation of the state.
         """
         return pulumi.get(self, "data")
 
@@ -85,7 +85,7 @@ class ControllerRevisionPatchArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaPatchArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -97,7 +97,7 @@ class ControllerRevisionPatchArgs:
     @pulumi.getter
     def revision(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Revision indicates the revision of the state represented by Data.
+        revision indicates the revision of the state represented by Data.
         """
         return pulumi.get(self, "revision")
 
@@ -130,10 +130,10 @@ class ControllerRevisionPatch(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
-        :param Any data: Data is the serialized representation of the state.
+        :param Any data: data is the serialized representation of the state.
         :param pulumi.Input[Literal['ControllerRevision']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input[_builtins.int] revision: Revision indicates the revision of the state represented by Data.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input[_builtins.int] revision: revision indicates the revision of the state represented by Data.
         """
         ...
     @overload
@@ -233,7 +233,7 @@ class ControllerRevisionPatch(pulumi.CustomResource):
     @pulumi.getter
     def data(self) -> pulumi.Output[Optional[Any]]:
         """
-        Data is the serialized representation of the state.
+        data is the serialized representation of the state.
         """
         return pulumi.get(self, "data")
 
@@ -249,7 +249,7 @@ class ControllerRevisionPatch(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Optional['_meta.v1.outputs.ObjectMetaPatch']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -257,7 +257,7 @@ class ControllerRevisionPatch(pulumi.CustomResource):
     @pulumi.getter
     def revision(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Revision indicates the revision of the state represented by Data.
+        revision indicates the revision of the state represented by Data.
         """
         return pulumi.get(self, "revision")
 

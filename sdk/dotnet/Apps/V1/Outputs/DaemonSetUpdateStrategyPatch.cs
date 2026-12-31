@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
     public sealed class DaemonSetUpdateStrategyPatch
     {
         /// <summary>
-        /// Rolling update config params. Present only if type = "RollingUpdate".
+        /// rollingUpdate config params. Present only if type = "RollingUpdate".
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Apps.V1.RollingUpdateDaemonSetPatch RollingUpdate;
         /// <summary>
-        /// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+        /// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
         /// </summary>
         public readonly string Type;
 

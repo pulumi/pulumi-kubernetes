@@ -14,26 +14,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodExtendedResourceClaimStatusPatch {
     /**
-     * @return RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+     * @return requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
      * 
      */
     private @Nullable List<ContainerExtendedResourceRequestPatch> requestMappings;
     /**
-     * @return ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * @return resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      * 
      */
     private @Nullable String resourceClaimName;
 
     private PodExtendedResourceClaimStatusPatch() {}
     /**
-     * @return RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+     * @return requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
      * 
      */
     public List<ContainerExtendedResourceRequestPatch> requestMappings() {
         return this.requestMappings == null ? List.of() : this.requestMappings;
     }
     /**
-     * @return ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * @return resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      * 
      */
     public Optional<String> resourceClaimName() {

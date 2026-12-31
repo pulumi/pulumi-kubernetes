@@ -12,8 +12,6 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
 
     /// <summary>
     /// ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-    /// 
-    /// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
     /// </summary>
     [OutputType]
     public sealed class ResourceClaim
@@ -27,15 +25,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta Metadata;
         /// <summary>
-        /// Spec describes what is being requested and how to configure it. The spec is immutable.
+        /// spec describes what is being requested and how to configure it. The spec is immutable.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.ResourceClaimSpec Spec;
         /// <summary>
-        /// Status describes whether the claim is ready to use and what has been allocated.
+        /// status describes whether the claim is ready to use and what has been allocated.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.ResourceClaimStatus Status;
 

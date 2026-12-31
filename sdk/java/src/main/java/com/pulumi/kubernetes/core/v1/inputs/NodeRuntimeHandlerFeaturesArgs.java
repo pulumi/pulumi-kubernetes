@@ -20,14 +20,29 @@ public final class NodeRuntimeHandlerFeaturesArgs extends com.pulumi.resources.R
     public static final NodeRuntimeHandlerFeaturesArgs Empty = new NodeRuntimeHandlerFeaturesArgs();
 
     /**
-     * RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
+     * cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.
+     * 
+     */
+    @Import(name="cgroupNamespaces")
+    private @Nullable Output<Boolean> cgroupNamespaces;
+
+    /**
+     * @return cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.
+     * 
+     */
+    public Optional<Output<Boolean>> cgroupNamespaces() {
+        return Optional.ofNullable(this.cgroupNamespaces);
+    }
+
+    /**
+     * recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
      * 
      */
     @Import(name="recursiveReadOnlyMounts")
     private @Nullable Output<Boolean> recursiveReadOnlyMounts;
 
     /**
-     * @return RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
+     * @return recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
      * 
      */
     public Optional<Output<Boolean>> recursiveReadOnlyMounts() {
@@ -35,14 +50,14 @@ public final class NodeRuntimeHandlerFeaturesArgs extends com.pulumi.resources.R
     }
 
     /**
-     * UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+     * userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
      * 
      */
     @Import(name="userNamespaces")
     private @Nullable Output<Boolean> userNamespaces;
 
     /**
-     * @return UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+     * @return userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
      * 
      */
     public Optional<Output<Boolean>> userNamespaces() {
@@ -52,6 +67,7 @@ public final class NodeRuntimeHandlerFeaturesArgs extends com.pulumi.resources.R
     private NodeRuntimeHandlerFeaturesArgs() {}
 
     private NodeRuntimeHandlerFeaturesArgs(NodeRuntimeHandlerFeaturesArgs $) {
+        this.cgroupNamespaces = $.cgroupNamespaces;
         this.recursiveReadOnlyMounts = $.recursiveReadOnlyMounts;
         this.userNamespaces = $.userNamespaces;
     }
@@ -75,7 +91,28 @@ public final class NodeRuntimeHandlerFeaturesArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param recursiveReadOnlyMounts RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
+         * @param cgroupNamespaces cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cgroupNamespaces(@Nullable Output<Boolean> cgroupNamespaces) {
+            $.cgroupNamespaces = cgroupNamespaces;
+            return this;
+        }
+
+        /**
+         * @param cgroupNamespaces cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cgroupNamespaces(Boolean cgroupNamespaces) {
+            return cgroupNamespaces(Output.of(cgroupNamespaces));
+        }
+
+        /**
+         * @param recursiveReadOnlyMounts recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
          * 
          * @return builder
          * 
@@ -86,7 +123,7 @@ public final class NodeRuntimeHandlerFeaturesArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param recursiveReadOnlyMounts RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
+         * @param recursiveReadOnlyMounts recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
          * 
          * @return builder
          * 
@@ -96,7 +133,7 @@ public final class NodeRuntimeHandlerFeaturesArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param userNamespaces UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+         * @param userNamespaces userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
          * 
          * @return builder
          * 
@@ -107,7 +144,7 @@ public final class NodeRuntimeHandlerFeaturesArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param userNamespaces UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+         * @param userNamespaces userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
          * 
          * @return builder
          * 

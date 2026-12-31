@@ -19,9 +19,9 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3
         private InputList<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ConditionArgs>? _conditions;
 
         /// <summary>
-        /// Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+        /// conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
         /// 
-        /// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+        /// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ConditionArgs> Conditions
         {
@@ -30,7 +30,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3
         }
 
         /// <summary>
-        /// PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+        /// poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
         /// </summary>
         [Input("poolCount", required: true)]
         public Input<int> PoolCount { get; set; } = null!;
@@ -39,7 +39,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3.PoolStatusArgs>? _pools;
 
         /// <summary>
-        /// Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+        /// pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) &lt; poolCount`, the list was truncated. When omitted, no pools matched the request filters.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3.PoolStatusArgs> Pools
         {

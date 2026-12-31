@@ -53,14 +53,14 @@ public final class ResourceQuotaSpecPatchArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+     * scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
      * 
      */
     @Import(name="scopes")
     private @Nullable Output<List<String>> scopes;
 
     /**
-     * @return A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+     * @return scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
      * 
      */
     public Optional<Output<List<String>>> scopes() {
@@ -136,7 +136,7 @@ public final class ResourceQuotaSpecPatchArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param scopes A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+         * @param scopes scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class ResourceQuotaSpecPatchArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param scopes A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+         * @param scopes scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class ResourceQuotaSpecPatchArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param scopes A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+         * @param scopes scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
          * 
          * @return builder
          * 

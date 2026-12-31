@@ -23,7 +23,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
     public static final PodCertificateProjectionArgs Empty = new PodCertificateProjectionArgs();
 
     /**
-     * Write the certificate chain at this path in the projected volume.
+     * certificateChainPath is the path to write the certificate chain at this path in the projected volume.
      * 
      * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      * 
@@ -32,7 +32,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
     private @Nullable Output<String> certificateChainPath;
 
     /**
-     * @return Write the certificate chain at this path in the projected volume.
+     * @return certificateChainPath is the path to write the certificate chain at this path in the projected volume.
      * 
      * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      * 
@@ -42,7 +42,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Write the credential bundle at this path in the projected volume.
+     * credentialBundlePath is the path to write the credential bundle at in the projected volume.
      * 
      * The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.
      * 
@@ -55,7 +55,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
     private @Nullable Output<String> credentialBundlePath;
 
     /**
-     * @return Write the credential bundle at this path in the projected volume.
+     * @return credentialBundlePath is the path to write the credential bundle at in the projected volume.
      * 
      * The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.
      * 
@@ -69,7 +69,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Write the key at this path in the projected volume.
+     * keyPath is the path to write the key at in the projected volume.
      * 
      * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      * 
@@ -78,7 +78,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
     private @Nullable Output<String> keyPath;
 
     /**
-     * @return Write the key at this path in the projected volume.
+     * @return keyPath is the path to write the key at in the projected volume.
      * 
      * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      * 
@@ -88,18 +88,22 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The type of keypair Kubelet will generate for the pod.
+     * keyType is the type of keypair Kubelet will generate for the pod.
      * 
-     * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, and &#34;ED25519&#34;.
+     * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, &#34;ED25519&#34;, &#34;MLDSA44&#34;, &#34;MLDSA65&#34;, and &#34;MLDSA87&#34;.
+     * 
+     * MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
      * 
      */
     @Import(name="keyType", required=true)
     private Output<String> keyType;
 
     /**
-     * @return The type of keypair Kubelet will generate for the pod.
+     * @return keyType is the type of keypair Kubelet will generate for the pod.
      * 
-     * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, and &#34;ED25519&#34;.
+     * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, &#34;ED25519&#34;, &#34;MLDSA44&#34;, &#34;MLDSA65&#34;, and &#34;MLDSA87&#34;.
+     * 
+     * MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
      * 
      */
     public Output<String> keyType() {
@@ -134,14 +138,14 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Kubelet&#39;s generated CSRs will be addressed to this signer.
+     * signerName is the name of the signer. Kubelet&#39;s generated CSRs will be addressed to this signer.
      * 
      */
     @Import(name="signerName", required=true)
     private Output<String> signerName;
 
     /**
-     * @return Kubelet&#39;s generated CSRs will be addressed to this signer.
+     * @return signerName is the name of the signer. Kubelet&#39;s generated CSRs will be addressed to this signer.
      * 
      */
     public Output<String> signerName() {
@@ -149,14 +153,14 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     @Import(name="user")
     private @Nullable Output<Integer> user;
 
     /**
-     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     public Optional<Output<Integer>> user() {
@@ -222,7 +226,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param certificateChainPath Write the certificate chain at this path in the projected volume.
+         * @param certificateChainPath certificateChainPath is the path to write the certificate chain at this path in the projected volume.
          * 
          * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
          * 
@@ -235,7 +239,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param certificateChainPath Write the certificate chain at this path in the projected volume.
+         * @param certificateChainPath certificateChainPath is the path to write the certificate chain at this path in the projected volume.
          * 
          * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
          * 
@@ -247,7 +251,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param credentialBundlePath Write the credential bundle at this path in the projected volume.
+         * @param credentialBundlePath credentialBundlePath is the path to write the credential bundle at in the projected volume.
          * 
          * The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.
          * 
@@ -264,7 +268,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param credentialBundlePath Write the credential bundle at this path in the projected volume.
+         * @param credentialBundlePath credentialBundlePath is the path to write the credential bundle at in the projected volume.
          * 
          * The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.
          * 
@@ -280,7 +284,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param keyPath Write the key at this path in the projected volume.
+         * @param keyPath keyPath is the path to write the key at in the projected volume.
          * 
          * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
          * 
@@ -293,7 +297,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param keyPath Write the key at this path in the projected volume.
+         * @param keyPath keyPath is the path to write the key at in the projected volume.
          * 
          * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
          * 
@@ -305,9 +309,11 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param keyType The type of keypair Kubelet will generate for the pod.
+         * @param keyType keyType is the type of keypair Kubelet will generate for the pod.
          * 
-         * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, and &#34;ED25519&#34;.
+         * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, &#34;ED25519&#34;, &#34;MLDSA44&#34;, &#34;MLDSA65&#34;, and &#34;MLDSA87&#34;.
+         * 
+         * MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
          * 
          * @return builder
          * 
@@ -318,9 +324,11 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param keyType The type of keypair Kubelet will generate for the pod.
+         * @param keyType keyType is the type of keypair Kubelet will generate for the pod.
          * 
-         * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, and &#34;ED25519&#34;.
+         * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, &#34;ED25519&#34;, &#34;MLDSA44&#34;, &#34;MLDSA65&#34;, and &#34;MLDSA87&#34;.
+         * 
+         * MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
          * 
          * @return builder
          * 
@@ -363,7 +371,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param signerName Kubelet&#39;s generated CSRs will be addressed to this signer.
+         * @param signerName signerName is the name of the signer. Kubelet&#39;s generated CSRs will be addressed to this signer.
          * 
          * @return builder
          * 
@@ -374,7 +382,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param signerName Kubelet&#39;s generated CSRs will be addressed to this signer.
+         * @param signerName signerName is the name of the signer. Kubelet&#39;s generated CSRs will be addressed to this signer.
          * 
          * @return builder
          * 
@@ -384,7 +392,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
          * 
          * @return builder
          * 
@@ -395,7 +403,7 @@ public final class PodCertificateProjectionArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+         * @param user user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
          * 
          * @return builder
          * 

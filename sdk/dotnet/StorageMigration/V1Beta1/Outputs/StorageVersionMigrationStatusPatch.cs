@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.StorageMigration.V1Beta1
     public sealed class StorageVersionMigrationStatusPatch
     {
         /// <summary>
-        /// The latest available observations of the migration's current state.
+        /// conditions is the latest available observations of the migration's current state.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ConditionPatch> Conditions;
         /// <summary>
-        /// ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+        /// resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
         /// </summary>
         public readonly string ResourceVersion;
 

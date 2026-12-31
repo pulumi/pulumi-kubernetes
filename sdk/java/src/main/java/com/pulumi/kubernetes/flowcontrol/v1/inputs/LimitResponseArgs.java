@@ -22,14 +22,14 @@ public final class LimitResponseArgs extends com.pulumi.resources.ResourceArgs {
     public static final LimitResponseArgs Empty = new LimitResponseArgs();
 
     /**
-     * `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
+     * queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
      * 
      */
     @Import(name="queuing")
     private @Nullable Output<QueuingConfigurationArgs> queuing;
 
     /**
-     * @return `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
+     * @return queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
      * 
      */
     public Optional<Output<QueuingConfigurationArgs>> queuing() {
@@ -37,14 +37,14 @@ public final class LimitResponseArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `type` is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
+     * type is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return `type` is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
+     * @return type is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
      * 
      */
     public Output<String> type() {
@@ -77,7 +77,7 @@ public final class LimitResponseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param queuing `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
+         * @param queuing queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
          * 
          * @return builder
          * 
@@ -88,7 +88,7 @@ public final class LimitResponseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param queuing `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
+         * @param queuing queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class LimitResponseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type `type` is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
+         * @param type type is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class LimitResponseArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type `type` is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
+         * @param type type is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
          * 
          * @return builder
          * 

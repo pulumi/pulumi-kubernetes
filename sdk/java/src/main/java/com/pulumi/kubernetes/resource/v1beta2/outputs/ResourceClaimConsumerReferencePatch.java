@@ -12,50 +12,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ResourceClaimConsumerReferencePatch {
     /**
-     * @return APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+     * @return apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
      * 
      */
     private @Nullable String apiGroup;
     /**
-     * @return Name is the name of resource being referenced.
+     * @return name is the name of resource being referenced.
      * 
      */
     private @Nullable String name;
     /**
-     * @return Resource is the type of resource being referenced, for example &#34;pods&#34;.
+     * @return resource is the type of resource being referenced, for example &#34;pods&#34;.
      * 
      */
     private @Nullable String resource;
     /**
-     * @return UID identifies exactly one incarnation of the resource.
+     * @return uid identifies exactly one incarnation of the resource.
      * 
      */
     private @Nullable String uid;
 
     private ResourceClaimConsumerReferencePatch() {}
     /**
-     * @return APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+     * @return apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
      * 
      */
     public Optional<String> apiGroup() {
         return Optional.ofNullable(this.apiGroup);
     }
     /**
-     * @return Name is the name of resource being referenced.
+     * @return name is the name of resource being referenced.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Resource is the type of resource being referenced, for example &#34;pods&#34;.
+     * @return resource is the type of resource being referenced, for example &#34;pods&#34;.
      * 
      */
     public Optional<String> resource() {
         return Optional.ofNullable(this.resource);
     }
     /**
-     * @return UID identifies exactly one incarnation of the resource.
+     * @return uid identifies exactly one incarnation of the resource.
      * 
      */
     public Optional<String> uid() {

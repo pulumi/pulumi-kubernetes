@@ -58,7 +58,7 @@ export class ControllerRevisionPatch extends pulumi.CustomResource {
      */
     declare public readonly apiVersion: pulumi.Output<"apps/v1">;
     /**
-     * Data is the serialized representation of the state.
+     * data is the serialized representation of the state.
      */
     declare public readonly data: pulumi.Output<any>;
     /**
@@ -66,11 +66,11 @@ export class ControllerRevisionPatch extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"ControllerRevision">;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMetaPatch>;
     /**
-     * Revision indicates the revision of the state represented by Data.
+     * revision indicates the revision of the state represented by Data.
      */
     declare public readonly revision: pulumi.Output<number>;
 
@@ -113,7 +113,7 @@ export interface ControllerRevisionPatchArgs {
      */
     apiVersion?: pulumi.Input<"apps/v1" | undefined>;
     /**
-     * Data is the serialized representation of the state.
+     * data is the serialized representation of the state.
      */
     data?: any | undefined;
     /**
@@ -121,11 +121,11 @@ export interface ControllerRevisionPatchArgs {
      */
     kind?: pulumi.Input<"ControllerRevision" | undefined>;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMetaPatch | undefined>;
     /**
-     * Revision indicates the revision of the state represented by Data.
+     * revision indicates the revision of the state represented by Data.
      */
     revision?: pulumi.Input<number | undefined>;
 }

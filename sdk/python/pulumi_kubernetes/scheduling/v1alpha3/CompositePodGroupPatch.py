@@ -167,6 +167,8 @@ class CompositePodGroupPatch(pulumi.CustomResource):
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["spec"] = spec
             __props__.__dict__["status"] = None
+        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroupPatch")])
+        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(CompositePodGroupPatch, __self__).__init__(
             'kubernetes:scheduling.k8s.io/v1alpha3:CompositePodGroupPatch',
             resource_name,

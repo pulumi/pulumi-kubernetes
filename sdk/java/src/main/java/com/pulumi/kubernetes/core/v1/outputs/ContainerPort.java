@@ -14,62 +14,62 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerPort {
     /**
-     * @return Number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
+     * @return containerPort is the number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
      * 
      */
     private Integer containerPort;
     /**
-     * @return What host IP to bind the external port to.
+     * @return hostIP is the host IP to bind the external port to.
      * 
      */
     private @Nullable String hostIP;
     /**
-     * @return Number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
+     * @return hostPort is the number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
      * 
      */
     private @Nullable Integer hostPort;
     /**
-     * @return If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
+     * @return name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
      * 
      */
     private @Nullable String name;
     /**
-     * @return Protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
+     * @return protocol is the protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
      * 
      */
     private @Nullable String protocol;
 
     private ContainerPort() {}
     /**
-     * @return Number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
+     * @return containerPort is the number of port to expose on the pod&#39;s IP address. This must be a valid port number, 0 &lt; x &lt; 65536.
      * 
      */
     public Integer containerPort() {
         return this.containerPort;
     }
     /**
-     * @return What host IP to bind the external port to.
+     * @return hostIP is the host IP to bind the external port to.
      * 
      */
     public Optional<String> hostIP() {
         return Optional.ofNullable(this.hostIP);
     }
     /**
-     * @return Number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
+     * @return hostPort is the number of port to expose on the host. If specified, this must be a valid port number, 0 &lt; x &lt; 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
      * 
      */
     public Optional<Integer> hostPort() {
         return Optional.ofNullable(this.hostPort);
     }
     /**
-     * @return If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
+     * @return name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
+     * @return protocol is the protocol for port. Must be UDP, TCP, or SCTP. Defaults to &#34;TCP&#34;.
      * 
      */
     public Optional<String> protocol() {

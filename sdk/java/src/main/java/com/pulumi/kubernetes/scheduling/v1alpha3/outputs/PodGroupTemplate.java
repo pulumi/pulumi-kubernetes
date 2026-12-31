@@ -29,7 +29,7 @@ public final class PodGroupTemplate {
      */
     private String name;
     /**
-     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
      * 
      */
     private @Nullable String preemptionPolicy;
@@ -79,7 +79,7 @@ public final class PodGroupTemplate {
         return this.name;
     }
     /**
-     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
      * 
      */
     public Optional<String> preemptionPolicy() {

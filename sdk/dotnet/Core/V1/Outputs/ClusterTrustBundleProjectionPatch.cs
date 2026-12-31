@@ -17,27 +17,27 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ClusterTrustBundleProjectionPatch
     {
         /// <summary>
-        /// Select all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as "match nothing".  If set but empty, interpreted as "match everything".
+        /// labelSelector selects all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as "match nothing".  If set but empty, interpreted as "match everything".
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.LabelSelectorPatch LabelSelector;
         /// <summary>
-        /// Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
+        /// name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// If true, don't block pod startup if the referenced ClusterTrustBundle(s) aren't available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
+        /// optional indicates that if true, don't block pod startup if the referenced ClusterTrustBundle(s) aren't available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
         /// </summary>
         public readonly bool Optional;
         /// <summary>
-        /// Relative path from the volume root to write the bundle.
+        /// path is the relative path from the volume root to write the bundle.
         /// </summary>
         public readonly string Path;
         /// <summary>
-        /// Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
+        /// signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
         /// </summary>
         public readonly string SignerName;
         /// <summary>
-        /// user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+        /// user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
         /// </summary>
         public readonly int User;
 

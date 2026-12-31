@@ -22,14 +22,14 @@ public final class PriorityLevelConfigurationSpecPatchArgs extends com.pulumi.re
     public static final PriorityLevelConfigurationSpecPatchArgs Empty = new PriorityLevelConfigurationSpecPatchArgs();
 
     /**
-     * `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `&#34;Limited&#34;`. This field MAY be non-empty if `type` is `&#34;Exempt&#34;`. If empty and `type` is `&#34;Exempt&#34;` then the default values for `ExemptPriorityLevelConfiguration` apply.
+     * exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `&#34;Limited&#34;`. This field MAY be non-empty if `type` is `&#34;Exempt&#34;`. If empty and `type` is `&#34;Exempt&#34;` then the default values for `ExemptPriorityLevelConfiguration` apply.
      * 
      */
     @Import(name="exempt")
     private @Nullable Output<ExemptPriorityLevelConfigurationPatchArgs> exempt;
 
     /**
-     * @return `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `&#34;Limited&#34;`. This field MAY be non-empty if `type` is `&#34;Exempt&#34;`. If empty and `type` is `&#34;Exempt&#34;` then the default values for `ExemptPriorityLevelConfiguration` apply.
+     * @return exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `&#34;Limited&#34;`. This field MAY be non-empty if `type` is `&#34;Exempt&#34;`. If empty and `type` is `&#34;Exempt&#34;` then the default values for `ExemptPriorityLevelConfiguration` apply.
      * 
      */
     public Optional<Output<ExemptPriorityLevelConfigurationPatchArgs>> exempt() {
@@ -37,14 +37,14 @@ public final class PriorityLevelConfigurationSpecPatchArgs extends com.pulumi.re
     }
 
     /**
-     * `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `&#34;Limited&#34;`.
+     * limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `&#34;Limited&#34;`.
      * 
      */
     @Import(name="limited")
     private @Nullable Output<LimitedPriorityLevelConfigurationPatchArgs> limited;
 
     /**
-     * @return `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `&#34;Limited&#34;`.
+     * @return limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `&#34;Limited&#34;`.
      * 
      */
     public Optional<Output<LimitedPriorityLevelConfigurationPatchArgs>> limited() {
@@ -52,14 +52,14 @@ public final class PriorityLevelConfigurationSpecPatchArgs extends com.pulumi.re
     }
 
     /**
-     * `type` indicates whether this priority level is subject to limitation on request execution.  A value of `&#34;Exempt&#34;` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `&#34;Limited&#34;` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server&#39;s limited capacity is made available exclusively to this priority level. Required.
+     * type indicates whether this priority level is subject to limitation on request execution.  A value of `&#34;Exempt&#34;` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `&#34;Limited&#34;` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server&#39;s limited capacity is made available exclusively to this priority level. Required.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return `type` indicates whether this priority level is subject to limitation on request execution.  A value of `&#34;Exempt&#34;` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `&#34;Limited&#34;` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server&#39;s limited capacity is made available exclusively to this priority level. Required.
+     * @return type indicates whether this priority level is subject to limitation on request execution.  A value of `&#34;Exempt&#34;` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `&#34;Limited&#34;` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server&#39;s limited capacity is made available exclusively to this priority level. Required.
      * 
      */
     public Optional<Output<String>> type() {
@@ -93,7 +93,7 @@ public final class PriorityLevelConfigurationSpecPatchArgs extends com.pulumi.re
         }
 
         /**
-         * @param exempt `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `&#34;Limited&#34;`. This field MAY be non-empty if `type` is `&#34;Exempt&#34;`. If empty and `type` is `&#34;Exempt&#34;` then the default values for `ExemptPriorityLevelConfiguration` apply.
+         * @param exempt exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `&#34;Limited&#34;`. This field MAY be non-empty if `type` is `&#34;Exempt&#34;`. If empty and `type` is `&#34;Exempt&#34;` then the default values for `ExemptPriorityLevelConfiguration` apply.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class PriorityLevelConfigurationSpecPatchArgs extends com.pulumi.re
         }
 
         /**
-         * @param exempt `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `&#34;Limited&#34;`. This field MAY be non-empty if `type` is `&#34;Exempt&#34;`. If empty and `type` is `&#34;Exempt&#34;` then the default values for `ExemptPriorityLevelConfiguration` apply.
+         * @param exempt exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `&#34;Limited&#34;`. This field MAY be non-empty if `type` is `&#34;Exempt&#34;`. If empty and `type` is `&#34;Exempt&#34;` then the default values for `ExemptPriorityLevelConfiguration` apply.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class PriorityLevelConfigurationSpecPatchArgs extends com.pulumi.re
         }
 
         /**
-         * @param limited `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `&#34;Limited&#34;`.
+         * @param limited limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `&#34;Limited&#34;`.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class PriorityLevelConfigurationSpecPatchArgs extends com.pulumi.re
         }
 
         /**
-         * @param limited `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `&#34;Limited&#34;`.
+         * @param limited limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `&#34;Limited&#34;`.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class PriorityLevelConfigurationSpecPatchArgs extends com.pulumi.re
         }
 
         /**
-         * @param type `type` indicates whether this priority level is subject to limitation on request execution.  A value of `&#34;Exempt&#34;` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `&#34;Limited&#34;` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server&#39;s limited capacity is made available exclusively to this priority level. Required.
+         * @param type type indicates whether this priority level is subject to limitation on request execution.  A value of `&#34;Exempt&#34;` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `&#34;Limited&#34;` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server&#39;s limited capacity is made available exclusively to this priority level. Required.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class PriorityLevelConfigurationSpecPatchArgs extends com.pulumi.re
         }
 
         /**
-         * @param type `type` indicates whether this priority level is subject to limitation on request execution.  A value of `&#34;Exempt&#34;` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `&#34;Limited&#34;` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server&#39;s limited capacity is made available exclusively to this priority level. Required.
+         * @param type type indicates whether this priority level is subject to limitation on request execution.  A value of `&#34;Exempt&#34;` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `&#34;Limited&#34;` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server&#39;s limited capacity is made available exclusively to this priority level. Required.
          * 
          * @return builder
          * 

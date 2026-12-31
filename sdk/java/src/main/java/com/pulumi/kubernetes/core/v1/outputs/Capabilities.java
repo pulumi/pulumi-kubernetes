@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class Capabilities {
     /**
-     * @return Added capabilities
+     * @return add lists the capabilities to add to the container.
      * 
      */
     private @Nullable List<String> add;
     /**
-     * @return Removed capabilities
+     * @return drop lists the capabilities to remove from the container.
      * 
      */
     private @Nullable List<String> drop;
 
     private Capabilities() {}
     /**
-     * @return Added capabilities
+     * @return add lists the capabilities to add to the container.
      * 
      */
     public List<String> add() {
         return this.add == null ? List.of() : this.add;
     }
     /**
-     * @return Removed capabilities
+     * @return drop lists the capabilities to remove from the container.
      * 
      */
     public List<String> drop() {

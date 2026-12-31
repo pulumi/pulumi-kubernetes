@@ -33,7 +33,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Autoscaling.V2
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// status is the status of the condition (True, False, Unknown)
+        /// status is the status of the condition, should be one of True, False, Unknown
         /// </summary>
         public readonly string Status;
         /// <summary>

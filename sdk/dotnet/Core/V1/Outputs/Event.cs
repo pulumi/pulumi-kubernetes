@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class Event
     {
         /// <summary>
-        /// What action was taken/failed regarding to the Regarding object.
+        /// action is what action was taken/failed regarding to the Regarding object.
         /// </summary>
         public readonly string Action;
         /// <summary>
@@ -25,19 +25,19 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly string ApiVersion;
         /// <summary>
-        /// The number of times this event has occurred.
+        /// count is the number of times this event has occurred.
         /// </summary>
         public readonly int Count;
         /// <summary>
-        /// Time when this Event was first observed.
+        /// eventTime is the time when this Event was first observed.
         /// </summary>
         public readonly string EventTime;
         /// <summary>
-        /// The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+        /// firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
         /// </summary>
         public readonly string FirstTimestamp;
         /// <summary>
-        /// The object that this event is about.
+        /// involvedObject is the object that this event is about.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ObjectReference InvolvedObject;
         /// <summary>
@@ -45,43 +45,43 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// The time at which the most recent occurrence of this event was recorded.
+        /// lastTimestamp is the time at which the most recent occurrence of this event was recorded.
         /// </summary>
         public readonly string LastTimestamp;
         /// <summary>
-        /// A human-readable description of the status of this operation.
+        /// message is a human-readable description of the status of this operation.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta Metadata;
         /// <summary>
-        /// This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+        /// reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// Optional secondary object for more complex actions.
+        /// related is an optional secondary object for more complex actions.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ObjectReference Related;
         /// <summary>
-        /// Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+        /// reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
         /// </summary>
         public readonly string ReportingComponent;
         /// <summary>
-        /// ID of the controller instance, e.g. `kubelet-xyzf`.
+        /// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
         /// </summary>
         public readonly string ReportingInstance;
         /// <summary>
-        /// Data about the Event series this event represents or nil if it's a singleton Event.
+        /// series is data about the Event series this event represents or nil if it's a singleton Event.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.EventSeries Series;
         /// <summary>
-        /// The component reporting this event. Should be a short machine understandable string.
+        /// source is the component reporting this event. Should be a short machine understandable string.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.EventSource Source;
         /// <summary>
-        /// Type of this event (Normal, Warning), new types could be added in the future
+        /// type is the type of this event (Normal, Warning), new types could be added in the future
         /// </summary>
         public readonly string Type;
 

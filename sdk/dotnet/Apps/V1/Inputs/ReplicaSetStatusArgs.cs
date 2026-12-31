@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
     public class ReplicaSetStatusArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+        /// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
         /// </summary>
         [Input("availableReplicas")]
         public Input<int>? AvailableReplicas { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Apps.V1.ReplicaSetConditionArgs>? _conditions;
 
         /// <summary>
-        /// Represents the latest available observations of a replica set's current state.
+        /// conditions lists the latest available observations of a ReplicaSet's current state.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Apps.V1.ReplicaSetConditionArgs> Conditions
         {
@@ -34,31 +34,31 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
         }
 
         /// <summary>
-        /// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+        /// fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
         /// </summary>
         [Input("fullyLabeledReplicas")]
         public Input<int>? FullyLabeledReplicas { get; set; }
 
         /// <summary>
-        /// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+        /// observedGeneration reflects the generation of the most recently observed ReplicaSet.
         /// </summary>
         [Input("observedGeneration")]
         public Input<int>? ObservedGeneration { get; set; }
 
         /// <summary>
-        /// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+        /// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
         /// </summary>
         [Input("readyReplicas")]
         public Input<int>? ReadyReplicas { get; set; }
 
         /// <summary>
-        /// Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+        /// replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
         /// </summary>
         [Input("replicas", required: true)]
         public Input<int> Replicas { get; set; } = null!;
 
         /// <summary>
-        /// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+        /// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
         /// 
         /// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
         /// </summary>

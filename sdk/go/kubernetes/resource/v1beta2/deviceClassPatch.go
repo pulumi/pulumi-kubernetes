@@ -19,8 +19,6 @@ import (
 // [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
 // additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
 // DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type DeviceClassPatch struct {
 	pulumi.CustomResourceState
 
@@ -28,9 +26,9 @@ type DeviceClassPatch struct {
 	ApiVersion pulumi.StringPtrOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrOutput `pulumi:"metadata"`
-	// Spec defines what can be allocated and how to configure it.
+	// spec defines what can be allocated and how to configure it.
 	//
 	// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 	//
@@ -102,9 +100,9 @@ type deviceClassPatchArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec defines what can be allocated and how to configure it.
+	// spec defines what can be allocated and how to configure it.
 	//
 	// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 	//
@@ -118,9 +116,9 @@ type DeviceClassPatchArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput
-	// Spec defines what can be allocated and how to configure it.
+	// spec defines what can be allocated and how to configure it.
 	//
 	// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 	//
@@ -225,12 +223,12 @@ func (o DeviceClassPatchOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceClassPatch) pulumi.StringPtrOutput { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o DeviceClassPatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *DeviceClassPatch) metav1.ObjectMetaPatchPtrOutput { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec defines what can be allocated and how to configure it.
+// spec defines what can be allocated and how to configure it.
 //
 // This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 //

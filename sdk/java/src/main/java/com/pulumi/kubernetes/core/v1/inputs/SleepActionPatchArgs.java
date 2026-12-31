@@ -20,14 +20,14 @@ public final class SleepActionPatchArgs extends com.pulumi.resources.ResourceArg
     public static final SleepActionPatchArgs Empty = new SleepActionPatchArgs();
 
     /**
-     * Seconds is the number of seconds to sleep.
+     * seconds is the number of seconds to sleep.
      * 
      */
     @Import(name="seconds")
     private @Nullable Output<Integer> seconds;
 
     /**
-     * @return Seconds is the number of seconds to sleep.
+     * @return seconds is the number of seconds to sleep.
      * 
      */
     public Optional<Output<Integer>> seconds() {
@@ -59,7 +59,7 @@ public final class SleepActionPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param seconds Seconds is the number of seconds to sleep.
+         * @param seconds seconds is the number of seconds to sleep.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class SleepActionPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param seconds Seconds is the number of seconds to sleep.
+         * @param seconds seconds is the number of seconds to sleep.
          * 
          * @return builder
          * 

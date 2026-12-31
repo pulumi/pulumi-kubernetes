@@ -26,8 +26,6 @@ import javax.annotation.Nullable;
  * additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
  * DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
  * 
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- * 
  */
 @ResourceType(type="kubernetes:resource.k8s.io/v1beta2:DeviceClassPatch")
 public class DeviceClassPatch extends com.pulumi.resources.CustomResource {
@@ -60,21 +58,21 @@ public class DeviceClassPatch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Spec defines what can be allocated and how to configure it.
+     * spec defines what can be allocated and how to configure it.
      * 
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      * 
@@ -85,7 +83,7 @@ public class DeviceClassPatch extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ DeviceClassSpecPatch> spec;
 
     /**
-     * @return Spec defines what can be allocated and how to configure it.
+     * @return spec defines what can be allocated and how to configure it.
      * 
      * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
      * 

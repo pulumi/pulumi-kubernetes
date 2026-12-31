@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ContainerRestartRule
     {
         /// <summary>
-        /// Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container.
+        /// action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container.
         /// </summary>
         public readonly string Action;
         /// <summary>
-        /// Represents the exit codes to check on container exits.
+        /// exitCodes represents the exit codes to check on container exits.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ContainerRestartRuleOnExitCodes ExitCodes;
 

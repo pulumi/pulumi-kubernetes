@@ -6,6 +6,7 @@ package com.pulumi.kubernetes.resource.v1.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.kubernetes.resource.v1.outputs.DeviceClassConfigurationPatch;
 import com.pulumi.kubernetes.resource.v1.outputs.DeviceSelectorPatch;
+import com.pulumi.kubernetes.resource.v1.outputs.ExtendedResourceRequestPatch;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -15,26 +16,33 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceClassSpecPatch {
     /**
-     * @return Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+     * @return config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
      * 
      * They are passed to the driver, but are not considered while allocating the claim.
      * 
      */
     private @Nullable List<DeviceClassConfigurationPatch> config;
     /**
-     * @return ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+     * @return extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
      * 
      */
     private @Nullable String extendedResourceName;
     /**
-     * @return Each selector must be satisfied by a device which is claimed via this class.
+     * @return extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+     * 
+     * This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+     * 
+     */
+    private @Nullable ExtendedResourceRequestPatch extendedResourceRequest;
+    /**
+     * @return selectors is the list of device selectors. Each selector must be satisfied by a device which is claimed via this class.
      * 
      */
     private @Nullable List<DeviceSelectorPatch> selectors;
 
     private DeviceClassSpecPatch() {}
     /**
-     * @return Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+     * @return config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
      * 
      * They are passed to the driver, but are not considered while allocating the claim.
      * 
@@ -43,14 +51,23 @@ public final class DeviceClassSpecPatch {
         return this.config == null ? List.of() : this.config;
     }
     /**
-     * @return ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+     * @return extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod&#39;s extended resource requests. It has the same format as the name of a pod&#39;s extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod&#39;s extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
      * 
      */
     public Optional<String> extendedResourceName() {
         return Optional.ofNullable(this.extendedResourceName);
     }
     /**
-     * @return Each selector must be satisfied by a device which is claimed via this class.
+     * @return extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+     * 
+     * This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+     * 
+     */
+    public Optional<ExtendedResourceRequestPatch> extendedResourceRequest() {
+        return Optional.ofNullable(this.extendedResourceRequest);
+    }
+    /**
+     * @return selectors is the list of device selectors. Each selector must be satisfied by a device which is claimed via this class.
      * 
      */
     public List<DeviceSelectorPatch> selectors() {
@@ -68,12 +85,14 @@ public final class DeviceClassSpecPatch {
     public static final class Builder {
         private @Nullable List<DeviceClassConfigurationPatch> config;
         private @Nullable String extendedResourceName;
+        private @Nullable ExtendedResourceRequestPatch extendedResourceRequest;
         private @Nullable List<DeviceSelectorPatch> selectors;
         public Builder() {}
         public Builder(DeviceClassSpecPatch defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.config = defaults.config;
     	      this.extendedResourceName = defaults.extendedResourceName;
+    	      this.extendedResourceRequest = defaults.extendedResourceRequest;
     	      this.selectors = defaults.selectors;
         }
 
@@ -93,6 +112,12 @@ public final class DeviceClassSpecPatch {
             return this;
         }
         @CustomType.Setter
+        public Builder extendedResourceRequest(@Nullable ExtendedResourceRequestPatch extendedResourceRequest) {
+
+            this.extendedResourceRequest = extendedResourceRequest;
+            return this;
+        }
+        @CustomType.Setter
         public Builder selectors(@Nullable List<DeviceSelectorPatch> selectors) {
 
             this.selectors = selectors;
@@ -105,6 +130,7 @@ public final class DeviceClassSpecPatch {
             final var _resultValue = new DeviceClassSpecPatch();
             _resultValue.config = config;
             _resultValue.extendedResourceName = extendedResourceName;
+            _resultValue.extendedResourceRequest = extendedResourceRequest;
             _resultValue.selectors = selectors;
             return _resultValue;
         }

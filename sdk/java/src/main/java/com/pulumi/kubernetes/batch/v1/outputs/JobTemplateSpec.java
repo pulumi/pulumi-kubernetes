@@ -4,6 +4,7 @@
 package com.pulumi.kubernetes.batch.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.batch.v1.outputs.JobSpec;
 import com.pulumi.kubernetes.meta.v1.outputs.ObjectMeta;
 import java.util.Objects;
@@ -13,30 +14,30 @@ import javax.annotation.Nullable;
 @CustomType
 public final class JobTemplateSpec {
     /**
-     * @return Standard object&#39;s metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object&#39;s metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     private @Nullable ObjectMeta metadata;
     /**
-     * @return Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+     * @return spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
      * 
      */
-    private @Nullable JobSpec spec;
+    private JobSpec spec;
 
     private JobTemplateSpec() {}
     /**
-     * @return Standard object&#39;s metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object&#39;s metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }
     /**
-     * @return Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+     * @return spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
      * 
      */
-    public Optional<JobSpec> spec() {
-        return Optional.ofNullable(this.spec);
+    public JobSpec spec() {
+        return this.spec;
     }
 
     public static Builder builder() {
@@ -49,7 +50,7 @@ public final class JobTemplateSpec {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable ObjectMeta metadata;
-        private @Nullable JobSpec spec;
+        private JobSpec spec;
         public Builder() {}
         public Builder(JobTemplateSpec defaults) {
     	      Objects.requireNonNull(defaults);
@@ -64,8 +65,10 @@ public final class JobTemplateSpec {
             return this;
         }
         @CustomType.Setter
-        public Builder spec(@Nullable JobSpec spec) {
-
+        public Builder spec(JobSpec spec) {
+            if (spec == null) {
+              throw new MissingRequiredPropertyException("JobTemplateSpec", "spec");
+            }
             this.spec = spec;
             return this;
         }

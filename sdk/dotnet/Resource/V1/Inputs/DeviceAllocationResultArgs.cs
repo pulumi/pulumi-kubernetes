@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1.DeviceAllocationConfigurationArgs>? _config;
 
         /// <summary>
-        /// This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+        /// config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
         /// 
         /// This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
         /// </summary>
@@ -33,7 +33,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1.DeviceRequestAllocationResultArgs>? _results;
 
         /// <summary>
-        /// Results lists all allocated devices.
+        /// results lists all allocated devices.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1.DeviceRequestAllocationResultArgs> Results
         {

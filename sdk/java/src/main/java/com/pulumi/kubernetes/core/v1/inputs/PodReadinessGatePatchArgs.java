@@ -20,14 +20,14 @@ public final class PodReadinessGatePatchArgs extends com.pulumi.resources.Resour
     public static final PodReadinessGatePatchArgs Empty = new PodReadinessGatePatchArgs();
 
     /**
-     * ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+     * conditionType refers to a condition in the pod&#39;s condition list with matching type.
      * 
      */
     @Import(name="conditionType")
     private @Nullable Output<String> conditionType;
 
     /**
-     * @return ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+     * @return conditionType refers to a condition in the pod&#39;s condition list with matching type.
      * 
      */
     public Optional<Output<String>> conditionType() {
@@ -59,7 +59,7 @@ public final class PodReadinessGatePatchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param conditionType ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+         * @param conditionType conditionType refers to a condition in the pod&#39;s condition list with matching type.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class PodReadinessGatePatchArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param conditionType ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+         * @param conditionType conditionType refers to a condition in the pod&#39;s condition list with matching type.
          * 
          * @return builder
          * 

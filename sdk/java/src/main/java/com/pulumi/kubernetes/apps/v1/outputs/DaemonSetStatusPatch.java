@@ -14,32 +14,32 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DaemonSetStatusPatch {
     /**
-     * @return Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+     * @return collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
      * 
      */
     private @Nullable Integer collisionCount;
     /**
-     * @return Represents the latest available observations of a DaemonSet&#39;s current state.
+     * @return conditions lists the latest available observations of a DaemonSet&#39;s current state.
      * 
      */
     private @Nullable List<DaemonSetConditionPatch> conditions;
     /**
-     * @return The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * @return currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     private @Nullable Integer currentNumberScheduled;
     /**
-     * @return The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * @return desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     private @Nullable Integer desiredNumberScheduled;
     /**
-     * @return The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * @return numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
      * 
      */
     private @Nullable Integer numberAvailable;
     /**
-     * @return The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * @return numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     private @Nullable Integer numberMisscheduled;
@@ -49,59 +49,59 @@ public final class DaemonSetStatusPatch {
      */
     private @Nullable Integer numberReady;
     /**
-     * @return The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * @return numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
      * 
      */
     private @Nullable Integer numberUnavailable;
     /**
-     * @return The most recent generation observed by the daemon set controller.
+     * @return observedGeneration is the most recent generation observed by the daemon set controller.
      * 
      */
     private @Nullable Integer observedGeneration;
     /**
-     * @return The total number of nodes that are running updated daemon pod
+     * @return updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
      * 
      */
     private @Nullable Integer updatedNumberScheduled;
 
     private DaemonSetStatusPatch() {}
     /**
-     * @return Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+     * @return collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
      * 
      */
     public Optional<Integer> collisionCount() {
         return Optional.ofNullable(this.collisionCount);
     }
     /**
-     * @return Represents the latest available observations of a DaemonSet&#39;s current state.
+     * @return conditions lists the latest available observations of a DaemonSet&#39;s current state.
      * 
      */
     public List<DaemonSetConditionPatch> conditions() {
         return this.conditions == null ? List.of() : this.conditions;
     }
     /**
-     * @return The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * @return currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     public Optional<Integer> currentNumberScheduled() {
         return Optional.ofNullable(this.currentNumberScheduled);
     }
     /**
-     * @return The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * @return desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     public Optional<Integer> desiredNumberScheduled() {
         return Optional.ofNullable(this.desiredNumberScheduled);
     }
     /**
-     * @return The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * @return numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
      * 
      */
     public Optional<Integer> numberAvailable() {
         return Optional.ofNullable(this.numberAvailable);
     }
     /**
-     * @return The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+     * @return numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
      * 
      */
     public Optional<Integer> numberMisscheduled() {
@@ -115,21 +115,21 @@ public final class DaemonSetStatusPatch {
         return Optional.ofNullable(this.numberReady);
     }
     /**
-     * @return The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+     * @return numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
      * 
      */
     public Optional<Integer> numberUnavailable() {
         return Optional.ofNullable(this.numberUnavailable);
     }
     /**
-     * @return The most recent generation observed by the daemon set controller.
+     * @return observedGeneration is the most recent generation observed by the daemon set controller.
      * 
      */
     public Optional<Integer> observedGeneration() {
         return Optional.ofNullable(this.observedGeneration);
     }
     /**
-     * @return The total number of nodes that are running updated daemon pod
+     * @return updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
      * 
      */
     public Optional<Integer> updatedNumberScheduled() {

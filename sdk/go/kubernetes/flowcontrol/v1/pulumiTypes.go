@@ -16,11 +16,11 @@ var _ = utilities.GetEnvOrDefault
 
 // ExemptPriorityLevelConfiguration describes the configurable aspects of the handling of exempt requests. In the mandatory exempt configuration object the values in the fields here can be modified by authorized users, unlike the rest of the `spec`.
 type ExemptPriorityLevelConfiguration struct {
-	// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+	// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 	//
 	// LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 	LendablePercent *int `pulumi:"lendablePercent"`
-	// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+	// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 	//
 	// NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 	//
@@ -41,11 +41,11 @@ type ExemptPriorityLevelConfigurationInput interface {
 
 // ExemptPriorityLevelConfiguration describes the configurable aspects of the handling of exempt requests. In the mandatory exempt configuration object the values in the fields here can be modified by authorized users, unlike the rest of the `spec`.
 type ExemptPriorityLevelConfigurationArgs struct {
-	// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+	// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 	//
 	// LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 	LendablePercent pulumi.IntPtrInput `pulumi:"lendablePercent"`
-	// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+	// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 	//
 	// NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 	//
@@ -131,14 +131,14 @@ func (o ExemptPriorityLevelConfigurationOutput) ToExemptPriorityLevelConfigurati
 	}).(ExemptPriorityLevelConfigurationPtrOutput)
 }
 
-// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 //
 // LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 func (o ExemptPriorityLevelConfigurationOutput) LendablePercent() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ExemptPriorityLevelConfiguration) *int { return v.LendablePercent }).(pulumi.IntPtrOutput)
 }
 
-// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 //
 // NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 //
@@ -171,7 +171,7 @@ func (o ExemptPriorityLevelConfigurationPtrOutput) Elem() ExemptPriorityLevelCon
 	}).(ExemptPriorityLevelConfigurationOutput)
 }
 
-// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 //
 // LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 func (o ExemptPriorityLevelConfigurationPtrOutput) LendablePercent() pulumi.IntPtrOutput {
@@ -183,7 +183,7 @@ func (o ExemptPriorityLevelConfigurationPtrOutput) LendablePercent() pulumi.IntP
 	}).(pulumi.IntPtrOutput)
 }
 
-// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 //
 // NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 //
@@ -199,11 +199,11 @@ func (o ExemptPriorityLevelConfigurationPtrOutput) NominalConcurrencyShares() pu
 
 // ExemptPriorityLevelConfiguration describes the configurable aspects of the handling of exempt requests. In the mandatory exempt configuration object the values in the fields here can be modified by authorized users, unlike the rest of the `spec`.
 type ExemptPriorityLevelConfigurationPatch struct {
-	// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+	// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 	//
 	// LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 	LendablePercent *int `pulumi:"lendablePercent"`
-	// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+	// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 	//
 	// NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 	//
@@ -224,11 +224,11 @@ type ExemptPriorityLevelConfigurationPatchInput interface {
 
 // ExemptPriorityLevelConfiguration describes the configurable aspects of the handling of exempt requests. In the mandatory exempt configuration object the values in the fields here can be modified by authorized users, unlike the rest of the `spec`.
 type ExemptPriorityLevelConfigurationPatchArgs struct {
-	// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+	// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 	//
 	// LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 	LendablePercent pulumi.IntPtrInput `pulumi:"lendablePercent"`
-	// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+	// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 	//
 	// NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 	//
@@ -314,14 +314,14 @@ func (o ExemptPriorityLevelConfigurationPatchOutput) ToExemptPriorityLevelConfig
 	}).(ExemptPriorityLevelConfigurationPatchPtrOutput)
 }
 
-// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 //
 // LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 func (o ExemptPriorityLevelConfigurationPatchOutput) LendablePercent() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ExemptPriorityLevelConfigurationPatch) *int { return v.LendablePercent }).(pulumi.IntPtrOutput)
 }
 
-// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 //
 // NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 //
@@ -354,7 +354,7 @@ func (o ExemptPriorityLevelConfigurationPatchPtrOutput) Elem() ExemptPriorityLev
 	}).(ExemptPriorityLevelConfigurationPatchOutput)
 }
 
-// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 //
 // LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 func (o ExemptPriorityLevelConfigurationPatchPtrOutput) LendablePercent() pulumi.IntPtrOutput {
@@ -366,7 +366,7 @@ func (o ExemptPriorityLevelConfigurationPatchPtrOutput) LendablePercent() pulumi
 	}).(pulumi.IntPtrOutput)
 }
 
-// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 //
 // NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 //
@@ -382,7 +382,7 @@ func (o ExemptPriorityLevelConfigurationPatchPtrOutput) NominalConcurrencyShares
 
 // FlowDistinguisherMethod specifies the method of a flow distinguisher.
 type FlowDistinguisherMethod struct {
-	// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+	// type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
 	Type string `pulumi:"type"`
 }
 
@@ -399,7 +399,7 @@ type FlowDistinguisherMethodInput interface {
 
 // FlowDistinguisherMethod specifies the method of a flow distinguisher.
 type FlowDistinguisherMethodArgs struct {
-	// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+	// type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -481,7 +481,7 @@ func (o FlowDistinguisherMethodOutput) ToFlowDistinguisherMethodPtrOutputWithCon
 	}).(FlowDistinguisherMethodPtrOutput)
 }
 
-// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+// type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
 func (o FlowDistinguisherMethodOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v FlowDistinguisherMethod) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -510,7 +510,7 @@ func (o FlowDistinguisherMethodPtrOutput) Elem() FlowDistinguisherMethodOutput {
 	}).(FlowDistinguisherMethodOutput)
 }
 
-// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+// type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
 func (o FlowDistinguisherMethodPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FlowDistinguisherMethod) *string {
 		if v == nil {
@@ -522,7 +522,7 @@ func (o FlowDistinguisherMethodPtrOutput) Type() pulumi.StringPtrOutput {
 
 // FlowDistinguisherMethod specifies the method of a flow distinguisher.
 type FlowDistinguisherMethodPatch struct {
-	// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+	// type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
 	Type *string `pulumi:"type"`
 }
 
@@ -539,7 +539,7 @@ type FlowDistinguisherMethodPatchInput interface {
 
 // FlowDistinguisherMethod specifies the method of a flow distinguisher.
 type FlowDistinguisherMethodPatchArgs struct {
-	// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+	// type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -621,7 +621,7 @@ func (o FlowDistinguisherMethodPatchOutput) ToFlowDistinguisherMethodPatchPtrOut
 	}).(FlowDistinguisherMethodPatchPtrOutput)
 }
 
-// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+// type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
 func (o FlowDistinguisherMethodPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowDistinguisherMethodPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -650,7 +650,7 @@ func (o FlowDistinguisherMethodPatchPtrOutput) Elem() FlowDistinguisherMethodPat
 	}).(FlowDistinguisherMethodPatchOutput)
 }
 
-// `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+// type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
 func (o FlowDistinguisherMethodPatchPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FlowDistinguisherMethodPatch) *string {
 		if v == nil {
@@ -666,11 +666,11 @@ type FlowSchemaType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// `spec` is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec FlowSchemaSpec `pulumi:"spec"`
-	// `status` is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *FlowSchemaStatus `pulumi:"status"`
 }
 
@@ -691,11 +691,11 @@ type FlowSchemaTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// `spec` is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec FlowSchemaSpecInput `pulumi:"spec"`
-	// `status` is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status FlowSchemaStatusPtrInput `pulumi:"status"`
 }
 
@@ -761,17 +761,17 @@ func (o FlowSchemaTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o FlowSchemaTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v FlowSchemaType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// `spec` is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o FlowSchemaTypeOutput) Spec() FlowSchemaSpecOutput {
 	return o.ApplyT(func(v FlowSchemaType) FlowSchemaSpec { return v.Spec }).(FlowSchemaSpecOutput)
 }
 
-// `status` is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o FlowSchemaTypeOutput) Status() FlowSchemaStatusPtrOutput {
 	return o.ApplyT(func(v FlowSchemaType) *FlowSchemaStatus { return v.Status }).(FlowSchemaStatusPtrOutput)
 }
@@ -798,15 +798,15 @@ func (o FlowSchemaTypeArrayOutput) Index(i pulumi.IntInput) FlowSchemaTypeOutput
 
 // FlowSchemaCondition describes conditions for a FlowSchema.
 type FlowSchemaCondition struct {
-	// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// `message` is a human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
 	Message *string `pulumi:"message"`
-	// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+	// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 	Status *string `pulumi:"status"`
-	// `type` is the type of the condition. Required.
+	// type is the type of the condition. Required.
 	Type string `pulumi:"type"`
 }
 
@@ -823,15 +823,15 @@ type FlowSchemaConditionInput interface {
 
 // FlowSchemaCondition describes conditions for a FlowSchema.
 type FlowSchemaConditionArgs struct {
-	// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// `message` is a human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+	// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// `type` is the type of the condition. Required.
+	// type is the type of the condition. Required.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -887,27 +887,27 @@ func (o FlowSchemaConditionOutput) ToFlowSchemaConditionOutputWithContext(ctx co
 	return o
 }
 
-// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o FlowSchemaConditionOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaCondition) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// `message` is a human-readable message indicating details about last transition.
+// message is a human-readable message indicating details about last transition.
 func (o FlowSchemaConditionOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaCondition) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 func (o FlowSchemaConditionOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaCondition) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 func (o FlowSchemaConditionOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaCondition) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// `type` is the type of the condition. Required.
+// type is the type of the condition. Required.
 func (o FlowSchemaConditionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v FlowSchemaCondition) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -934,15 +934,15 @@ func (o FlowSchemaConditionArrayOutput) Index(i pulumi.IntInput) FlowSchemaCondi
 
 // FlowSchemaCondition describes conditions for a FlowSchema.
 type FlowSchemaConditionPatch struct {
-	// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// `message` is a human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
 	Message *string `pulumi:"message"`
-	// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+	// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 	Status *string `pulumi:"status"`
-	// `type` is the type of the condition. Required.
+	// type is the type of the condition. Required.
 	Type *string `pulumi:"type"`
 }
 
@@ -959,15 +959,15 @@ type FlowSchemaConditionPatchInput interface {
 
 // FlowSchemaCondition describes conditions for a FlowSchema.
 type FlowSchemaConditionPatchArgs struct {
-	// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// `message` is a human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+	// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// `type` is the type of the condition. Required.
+	// type is the type of the condition. Required.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -1023,27 +1023,27 @@ func (o FlowSchemaConditionPatchOutput) ToFlowSchemaConditionPatchOutputWithCont
 	return o
 }
 
-// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o FlowSchemaConditionPatchOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaConditionPatch) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// `message` is a human-readable message indicating details about last transition.
+// message is a human-readable message indicating details about last transition.
 func (o FlowSchemaConditionPatchOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaConditionPatch) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 func (o FlowSchemaConditionPatchOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaConditionPatch) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 func (o FlowSchemaConditionPatchOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaConditionPatch) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// `type` is the type of the condition. Required.
+// type is the type of the condition. Required.
 func (o FlowSchemaConditionPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaConditionPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -1156,11 +1156,11 @@ type FlowSchemaPatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// `spec` is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec *FlowSchemaSpecPatch `pulumi:"spec"`
-	// `status` is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *FlowSchemaStatusPatch `pulumi:"status"`
 }
 
@@ -1181,11 +1181,11 @@ type FlowSchemaPatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// `spec` is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec FlowSchemaSpecPatchPtrInput `pulumi:"spec"`
-	// `status` is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status FlowSchemaStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -1226,30 +1226,30 @@ func (o FlowSchemaPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v FlowSchemaPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o FlowSchemaPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v FlowSchemaPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// `spec` is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o FlowSchemaPatchTypeOutput) Spec() FlowSchemaSpecPatchPtrOutput {
 	return o.ApplyT(func(v FlowSchemaPatchType) *FlowSchemaSpecPatch { return v.Spec }).(FlowSchemaSpecPatchPtrOutput)
 }
 
-// `status` is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o FlowSchemaPatchTypeOutput) Status() FlowSchemaStatusPatchPtrOutput {
 	return o.ApplyT(func(v FlowSchemaPatchType) *FlowSchemaStatusPatch { return v.Status }).(FlowSchemaStatusPatchPtrOutput)
 }
 
 // FlowSchemaSpec describes how the FlowSchema's specification looks like.
 type FlowSchemaSpec struct {
-	// `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+	// distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
 	DistinguisherMethod *FlowDistinguisherMethod `pulumi:"distinguisherMethod"`
-	// `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+	// matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
 	MatchingPrecedence *int `pulumi:"matchingPrecedence"`
-	// `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+	// priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
 	PriorityLevelConfiguration PriorityLevelConfigurationReference `pulumi:"priorityLevelConfiguration"`
-	// `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+	// rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
 	Rules []PolicyRulesWithSubjects `pulumi:"rules"`
 }
 
@@ -1266,13 +1266,13 @@ type FlowSchemaSpecInput interface {
 
 // FlowSchemaSpec describes how the FlowSchema's specification looks like.
 type FlowSchemaSpecArgs struct {
-	// `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+	// distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
 	DistinguisherMethod FlowDistinguisherMethodPtrInput `pulumi:"distinguisherMethod"`
-	// `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+	// matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
 	MatchingPrecedence pulumi.IntPtrInput `pulumi:"matchingPrecedence"`
-	// `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+	// priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
 	PriorityLevelConfiguration PriorityLevelConfigurationReferenceInput `pulumi:"priorityLevelConfiguration"`
-	// `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+	// rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
 	Rules PolicyRulesWithSubjectsArrayInput `pulumi:"rules"`
 }
 
@@ -1303,35 +1303,35 @@ func (o FlowSchemaSpecOutput) ToFlowSchemaSpecOutputWithContext(ctx context.Cont
 	return o
 }
 
-// `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+// distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
 func (o FlowSchemaSpecOutput) DistinguisherMethod() FlowDistinguisherMethodPtrOutput {
 	return o.ApplyT(func(v FlowSchemaSpec) *FlowDistinguisherMethod { return v.DistinguisherMethod }).(FlowDistinguisherMethodPtrOutput)
 }
 
-// `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+// matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
 func (o FlowSchemaSpecOutput) MatchingPrecedence() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v FlowSchemaSpec) *int { return v.MatchingPrecedence }).(pulumi.IntPtrOutput)
 }
 
-// `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+// priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
 func (o FlowSchemaSpecOutput) PriorityLevelConfiguration() PriorityLevelConfigurationReferenceOutput {
 	return o.ApplyT(func(v FlowSchemaSpec) PriorityLevelConfigurationReference { return v.PriorityLevelConfiguration }).(PriorityLevelConfigurationReferenceOutput)
 }
 
-// `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+// rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
 func (o FlowSchemaSpecOutput) Rules() PolicyRulesWithSubjectsArrayOutput {
 	return o.ApplyT(func(v FlowSchemaSpec) []PolicyRulesWithSubjects { return v.Rules }).(PolicyRulesWithSubjectsArrayOutput)
 }
 
 // FlowSchemaSpec describes how the FlowSchema's specification looks like.
 type FlowSchemaSpecPatch struct {
-	// `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+	// distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
 	DistinguisherMethod *FlowDistinguisherMethodPatch `pulumi:"distinguisherMethod"`
-	// `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+	// matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
 	MatchingPrecedence *int `pulumi:"matchingPrecedence"`
-	// `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+	// priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
 	PriorityLevelConfiguration *PriorityLevelConfigurationReferencePatch `pulumi:"priorityLevelConfiguration"`
-	// `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+	// rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
 	Rules []PolicyRulesWithSubjectsPatch `pulumi:"rules"`
 }
 
@@ -1348,13 +1348,13 @@ type FlowSchemaSpecPatchInput interface {
 
 // FlowSchemaSpec describes how the FlowSchema's specification looks like.
 type FlowSchemaSpecPatchArgs struct {
-	// `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+	// distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
 	DistinguisherMethod FlowDistinguisherMethodPatchPtrInput `pulumi:"distinguisherMethod"`
-	// `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+	// matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
 	MatchingPrecedence pulumi.IntPtrInput `pulumi:"matchingPrecedence"`
-	// `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+	// priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
 	PriorityLevelConfiguration PriorityLevelConfigurationReferencePatchPtrInput `pulumi:"priorityLevelConfiguration"`
-	// `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+	// rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
 	Rules PolicyRulesWithSubjectsPatchArrayInput `pulumi:"rules"`
 }
 
@@ -1436,24 +1436,24 @@ func (o FlowSchemaSpecPatchOutput) ToFlowSchemaSpecPatchPtrOutputWithContext(ctx
 	}).(FlowSchemaSpecPatchPtrOutput)
 }
 
-// `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+// distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
 func (o FlowSchemaSpecPatchOutput) DistinguisherMethod() FlowDistinguisherMethodPatchPtrOutput {
 	return o.ApplyT(func(v FlowSchemaSpecPatch) *FlowDistinguisherMethodPatch { return v.DistinguisherMethod }).(FlowDistinguisherMethodPatchPtrOutput)
 }
 
-// `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+// matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
 func (o FlowSchemaSpecPatchOutput) MatchingPrecedence() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v FlowSchemaSpecPatch) *int { return v.MatchingPrecedence }).(pulumi.IntPtrOutput)
 }
 
-// `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+// priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
 func (o FlowSchemaSpecPatchOutput) PriorityLevelConfiguration() PriorityLevelConfigurationReferencePatchPtrOutput {
 	return o.ApplyT(func(v FlowSchemaSpecPatch) *PriorityLevelConfigurationReferencePatch {
 		return v.PriorityLevelConfiguration
 	}).(PriorityLevelConfigurationReferencePatchPtrOutput)
 }
 
-// `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+// rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
 func (o FlowSchemaSpecPatchOutput) Rules() PolicyRulesWithSubjectsPatchArrayOutput {
 	return o.ApplyT(func(v FlowSchemaSpecPatch) []PolicyRulesWithSubjectsPatch { return v.Rules }).(PolicyRulesWithSubjectsPatchArrayOutput)
 }
@@ -1482,7 +1482,7 @@ func (o FlowSchemaSpecPatchPtrOutput) Elem() FlowSchemaSpecPatchOutput {
 	}).(FlowSchemaSpecPatchOutput)
 }
 
-// `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+// distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
 func (o FlowSchemaSpecPatchPtrOutput) DistinguisherMethod() FlowDistinguisherMethodPatchPtrOutput {
 	return o.ApplyT(func(v *FlowSchemaSpecPatch) *FlowDistinguisherMethodPatch {
 		if v == nil {
@@ -1492,7 +1492,7 @@ func (o FlowSchemaSpecPatchPtrOutput) DistinguisherMethod() FlowDistinguisherMet
 	}).(FlowDistinguisherMethodPatchPtrOutput)
 }
 
-// `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+// matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
 func (o FlowSchemaSpecPatchPtrOutput) MatchingPrecedence() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *FlowSchemaSpecPatch) *int {
 		if v == nil {
@@ -1502,7 +1502,7 @@ func (o FlowSchemaSpecPatchPtrOutput) MatchingPrecedence() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+// priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
 func (o FlowSchemaSpecPatchPtrOutput) PriorityLevelConfiguration() PriorityLevelConfigurationReferencePatchPtrOutput {
 	return o.ApplyT(func(v *FlowSchemaSpecPatch) *PriorityLevelConfigurationReferencePatch {
 		if v == nil {
@@ -1512,7 +1512,7 @@ func (o FlowSchemaSpecPatchPtrOutput) PriorityLevelConfiguration() PriorityLevel
 	}).(PriorityLevelConfigurationReferencePatchPtrOutput)
 }
 
-// `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+// rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
 func (o FlowSchemaSpecPatchPtrOutput) Rules() PolicyRulesWithSubjectsPatchArrayOutput {
 	return o.ApplyT(func(v *FlowSchemaSpecPatch) []PolicyRulesWithSubjectsPatch {
 		if v == nil {
@@ -2084,9 +2084,9 @@ func (o GroupSubjectPatchPtrOutput) Name() pulumi.StringPtrOutput {
 
 // LimitResponse defines how to handle requests that can not be executed right now.
 type LimitResponse struct {
-	// `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+	// queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
 	Queuing *QueuingConfiguration `pulumi:"queuing"`
-	// `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+	// type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
 	Type string `pulumi:"type"`
 }
 
@@ -2103,9 +2103,9 @@ type LimitResponseInput interface {
 
 // LimitResponse defines how to handle requests that can not be executed right now.
 type LimitResponseArgs struct {
-	// `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+	// queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
 	Queuing QueuingConfigurationPtrInput `pulumi:"queuing"`
-	// `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+	// type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -2187,12 +2187,12 @@ func (o LimitResponseOutput) ToLimitResponsePtrOutputWithContext(ctx context.Con
 	}).(LimitResponsePtrOutput)
 }
 
-// `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+// queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
 func (o LimitResponseOutput) Queuing() QueuingConfigurationPtrOutput {
 	return o.ApplyT(func(v LimitResponse) *QueuingConfiguration { return v.Queuing }).(QueuingConfigurationPtrOutput)
 }
 
-// `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+// type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
 func (o LimitResponseOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LimitResponse) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -2221,7 +2221,7 @@ func (o LimitResponsePtrOutput) Elem() LimitResponseOutput {
 	}).(LimitResponseOutput)
 }
 
-// `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+// queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
 func (o LimitResponsePtrOutput) Queuing() QueuingConfigurationPtrOutput {
 	return o.ApplyT(func(v *LimitResponse) *QueuingConfiguration {
 		if v == nil {
@@ -2231,7 +2231,7 @@ func (o LimitResponsePtrOutput) Queuing() QueuingConfigurationPtrOutput {
 	}).(QueuingConfigurationPtrOutput)
 }
 
-// `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+// type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
 func (o LimitResponsePtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LimitResponse) *string {
 		if v == nil {
@@ -2243,9 +2243,9 @@ func (o LimitResponsePtrOutput) Type() pulumi.StringPtrOutput {
 
 // LimitResponse defines how to handle requests that can not be executed right now.
 type LimitResponsePatch struct {
-	// `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+	// queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
 	Queuing *QueuingConfigurationPatch `pulumi:"queuing"`
-	// `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+	// type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
 	Type *string `pulumi:"type"`
 }
 
@@ -2262,9 +2262,9 @@ type LimitResponsePatchInput interface {
 
 // LimitResponse defines how to handle requests that can not be executed right now.
 type LimitResponsePatchArgs struct {
-	// `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+	// queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
 	Queuing QueuingConfigurationPatchPtrInput `pulumi:"queuing"`
-	// `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+	// type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -2346,12 +2346,12 @@ func (o LimitResponsePatchOutput) ToLimitResponsePatchPtrOutputWithContext(ctx c
 	}).(LimitResponsePatchPtrOutput)
 }
 
-// `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+// queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
 func (o LimitResponsePatchOutput) Queuing() QueuingConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v LimitResponsePatch) *QueuingConfigurationPatch { return v.Queuing }).(QueuingConfigurationPatchPtrOutput)
 }
 
-// `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+// type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
 func (o LimitResponsePatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LimitResponsePatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -2380,7 +2380,7 @@ func (o LimitResponsePatchPtrOutput) Elem() LimitResponsePatchOutput {
 	}).(LimitResponsePatchOutput)
 }
 
-// `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+// queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
 func (o LimitResponsePatchPtrOutput) Queuing() QueuingConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v *LimitResponsePatch) *QueuingConfigurationPatch {
 		if v == nil {
@@ -2390,7 +2390,7 @@ func (o LimitResponsePatchPtrOutput) Queuing() QueuingConfigurationPatchPtrOutpu
 	}).(QueuingConfigurationPatchPtrOutput)
 }
 
-// `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+// type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
 func (o LimitResponsePatchPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LimitResponsePatch) *string {
 		if v == nil {
@@ -2404,19 +2404,19 @@ func (o LimitResponsePatchPtrOutput) Type() pulumi.StringPtrOutput {
 //   - How are requests for this priority level limited?
 //   - What should be done with requests that exceed the limit?
 type LimitedPriorityLevelConfiguration struct {
-	// `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+	// borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 	//
 	// BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 	//
 	// The value of this field can be more than 100, implying that this priority level can borrow a number of seats that is greater than its own nominal concurrency limit (NominalCL). When this field is left `nil`, the limit is effectively infinite.
 	BorrowingLimitPercent *int `pulumi:"borrowingLimitPercent"`
-	// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+	// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 	//
 	// LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 	LendablePercent *int `pulumi:"lendablePercent"`
-	// `limitResponse` indicates what to do with requests that can not be executed right now
+	// limitResponse indicates what to do with requests that can not be executed right now
 	LimitResponse LimitResponse `pulumi:"limitResponse"`
-	// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+	// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 	//
 	// NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 	//
@@ -2443,19 +2443,19 @@ type LimitedPriorityLevelConfigurationInput interface {
 //   - How are requests for this priority level limited?
 //   - What should be done with requests that exceed the limit?
 type LimitedPriorityLevelConfigurationArgs struct {
-	// `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+	// borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 	//
 	// BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 	//
 	// The value of this field can be more than 100, implying that this priority level can borrow a number of seats that is greater than its own nominal concurrency limit (NominalCL). When this field is left `nil`, the limit is effectively infinite.
 	BorrowingLimitPercent pulumi.IntPtrInput `pulumi:"borrowingLimitPercent"`
-	// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+	// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 	//
 	// LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 	LendablePercent pulumi.IntPtrInput `pulumi:"lendablePercent"`
-	// `limitResponse` indicates what to do with requests that can not be executed right now
+	// limitResponse indicates what to do with requests that can not be executed right now
 	LimitResponse LimitResponseInput `pulumi:"limitResponse"`
-	// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+	// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 	//
 	// NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 	//
@@ -2547,7 +2547,7 @@ func (o LimitedPriorityLevelConfigurationOutput) ToLimitedPriorityLevelConfigura
 	}).(LimitedPriorityLevelConfigurationPtrOutput)
 }
 
-// `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+// borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 //
 // BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 //
@@ -2556,19 +2556,19 @@ func (o LimitedPriorityLevelConfigurationOutput) BorrowingLimitPercent() pulumi.
 	return o.ApplyT(func(v LimitedPriorityLevelConfiguration) *int { return v.BorrowingLimitPercent }).(pulumi.IntPtrOutput)
 }
 
-// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 //
 // LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 func (o LimitedPriorityLevelConfigurationOutput) LendablePercent() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LimitedPriorityLevelConfiguration) *int { return v.LendablePercent }).(pulumi.IntPtrOutput)
 }
 
-// `limitResponse` indicates what to do with requests that can not be executed right now
+// limitResponse indicates what to do with requests that can not be executed right now
 func (o LimitedPriorityLevelConfigurationOutput) LimitResponse() LimitResponseOutput {
 	return o.ApplyT(func(v LimitedPriorityLevelConfiguration) LimitResponse { return v.LimitResponse }).(LimitResponseOutput)
 }
 
-// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 //
 // NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 //
@@ -2605,7 +2605,7 @@ func (o LimitedPriorityLevelConfigurationPtrOutput) Elem() LimitedPriorityLevelC
 	}).(LimitedPriorityLevelConfigurationOutput)
 }
 
-// `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+// borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 //
 // BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 //
@@ -2619,7 +2619,7 @@ func (o LimitedPriorityLevelConfigurationPtrOutput) BorrowingLimitPercent() pulu
 	}).(pulumi.IntPtrOutput)
 }
 
-// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 //
 // LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 func (o LimitedPriorityLevelConfigurationPtrOutput) LendablePercent() pulumi.IntPtrOutput {
@@ -2631,7 +2631,7 @@ func (o LimitedPriorityLevelConfigurationPtrOutput) LendablePercent() pulumi.Int
 	}).(pulumi.IntPtrOutput)
 }
 
-// `limitResponse` indicates what to do with requests that can not be executed right now
+// limitResponse indicates what to do with requests that can not be executed right now
 func (o LimitedPriorityLevelConfigurationPtrOutput) LimitResponse() LimitResponsePtrOutput {
 	return o.ApplyT(func(v *LimitedPriorityLevelConfiguration) *LimitResponse {
 		if v == nil {
@@ -2641,7 +2641,7 @@ func (o LimitedPriorityLevelConfigurationPtrOutput) LimitResponse() LimitRespons
 	}).(LimitResponsePtrOutput)
 }
 
-// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 //
 // NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 //
@@ -2663,19 +2663,19 @@ func (o LimitedPriorityLevelConfigurationPtrOutput) NominalConcurrencyShares() p
 //   - How are requests for this priority level limited?
 //   - What should be done with requests that exceed the limit?
 type LimitedPriorityLevelConfigurationPatch struct {
-	// `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+	// borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 	//
 	// BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 	//
 	// The value of this field can be more than 100, implying that this priority level can borrow a number of seats that is greater than its own nominal concurrency limit (NominalCL). When this field is left `nil`, the limit is effectively infinite.
 	BorrowingLimitPercent *int `pulumi:"borrowingLimitPercent"`
-	// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+	// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 	//
 	// LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 	LendablePercent *int `pulumi:"lendablePercent"`
-	// `limitResponse` indicates what to do with requests that can not be executed right now
+	// limitResponse indicates what to do with requests that can not be executed right now
 	LimitResponse *LimitResponsePatch `pulumi:"limitResponse"`
-	// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+	// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 	//
 	// NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 	//
@@ -2702,19 +2702,19 @@ type LimitedPriorityLevelConfigurationPatchInput interface {
 //   - How are requests for this priority level limited?
 //   - What should be done with requests that exceed the limit?
 type LimitedPriorityLevelConfigurationPatchArgs struct {
-	// `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+	// borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 	//
 	// BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 	//
 	// The value of this field can be more than 100, implying that this priority level can borrow a number of seats that is greater than its own nominal concurrency limit (NominalCL). When this field is left `nil`, the limit is effectively infinite.
 	BorrowingLimitPercent pulumi.IntPtrInput `pulumi:"borrowingLimitPercent"`
-	// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+	// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 	//
 	// LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 	LendablePercent pulumi.IntPtrInput `pulumi:"lendablePercent"`
-	// `limitResponse` indicates what to do with requests that can not be executed right now
+	// limitResponse indicates what to do with requests that can not be executed right now
 	LimitResponse LimitResponsePatchPtrInput `pulumi:"limitResponse"`
-	// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+	// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 	//
 	// NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 	//
@@ -2806,7 +2806,7 @@ func (o LimitedPriorityLevelConfigurationPatchOutput) ToLimitedPriorityLevelConf
 	}).(LimitedPriorityLevelConfigurationPatchPtrOutput)
 }
 
-// `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+// borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 //
 // BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 //
@@ -2815,19 +2815,19 @@ func (o LimitedPriorityLevelConfigurationPatchOutput) BorrowingLimitPercent() pu
 	return o.ApplyT(func(v LimitedPriorityLevelConfigurationPatch) *int { return v.BorrowingLimitPercent }).(pulumi.IntPtrOutput)
 }
 
-// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 //
 // LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 func (o LimitedPriorityLevelConfigurationPatchOutput) LendablePercent() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LimitedPriorityLevelConfigurationPatch) *int { return v.LendablePercent }).(pulumi.IntPtrOutput)
 }
 
-// `limitResponse` indicates what to do with requests that can not be executed right now
+// limitResponse indicates what to do with requests that can not be executed right now
 func (o LimitedPriorityLevelConfigurationPatchOutput) LimitResponse() LimitResponsePatchPtrOutput {
 	return o.ApplyT(func(v LimitedPriorityLevelConfigurationPatch) *LimitResponsePatch { return v.LimitResponse }).(LimitResponsePatchPtrOutput)
 }
 
-// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 //
 // NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 //
@@ -2864,7 +2864,7 @@ func (o LimitedPriorityLevelConfigurationPatchPtrOutput) Elem() LimitedPriorityL
 	}).(LimitedPriorityLevelConfigurationPatchOutput)
 }
 
-// `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+// borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 //
 // BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 //
@@ -2878,7 +2878,7 @@ func (o LimitedPriorityLevelConfigurationPatchPtrOutput) BorrowingLimitPercent()
 	}).(pulumi.IntPtrOutput)
 }
 
-// `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+// lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 //
 // LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 func (o LimitedPriorityLevelConfigurationPatchPtrOutput) LendablePercent() pulumi.IntPtrOutput {
@@ -2890,7 +2890,7 @@ func (o LimitedPriorityLevelConfigurationPatchPtrOutput) LendablePercent() pulum
 	}).(pulumi.IntPtrOutput)
 }
 
-// `limitResponse` indicates what to do with requests that can not be executed right now
+// limitResponse indicates what to do with requests that can not be executed right now
 func (o LimitedPriorityLevelConfigurationPatchPtrOutput) LimitResponse() LimitResponsePatchPtrOutput {
 	return o.ApplyT(func(v *LimitedPriorityLevelConfigurationPatch) *LimitResponsePatch {
 		if v == nil {
@@ -2900,7 +2900,7 @@ func (o LimitedPriorityLevelConfigurationPatchPtrOutput) LimitResponse() LimitRe
 	}).(LimitResponsePatchPtrOutput)
 }
 
-// `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+// nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 //
 // NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 //
@@ -2920,7 +2920,7 @@ func (o LimitedPriorityLevelConfigurationPatchPtrOutput) NominalConcurrencyShare
 
 // NonResourcePolicyRule is a predicate that matches non-resource requests according to their verb and the target non-resource URL. A NonResourcePolicyRule matches a request if and only if both (a) at least one member of verbs matches the request and (b) at least one member of nonResourceURLs matches the request.
 type NonResourcePolicyRule struct {
-	// `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+	// nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
 	//   - "/healthz" is legal
 	//   - "/hea*" is illegal
 	//   - "/hea" is legal but matches nothing
@@ -2928,7 +2928,7 @@ type NonResourcePolicyRule struct {
 	//   - "/healthz/*" matches all per-component health checks.
 	//     "*" matches all non-resource urls. if it is present, it must be the only entry. Required.
 	NonResourceURLs []string `pulumi:"nonResourceURLs"`
-	// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+	// verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
 	Verbs []string `pulumi:"verbs"`
 }
 
@@ -2945,7 +2945,7 @@ type NonResourcePolicyRuleInput interface {
 
 // NonResourcePolicyRule is a predicate that matches non-resource requests according to their verb and the target non-resource URL. A NonResourcePolicyRule matches a request if and only if both (a) at least one member of verbs matches the request and (b) at least one member of nonResourceURLs matches the request.
 type NonResourcePolicyRuleArgs struct {
-	// `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+	// nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
 	//   - "/healthz" is legal
 	//   - "/hea*" is illegal
 	//   - "/hea" is legal but matches nothing
@@ -2953,7 +2953,7 @@ type NonResourcePolicyRuleArgs struct {
 	//   - "/healthz/*" matches all per-component health checks.
 	//     "*" matches all non-resource urls. if it is present, it must be the only entry. Required.
 	NonResourceURLs pulumi.StringArrayInput `pulumi:"nonResourceURLs"`
-	// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+	// verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
 	Verbs pulumi.StringArrayInput `pulumi:"verbs"`
 }
 
@@ -3009,7 +3009,7 @@ func (o NonResourcePolicyRuleOutput) ToNonResourcePolicyRuleOutputWithContext(ct
 	return o
 }
 
-// `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+// nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
 //   - "/healthz" is legal
 //   - "/hea*" is illegal
 //   - "/hea" is legal but matches nothing
@@ -3020,7 +3020,7 @@ func (o NonResourcePolicyRuleOutput) NonResourceURLs() pulumi.StringArrayOutput 
 	return o.ApplyT(func(v NonResourcePolicyRule) []string { return v.NonResourceURLs }).(pulumi.StringArrayOutput)
 }
 
-// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+// verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
 func (o NonResourcePolicyRuleOutput) Verbs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v NonResourcePolicyRule) []string { return v.Verbs }).(pulumi.StringArrayOutput)
 }
@@ -3047,7 +3047,7 @@ func (o NonResourcePolicyRuleArrayOutput) Index(i pulumi.IntInput) NonResourcePo
 
 // NonResourcePolicyRule is a predicate that matches non-resource requests according to their verb and the target non-resource URL. A NonResourcePolicyRule matches a request if and only if both (a) at least one member of verbs matches the request and (b) at least one member of nonResourceURLs matches the request.
 type NonResourcePolicyRulePatch struct {
-	// `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+	// nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
 	//   - "/healthz" is legal
 	//   - "/hea*" is illegal
 	//   - "/hea" is legal but matches nothing
@@ -3055,7 +3055,7 @@ type NonResourcePolicyRulePatch struct {
 	//   - "/healthz/*" matches all per-component health checks.
 	//     "*" matches all non-resource urls. if it is present, it must be the only entry. Required.
 	NonResourceURLs []string `pulumi:"nonResourceURLs"`
-	// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+	// verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
 	Verbs []string `pulumi:"verbs"`
 }
 
@@ -3072,7 +3072,7 @@ type NonResourcePolicyRulePatchInput interface {
 
 // NonResourcePolicyRule is a predicate that matches non-resource requests according to their verb and the target non-resource URL. A NonResourcePolicyRule matches a request if and only if both (a) at least one member of verbs matches the request and (b) at least one member of nonResourceURLs matches the request.
 type NonResourcePolicyRulePatchArgs struct {
-	// `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+	// nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
 	//   - "/healthz" is legal
 	//   - "/hea*" is illegal
 	//   - "/hea" is legal but matches nothing
@@ -3080,7 +3080,7 @@ type NonResourcePolicyRulePatchArgs struct {
 	//   - "/healthz/*" matches all per-component health checks.
 	//     "*" matches all non-resource urls. if it is present, it must be the only entry. Required.
 	NonResourceURLs pulumi.StringArrayInput `pulumi:"nonResourceURLs"`
-	// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+	// verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
 	Verbs pulumi.StringArrayInput `pulumi:"verbs"`
 }
 
@@ -3136,7 +3136,7 @@ func (o NonResourcePolicyRulePatchOutput) ToNonResourcePolicyRulePatchOutputWith
 	return o
 }
 
-// `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+// nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
 //   - "/healthz" is legal
 //   - "/hea*" is illegal
 //   - "/hea" is legal but matches nothing
@@ -3147,7 +3147,7 @@ func (o NonResourcePolicyRulePatchOutput) NonResourceURLs() pulumi.StringArrayOu
 	return o.ApplyT(func(v NonResourcePolicyRulePatch) []string { return v.NonResourceURLs }).(pulumi.StringArrayOutput)
 }
 
-// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+// verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
 func (o NonResourcePolicyRulePatchOutput) Verbs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v NonResourcePolicyRulePatch) []string { return v.Verbs }).(pulumi.StringArrayOutput)
 }
@@ -3174,9 +3174,9 @@ func (o NonResourcePolicyRulePatchArrayOutput) Index(i pulumi.IntInput) NonResou
 
 // PolicyRulesWithSubjects prescribes a test that applies to a request to an apiserver. The test considers the subject making the request, the verb being requested, and the resource to be acted upon. This PolicyRulesWithSubjects matches a request if and only if both (a) at least one member of subjects matches the request and (b) at least one member of resourceRules or nonResourceRules matches the request.
 type PolicyRulesWithSubjects struct {
-	// `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+	// nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
 	NonResourceRules []NonResourcePolicyRule `pulumi:"nonResourceRules"`
-	// `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+	// resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
 	ResourceRules []ResourcePolicyRule `pulumi:"resourceRules"`
 	// subjects is the list of normal user, serviceaccount, or group that this rule cares about. There must be at least one member in this slice. A slice that includes both the system:authenticated and system:unauthenticated user groups matches every request. Required.
 	Subjects []Subject `pulumi:"subjects"`
@@ -3195,9 +3195,9 @@ type PolicyRulesWithSubjectsInput interface {
 
 // PolicyRulesWithSubjects prescribes a test that applies to a request to an apiserver. The test considers the subject making the request, the verb being requested, and the resource to be acted upon. This PolicyRulesWithSubjects matches a request if and only if both (a) at least one member of subjects matches the request and (b) at least one member of resourceRules or nonResourceRules matches the request.
 type PolicyRulesWithSubjectsArgs struct {
-	// `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+	// nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
 	NonResourceRules NonResourcePolicyRuleArrayInput `pulumi:"nonResourceRules"`
-	// `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+	// resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
 	ResourceRules ResourcePolicyRuleArrayInput `pulumi:"resourceRules"`
 	// subjects is the list of normal user, serviceaccount, or group that this rule cares about. There must be at least one member in this slice. A slice that includes both the system:authenticated and system:unauthenticated user groups matches every request. Required.
 	Subjects SubjectArrayInput `pulumi:"subjects"`
@@ -3255,12 +3255,12 @@ func (o PolicyRulesWithSubjectsOutput) ToPolicyRulesWithSubjectsOutputWithContex
 	return o
 }
 
-// `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+// nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
 func (o PolicyRulesWithSubjectsOutput) NonResourceRules() NonResourcePolicyRuleArrayOutput {
 	return o.ApplyT(func(v PolicyRulesWithSubjects) []NonResourcePolicyRule { return v.NonResourceRules }).(NonResourcePolicyRuleArrayOutput)
 }
 
-// `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+// resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
 func (o PolicyRulesWithSubjectsOutput) ResourceRules() ResourcePolicyRuleArrayOutput {
 	return o.ApplyT(func(v PolicyRulesWithSubjects) []ResourcePolicyRule { return v.ResourceRules }).(ResourcePolicyRuleArrayOutput)
 }
@@ -3292,9 +3292,9 @@ func (o PolicyRulesWithSubjectsArrayOutput) Index(i pulumi.IntInput) PolicyRules
 
 // PolicyRulesWithSubjects prescribes a test that applies to a request to an apiserver. The test considers the subject making the request, the verb being requested, and the resource to be acted upon. This PolicyRulesWithSubjects matches a request if and only if both (a) at least one member of subjects matches the request and (b) at least one member of resourceRules or nonResourceRules matches the request.
 type PolicyRulesWithSubjectsPatch struct {
-	// `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+	// nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
 	NonResourceRules []NonResourcePolicyRulePatch `pulumi:"nonResourceRules"`
-	// `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+	// resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
 	ResourceRules []ResourcePolicyRulePatch `pulumi:"resourceRules"`
 	// subjects is the list of normal user, serviceaccount, or group that this rule cares about. There must be at least one member in this slice. A slice that includes both the system:authenticated and system:unauthenticated user groups matches every request. Required.
 	Subjects []SubjectPatch `pulumi:"subjects"`
@@ -3313,9 +3313,9 @@ type PolicyRulesWithSubjectsPatchInput interface {
 
 // PolicyRulesWithSubjects prescribes a test that applies to a request to an apiserver. The test considers the subject making the request, the verb being requested, and the resource to be acted upon. This PolicyRulesWithSubjects matches a request if and only if both (a) at least one member of subjects matches the request and (b) at least one member of resourceRules or nonResourceRules matches the request.
 type PolicyRulesWithSubjectsPatchArgs struct {
-	// `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+	// nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
 	NonResourceRules NonResourcePolicyRulePatchArrayInput `pulumi:"nonResourceRules"`
-	// `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+	// resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
 	ResourceRules ResourcePolicyRulePatchArrayInput `pulumi:"resourceRules"`
 	// subjects is the list of normal user, serviceaccount, or group that this rule cares about. There must be at least one member in this slice. A slice that includes both the system:authenticated and system:unauthenticated user groups matches every request. Required.
 	Subjects SubjectPatchArrayInput `pulumi:"subjects"`
@@ -3373,12 +3373,12 @@ func (o PolicyRulesWithSubjectsPatchOutput) ToPolicyRulesWithSubjectsPatchOutput
 	return o
 }
 
-// `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+// nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
 func (o PolicyRulesWithSubjectsPatchOutput) NonResourceRules() NonResourcePolicyRulePatchArrayOutput {
 	return o.ApplyT(func(v PolicyRulesWithSubjectsPatch) []NonResourcePolicyRulePatch { return v.NonResourceRules }).(NonResourcePolicyRulePatchArrayOutput)
 }
 
-// `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+// resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
 func (o PolicyRulesWithSubjectsPatchOutput) ResourceRules() ResourcePolicyRulePatchArrayOutput {
 	return o.ApplyT(func(v PolicyRulesWithSubjectsPatch) []ResourcePolicyRulePatch { return v.ResourceRules }).(ResourcePolicyRulePatchArrayOutput)
 }
@@ -3414,11 +3414,11 @@ type PriorityLevelConfigurationType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// `spec` is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec PriorityLevelConfigurationSpec `pulumi:"spec"`
-	// `status` is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *PriorityLevelConfigurationStatus `pulumi:"status"`
 }
 
@@ -3439,11 +3439,11 @@ type PriorityLevelConfigurationTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// `spec` is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec PriorityLevelConfigurationSpecInput `pulumi:"spec"`
-	// `status` is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status PriorityLevelConfigurationStatusPtrInput `pulumi:"status"`
 }
 
@@ -3509,17 +3509,17 @@ func (o PriorityLevelConfigurationTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o PriorityLevelConfigurationTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// `spec` is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o PriorityLevelConfigurationTypeOutput) Spec() PriorityLevelConfigurationSpecOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationType) PriorityLevelConfigurationSpec { return v.Spec }).(PriorityLevelConfigurationSpecOutput)
 }
 
-// `status` is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o PriorityLevelConfigurationTypeOutput) Status() PriorityLevelConfigurationStatusPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationType) *PriorityLevelConfigurationStatus { return v.Status }).(PriorityLevelConfigurationStatusPtrOutput)
 }
@@ -3546,15 +3546,15 @@ func (o PriorityLevelConfigurationTypeArrayOutput) Index(i pulumi.IntInput) Prio
 
 // PriorityLevelConfigurationCondition defines the condition of priority level.
 type PriorityLevelConfigurationCondition struct {
-	// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// `message` is a human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
 	Message *string `pulumi:"message"`
-	// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+	// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 	Status *string `pulumi:"status"`
-	// `type` is the type of the condition. Required.
+	// type is the type of the condition. Required.
 	Type string `pulumi:"type"`
 }
 
@@ -3571,15 +3571,15 @@ type PriorityLevelConfigurationConditionInput interface {
 
 // PriorityLevelConfigurationCondition defines the condition of priority level.
 type PriorityLevelConfigurationConditionArgs struct {
-	// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// `message` is a human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+	// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// `type` is the type of the condition. Required.
+	// type is the type of the condition. Required.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -3635,27 +3635,27 @@ func (o PriorityLevelConfigurationConditionOutput) ToPriorityLevelConfigurationC
 	return o
 }
 
-// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o PriorityLevelConfigurationConditionOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationCondition) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// `message` is a human-readable message indicating details about last transition.
+// message is a human-readable message indicating details about last transition.
 func (o PriorityLevelConfigurationConditionOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationCondition) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 func (o PriorityLevelConfigurationConditionOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationCondition) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 func (o PriorityLevelConfigurationConditionOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationCondition) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// `type` is the type of the condition. Required.
+// type is the type of the condition. Required.
 func (o PriorityLevelConfigurationConditionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationCondition) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -3682,15 +3682,15 @@ func (o PriorityLevelConfigurationConditionArrayOutput) Index(i pulumi.IntInput)
 
 // PriorityLevelConfigurationCondition defines the condition of priority level.
 type PriorityLevelConfigurationConditionPatch struct {
-	// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// `message` is a human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
 	Message *string `pulumi:"message"`
-	// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+	// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 	Status *string `pulumi:"status"`
-	// `type` is the type of the condition. Required.
+	// type is the type of the condition. Required.
 	Type *string `pulumi:"type"`
 }
 
@@ -3707,15 +3707,15 @@ type PriorityLevelConfigurationConditionPatchInput interface {
 
 // PriorityLevelConfigurationCondition defines the condition of priority level.
 type PriorityLevelConfigurationConditionPatchArgs struct {
-	// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// `message` is a human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+	// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// `type` is the type of the condition. Required.
+	// type is the type of the condition. Required.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -3771,27 +3771,27 @@ func (o PriorityLevelConfigurationConditionPatchOutput) ToPriorityLevelConfigura
 	return o
 }
 
-// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o PriorityLevelConfigurationConditionPatchOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationConditionPatch) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// `message` is a human-readable message indicating details about last transition.
+// message is a human-readable message indicating details about last transition.
 func (o PriorityLevelConfigurationConditionPatchOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationConditionPatch) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+// reason is a unique, one-word, CamelCase reason for the condition's last transition.
 func (o PriorityLevelConfigurationConditionPatchOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationConditionPatch) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+// status is the status of the condition. Should be specified and set to one of True, False, Unknown.
 func (o PriorityLevelConfigurationConditionPatchOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationConditionPatch) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// `type` is the type of the condition. Required.
+// type is the type of the condition. Required.
 func (o PriorityLevelConfigurationConditionPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationConditionPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -3904,11 +3904,11 @@ type PriorityLevelConfigurationPatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// `spec` is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec *PriorityLevelConfigurationSpecPatch `pulumi:"spec"`
-	// `status` is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *PriorityLevelConfigurationStatusPatch `pulumi:"status"`
 }
 
@@ -3929,11 +3929,11 @@ type PriorityLevelConfigurationPatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// `spec` is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec PriorityLevelConfigurationSpecPatchPtrInput `pulumi:"spec"`
-	// `status` is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status PriorityLevelConfigurationStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -3974,24 +3974,24 @@ func (o PriorityLevelConfigurationPatchTypeOutput) Kind() pulumi.StringPtrOutput
 	return o.ApplyT(func(v PriorityLevelConfigurationPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o PriorityLevelConfigurationPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// `spec` is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o PriorityLevelConfigurationPatchTypeOutput) Spec() PriorityLevelConfigurationSpecPatchPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationPatchType) *PriorityLevelConfigurationSpecPatch { return v.Spec }).(PriorityLevelConfigurationSpecPatchPtrOutput)
 }
 
-// `status` is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o PriorityLevelConfigurationPatchTypeOutput) Status() PriorityLevelConfigurationStatusPatchPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationPatchType) *PriorityLevelConfigurationStatusPatch { return v.Status }).(PriorityLevelConfigurationStatusPatchPtrOutput)
 }
 
 // PriorityLevelConfigurationReference contains information that points to the "request-priority" being used.
 type PriorityLevelConfigurationReference struct {
-	// `name` is the name of the priority level configuration being referenced Required.
+	// name is the name of the priority level configuration being referenced Required.
 	Name string `pulumi:"name"`
 }
 
@@ -4008,7 +4008,7 @@ type PriorityLevelConfigurationReferenceInput interface {
 
 // PriorityLevelConfigurationReference contains information that points to the "request-priority" being used.
 type PriorityLevelConfigurationReferenceArgs struct {
-	// `name` is the name of the priority level configuration being referenced Required.
+	// name is the name of the priority level configuration being referenced Required.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -4039,14 +4039,14 @@ func (o PriorityLevelConfigurationReferenceOutput) ToPriorityLevelConfigurationR
 	return o
 }
 
-// `name` is the name of the priority level configuration being referenced Required.
+// name is the name of the priority level configuration being referenced Required.
 func (o PriorityLevelConfigurationReferenceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationReference) string { return v.Name }).(pulumi.StringOutput)
 }
 
 // PriorityLevelConfigurationReference contains information that points to the "request-priority" being used.
 type PriorityLevelConfigurationReferencePatch struct {
-	// `name` is the name of the priority level configuration being referenced Required.
+	// name is the name of the priority level configuration being referenced Required.
 	Name *string `pulumi:"name"`
 }
 
@@ -4063,7 +4063,7 @@ type PriorityLevelConfigurationReferencePatchInput interface {
 
 // PriorityLevelConfigurationReference contains information that points to the "request-priority" being used.
 type PriorityLevelConfigurationReferencePatchArgs struct {
-	// `name` is the name of the priority level configuration being referenced Required.
+	// name is the name of the priority level configuration being referenced Required.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
 
@@ -4145,7 +4145,7 @@ func (o PriorityLevelConfigurationReferencePatchOutput) ToPriorityLevelConfigura
 	}).(PriorityLevelConfigurationReferencePatchPtrOutput)
 }
 
-// `name` is the name of the priority level configuration being referenced Required.
+// name is the name of the priority level configuration being referenced Required.
 func (o PriorityLevelConfigurationReferencePatchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationReferencePatch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -4174,7 +4174,7 @@ func (o PriorityLevelConfigurationReferencePatchPtrOutput) Elem() PriorityLevelC
 	}).(PriorityLevelConfigurationReferencePatchOutput)
 }
 
-// `name` is the name of the priority level configuration being referenced Required.
+// name is the name of the priority level configuration being referenced Required.
 func (o PriorityLevelConfigurationReferencePatchPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PriorityLevelConfigurationReferencePatch) *string {
 		if v == nil {
@@ -4186,11 +4186,11 @@ func (o PriorityLevelConfigurationReferencePatchPtrOutput) Name() pulumi.StringP
 
 // PriorityLevelConfigurationSpec specifies the configuration of a priority level.
 type PriorityLevelConfigurationSpec struct {
-	// `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+	// exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
 	Exempt *ExemptPriorityLevelConfiguration `pulumi:"exempt"`
-	// `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+	// limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
 	Limited *LimitedPriorityLevelConfiguration `pulumi:"limited"`
-	// `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+	// type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
 	Type string `pulumi:"type"`
 }
 
@@ -4207,11 +4207,11 @@ type PriorityLevelConfigurationSpecInput interface {
 
 // PriorityLevelConfigurationSpec specifies the configuration of a priority level.
 type PriorityLevelConfigurationSpecArgs struct {
-	// `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+	// exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
 	Exempt ExemptPriorityLevelConfigurationPtrInput `pulumi:"exempt"`
-	// `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+	// limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
 	Limited LimitedPriorityLevelConfigurationPtrInput `pulumi:"limited"`
-	// `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+	// type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -4242,28 +4242,28 @@ func (o PriorityLevelConfigurationSpecOutput) ToPriorityLevelConfigurationSpecOu
 	return o
 }
 
-// `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+// exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
 func (o PriorityLevelConfigurationSpecOutput) Exempt() ExemptPriorityLevelConfigurationPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationSpec) *ExemptPriorityLevelConfiguration { return v.Exempt }).(ExemptPriorityLevelConfigurationPtrOutput)
 }
 
-// `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+// limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
 func (o PriorityLevelConfigurationSpecOutput) Limited() LimitedPriorityLevelConfigurationPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationSpec) *LimitedPriorityLevelConfiguration { return v.Limited }).(LimitedPriorityLevelConfigurationPtrOutput)
 }
 
-// `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+// type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
 func (o PriorityLevelConfigurationSpecOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationSpec) string { return v.Type }).(pulumi.StringOutput)
 }
 
 // PriorityLevelConfigurationSpec specifies the configuration of a priority level.
 type PriorityLevelConfigurationSpecPatch struct {
-	// `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+	// exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
 	Exempt *ExemptPriorityLevelConfigurationPatch `pulumi:"exempt"`
-	// `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+	// limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
 	Limited *LimitedPriorityLevelConfigurationPatch `pulumi:"limited"`
-	// `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+	// type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
 	Type *string `pulumi:"type"`
 }
 
@@ -4280,11 +4280,11 @@ type PriorityLevelConfigurationSpecPatchInput interface {
 
 // PriorityLevelConfigurationSpec specifies the configuration of a priority level.
 type PriorityLevelConfigurationSpecPatchArgs struct {
-	// `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+	// exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
 	Exempt ExemptPriorityLevelConfigurationPatchPtrInput `pulumi:"exempt"`
-	// `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+	// limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
 	Limited LimitedPriorityLevelConfigurationPatchPtrInput `pulumi:"limited"`
-	// `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+	// type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -4366,17 +4366,17 @@ func (o PriorityLevelConfigurationSpecPatchOutput) ToPriorityLevelConfigurationS
 	}).(PriorityLevelConfigurationSpecPatchPtrOutput)
 }
 
-// `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+// exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
 func (o PriorityLevelConfigurationSpecPatchOutput) Exempt() ExemptPriorityLevelConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationSpecPatch) *ExemptPriorityLevelConfigurationPatch { return v.Exempt }).(ExemptPriorityLevelConfigurationPatchPtrOutput)
 }
 
-// `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+// limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
 func (o PriorityLevelConfigurationSpecPatchOutput) Limited() LimitedPriorityLevelConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationSpecPatch) *LimitedPriorityLevelConfigurationPatch { return v.Limited }).(LimitedPriorityLevelConfigurationPatchPtrOutput)
 }
 
-// `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+// type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
 func (o PriorityLevelConfigurationSpecPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PriorityLevelConfigurationSpecPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -4405,7 +4405,7 @@ func (o PriorityLevelConfigurationSpecPatchPtrOutput) Elem() PriorityLevelConfig
 	}).(PriorityLevelConfigurationSpecPatchOutput)
 }
 
-// `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+// exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
 func (o PriorityLevelConfigurationSpecPatchPtrOutput) Exempt() ExemptPriorityLevelConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v *PriorityLevelConfigurationSpecPatch) *ExemptPriorityLevelConfigurationPatch {
 		if v == nil {
@@ -4415,7 +4415,7 @@ func (o PriorityLevelConfigurationSpecPatchPtrOutput) Exempt() ExemptPriorityLev
 	}).(ExemptPriorityLevelConfigurationPatchPtrOutput)
 }
 
-// `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+// limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
 func (o PriorityLevelConfigurationSpecPatchPtrOutput) Limited() LimitedPriorityLevelConfigurationPatchPtrOutput {
 	return o.ApplyT(func(v *PriorityLevelConfigurationSpecPatch) *LimitedPriorityLevelConfigurationPatch {
 		if v == nil {
@@ -4425,7 +4425,7 @@ func (o PriorityLevelConfigurationSpecPatchPtrOutput) Limited() LimitedPriorityL
 	}).(LimitedPriorityLevelConfigurationPatchPtrOutput)
 }
 
-// `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+// type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
 func (o PriorityLevelConfigurationSpecPatchPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PriorityLevelConfigurationSpecPatch) *string {
 		if v == nil {
@@ -4719,11 +4719,11 @@ func (o PriorityLevelConfigurationStatusPatchPtrOutput) Conditions() PriorityLev
 
 // QueuingConfiguration holds the configuration parameters for queuing
 type QueuingConfiguration struct {
-	// `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+	// handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
 	HandSize *int `pulumi:"handSize"`
-	// `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+	// queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
 	QueueLengthLimit *int `pulumi:"queueLengthLimit"`
-	// `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+	// queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
 	Queues *int `pulumi:"queues"`
 }
 
@@ -4740,11 +4740,11 @@ type QueuingConfigurationInput interface {
 
 // QueuingConfiguration holds the configuration parameters for queuing
 type QueuingConfigurationArgs struct {
-	// `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+	// handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
 	HandSize pulumi.IntPtrInput `pulumi:"handSize"`
-	// `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+	// queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
 	QueueLengthLimit pulumi.IntPtrInput `pulumi:"queueLengthLimit"`
-	// `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+	// queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
 	Queues pulumi.IntPtrInput `pulumi:"queues"`
 }
 
@@ -4826,17 +4826,17 @@ func (o QueuingConfigurationOutput) ToQueuingConfigurationPtrOutputWithContext(c
 	}).(QueuingConfigurationPtrOutput)
 }
 
-// `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+// handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
 func (o QueuingConfigurationOutput) HandSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v QueuingConfiguration) *int { return v.HandSize }).(pulumi.IntPtrOutput)
 }
 
-// `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+// queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
 func (o QueuingConfigurationOutput) QueueLengthLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v QueuingConfiguration) *int { return v.QueueLengthLimit }).(pulumi.IntPtrOutput)
 }
 
-// `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+// queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
 func (o QueuingConfigurationOutput) Queues() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v QueuingConfiguration) *int { return v.Queues }).(pulumi.IntPtrOutput)
 }
@@ -4865,7 +4865,7 @@ func (o QueuingConfigurationPtrOutput) Elem() QueuingConfigurationOutput {
 	}).(QueuingConfigurationOutput)
 }
 
-// `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+// handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
 func (o QueuingConfigurationPtrOutput) HandSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *QueuingConfiguration) *int {
 		if v == nil {
@@ -4875,7 +4875,7 @@ func (o QueuingConfigurationPtrOutput) HandSize() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+// queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
 func (o QueuingConfigurationPtrOutput) QueueLengthLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *QueuingConfiguration) *int {
 		if v == nil {
@@ -4885,7 +4885,7 @@ func (o QueuingConfigurationPtrOutput) QueueLengthLimit() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+// queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
 func (o QueuingConfigurationPtrOutput) Queues() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *QueuingConfiguration) *int {
 		if v == nil {
@@ -4897,11 +4897,11 @@ func (o QueuingConfigurationPtrOutput) Queues() pulumi.IntPtrOutput {
 
 // QueuingConfiguration holds the configuration parameters for queuing
 type QueuingConfigurationPatch struct {
-	// `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+	// handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
 	HandSize *int `pulumi:"handSize"`
-	// `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+	// queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
 	QueueLengthLimit *int `pulumi:"queueLengthLimit"`
-	// `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+	// queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
 	Queues *int `pulumi:"queues"`
 }
 
@@ -4918,11 +4918,11 @@ type QueuingConfigurationPatchInput interface {
 
 // QueuingConfiguration holds the configuration parameters for queuing
 type QueuingConfigurationPatchArgs struct {
-	// `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+	// handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
 	HandSize pulumi.IntPtrInput `pulumi:"handSize"`
-	// `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+	// queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
 	QueueLengthLimit pulumi.IntPtrInput `pulumi:"queueLengthLimit"`
-	// `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+	// queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
 	Queues pulumi.IntPtrInput `pulumi:"queues"`
 }
 
@@ -5004,17 +5004,17 @@ func (o QueuingConfigurationPatchOutput) ToQueuingConfigurationPatchPtrOutputWit
 	}).(QueuingConfigurationPatchPtrOutput)
 }
 
-// `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+// handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
 func (o QueuingConfigurationPatchOutput) HandSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v QueuingConfigurationPatch) *int { return v.HandSize }).(pulumi.IntPtrOutput)
 }
 
-// `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+// queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
 func (o QueuingConfigurationPatchOutput) QueueLengthLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v QueuingConfigurationPatch) *int { return v.QueueLengthLimit }).(pulumi.IntPtrOutput)
 }
 
-// `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+// queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
 func (o QueuingConfigurationPatchOutput) Queues() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v QueuingConfigurationPatch) *int { return v.Queues }).(pulumi.IntPtrOutput)
 }
@@ -5043,7 +5043,7 @@ func (o QueuingConfigurationPatchPtrOutput) Elem() QueuingConfigurationPatchOutp
 	}).(QueuingConfigurationPatchOutput)
 }
 
-// `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+// handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
 func (o QueuingConfigurationPatchPtrOutput) HandSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *QueuingConfigurationPatch) *int {
 		if v == nil {
@@ -5053,7 +5053,7 @@ func (o QueuingConfigurationPatchPtrOutput) HandSize() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+// queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
 func (o QueuingConfigurationPatchPtrOutput) QueueLengthLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *QueuingConfigurationPatch) *int {
 		if v == nil {
@@ -5063,7 +5063,7 @@ func (o QueuingConfigurationPatchPtrOutput) QueueLengthLimit() pulumi.IntPtrOutp
 	}).(pulumi.IntPtrOutput)
 }
 
-// `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+// queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
 func (o QueuingConfigurationPatchPtrOutput) Queues() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *QueuingConfigurationPatch) *int {
 		if v == nil {
@@ -5075,15 +5075,15 @@ func (o QueuingConfigurationPatchPtrOutput) Queues() pulumi.IntPtrOutput {
 
 // ResourcePolicyRule is a predicate that matches some resource requests, testing the request's verb and the target resource. A ResourcePolicyRule matches a resource request if and only if: (a) at least one member of verbs matches the request, (b) at least one member of apiGroups matches the request, (c) at least one member of resources matches the request, and (d) either (d1) the request does not specify a namespace (i.e., `Namespace==""`) and clusterScope is true or (d2) the request specifies a namespace and least one member of namespaces matches the request's namespace.
 type ResourcePolicyRule struct {
-	// `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+	// apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
 	ApiGroups []string `pulumi:"apiGroups"`
-	// `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+	// clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
 	ClusterScope *bool `pulumi:"clusterScope"`
-	// `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+	// namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
 	Namespaces []string `pulumi:"namespaces"`
-	// `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+	// resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
 	Resources []string `pulumi:"resources"`
-	// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+	// verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
 	Verbs []string `pulumi:"verbs"`
 }
 
@@ -5100,15 +5100,15 @@ type ResourcePolicyRuleInput interface {
 
 // ResourcePolicyRule is a predicate that matches some resource requests, testing the request's verb and the target resource. A ResourcePolicyRule matches a resource request if and only if: (a) at least one member of verbs matches the request, (b) at least one member of apiGroups matches the request, (c) at least one member of resources matches the request, and (d) either (d1) the request does not specify a namespace (i.e., `Namespace==""`) and clusterScope is true or (d2) the request specifies a namespace and least one member of namespaces matches the request's namespace.
 type ResourcePolicyRuleArgs struct {
-	// `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+	// apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
 	ApiGroups pulumi.StringArrayInput `pulumi:"apiGroups"`
-	// `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+	// clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
 	ClusterScope pulumi.BoolPtrInput `pulumi:"clusterScope"`
-	// `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+	// namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
 	Namespaces pulumi.StringArrayInput `pulumi:"namespaces"`
-	// `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+	// resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
 	Resources pulumi.StringArrayInput `pulumi:"resources"`
-	// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+	// verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
 	Verbs pulumi.StringArrayInput `pulumi:"verbs"`
 }
 
@@ -5164,27 +5164,27 @@ func (o ResourcePolicyRuleOutput) ToResourcePolicyRuleOutputWithContext(ctx cont
 	return o
 }
 
-// `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+// apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
 func (o ResourcePolicyRuleOutput) ApiGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ResourcePolicyRule) []string { return v.ApiGroups }).(pulumi.StringArrayOutput)
 }
 
-// `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+// clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
 func (o ResourcePolicyRuleOutput) ClusterScope() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ResourcePolicyRule) *bool { return v.ClusterScope }).(pulumi.BoolPtrOutput)
 }
 
-// `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+// namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
 func (o ResourcePolicyRuleOutput) Namespaces() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ResourcePolicyRule) []string { return v.Namespaces }).(pulumi.StringArrayOutput)
 }
 
-// `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+// resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
 func (o ResourcePolicyRuleOutput) Resources() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ResourcePolicyRule) []string { return v.Resources }).(pulumi.StringArrayOutput)
 }
 
-// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+// verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
 func (o ResourcePolicyRuleOutput) Verbs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ResourcePolicyRule) []string { return v.Verbs }).(pulumi.StringArrayOutput)
 }
@@ -5211,15 +5211,15 @@ func (o ResourcePolicyRuleArrayOutput) Index(i pulumi.IntInput) ResourcePolicyRu
 
 // ResourcePolicyRule is a predicate that matches some resource requests, testing the request's verb and the target resource. A ResourcePolicyRule matches a resource request if and only if: (a) at least one member of verbs matches the request, (b) at least one member of apiGroups matches the request, (c) at least one member of resources matches the request, and (d) either (d1) the request does not specify a namespace (i.e., `Namespace==""`) and clusterScope is true or (d2) the request specifies a namespace and least one member of namespaces matches the request's namespace.
 type ResourcePolicyRulePatch struct {
-	// `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+	// apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
 	ApiGroups []string `pulumi:"apiGroups"`
-	// `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+	// clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
 	ClusterScope *bool `pulumi:"clusterScope"`
-	// `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+	// namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
 	Namespaces []string `pulumi:"namespaces"`
-	// `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+	// resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
 	Resources []string `pulumi:"resources"`
-	// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+	// verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
 	Verbs []string `pulumi:"verbs"`
 }
 
@@ -5236,15 +5236,15 @@ type ResourcePolicyRulePatchInput interface {
 
 // ResourcePolicyRule is a predicate that matches some resource requests, testing the request's verb and the target resource. A ResourcePolicyRule matches a resource request if and only if: (a) at least one member of verbs matches the request, (b) at least one member of apiGroups matches the request, (c) at least one member of resources matches the request, and (d) either (d1) the request does not specify a namespace (i.e., `Namespace==""`) and clusterScope is true or (d2) the request specifies a namespace and least one member of namespaces matches the request's namespace.
 type ResourcePolicyRulePatchArgs struct {
-	// `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+	// apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
 	ApiGroups pulumi.StringArrayInput `pulumi:"apiGroups"`
-	// `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+	// clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
 	ClusterScope pulumi.BoolPtrInput `pulumi:"clusterScope"`
-	// `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+	// namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
 	Namespaces pulumi.StringArrayInput `pulumi:"namespaces"`
-	// `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+	// resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
 	Resources pulumi.StringArrayInput `pulumi:"resources"`
-	// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+	// verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
 	Verbs pulumi.StringArrayInput `pulumi:"verbs"`
 }
 
@@ -5300,27 +5300,27 @@ func (o ResourcePolicyRulePatchOutput) ToResourcePolicyRulePatchOutputWithContex
 	return o
 }
 
-// `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+// apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
 func (o ResourcePolicyRulePatchOutput) ApiGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ResourcePolicyRulePatch) []string { return v.ApiGroups }).(pulumi.StringArrayOutput)
 }
 
-// `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+// clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
 func (o ResourcePolicyRulePatchOutput) ClusterScope() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ResourcePolicyRulePatch) *bool { return v.ClusterScope }).(pulumi.BoolPtrOutput)
 }
 
-// `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+// namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
 func (o ResourcePolicyRulePatchOutput) Namespaces() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ResourcePolicyRulePatch) []string { return v.Namespaces }).(pulumi.StringArrayOutput)
 }
 
-// `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+// resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
 func (o ResourcePolicyRulePatchOutput) Resources() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ResourcePolicyRulePatch) []string { return v.Resources }).(pulumi.StringArrayOutput)
 }
 
-// `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+// verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
 func (o ResourcePolicyRulePatchOutput) Verbs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ResourcePolicyRulePatch) []string { return v.Verbs }).(pulumi.StringArrayOutput)
 }
@@ -5347,9 +5347,9 @@ func (o ResourcePolicyRulePatchArrayOutput) Index(i pulumi.IntInput) ResourcePol
 
 // ServiceAccountSubject holds detailed information for service-account-kind subject.
 type ServiceAccountSubject struct {
-	// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+	// name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
 	Name string `pulumi:"name"`
-	// `namespace` is the namespace of matching ServiceAccount objects. Required.
+	// namespace is the namespace of matching ServiceAccount objects. Required.
 	Namespace string `pulumi:"namespace"`
 }
 
@@ -5366,9 +5366,9 @@ type ServiceAccountSubjectInput interface {
 
 // ServiceAccountSubject holds detailed information for service-account-kind subject.
 type ServiceAccountSubjectArgs struct {
-	// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+	// name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
 	Name pulumi.StringInput `pulumi:"name"`
-	// `namespace` is the namespace of matching ServiceAccount objects. Required.
+	// namespace is the namespace of matching ServiceAccount objects. Required.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
 }
 
@@ -5450,12 +5450,12 @@ func (o ServiceAccountSubjectOutput) ToServiceAccountSubjectPtrOutputWithContext
 	}).(ServiceAccountSubjectPtrOutput)
 }
 
-// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+// name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
 func (o ServiceAccountSubjectOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v ServiceAccountSubject) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// `namespace` is the namespace of matching ServiceAccount objects. Required.
+// namespace is the namespace of matching ServiceAccount objects. Required.
 func (o ServiceAccountSubjectOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v ServiceAccountSubject) string { return v.Namespace }).(pulumi.StringOutput)
 }
@@ -5484,7 +5484,7 @@ func (o ServiceAccountSubjectPtrOutput) Elem() ServiceAccountSubjectOutput {
 	}).(ServiceAccountSubjectOutput)
 }
 
-// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+// name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
 func (o ServiceAccountSubjectPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceAccountSubject) *string {
 		if v == nil {
@@ -5494,7 +5494,7 @@ func (o ServiceAccountSubjectPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// `namespace` is the namespace of matching ServiceAccount objects. Required.
+// namespace is the namespace of matching ServiceAccount objects. Required.
 func (o ServiceAccountSubjectPtrOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceAccountSubject) *string {
 		if v == nil {
@@ -5506,9 +5506,9 @@ func (o ServiceAccountSubjectPtrOutput) Namespace() pulumi.StringPtrOutput {
 
 // ServiceAccountSubject holds detailed information for service-account-kind subject.
 type ServiceAccountSubjectPatch struct {
-	// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+	// name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
 	Name *string `pulumi:"name"`
-	// `namespace` is the namespace of matching ServiceAccount objects. Required.
+	// namespace is the namespace of matching ServiceAccount objects. Required.
 	Namespace *string `pulumi:"namespace"`
 }
 
@@ -5525,9 +5525,9 @@ type ServiceAccountSubjectPatchInput interface {
 
 // ServiceAccountSubject holds detailed information for service-account-kind subject.
 type ServiceAccountSubjectPatchArgs struct {
-	// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+	// name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// `namespace` is the namespace of matching ServiceAccount objects. Required.
+	// namespace is the namespace of matching ServiceAccount objects. Required.
 	Namespace pulumi.StringPtrInput `pulumi:"namespace"`
 }
 
@@ -5609,12 +5609,12 @@ func (o ServiceAccountSubjectPatchOutput) ToServiceAccountSubjectPatchPtrOutputW
 	}).(ServiceAccountSubjectPatchPtrOutput)
 }
 
-// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+// name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
 func (o ServiceAccountSubjectPatchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceAccountSubjectPatch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// `namespace` is the namespace of matching ServiceAccount objects. Required.
+// namespace is the namespace of matching ServiceAccount objects. Required.
 func (o ServiceAccountSubjectPatchOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceAccountSubjectPatch) *string { return v.Namespace }).(pulumi.StringPtrOutput)
 }
@@ -5643,7 +5643,7 @@ func (o ServiceAccountSubjectPatchPtrOutput) Elem() ServiceAccountSubjectPatchOu
 	}).(ServiceAccountSubjectPatchOutput)
 }
 
-// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+// name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
 func (o ServiceAccountSubjectPatchPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceAccountSubjectPatch) *string {
 		if v == nil {
@@ -5653,7 +5653,7 @@ func (o ServiceAccountSubjectPatchPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// `namespace` is the namespace of matching ServiceAccount objects. Required.
+// namespace is the namespace of matching ServiceAccount objects. Required.
 func (o ServiceAccountSubjectPatchPtrOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceAccountSubjectPatch) *string {
 		if v == nil {
@@ -5665,13 +5665,13 @@ func (o ServiceAccountSubjectPatchPtrOutput) Namespace() pulumi.StringPtrOutput 
 
 // Subject matches the originator of a request, as identified by the request authentication system. There are three ways of matching an originator; by user, group, or service account.
 type Subject struct {
-	// `group` matches based on user group name.
+	// group matches based on user group name.
 	Group *GroupSubject `pulumi:"group"`
-	// `kind` indicates which one of the other fields is non-empty. Required
+	// kind indicates which one of the other fields is non-empty. Required
 	Kind string `pulumi:"kind"`
-	// `serviceAccount` matches ServiceAccounts.
+	// serviceAccount matches ServiceAccounts.
 	ServiceAccount *ServiceAccountSubject `pulumi:"serviceAccount"`
-	// `user` matches based on username.
+	// user matches based on username.
 	User *UserSubject `pulumi:"user"`
 }
 
@@ -5688,13 +5688,13 @@ type SubjectInput interface {
 
 // Subject matches the originator of a request, as identified by the request authentication system. There are three ways of matching an originator; by user, group, or service account.
 type SubjectArgs struct {
-	// `group` matches based on user group name.
+	// group matches based on user group name.
 	Group GroupSubjectPtrInput `pulumi:"group"`
-	// `kind` indicates which one of the other fields is non-empty. Required
+	// kind indicates which one of the other fields is non-empty. Required
 	Kind pulumi.StringInput `pulumi:"kind"`
-	// `serviceAccount` matches ServiceAccounts.
+	// serviceAccount matches ServiceAccounts.
 	ServiceAccount ServiceAccountSubjectPtrInput `pulumi:"serviceAccount"`
-	// `user` matches based on username.
+	// user matches based on username.
 	User UserSubjectPtrInput `pulumi:"user"`
 }
 
@@ -5750,22 +5750,22 @@ func (o SubjectOutput) ToSubjectOutputWithContext(ctx context.Context) SubjectOu
 	return o
 }
 
-// `group` matches based on user group name.
+// group matches based on user group name.
 func (o SubjectOutput) Group() GroupSubjectPtrOutput {
 	return o.ApplyT(func(v Subject) *GroupSubject { return v.Group }).(GroupSubjectPtrOutput)
 }
 
-// `kind` indicates which one of the other fields is non-empty. Required
+// kind indicates which one of the other fields is non-empty. Required
 func (o SubjectOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v Subject) string { return v.Kind }).(pulumi.StringOutput)
 }
 
-// `serviceAccount` matches ServiceAccounts.
+// serviceAccount matches ServiceAccounts.
 func (o SubjectOutput) ServiceAccount() ServiceAccountSubjectPtrOutput {
 	return o.ApplyT(func(v Subject) *ServiceAccountSubject { return v.ServiceAccount }).(ServiceAccountSubjectPtrOutput)
 }
 
-// `user` matches based on username.
+// user matches based on username.
 func (o SubjectOutput) User() UserSubjectPtrOutput {
 	return o.ApplyT(func(v Subject) *UserSubject { return v.User }).(UserSubjectPtrOutput)
 }
@@ -5792,13 +5792,13 @@ func (o SubjectArrayOutput) Index(i pulumi.IntInput) SubjectOutput {
 
 // Subject matches the originator of a request, as identified by the request authentication system. There are three ways of matching an originator; by user, group, or service account.
 type SubjectPatch struct {
-	// `group` matches based on user group name.
+	// group matches based on user group name.
 	Group *GroupSubjectPatch `pulumi:"group"`
-	// `kind` indicates which one of the other fields is non-empty. Required
+	// kind indicates which one of the other fields is non-empty. Required
 	Kind *string `pulumi:"kind"`
-	// `serviceAccount` matches ServiceAccounts.
+	// serviceAccount matches ServiceAccounts.
 	ServiceAccount *ServiceAccountSubjectPatch `pulumi:"serviceAccount"`
-	// `user` matches based on username.
+	// user matches based on username.
 	User *UserSubjectPatch `pulumi:"user"`
 }
 
@@ -5815,13 +5815,13 @@ type SubjectPatchInput interface {
 
 // Subject matches the originator of a request, as identified by the request authentication system. There are three ways of matching an originator; by user, group, or service account.
 type SubjectPatchArgs struct {
-	// `group` matches based on user group name.
+	// group matches based on user group name.
 	Group GroupSubjectPatchPtrInput `pulumi:"group"`
-	// `kind` indicates which one of the other fields is non-empty. Required
+	// kind indicates which one of the other fields is non-empty. Required
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// `serviceAccount` matches ServiceAccounts.
+	// serviceAccount matches ServiceAccounts.
 	ServiceAccount ServiceAccountSubjectPatchPtrInput `pulumi:"serviceAccount"`
-	// `user` matches based on username.
+	// user matches based on username.
 	User UserSubjectPatchPtrInput `pulumi:"user"`
 }
 
@@ -5877,22 +5877,22 @@ func (o SubjectPatchOutput) ToSubjectPatchOutputWithContext(ctx context.Context)
 	return o
 }
 
-// `group` matches based on user group name.
+// group matches based on user group name.
 func (o SubjectPatchOutput) Group() GroupSubjectPatchPtrOutput {
 	return o.ApplyT(func(v SubjectPatch) *GroupSubjectPatch { return v.Group }).(GroupSubjectPatchPtrOutput)
 }
 
-// `kind` indicates which one of the other fields is non-empty. Required
+// kind indicates which one of the other fields is non-empty. Required
 func (o SubjectPatchOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SubjectPatch) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// `serviceAccount` matches ServiceAccounts.
+// serviceAccount matches ServiceAccounts.
 func (o SubjectPatchOutput) ServiceAccount() ServiceAccountSubjectPatchPtrOutput {
 	return o.ApplyT(func(v SubjectPatch) *ServiceAccountSubjectPatch { return v.ServiceAccount }).(ServiceAccountSubjectPatchPtrOutput)
 }
 
-// `user` matches based on username.
+// user matches based on username.
 func (o SubjectPatchOutput) User() UserSubjectPatchPtrOutput {
 	return o.ApplyT(func(v SubjectPatch) *UserSubjectPatch { return v.User }).(UserSubjectPatchPtrOutput)
 }
@@ -5919,7 +5919,7 @@ func (o SubjectPatchArrayOutput) Index(i pulumi.IntInput) SubjectPatchOutput {
 
 // UserSubject holds detailed information for user-kind subject.
 type UserSubject struct {
-	// `name` is the username that matches, or "*" to match all usernames. Required.
+	// name is the username that matches, or "*" to match all usernames. Required.
 	Name string `pulumi:"name"`
 }
 
@@ -5936,7 +5936,7 @@ type UserSubjectInput interface {
 
 // UserSubject holds detailed information for user-kind subject.
 type UserSubjectArgs struct {
-	// `name` is the username that matches, or "*" to match all usernames. Required.
+	// name is the username that matches, or "*" to match all usernames. Required.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -6018,7 +6018,7 @@ func (o UserSubjectOutput) ToUserSubjectPtrOutputWithContext(ctx context.Context
 	}).(UserSubjectPtrOutput)
 }
 
-// `name` is the username that matches, or "*" to match all usernames. Required.
+// name is the username that matches, or "*" to match all usernames. Required.
 func (o UserSubjectOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v UserSubject) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -6047,7 +6047,7 @@ func (o UserSubjectPtrOutput) Elem() UserSubjectOutput {
 	}).(UserSubjectOutput)
 }
 
-// `name` is the username that matches, or "*" to match all usernames. Required.
+// name is the username that matches, or "*" to match all usernames. Required.
 func (o UserSubjectPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *UserSubject) *string {
 		if v == nil {
@@ -6059,7 +6059,7 @@ func (o UserSubjectPtrOutput) Name() pulumi.StringPtrOutput {
 
 // UserSubject holds detailed information for user-kind subject.
 type UserSubjectPatch struct {
-	// `name` is the username that matches, or "*" to match all usernames. Required.
+	// name is the username that matches, or "*" to match all usernames. Required.
 	Name *string `pulumi:"name"`
 }
 
@@ -6076,7 +6076,7 @@ type UserSubjectPatchInput interface {
 
 // UserSubject holds detailed information for user-kind subject.
 type UserSubjectPatchArgs struct {
-	// `name` is the username that matches, or "*" to match all usernames. Required.
+	// name is the username that matches, or "*" to match all usernames. Required.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
 
@@ -6158,7 +6158,7 @@ func (o UserSubjectPatchOutput) ToUserSubjectPatchPtrOutputWithContext(ctx conte
 	}).(UserSubjectPatchPtrOutput)
 }
 
-// `name` is the username that matches, or "*" to match all usernames. Required.
+// name is the username that matches, or "*" to match all usernames. Required.
 func (o UserSubjectPatchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v UserSubjectPatch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -6187,7 +6187,7 @@ func (o UserSubjectPatchPtrOutput) Elem() UserSubjectPatchOutput {
 	}).(UserSubjectPatchOutput)
 }
 
-// `name` is the username that matches, or "*" to match all usernames. Required.
+// name is the username that matches, or "*" to match all usernames. Required.
 func (o UserSubjectPatchPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *UserSubjectPatch) *string {
 		if v == nil {

@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class HostIPPatch {
     /**
-     * @return IP is the IP address assigned to the host
+     * @return ip is the IP address assigned to the host
      * 
      */
     private @Nullable String ip;
 
     private HostIPPatch() {}
     /**
-     * @return IP is the IP address assigned to the host
+     * @return ip is the IP address assigned to the host
      * 
      */
     public Optional<String> ip() {

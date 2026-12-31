@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PriorityLevelConfigurationReferencePatch {
     /**
-     * @return `name` is the name of the priority level configuration being referenced Required.
+     * @return name is the name of the priority level configuration being referenced Required.
      * 
      */
     private @Nullable String name;
 
     private PriorityLevelConfigurationReferencePatch() {}
     /**
-     * @return `name` is the name of the priority level configuration being referenced Required.
+     * @return name is the name of the priority level configuration being referenced Required.
      * 
      */
     public Optional<String> name() {

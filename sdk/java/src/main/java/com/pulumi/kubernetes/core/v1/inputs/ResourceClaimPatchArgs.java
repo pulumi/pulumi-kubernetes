@@ -20,14 +20,14 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
     public static final ResourceClaimPatchArgs Empty = new ResourceClaimPatchArgs();
 
     /**
-     * Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
+     * name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
+     * @return name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
      * 
      */
     public Optional<Output<String>> name() {
@@ -35,14 +35,14 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
+     * request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
      * 
      */
     @Import(name="request")
     private @Nullable Output<String> request;
 
     /**
-     * @return Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
+     * @return request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
      * 
      */
     public Optional<Output<String>> request() {
@@ -75,7 +75,7 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
+         * @param name name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param name Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
+         * @param name name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
          * 
          * @return builder
          * 
@@ -96,7 +96,7 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param request Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
+         * @param request request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class ResourceClaimPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param request Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
+         * @param request request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
          * 
          * @return builder
          * 

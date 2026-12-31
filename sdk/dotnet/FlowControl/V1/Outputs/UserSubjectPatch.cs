@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.FlowControl.V1
     public sealed class UserSubjectPatch
     {
         /// <summary>
-        /// `name` is the username that matches, or "*" to match all usernames. Required.
+        /// name is the username that matches, or "*" to match all usernames. Required.
         /// </summary>
         public readonly string Name;
 

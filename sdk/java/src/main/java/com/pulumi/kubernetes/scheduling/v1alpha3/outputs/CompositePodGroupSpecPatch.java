@@ -27,7 +27,7 @@ public final class CompositePodGroupSpecPatch {
      */
     private @Nullable String parentCompositePodGroupName;
     /**
-     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
      * 
      */
     private @Nullable String preemptionPolicy;
@@ -47,7 +47,7 @@ public final class CompositePodGroupSpecPatch {
      */
     private @Nullable CompositePodGroupSchedulingConstraintsPatch schedulingConstraints;
     /**
-     * @return schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+     * @return schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
      * 
      */
     private @Nullable CompositePodGroupSchedulingPolicyPatch schedulingPolicy;
@@ -73,7 +73,7 @@ public final class CompositePodGroupSpecPatch {
         return Optional.ofNullable(this.parentCompositePodGroupName);
     }
     /**
-     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+     * @return preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
      * 
      */
     public Optional<String> preemptionPolicy() {
@@ -101,7 +101,7 @@ public final class CompositePodGroupSpecPatch {
         return Optional.ofNullable(this.schedulingConstraints);
     }
     /**
-     * @return schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+     * @return schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
      * 
      */
     public Optional<CompositePodGroupSchedulingPolicyPatch> schedulingPolicy() {

@@ -14,38 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ShareableSummaryStatusPatch {
     /**
-     * @return Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+     * @return capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
      * 
      */
     private @Nullable List<ShareableCapacityStatusPatch> capacity;
     /**
-     * @return FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+     * @return fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
      * 
      */
     private @Nullable Integer fullyAvailableDevices;
     /**
-     * @return PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+     * @return partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
      * 
      */
     private @Nullable Integer partiallyAvailableDevices;
 
     private ShareableSummaryStatusPatch() {}
     /**
-     * @return Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+     * @return capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
      * 
      */
     public List<ShareableCapacityStatusPatch> capacity() {
         return this.capacity == null ? List.of() : this.capacity;
     }
     /**
-     * @return FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+     * @return fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
      * 
      */
     public Optional<Integer> fullyAvailableDevices() {
         return Optional.ofNullable(this.fullyAvailableDevices);
     }
     /**
-     * @return PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+     * @return partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
      * 
      */
     public Optional<Integer> partiallyAvailableDevices() {

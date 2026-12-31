@@ -20,14 +20,14 @@ public final class WeightedPodAffinityTermArgs extends com.pulumi.resources.Reso
     public static final WeightedPodAffinityTermArgs Empty = new WeightedPodAffinityTermArgs();
 
     /**
-     * Required. A pod affinity term, associated with the corresponding weight.
+     * podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
      * 
      */
     @Import(name="podAffinityTerm", required=true)
     private Output<PodAffinityTermArgs> podAffinityTerm;
 
     /**
-     * @return Required. A pod affinity term, associated with the corresponding weight.
+     * @return podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
      * 
      */
     public Output<PodAffinityTermArgs> podAffinityTerm() {
@@ -75,7 +75,7 @@ public final class WeightedPodAffinityTermArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param podAffinityTerm Required. A pod affinity term, associated with the corresponding weight.
+         * @param podAffinityTerm podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class WeightedPodAffinityTermArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param podAffinityTerm Required. A pod affinity term, associated with the corresponding weight.
+         * @param podAffinityTerm podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
          * 
          * @return builder
          * 

@@ -19,13 +19,13 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
     public sealed class CounterSetPatch
     {
         /// <summary>
-        /// Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+        /// counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
         /// 
         /// The maximum number of counters is 32.
         /// </summary>
         public readonly ImmutableDictionary<string, Pulumi.Kubernetes.Types.Outputs.Resource.V1.Counter> Counters;
         /// <summary>
-        /// Name defines the name of the counter set. It must be a DNS label.
+        /// name defines the name of the counter set. It must be a DNS label.
         /// </summary>
         public readonly string Name;
 

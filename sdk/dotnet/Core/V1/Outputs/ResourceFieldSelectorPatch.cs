@@ -17,15 +17,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ResourceFieldSelectorPatch
     {
         /// <summary>
-        /// Container name: required for volumes, optional for env vars
+        /// containerName is the name of the container: required for volumes, optional for env vars
         /// </summary>
         public readonly string ContainerName;
         /// <summary>
-        /// Specifies the output format of the exposed resources, defaults to "1"
+        /// divisor optionally indicates how the resource from the container should be scaled. If unset or 0, the resource is not scaled (divisor is treated as 1).
         /// </summary>
         public readonly string Divisor;
         /// <summary>
-        /// Required: resource to select
+        /// resource is the resource to select
         /// </summary>
         public readonly string Resource;
 

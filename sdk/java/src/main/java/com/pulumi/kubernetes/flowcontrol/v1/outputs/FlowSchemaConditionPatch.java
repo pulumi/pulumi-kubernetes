@@ -12,62 +12,62 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FlowSchemaConditionPatch {
     /**
-     * @return `lastTransitionTime` is the last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     private @Nullable String lastTransitionTime;
     /**
-     * @return `message` is a human-readable message indicating details about last transition.
+     * @return message is a human-readable message indicating details about last transition.
      * 
      */
     private @Nullable String message;
     /**
-     * @return `reason` is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * @return reason is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     private @Nullable String reason;
     /**
-     * @return `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+     * @return status is the status of the condition. Should be specified and set to one of True, False, Unknown.
      * 
      */
     private @Nullable String status;
     /**
-     * @return `type` is the type of the condition. Required.
+     * @return type is the type of the condition. Required.
      * 
      */
     private @Nullable String type;
 
     private FlowSchemaConditionPatch() {}
     /**
-     * @return `lastTransitionTime` is the last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     public Optional<String> lastTransitionTime() {
         return Optional.ofNullable(this.lastTransitionTime);
     }
     /**
-     * @return `message` is a human-readable message indicating details about last transition.
+     * @return message is a human-readable message indicating details about last transition.
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return `reason` is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * @return reason is a unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     public Optional<String> reason() {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+     * @return status is the status of the condition. Should be specified and set to one of True, False, Unknown.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return `type` is the type of the condition. Required.
+     * @return type is the type of the condition. Required.
      * 
      */
     public Optional<String> type() {

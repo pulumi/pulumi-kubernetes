@@ -22,14 +22,14 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
     public static final PodConditionArgs Empty = new PodConditionArgs();
 
     /**
-     * Last time we probed the condition.
+     * lastProbeTime is the last time we probed the condition.
      * 
      */
     @Import(name="lastProbeTime")
     private @Nullable Output<String> lastProbeTime;
 
     /**
-     * @return Last time we probed the condition.
+     * @return lastProbeTime is the last time we probed the condition.
      * 
      */
     public Optional<Output<String>> lastProbeTime() {
@@ -37,14 +37,14 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Last time the condition transitioned from one status to another.
+     * lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     @Import(name="lastTransitionTime")
     private @Nullable Output<String> lastTransitionTime;
 
     /**
-     * @return Last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     public Optional<Output<String>> lastTransitionTime() {
@@ -52,14 +52,14 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Human-readable message indicating details about last transition.
+     * message is a human-readable message indicating details about last transition.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return Human-readable message indicating details about last transition.
+     * @return message is a human-readable message indicating details about last transition.
      * 
      */
     public Optional<Output<String>> message() {
@@ -67,14 +67,14 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If set, this represents the .metadata.generation that the pod condition was set based upon.
+     * observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
      * 
      */
     @Import(name="observedGeneration")
     private @Nullable Output<Integer> observedGeneration;
 
     /**
-     * @return If set, this represents the .metadata.generation that the pod condition was set based upon.
+     * @return observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
      * 
      */
     public Optional<Output<Integer>> observedGeneration() {
@@ -82,14 +82,14 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+     * @return reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
      * 
      */
     public Optional<Output<String>> reason() {
@@ -97,14 +97,14 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      * 
      */
     @Import(name="status", required=true)
     private Output<String> status;
 
     /**
-     * @return Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * @return status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      * 
      */
     public Output<String> status() {
@@ -112,14 +112,14 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+     * @return type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      * 
      */
     public Output<String> type() {
@@ -157,7 +157,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastProbeTime Last time we probed the condition.
+         * @param lastProbeTime lastProbeTime is the last time we probed the condition.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastProbeTime Last time we probed the condition.
+         * @param lastProbeTime lastProbeTime is the last time we probed the condition.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastTransitionTime Last time the condition transitioned from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transitioned from one status to another.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastTransitionTime Last time the condition transitioned from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transitioned from one status to another.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param message Human-readable message indicating details about last transition.
+         * @param message message is a human-readable message indicating details about last transition.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param message Human-readable message indicating details about last transition.
+         * @param message message is a human-readable message indicating details about last transition.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param observedGeneration If set, this represents the .metadata.generation that the pod condition was set based upon.
+         * @param observedGeneration observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param observedGeneration If set, this represents the .metadata.generation that the pod condition was set based upon.
+         * @param observedGeneration observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reason Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+         * @param reason reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reason Unique, one-word, CamelCase reason for the condition&#39;s last transition.
+         * @param reason reason is the unique, one-word, CamelCase reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+         * @param status status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+         * @param status status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+         * @param type type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class PodConditionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+         * @param type type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
          * 
          * @return builder
          * 

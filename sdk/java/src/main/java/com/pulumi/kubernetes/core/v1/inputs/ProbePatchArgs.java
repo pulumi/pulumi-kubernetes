@@ -24,14 +24,14 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
     public static final ProbePatchArgs Empty = new ProbePatchArgs();
 
     /**
-     * Exec specifies a command to execute in the container.
+     * exec specifies a command to execute in the container.
      * 
      */
     @Import(name="exec")
     private @Nullable Output<ExecActionPatchArgs> exec;
 
     /**
-     * @return Exec specifies a command to execute in the container.
+     * @return exec specifies a command to execute in the container.
      * 
      */
     public Optional<Output<ExecActionPatchArgs>> exec() {
@@ -39,14 +39,14 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
+     * failureThreshold is the minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
      * 
      */
     @Import(name="failureThreshold")
     private @Nullable Output<Integer> failureThreshold;
 
     /**
-     * @return Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
+     * @return failureThreshold is the minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
      * 
      */
     public Optional<Output<Integer>> failureThreshold() {
@@ -54,14 +54,14 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * GRPC specifies a GRPC HealthCheckRequest.
+     * grpc specifies a GRPC HealthCheckRequest.
      * 
      */
     @Import(name="grpc")
     private @Nullable Output<GRPCActionPatchArgs> grpc;
 
     /**
-     * @return GRPC specifies a GRPC HealthCheckRequest.
+     * @return grpc specifies a GRPC HealthCheckRequest.
      * 
      */
     public Optional<Output<GRPCActionPatchArgs>> grpc() {
@@ -69,14 +69,14 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * HTTPGet specifies an HTTP GET request to perform.
+     * httpGet specifies an HTTP GET request to perform.
      * 
      */
     @Import(name="httpGet")
     private @Nullable Output<HTTPGetActionPatchArgs> httpGet;
 
     /**
-     * @return HTTPGet specifies an HTTP GET request to perform.
+     * @return httpGet specifies an HTTP GET request to perform.
      * 
      */
     public Optional<Output<HTTPGetActionPatchArgs>> httpGet() {
@@ -84,14 +84,14 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * initialDelaySeconds is the number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      * 
      */
     @Import(name="initialDelaySeconds")
     private @Nullable Output<Integer> initialDelaySeconds;
 
     /**
-     * @return Number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * @return initialDelaySeconds is the number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      * 
      */
     public Optional<Output<Integer>> initialDelaySeconds() {
@@ -99,14 +99,14 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
+     * periodSeconds is how often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
      * 
      */
     @Import(name="periodSeconds")
     private @Nullable Output<Integer> periodSeconds;
 
     /**
-     * @return How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
+     * @return periodSeconds is how often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
      * 
      */
     public Optional<Output<Integer>> periodSeconds() {
@@ -114,14 +114,14 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
+     * successThreshold is the minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
      * 
      */
     @Import(name="successThreshold")
     private @Nullable Output<Integer> successThreshold;
 
     /**
-     * @return Minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
+     * @return successThreshold is the minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
      * 
      */
     public Optional<Output<Integer>> successThreshold() {
@@ -129,14 +129,14 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * TCPSocket specifies a connection to a TCP port.
+     * tcpSocket specifies a connection to a TCP port.
      * 
      */
     @Import(name="tcpSocket")
     private @Nullable Output<TCPSocketActionPatchArgs> tcpSocket;
 
     /**
-     * @return TCPSocket specifies a connection to a TCP port.
+     * @return tcpSocket specifies a connection to a TCP port.
      * 
      */
     public Optional<Output<TCPSocketActionPatchArgs>> tcpSocket() {
@@ -144,14 +144,14 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod&#39;s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
+     * terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod&#39;s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
      * 
      */
     @Import(name="terminationGracePeriodSeconds")
     private @Nullable Output<Integer> terminationGracePeriodSeconds;
 
     /**
-     * @return Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod&#39;s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
+     * @return terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod&#39;s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
      * 
      */
     public Optional<Output<Integer>> terminationGracePeriodSeconds() {
@@ -159,14 +159,14 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * timeoutSeconds is the number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      * 
      */
     @Import(name="timeoutSeconds")
     private @Nullable Output<Integer> timeoutSeconds;
 
     /**
-     * @return Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+     * @return timeoutSeconds is the number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
      * 
      */
     public Optional<Output<Integer>> timeoutSeconds() {
@@ -207,7 +207,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param exec Exec specifies a command to execute in the container.
+         * @param exec exec specifies a command to execute in the container.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param exec Exec specifies a command to execute in the container.
+         * @param exec exec specifies a command to execute in the container.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param failureThreshold Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
+         * @param failureThreshold failureThreshold is the minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param failureThreshold Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
+         * @param failureThreshold failureThreshold is the minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param grpc GRPC specifies a GRPC HealthCheckRequest.
+         * @param grpc grpc specifies a GRPC HealthCheckRequest.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param grpc GRPC specifies a GRPC HealthCheckRequest.
+         * @param grpc grpc specifies a GRPC HealthCheckRequest.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpGet HTTPGet specifies an HTTP GET request to perform.
+         * @param httpGet httpGet specifies an HTTP GET request to perform.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpGet HTTPGet specifies an HTTP GET request to perform.
+         * @param httpGet httpGet specifies an HTTP GET request to perform.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param initialDelaySeconds Number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+         * @param initialDelaySeconds initialDelaySeconds is the number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param initialDelaySeconds Number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+         * @param initialDelaySeconds initialDelaySeconds is the number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodSeconds How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
+         * @param periodSeconds periodSeconds is how often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
          * 
          * @return builder
          * 
@@ -323,7 +323,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodSeconds How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
+         * @param periodSeconds periodSeconds is how often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param successThreshold Minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
+         * @param successThreshold successThreshold is the minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
          * 
          * @return builder
          * 
@@ -344,7 +344,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param successThreshold Minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
+         * @param successThreshold successThreshold is the minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tcpSocket TCPSocket specifies a connection to a TCP port.
+         * @param tcpSocket tcpSocket specifies a connection to a TCP port.
          * 
          * @return builder
          * 
@@ -365,7 +365,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tcpSocket TCPSocket specifies a connection to a TCP port.
+         * @param tcpSocket tcpSocket specifies a connection to a TCP port.
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param terminationGracePeriodSeconds Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod&#39;s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
+         * @param terminationGracePeriodSeconds terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod&#39;s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
          * 
          * @return builder
          * 
@@ -386,7 +386,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param terminationGracePeriodSeconds Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod&#39;s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
+         * @param terminationGracePeriodSeconds terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod&#39;s terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeoutSeconds Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+         * @param timeoutSeconds timeoutSeconds is the number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
          * 
          * @return builder
          * 
@@ -407,7 +407,7 @@ public final class ProbePatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeoutSeconds Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+         * @param timeoutSeconds timeoutSeconds is the number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
          * 
          * @return builder
          * 

@@ -17,13 +17,13 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class PodCertificateProjectionPatch
     {
         /// <summary>
-        /// Write the certificate chain at this path in the projected volume.
+        /// certificateChainPath is the path to write the certificate chain at this path in the projected volume.
         /// 
         /// Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
         /// </summary>
         public readonly string CertificateChainPath;
         /// <summary>
-        /// Write the credential bundle at this path in the projected volume.
+        /// credentialBundlePath is the path to write the credential bundle at in the projected volume.
         /// 
         /// The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.
         /// 
@@ -33,15 +33,17 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly string CredentialBundlePath;
         /// <summary>
-        /// Write the key at this path in the projected volume.
+        /// keyPath is the path to write the key at in the projected volume.
         /// 
         /// Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
         /// </summary>
         public readonly string KeyPath;
         /// <summary>
-        /// The type of keypair Kubelet will generate for the pod.
+        /// keyType is the type of keypair Kubelet will generate for the pod.
         /// 
-        /// Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", and "ED25519".
+        /// Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", "ED25519", "MLDSA44", "MLDSA65", and "MLDSA87".
+        /// 
+        /// MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
         /// </summary>
         public readonly string KeyType;
         /// <summary>
@@ -55,11 +57,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly int MaxExpirationSeconds;
         /// <summary>
-        /// Kubelet's generated CSRs will be addressed to this signer.
+        /// signerName is the name of the signer. Kubelet's generated CSRs will be addressed to this signer.
         /// </summary>
         public readonly string SignerName;
         /// <summary>
-        /// user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+        /// user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
         /// </summary>
         public readonly int User;
         /// <summary>

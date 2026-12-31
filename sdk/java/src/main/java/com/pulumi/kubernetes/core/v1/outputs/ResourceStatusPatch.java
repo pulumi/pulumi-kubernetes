@@ -14,26 +14,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ResourceStatusPatch {
     /**
-     * @return Name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
+     * @return name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
      * 
      */
     private @Nullable String name;
     /**
-     * @return List of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
+     * @return resources is the list of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
      * 
      */
     private @Nullable List<ResourceHealthPatch> resources;
 
     private ResourceStatusPatch() {}
     /**
-     * @return Name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
+     * @return name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return List of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
+     * @return resources is the list of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
      * 
      */
     public List<ResourceHealthPatch> resources() {

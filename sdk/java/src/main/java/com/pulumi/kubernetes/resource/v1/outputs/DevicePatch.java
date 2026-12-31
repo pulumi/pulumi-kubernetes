@@ -22,64 +22,58 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DevicePatch {
     /**
-     * @return AllNodes indicates that all nodes have access to the device.
+     * @return allNodes indicates that all nodes have access to the device.
      * 
      * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
      * 
      */
     private @Nullable Boolean allNodes;
     /**
-     * @return AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+     * @return allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
      * 
      * If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
      * 
      */
     private @Nullable Boolean allowMultipleAllocations;
     /**
-     * @return Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+     * @return attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
      * 
      * The maximum number of attributes and capacities combined is 32.
      * 
      */
     private @Nullable Map<String,DeviceAttribute> attributes;
     /**
-     * @return BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+     * @return bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
      * 
      * The maximum number of binding conditions is 4.
      * 
      * The conditions must be a valid condition type string.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-     * 
      */
     private @Nullable List<String> bindingConditions;
     /**
-     * @return BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
+     * @return bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
      * 
      * The maximum number of binding failure conditions is 4.
      * 
      * The conditions must be a valid condition type string.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-     * 
      */
     private @Nullable List<String> bindingFailureConditions;
     /**
-     * @return BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * @return bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
      * 
      */
     private @Nullable Boolean bindsToNode;
     /**
-     * @return Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+     * @return capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
      * 
      * The maximum number of attributes and capacities combined is 32.
      * 
      */
     private @Nullable Map<String,DeviceCapacity> capacity;
     /**
-     * @return ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+     * @return consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
      * 
      * There can only be a single entry per counterSet.
      * 
@@ -88,7 +82,7 @@ public final class DevicePatch {
      */
     private @Nullable List<DeviceCounterConsumptionPatch> consumesCounters;
     /**
-     * @return Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+     * @return name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
      * 
      */
     private @Nullable String name;
@@ -98,19 +92,19 @@ public final class DevicePatch {
      */
     private @Nullable Map<String,NodeAllocatableResourceMapping> nodeAllocatableResourceMappings;
     /**
-     * @return NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
+     * @return nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod&#39;s claim, the scheduler records these resources in the pod&#39;s `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
      * 
      */
     private @Nullable Map<String,NodeAllocatableResource> nodeAllocatableResources;
     /**
-     * @return NodeName identifies the node where the device is available.
+     * @return nodeName identifies the node where the device is available.
      * 
      * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
      * 
      */
     private @Nullable String nodeName;
     /**
-     * @return NodeSelector defines the nodes where the device is available.
+     * @return nodeSelector defines the nodes where the device is available.
      * 
      * Must use exactly one term.
      * 
@@ -119,7 +113,7 @@ public final class DevicePatch {
      */
     private @Nullable NodeSelectorPatch nodeSelector;
     /**
-     * @return If specified, these are the driver-defined taints.
+     * @return taints if specified, these are the driver-defined taints.
      * 
      * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
      * 
@@ -130,7 +124,7 @@ public final class DevicePatch {
 
     private DevicePatch() {}
     /**
-     * @return AllNodes indicates that all nodes have access to the device.
+     * @return allNodes indicates that all nodes have access to the device.
      * 
      * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
      * 
@@ -139,7 +133,7 @@ public final class DevicePatch {
         return Optional.ofNullable(this.allNodes);
     }
     /**
-     * @return AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+     * @return allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
      * 
      * If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
      * 
@@ -148,7 +142,7 @@ public final class DevicePatch {
         return Optional.ofNullable(this.allowMultipleAllocations);
     }
     /**
-     * @return Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+     * @return attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
      * 
      * The maximum number of attributes and capacities combined is 32.
      * 
@@ -157,42 +151,36 @@ public final class DevicePatch {
         return this.attributes == null ? Map.of() : this.attributes;
     }
     /**
-     * @return BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+     * @return bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
      * 
      * The maximum number of binding conditions is 4.
      * 
      * The conditions must be a valid condition type string.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     public List<String> bindingConditions() {
         return this.bindingConditions == null ? List.of() : this.bindingConditions;
     }
     /**
-     * @return BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
+     * @return bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to &#34;True&#34;, a binding failure occurred.
      * 
      * The maximum number of binding failure conditions is 4.
      * 
      * The conditions must be a valid condition type string.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     public List<String> bindingFailureConditions() {
         return this.bindingFailureConditions == null ? List.of() : this.bindingFailureConditions;
     }
     /**
-     * @return BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * @return bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
      * 
      */
     public Optional<Boolean> bindsToNode() {
         return Optional.ofNullable(this.bindsToNode);
     }
     /**
-     * @return Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+     * @return capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
      * 
      * The maximum number of attributes and capacities combined is 32.
      * 
@@ -201,7 +189,7 @@ public final class DevicePatch {
         return this.capacity == null ? Map.of() : this.capacity;
     }
     /**
-     * @return ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+     * @return consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
      * 
      * There can only be a single entry per counterSet.
      * 
@@ -212,7 +200,7 @@ public final class DevicePatch {
         return this.consumesCounters == null ? List.of() : this.consumesCounters;
     }
     /**
-     * @return Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+     * @return name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
      * 
      */
     public Optional<String> name() {
@@ -226,14 +214,14 @@ public final class DevicePatch {
         return this.nodeAllocatableResourceMappings == null ? Map.of() : this.nodeAllocatableResourceMappings;
     }
     /**
-     * @return NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
+     * @return nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod&#39;s claim, the scheduler records these resources in the pod&#39;s `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
      * 
      */
     public Map<String,NodeAllocatableResource> nodeAllocatableResources() {
         return this.nodeAllocatableResources == null ? Map.of() : this.nodeAllocatableResources;
     }
     /**
-     * @return NodeName identifies the node where the device is available.
+     * @return nodeName identifies the node where the device is available.
      * 
      * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
      * 
@@ -242,7 +230,7 @@ public final class DevicePatch {
         return Optional.ofNullable(this.nodeName);
     }
     /**
-     * @return NodeSelector defines the nodes where the device is available.
+     * @return nodeSelector defines the nodes where the device is available.
      * 
      * Must use exactly one term.
      * 
@@ -253,7 +241,7 @@ public final class DevicePatch {
         return Optional.ofNullable(this.nodeSelector);
     }
     /**
-     * @return If specified, these are the driver-defined taints.
+     * @return taints if specified, these are the driver-defined taints.
      * 
      * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
      * 

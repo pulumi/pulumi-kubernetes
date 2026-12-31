@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ContainerStateWaiting
     {
         /// <summary>
-        /// Message regarding why the container is not yet running.
+        /// message regarding why the container is not yet running.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// (brief) reason the container is not yet running.
+        /// reason the container is not yet running.
         /// </summary>
         public readonly string Reason;
 

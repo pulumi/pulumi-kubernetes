@@ -23,14 +23,14 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
     public static final DeviceClaimArgs Empty = new DeviceClaimArgs();
 
     /**
-     * This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+     * config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
      * 
      */
     @Import(name="config")
     private @Nullable Output<List<DeviceClaimConfigurationArgs>> config;
 
     /**
-     * @return This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+     * @return config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
      * 
      */
     public Optional<Output<List<DeviceClaimConfigurationArgs>>> config() {
@@ -38,14 +38,14 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * These constraints must be satisfied by the set of devices that get allocated for the claim.
+     * constraints must be satisfied by the set of devices that get allocated for the claim.
      * 
      */
     @Import(name="constraints")
     private @Nullable Output<List<DeviceConstraintArgs>> constraints;
 
     /**
-     * @return These constraints must be satisfied by the set of devices that get allocated for the claim.
+     * @return constraints must be satisfied by the set of devices that get allocated for the claim.
      * 
      */
     public Optional<Output<List<DeviceConstraintArgs>>> constraints() {
@@ -53,14 +53,14 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+     * requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
      * 
      */
     @Import(name="requests")
     private @Nullable Output<List<DeviceRequestArgs>> requests;
 
     /**
-     * @return Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+     * @return requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
      * 
      */
     public Optional<Output<List<DeviceRequestArgs>>> requests() {
@@ -94,7 +94,7 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param config This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+         * @param config config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
          * 
          * @return builder
          * 
@@ -105,7 +105,7 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param config This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+         * @param config config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param config This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+         * @param config config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param constraints These constraints must be satisfied by the set of devices that get allocated for the claim.
+         * @param constraints constraints must be satisfied by the set of devices that get allocated for the claim.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param constraints These constraints must be satisfied by the set of devices that get allocated for the claim.
+         * @param constraints constraints must be satisfied by the set of devices that get allocated for the claim.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param constraints These constraints must be satisfied by the set of devices that get allocated for the claim.
+         * @param constraints constraints must be satisfied by the set of devices that get allocated for the claim.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requests Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+         * @param requests requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requests Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+         * @param requests requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class DeviceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requests Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+         * @param requests requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
          * 
          * @return builder
          * 

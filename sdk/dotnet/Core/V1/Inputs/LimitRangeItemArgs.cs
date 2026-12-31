@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputMap<string>? _default;
 
         /// <summary>
-        /// Default resource requirement limit value by resource name if resource limit is omitted.
+        /// default specifies resource limit values by resource name. These are applied to containers which do not specify their own limits for those resources.
         /// </summary>
         public InputMap<string> Default
         {
@@ -31,7 +31,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputMap<string>? _defaultRequest;
 
         /// <summary>
-        /// DefaultRequest is the default resource requirement request value by resource name if resource request is omitted.
+        /// defaultRequest specifies resource request values by resource name. These are applied to containers which do not specify their own requests for those resources.
         /// </summary>
         public InputMap<string> DefaultRequest
         {
@@ -43,7 +43,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputMap<string>? _max;
 
         /// <summary>
-        /// Max usage constraints on this kind by resource name.
+        /// max usage constraints on this kind by resource name.
         /// </summary>
         public InputMap<string> Max
         {
@@ -55,7 +55,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputMap<string>? _maxLimitRequestRatio;
 
         /// <summary>
-        /// MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
+        /// maxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
         /// </summary>
         public InputMap<string> MaxLimitRequestRatio
         {
@@ -67,7 +67,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputMap<string>? _min;
 
         /// <summary>
-        /// Min usage constraints on this kind by resource name.
+        /// min usage constraints on this kind by resource name.
         /// </summary>
         public InputMap<string> Min
         {
@@ -76,7 +76,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         }
 
         /// <summary>
-        /// Type of resource that this limit applies to.
+        /// type of resource that this limit applies to.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.DeviceClaimConfigurationPatchArgs>? _config;
 
         /// <summary>
-        /// This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+        /// config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.DeviceClaimConfigurationPatchArgs> Config
         {
@@ -31,7 +31,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.DeviceConstraintPatchArgs>? _constraints;
 
         /// <summary>
-        /// These constraints must be satisfied by the set of devices that get allocated for the claim.
+        /// constraints must be satisfied by the set of devices that get allocated for the claim.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.DeviceConstraintPatchArgs> Constraints
         {
@@ -43,7 +43,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.DeviceRequestPatchArgs>? _requests;
 
         /// <summary>
-        /// Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+        /// requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.DeviceRequestPatchArgs> Requests
         {

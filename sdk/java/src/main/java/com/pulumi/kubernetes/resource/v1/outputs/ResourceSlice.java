@@ -25,12 +25,12 @@ public final class ResourceSlice {
      */
     private @Nullable String kind;
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     private @Nullable ObjectMeta metadata;
     /**
-     * @return Contains the information published by the driver.
+     * @return spec contains the information published by the driver.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -53,14 +53,14 @@ public final class ResourceSlice {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }
     /**
-     * @return Contains the information published by the driver.
+     * @return spec contains the information published by the driver.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 

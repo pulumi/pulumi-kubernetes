@@ -22,14 +22,14 @@ public final class DeviceClaimConfigurationPatchArgs extends com.pulumi.resource
     public static final DeviceClaimConfigurationPatchArgs Empty = new DeviceClaimConfigurationPatchArgs();
 
     /**
-     * Opaque provides driver-specific configuration parameters.
+     * opaque provides driver-specific configuration parameters.
      * 
      */
     @Import(name="opaque")
     private @Nullable Output<OpaqueDeviceConfigurationPatchArgs> opaque;
 
     /**
-     * @return Opaque provides driver-specific configuration parameters.
+     * @return opaque provides driver-specific configuration parameters.
      * 
      */
     public Optional<Output<OpaqueDeviceConfigurationPatchArgs>> opaque() {
@@ -37,7 +37,7 @@ public final class DeviceClaimConfigurationPatchArgs extends com.pulumi.resource
     }
 
     /**
-     * Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+     * requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
      * 
      * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
      * 
@@ -46,7 +46,7 @@ public final class DeviceClaimConfigurationPatchArgs extends com.pulumi.resource
     private @Nullable Output<List<String>> requests;
 
     /**
-     * @return Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+     * @return requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
      * 
      * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
      * 
@@ -81,7 +81,7 @@ public final class DeviceClaimConfigurationPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param opaque Opaque provides driver-specific configuration parameters.
+         * @param opaque opaque provides driver-specific configuration parameters.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class DeviceClaimConfigurationPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param opaque Opaque provides driver-specific configuration parameters.
+         * @param opaque opaque provides driver-specific configuration parameters.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class DeviceClaimConfigurationPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param requests Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+         * @param requests requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
          * 
          * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
          * 
@@ -115,7 +115,7 @@ public final class DeviceClaimConfigurationPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param requests Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+         * @param requests requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
          * 
          * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
          * 
@@ -127,7 +127,7 @@ public final class DeviceClaimConfigurationPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param requests Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+         * @param requests requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
          * 
          * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
          * 

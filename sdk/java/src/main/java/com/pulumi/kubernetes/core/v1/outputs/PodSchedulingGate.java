@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class PodSchedulingGate {
     /**
-     * @return Name of the scheduling gate. Each scheduling gate must have a unique name field.
+     * @return name of the scheduling gate. Each scheduling gate must have a unique name field.
      * 
      */
     private String name;
 
     private PodSchedulingGate() {}
     /**
-     * @return Name of the scheduling gate. Each scheduling gate must have a unique name field.
+     * @return name of the scheduling gate. Each scheduling gate must have a unique name field.
      * 
      */
     public String name() {

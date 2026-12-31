@@ -12,62 +12,62 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ReplicaSetConditionPatch {
     /**
-     * @return The last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     private @Nullable String lastTransitionTime;
     /**
-     * @return A human readable message indicating details about the transition.
+     * @return message is a human readable string indicating details about the transition.
      * 
      */
     private @Nullable String message;
     /**
-     * @return The reason for the condition&#39;s last transition.
+     * @return reason for the condition&#39;s last transition.
      * 
      */
     private @Nullable String reason;
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status of the condition, one of True, False, Unknown.
      * 
      */
     private @Nullable String status;
     /**
-     * @return Type of replica set condition.
+     * @return type of replica set condition.
      * 
      */
     private @Nullable String type;
 
     private ReplicaSetConditionPatch() {}
     /**
-     * @return The last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     public Optional<String> lastTransitionTime() {
         return Optional.ofNullable(this.lastTransitionTime);
     }
     /**
-     * @return A human readable message indicating details about the transition.
+     * @return message is a human readable string indicating details about the transition.
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return The reason for the condition&#39;s last transition.
+     * @return reason for the condition&#39;s last transition.
      * 
      */
     public Optional<String> reason() {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status of the condition, one of True, False, Unknown.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Type of replica set condition.
+     * @return type of replica set condition.
      * 
      */
     public Optional<String> type() {

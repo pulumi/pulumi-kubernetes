@@ -16,43 +16,43 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ContainerStateTerminatedArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Container's ID in the format '&lt;type&gt;://&lt;container_id&gt;'
+        /// containerID is the container's ID in the format '&lt;type&gt;://&lt;container_id&gt;'
         /// </summary>
         [Input("containerID")]
         public Input<string>? ContainerID { get; set; }
 
         /// <summary>
-        /// Exit status from the last termination of the container
+        /// exitCode is the exit status from the last termination of the container
         /// </summary>
         [Input("exitCode", required: true)]
         public Input<int> ExitCode { get; set; } = null!;
 
         /// <summary>
-        /// Time at which the container last terminated
+        /// finishedAt is the time at which the container last terminated
         /// </summary>
         [Input("finishedAt")]
         public Input<string>? FinishedAt { get; set; }
 
         /// <summary>
-        /// Message regarding the last termination of the container
+        /// message regarding the last termination of the container
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// (brief) reason from the last termination of the container
+        /// reason from the last termination of the container
         /// </summary>
         [Input("reason")]
         public Input<string>? Reason { get; set; }
 
         /// <summary>
-        /// Signal from the last termination of the container
+        /// signal from the last termination of the container
         /// </summary>
         [Input("signal")]
         public Input<int>? Signal { get; set; }
 
         /// <summary>
-        /// Time at which previous execution of the container started
+        /// startedAt is the time at which previous execution of the container started
         /// </summary>
         [Input("startedAt")]
         public Input<string>? StartedAt { get; set; }

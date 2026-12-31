@@ -34,19 +34,19 @@ namespace Pulumi.Kubernetes.StorageMigration.V1Beta1
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMetaPatch> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Specification of the migration.
+        /// spec is the specification of the migration.
         /// </summary>
         [Output("spec")]
         public Output<Pulumi.Kubernetes.Types.Outputs.StorageMigration.V1Beta1.StorageVersionMigrationSpecPatch> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// Status of the migration.
+        /// status is the status of the migration.
         /// </summary>
         [Output("status")]
         public Output<Pulumi.Kubernetes.Types.Outputs.StorageMigration.V1Beta1.StorageVersionMigrationStatusPatch> Status { get; private set; } = null!;
@@ -129,13 +129,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.StorageMigration.V1Beta1
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaPatchArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// Specification of the migration.
+        /// spec is the specification of the migration.
         /// </summary>
         [Input("spec")]
         public Input<Pulumi.Kubernetes.Types.Inputs.StorageMigration.V1Beta1.StorageVersionMigrationSpecPatchArgs>? Spec { get; set; }

@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeAddressPatch {
     /**
-     * @return The node address.
+     * @return address is the node address.
      * 
      */
     private @Nullable String address;
     /**
-     * @return Node address type, one of Hostname, ExternalIP or InternalIP.
+     * @return type is the node address type, one of Hostname, ExternalIP or InternalIP.
      * 
      */
     private @Nullable String type;
 
     private NodeAddressPatch() {}
     /**
-     * @return The node address.
+     * @return address is the node address.
      * 
      */
     public Optional<String> address() {
         return Optional.ofNullable(this.address);
     }
     /**
-     * @return Node address type, one of Hostname, ExternalIP or InternalIP.
+     * @return type is the node address type, one of Hostname, ExternalIP or InternalIP.
      * 
      */
     public Optional<String> type() {

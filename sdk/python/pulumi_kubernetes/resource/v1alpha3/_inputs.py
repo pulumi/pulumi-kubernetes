@@ -2223,23 +2223,23 @@ class DeviceTaintArgsDict(TypedDict):
     """
     effect: pulumi.Input[_builtins.str]
     """
-    The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+    effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 
     Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
     """
     key: pulumi.Input[_builtins.str]
     """
-    The taint key to be applied to a device. Must be a label name.
+    key is the taint key to be applied to a device. Must be a label name.
     """
     time_added: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+    timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 
     In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The taint value corresponding to the taint key. Must be a label value.
+    value is the taint value corresponding to the taint key. Must be a label value.
     """
 
 @pulumi.input_type
@@ -2252,14 +2252,14 @@ class DeviceTaintArgs:
         """
         The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 
-        :param pulumi.Input[_builtins.str] effect: The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+        :param pulumi.Input[_builtins.str] effect: effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
                
                Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
-        :param pulumi.Input[_builtins.str] key: The taint key to be applied to a device. Must be a label name.
-        :param pulumi.Input[_builtins.str] time_added: TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+        :param pulumi.Input[_builtins.str] key: key is the taint key to be applied to a device. Must be a label name.
+        :param pulumi.Input[_builtins.str] time_added: timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
                
                In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
-        :param pulumi.Input[_builtins.str] value: The taint value corresponding to the taint key. Must be a label value.
+        :param pulumi.Input[_builtins.str] value: value is the taint value corresponding to the taint key. Must be a label value.
         """
         pulumi.set(__self__, "effect", effect)
         pulumi.set(__self__, "key", key)
@@ -2272,7 +2272,7 @@ class DeviceTaintArgs:
     @pulumi.getter
     def effect(self) -> pulumi.Input[_builtins.str]:
         """
-        The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+        effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 
         Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
         """
@@ -2286,7 +2286,7 @@ class DeviceTaintArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[_builtins.str]:
         """
-        The taint key to be applied to a device. Must be a label name.
+        key is the taint key to be applied to a device. Must be a label name.
         """
         return pulumi.get(self, "key")
 
@@ -2298,7 +2298,7 @@ class DeviceTaintArgs:
     @pulumi.getter(name="timeAdded")
     def time_added(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+        timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 
         In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
         """
@@ -2312,7 +2312,7 @@ class DeviceTaintArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The taint value corresponding to the taint key. Must be a label value.
+        value is the taint value corresponding to the taint key. Must be a label value.
         """
         return pulumi.get(self, "value")
 
@@ -2327,23 +2327,23 @@ class DeviceTaintPatchArgsDict(TypedDict):
     """
     effect: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+    effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 
     Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
     """
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The taint key to be applied to a device. Must be a label name.
+    key is the taint key to be applied to a device. Must be a label name.
     """
     time_added: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+    timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 
     In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The taint value corresponding to the taint key. Must be a label value.
+    value is the taint value corresponding to the taint key. Must be a label value.
     """
 
 @pulumi.input_type
@@ -2356,14 +2356,14 @@ class DeviceTaintPatchArgs:
         """
         The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 
-        :param pulumi.Input[_builtins.str] effect: The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+        :param pulumi.Input[_builtins.str] effect: effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
                
                Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
-        :param pulumi.Input[_builtins.str] key: The taint key to be applied to a device. Must be a label name.
-        :param pulumi.Input[_builtins.str] time_added: TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+        :param pulumi.Input[_builtins.str] key: key is the taint key to be applied to a device. Must be a label name.
+        :param pulumi.Input[_builtins.str] time_added: timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
                
                In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
-        :param pulumi.Input[_builtins.str] value: The taint value corresponding to the taint key. Must be a label value.
+        :param pulumi.Input[_builtins.str] value: value is the taint value corresponding to the taint key. Must be a label value.
         """
         if effect is not None:
             pulumi.set(__self__, "effect", effect)
@@ -2378,7 +2378,7 @@ class DeviceTaintPatchArgs:
     @pulumi.getter
     def effect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+        effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 
         Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
         """
@@ -2392,7 +2392,7 @@ class DeviceTaintPatchArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The taint key to be applied to a device. Must be a label name.
+        key is the taint key to be applied to a device. Must be a label name.
         """
         return pulumi.get(self, "key")
 
@@ -2404,7 +2404,7 @@ class DeviceTaintPatchArgs:
     @pulumi.getter(name="timeAdded")
     def time_added(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+        timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 
         In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
         """
@@ -2418,7 +2418,7 @@ class DeviceTaintPatchArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The taint value corresponding to the taint key. Must be a label value.
+        value is the taint value corresponding to the taint key. Must be a label value.
         """
         return pulumi.get(self, "value")
 
@@ -2433,7 +2433,7 @@ class DeviceTaintRuleArgsDict(TypedDict):
     """
     spec: pulumi.Input['DeviceTaintRuleSpecArgsDict']
     """
-    Spec specifies the selector and one taint.
+    spec specifies the selector and one taint.
 
     Changing the spec automatically increments the metadata.generation number.
     """
@@ -2447,11 +2447,11 @@ class DeviceTaintRuleArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    Standard object metadata
+    metadata is the standard object metadata.
     """
     status: NotRequired[pulumi.Input[Optional['DeviceTaintRuleStatusArgsDict']]]
     """
-    Status provides information about what was requested in the spec.
+    status provides information about what was requested in the spec.
     """
 
 @pulumi.input_type
@@ -2465,13 +2465,13 @@ class DeviceTaintRuleArgs:
         """
         DeviceTaintRule adds one taint to all devices which match the selector. This has the same effect as if the taint was specified directly in the ResourceSlice by the DRA driver.
 
-        :param pulumi.Input['DeviceTaintRuleSpecArgs'] spec: Spec specifies the selector and one taint.
+        :param pulumi.Input['DeviceTaintRuleSpecArgs'] spec: spec specifies the selector and one taint.
                
                Changing the spec automatically increments the metadata.generation number.
         :param pulumi.Input[Literal['resource.k8s.io/v1alpha3']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['DeviceTaintRule']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object metadata
-        :param pulumi.Input['DeviceTaintRuleStatusArgs'] status: Status provides information about what was requested in the spec.
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata.
+        :param pulumi.Input['DeviceTaintRuleStatusArgs'] status: status provides information about what was requested in the spec.
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -2487,7 +2487,7 @@ class DeviceTaintRuleArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['DeviceTaintRuleSpecArgs']:
         """
-        Spec specifies the selector and one taint.
+        spec specifies the selector and one taint.
 
         Changing the spec automatically increments the metadata.generation number.
         """
@@ -2525,7 +2525,7 @@ class DeviceTaintRuleArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -2537,7 +2537,7 @@ class DeviceTaintRuleArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['DeviceTaintRuleStatusArgs']]:
         """
-        Status provides information about what was requested in the spec.
+        status provides information about what was requested in the spec.
         """
         return pulumi.get(self, "status")
 
@@ -2552,11 +2552,11 @@ class DeviceTaintRuleSpecArgsDict(TypedDict):
     """
     taint: pulumi.Input['DeviceTaintArgsDict']
     """
-    The taint that gets applied to matching devices.
+    taint is the taint that gets applied to matching devices.
     """
     device_selector: NotRequired[pulumi.Input[Optional['DeviceTaintSelectorArgsDict']]]
     """
-    DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+    deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
     """
 
 @pulumi.input_type
@@ -2567,8 +2567,8 @@ class DeviceTaintRuleSpecArgs:
         """
         DeviceTaintRuleSpec specifies the selector and one taint.
 
-        :param pulumi.Input['DeviceTaintArgs'] taint: The taint that gets applied to matching devices.
-        :param pulumi.Input['DeviceTaintSelectorArgs'] device_selector: DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+        :param pulumi.Input['DeviceTaintArgs'] taint: taint is the taint that gets applied to matching devices.
+        :param pulumi.Input['DeviceTaintSelectorArgs'] device_selector: deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
         """
         pulumi.set(__self__, "taint", taint)
         if device_selector is not None:
@@ -2578,7 +2578,7 @@ class DeviceTaintRuleSpecArgs:
     @pulumi.getter
     def taint(self) -> pulumi.Input['DeviceTaintArgs']:
         """
-        The taint that gets applied to matching devices.
+        taint is the taint that gets applied to matching devices.
         """
         return pulumi.get(self, "taint")
 
@@ -2590,7 +2590,7 @@ class DeviceTaintRuleSpecArgs:
     @pulumi.getter(name="deviceSelector")
     def device_selector(self) -> pulumi.Input[Optional['DeviceTaintSelectorArgs']]:
         """
-        DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+        deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
         """
         return pulumi.get(self, "device_selector")
 
@@ -2605,11 +2605,11 @@ class DeviceTaintRuleSpecPatchArgsDict(TypedDict):
     """
     device_selector: NotRequired[pulumi.Input[Optional['DeviceTaintSelectorPatchArgsDict']]]
     """
-    DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+    deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
     """
     taint: NotRequired[pulumi.Input[Optional['DeviceTaintPatchArgsDict']]]
     """
-    The taint that gets applied to matching devices.
+    taint is the taint that gets applied to matching devices.
     """
 
 @pulumi.input_type
@@ -2620,8 +2620,8 @@ class DeviceTaintRuleSpecPatchArgs:
         """
         DeviceTaintRuleSpec specifies the selector and one taint.
 
-        :param pulumi.Input['DeviceTaintSelectorPatchArgs'] device_selector: DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
-        :param pulumi.Input['DeviceTaintPatchArgs'] taint: The taint that gets applied to matching devices.
+        :param pulumi.Input['DeviceTaintSelectorPatchArgs'] device_selector: deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+        :param pulumi.Input['DeviceTaintPatchArgs'] taint: taint is the taint that gets applied to matching devices.
         """
         if device_selector is not None:
             pulumi.set(__self__, "device_selector", device_selector)
@@ -2632,7 +2632,7 @@ class DeviceTaintRuleSpecPatchArgs:
     @pulumi.getter(name="deviceSelector")
     def device_selector(self) -> pulumi.Input[Optional['DeviceTaintSelectorPatchArgs']]:
         """
-        DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+        deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
         """
         return pulumi.get(self, "device_selector")
 
@@ -2644,7 +2644,7 @@ class DeviceTaintRuleSpecPatchArgs:
     @pulumi.getter
     def taint(self) -> pulumi.Input[Optional['DeviceTaintPatchArgs']]:
         """
-        The taint that gets applied to matching devices.
+        taint is the taint that gets applied to matching devices.
         """
         return pulumi.get(self, "taint")
 
@@ -2659,7 +2659,7 @@ class DeviceTaintRuleStatusArgsDict(TypedDict):
     """
     conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['_meta.v1.ConditionArgsDict']]]]]
     """
-    Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+    conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 
     The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
       (includes the effects which don't cause eviction).
@@ -2678,7 +2678,7 @@ class DeviceTaintRuleStatusArgs:
         """
         DeviceTaintRuleStatus provides information about an on-going pod eviction.
 
-        :param pulumi.Input[Sequence[pulumi.Input['_meta.v1.ConditionArgs']]] conditions: Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+        :param pulumi.Input[Sequence[pulumi.Input['_meta.v1.ConditionArgs']]] conditions: conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
                
                The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
                  (includes the effects which don't cause eviction).
@@ -2696,7 +2696,7 @@ class DeviceTaintRuleStatusArgs:
     @pulumi.getter
     def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_meta.v1.ConditionArgs']]]]:
         """
-        Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+        conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 
         The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
           (includes the effects which don't cause eviction).
@@ -2718,19 +2718,25 @@ class DeviceTaintSelectorArgsDict(TypedDict):
     """
     DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
     """
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+
+    Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+    """
     device: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+    device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 
     Setting also driver and pool may be required to avoid ambiguity, but is not required.
     """
     driver: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+    driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
     """
     pool: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    If pool is set, only devices in that pool are selected.
+    pool is the pool name. If pool is set, only devices in that pool are selected.
 
     Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
     """
@@ -2738,20 +2744,26 @@ class DeviceTaintSelectorArgsDict(TypedDict):
 @pulumi.input_type
 class DeviceTaintSelectorArgs:
     def __init__(__self__, *,
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
                  device: pulumi.Input[Optional[_builtins.str]] = None,
                  driver: pulumi.Input[Optional[_builtins.str]] = None,
                  pool: pulumi.Input[Optional[_builtins.str]] = None):
         """
         DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 
-        :param pulumi.Input[_builtins.str] device: If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+        :param pulumi.Input[_builtins.bool] all: all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+               
+               Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+        :param pulumi.Input[_builtins.str] device: device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
                
                Setting also driver and pool may be required to avoid ambiguity, but is not required.
-        :param pulumi.Input[_builtins.str] driver: If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
-        :param pulumi.Input[_builtins.str] pool: If pool is set, only devices in that pool are selected.
+        :param pulumi.Input[_builtins.str] driver: driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+        :param pulumi.Input[_builtins.str] pool: pool is the pool name. If pool is set, only devices in that pool are selected.
                
                Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
         """
+        if all is not None:
+            pulumi.set(__self__, "all", all)
         if device is not None:
             pulumi.set(__self__, "device", device)
         if driver is not None:
@@ -2761,9 +2773,23 @@ class DeviceTaintSelectorArgs:
 
     @_builtins.property
     @pulumi.getter
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+
+        Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+        """
+        return pulumi.get(self, "all")
+
+    @all.setter
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "all", value)
+
+    @_builtins.property
+    @pulumi.getter
     def device(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+        device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 
         Setting also driver and pool may be required to avoid ambiguity, but is not required.
         """
@@ -2777,7 +2803,7 @@ class DeviceTaintSelectorArgs:
     @pulumi.getter
     def driver(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+        driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
         """
         return pulumi.get(self, "driver")
 
@@ -2789,7 +2815,7 @@ class DeviceTaintSelectorArgs:
     @pulumi.getter
     def pool(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If pool is set, only devices in that pool are selected.
+        pool is the pool name. If pool is set, only devices in that pool are selected.
 
         Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
         """
@@ -2804,19 +2830,25 @@ class DeviceTaintSelectorPatchArgsDict(TypedDict):
     """
     DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
     """
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+
+    Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+    """
     device: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+    device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 
     Setting also driver and pool may be required to avoid ambiguity, but is not required.
     """
     driver: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+    driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
     """
     pool: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    If pool is set, only devices in that pool are selected.
+    pool is the pool name. If pool is set, only devices in that pool are selected.
 
     Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
     """
@@ -2824,20 +2856,26 @@ class DeviceTaintSelectorPatchArgsDict(TypedDict):
 @pulumi.input_type
 class DeviceTaintSelectorPatchArgs:
     def __init__(__self__, *,
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
                  device: pulumi.Input[Optional[_builtins.str]] = None,
                  driver: pulumi.Input[Optional[_builtins.str]] = None,
                  pool: pulumi.Input[Optional[_builtins.str]] = None):
         """
         DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 
-        :param pulumi.Input[_builtins.str] device: If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+        :param pulumi.Input[_builtins.bool] all: all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+               
+               Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+        :param pulumi.Input[_builtins.str] device: device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
                
                Setting also driver and pool may be required to avoid ambiguity, but is not required.
-        :param pulumi.Input[_builtins.str] driver: If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
-        :param pulumi.Input[_builtins.str] pool: If pool is set, only devices in that pool are selected.
+        :param pulumi.Input[_builtins.str] driver: driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+        :param pulumi.Input[_builtins.str] pool: pool is the pool name. If pool is set, only devices in that pool are selected.
                
                Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
         """
+        if all is not None:
+            pulumi.set(__self__, "all", all)
         if device is not None:
             pulumi.set(__self__, "device", device)
         if driver is not None:
@@ -2847,9 +2885,23 @@ class DeviceTaintSelectorPatchArgs:
 
     @_builtins.property
     @pulumi.getter
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+
+        Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+        """
+        return pulumi.get(self, "all")
+
+    @all.setter
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "all", value)
+
+    @_builtins.property
+    @pulumi.getter
     def device(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+        device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 
         Setting also driver and pool may be required to avoid ambiguity, but is not required.
         """
@@ -2863,7 +2915,7 @@ class DeviceTaintSelectorPatchArgs:
     @pulumi.getter
     def driver(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+        driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
         """
         return pulumi.get(self, "driver")
 
@@ -2875,7 +2927,7 @@ class DeviceTaintSelectorPatchArgs:
     @pulumi.getter
     def pool(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If pool is set, only devices in that pool are selected.
+        pool is the pool name. If pool is set, only devices in that pool are selected.
 
         Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
         """
@@ -3022,19 +3074,19 @@ class PartitionTypeStatusArgsDict(TypedDict):
     """
     allocatable: pulumi.Input[_builtins.int]
     """
-    Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+    allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
     """
     attribute: pulumi.Input[_builtins.str]
     """
-    Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+    attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
     """
     total: pulumi.Input[_builtins.int]
     """
-    Total is the number of devices of this partition type in the pool.
+    total is the number of devices of this partition type in the pool.
     """
     type: pulumi.Input[_builtins.str]
     """
-    Type is the partition type value (e.g. "Full" or "Half").
+    type is the partition type value (e.g. "Full" or "Half").
     """
 
 @pulumi.input_type
@@ -3047,10 +3099,10 @@ class PartitionTypeStatusArgs:
         """
         PartitionTypeStatus reports allocatability for a single partition type, identified by the value of a grouping attribute.
 
-        :param pulumi.Input[_builtins.int] allocatable: Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
-        :param pulumi.Input[_builtins.str] attribute: Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
-        :param pulumi.Input[_builtins.int] total: Total is the number of devices of this partition type in the pool.
-        :param pulumi.Input[_builtins.str] type: Type is the partition type value (e.g. "Full" or "Half").
+        :param pulumi.Input[_builtins.int] allocatable: allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+        :param pulumi.Input[_builtins.str] attribute: attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+        :param pulumi.Input[_builtins.int] total: total is the number of devices of this partition type in the pool.
+        :param pulumi.Input[_builtins.str] type: type is the partition type value (e.g. "Full" or "Half").
         """
         pulumi.set(__self__, "allocatable", allocatable)
         pulumi.set(__self__, "attribute", attribute)
@@ -3061,7 +3113,7 @@ class PartitionTypeStatusArgs:
     @pulumi.getter
     def allocatable(self) -> pulumi.Input[_builtins.int]:
         """
-        Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+        allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
         """
         return pulumi.get(self, "allocatable")
 
@@ -3073,7 +3125,7 @@ class PartitionTypeStatusArgs:
     @pulumi.getter
     def attribute(self) -> pulumi.Input[_builtins.str]:
         """
-        Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+        attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
         """
         return pulumi.get(self, "attribute")
 
@@ -3085,7 +3137,7 @@ class PartitionTypeStatusArgs:
     @pulumi.getter
     def total(self) -> pulumi.Input[_builtins.int]:
         """
-        Total is the number of devices of this partition type in the pool.
+        total is the number of devices of this partition type in the pool.
         """
         return pulumi.get(self, "total")
 
@@ -3097,7 +3149,7 @@ class PartitionTypeStatusArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type is the partition type value (e.g. "Full" or "Half").
+        type is the partition type value (e.g. "Full" or "Half").
         """
         return pulumi.get(self, "type")
 
@@ -3383,51 +3435,51 @@ class PoolStatusArgsDict(TypedDict):
     """
     driver: pulumi.Input[_builtins.str]
     """
-    Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+    driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
     """
     generation: pulumi.Input[_builtins.int]
     """
-    Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+    generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
     """
     pool_name: pulumi.Input[_builtins.str]
     """
-    PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+    poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
     """
     allocated_devices: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+    allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
     """
     available_devices: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+    availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
     """
     node_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+    nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
     """
     partition_summary: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PartitionTypeStatusArgsDict']]]]]
     """
-    PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+    partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
     """
     resource_slice_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+    resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
     """
     shareable_summary: NotRequired[pulumi.Input[Optional['ShareableSummaryStatusArgsDict']]]
     """
-    ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+    shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
     """
     total_devices: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+    totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
     """
     unavailable_devices: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+    unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
     """
     validation_error: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+    validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
     """
 
 @pulumi.input_type
@@ -3448,18 +3500,18 @@ class PoolStatusArgs:
         """
         PoolStatus contains status information for a single resource pool.
 
-        :param pulumi.Input[_builtins.str] driver: Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
-        :param pulumi.Input[_builtins.int] generation: Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
-        :param pulumi.Input[_builtins.str] pool_name: PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
-        :param pulumi.Input[_builtins.int] allocated_devices: AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
-        :param pulumi.Input[_builtins.int] available_devices: AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
-        :param pulumi.Input[_builtins.str] node_name: NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
-        :param pulumi.Input[Sequence[pulumi.Input['PartitionTypeStatusArgs']]] partition_summary: PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
-        :param pulumi.Input[_builtins.int] resource_slice_count: ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
-        :param pulumi.Input['ShareableSummaryStatusArgs'] shareable_summary: ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
-        :param pulumi.Input[_builtins.int] total_devices: TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
-        :param pulumi.Input[_builtins.int] unavailable_devices: UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
-        :param pulumi.Input[_builtins.str] validation_error: ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+        :param pulumi.Input[_builtins.str] driver: driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+        :param pulumi.Input[_builtins.int] generation: generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+        :param pulumi.Input[_builtins.str] pool_name: poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+        :param pulumi.Input[_builtins.int] allocated_devices: allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+        :param pulumi.Input[_builtins.int] available_devices: availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+        :param pulumi.Input[_builtins.str] node_name: nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+        :param pulumi.Input[Sequence[pulumi.Input['PartitionTypeStatusArgs']]] partition_summary: partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+        :param pulumi.Input[_builtins.int] resource_slice_count: resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+        :param pulumi.Input['ShareableSummaryStatusArgs'] shareable_summary: shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+        :param pulumi.Input[_builtins.int] total_devices: totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+        :param pulumi.Input[_builtins.int] unavailable_devices: unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+        :param pulumi.Input[_builtins.str] validation_error: validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
         """
         pulumi.set(__self__, "driver", driver)
         pulumi.set(__self__, "generation", generation)
@@ -3487,7 +3539,7 @@ class PoolStatusArgs:
     @pulumi.getter
     def driver(self) -> pulumi.Input[_builtins.str]:
         """
-        Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+        driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
         """
         return pulumi.get(self, "driver")
 
@@ -3499,7 +3551,7 @@ class PoolStatusArgs:
     @pulumi.getter
     def generation(self) -> pulumi.Input[_builtins.int]:
         """
-        Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+        generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
         """
         return pulumi.get(self, "generation")
 
@@ -3511,7 +3563,7 @@ class PoolStatusArgs:
     @pulumi.getter(name="poolName")
     def pool_name(self) -> pulumi.Input[_builtins.str]:
         """
-        PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+        poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
         """
         return pulumi.get(self, "pool_name")
 
@@ -3523,7 +3575,7 @@ class PoolStatusArgs:
     @pulumi.getter(name="allocatedDevices")
     def allocated_devices(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+        allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
         """
         return pulumi.get(self, "allocated_devices")
 
@@ -3535,7 +3587,7 @@ class PoolStatusArgs:
     @pulumi.getter(name="availableDevices")
     def available_devices(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+        availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
         """
         return pulumi.get(self, "available_devices")
 
@@ -3547,7 +3599,7 @@ class PoolStatusArgs:
     @pulumi.getter(name="nodeName")
     def node_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+        nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
         """
         return pulumi.get(self, "node_name")
 
@@ -3559,7 +3611,7 @@ class PoolStatusArgs:
     @pulumi.getter(name="partitionSummary")
     def partition_summary(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PartitionTypeStatusArgs']]]]:
         """
-        PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+        partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
         """
         return pulumi.get(self, "partition_summary")
 
@@ -3571,7 +3623,7 @@ class PoolStatusArgs:
     @pulumi.getter(name="resourceSliceCount")
     def resource_slice_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+        resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
         """
         return pulumi.get(self, "resource_slice_count")
 
@@ -3583,7 +3635,7 @@ class PoolStatusArgs:
     @pulumi.getter(name="shareableSummary")
     def shareable_summary(self) -> pulumi.Input[Optional['ShareableSummaryStatusArgs']]:
         """
-        ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+        shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
         """
         return pulumi.get(self, "shareable_summary")
 
@@ -3595,7 +3647,7 @@ class PoolStatusArgs:
     @pulumi.getter(name="totalDevices")
     def total_devices(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+        totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
         """
         return pulumi.get(self, "total_devices")
 
@@ -3607,7 +3659,7 @@ class PoolStatusArgs:
     @pulumi.getter(name="unavailableDevices")
     def unavailable_devices(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+        unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
         """
         return pulumi.get(self, "unavailable_devices")
 
@@ -3619,7 +3671,7 @@ class PoolStatusArgs:
     @pulumi.getter(name="validationError")
     def validation_error(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+        validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
         """
         return pulumi.get(self, "validation_error")
 
@@ -4524,15 +4576,15 @@ class ResourcePoolPatchArgs:
 
 class ResourcePoolStatusRequestArgsDict(TypedDict):
     """
-    ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+    ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
     """
     metadata: pulumi.Input['_meta.v1.ObjectMetaArgsDict']
     """
-    Standard object metadata
+    metadata is the standard object metadata.
     """
     spec: pulumi.Input['ResourcePoolStatusRequestSpecArgsDict']
     """
-    Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+    spec defines the filters for which pools to include in the status. The spec is immutable once created.
     """
     api_version: NotRequired[pulumi.Input[Optional[Literal['resource.k8s.io/v1alpha3']]]]
     """
@@ -4544,7 +4596,7 @@ class ResourcePoolStatusRequestArgsDict(TypedDict):
     """
     status: NotRequired[pulumi.Input[Optional['ResourcePoolStatusRequestStatusArgsDict']]]
     """
-    Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+    status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
     """
 
 @pulumi.input_type
@@ -4556,13 +4608,13 @@ class ResourcePoolStatusRequestArgs:
                  kind: pulumi.Input[Optional[Literal['ResourcePoolStatusRequest']]] = None,
                  status: pulumi.Input[Optional['ResourcePoolStatusRequestStatusArgs']] = None):
         """
-        ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+        ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
 
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object metadata
-        :param pulumi.Input['ResourcePoolStatusRequestSpecArgs'] spec: Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata.
+        :param pulumi.Input['ResourcePoolStatusRequestSpecArgs'] spec: spec defines the filters for which pools to include in the status. The spec is immutable once created.
         :param pulumi.Input[Literal['resource.k8s.io/v1alpha3']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ResourcePoolStatusRequest']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['ResourcePoolStatusRequestStatusArgs'] status: Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+        :param pulumi.Input['ResourcePoolStatusRequestStatusArgs'] status: status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
         """
         pulumi.set(__self__, "metadata", metadata)
         pulumi.set(__self__, "spec", spec)
@@ -4577,7 +4629,7 @@ class ResourcePoolStatusRequestArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input['_meta.v1.ObjectMetaArgs']:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -4589,7 +4641,7 @@ class ResourcePoolStatusRequestArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['ResourcePoolStatusRequestSpecArgs']:
         """
-        Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+        spec defines the filters for which pools to include in the status. The spec is immutable once created.
         """
         return pulumi.get(self, "spec")
 
@@ -4625,7 +4677,7 @@ class ResourcePoolStatusRequestArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['ResourcePoolStatusRequestStatusArgs']]:
         """
-        Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+        status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
         """
         return pulumi.get(self, "status")
 
@@ -4640,11 +4692,11 @@ class ResourcePoolStatusRequestSpecArgsDict(TypedDict):
     """
     driver: pulumi.Input[_builtins.str]
     """
-    Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+    driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
     """
     default_partition_type_attribute: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+    defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 
     A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 
@@ -4652,13 +4704,13 @@ class ResourcePoolStatusRequestSpecArgsDict(TypedDict):
     """
     limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+    limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 
     Default: 100 Minimum: 1 Maximum: 1000
     """
     pool_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+    poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
     """
 
 @pulumi.input_type
@@ -4671,16 +4723,16 @@ class ResourcePoolStatusRequestSpecArgs:
         """
         ResourcePoolStatusRequestSpec defines the filters for the pool status request.
 
-        :param pulumi.Input[_builtins.str] driver: Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
-        :param pulumi.Input[_builtins.str] default_partition_type_attribute: DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+        :param pulumi.Input[_builtins.str] driver: driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+        :param pulumi.Input[_builtins.str] default_partition_type_attribute: defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
                
                A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
                
                Must include the domain qualifier.
-        :param pulumi.Input[_builtins.int] limit: Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+        :param pulumi.Input[_builtins.int] limit: limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
                
                Default: 100 Minimum: 1 Maximum: 1000
-        :param pulumi.Input[_builtins.str] pool_name: PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+        :param pulumi.Input[_builtins.str] pool_name: poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
         """
         pulumi.set(__self__, "driver", driver)
         if default_partition_type_attribute is not None:
@@ -4694,7 +4746,7 @@ class ResourcePoolStatusRequestSpecArgs:
     @pulumi.getter
     def driver(self) -> pulumi.Input[_builtins.str]:
         """
-        Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+        driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
         """
         return pulumi.get(self, "driver")
 
@@ -4706,7 +4758,7 @@ class ResourcePoolStatusRequestSpecArgs:
     @pulumi.getter(name="defaultPartitionTypeAttribute")
     def default_partition_type_attribute(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+        defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 
         A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 
@@ -4722,7 +4774,7 @@ class ResourcePoolStatusRequestSpecArgs:
     @pulumi.getter
     def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+        limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 
         Default: 100 Minimum: 1 Maximum: 1000
         """
@@ -4736,7 +4788,7 @@ class ResourcePoolStatusRequestSpecArgs:
     @pulumi.getter(name="poolName")
     def pool_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+        poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
         """
         return pulumi.get(self, "pool_name")
 
@@ -4751,7 +4803,7 @@ class ResourcePoolStatusRequestSpecPatchArgsDict(TypedDict):
     """
     default_partition_type_attribute: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+    defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 
     A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 
@@ -4759,17 +4811,17 @@ class ResourcePoolStatusRequestSpecPatchArgsDict(TypedDict):
     """
     driver: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+    driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
     """
     limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+    limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 
     Default: 100 Minimum: 1 Maximum: 1000
     """
     pool_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+    poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
     """
 
 @pulumi.input_type
@@ -4782,16 +4834,16 @@ class ResourcePoolStatusRequestSpecPatchArgs:
         """
         ResourcePoolStatusRequestSpec defines the filters for the pool status request.
 
-        :param pulumi.Input[_builtins.str] default_partition_type_attribute: DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+        :param pulumi.Input[_builtins.str] default_partition_type_attribute: defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
                
                A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
                
                Must include the domain qualifier.
-        :param pulumi.Input[_builtins.str] driver: Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
-        :param pulumi.Input[_builtins.int] limit: Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+        :param pulumi.Input[_builtins.str] driver: driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+        :param pulumi.Input[_builtins.int] limit: limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
                
                Default: 100 Minimum: 1 Maximum: 1000
-        :param pulumi.Input[_builtins.str] pool_name: PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+        :param pulumi.Input[_builtins.str] pool_name: poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
         """
         if default_partition_type_attribute is not None:
             pulumi.set(__self__, "default_partition_type_attribute", default_partition_type_attribute)
@@ -4806,7 +4858,7 @@ class ResourcePoolStatusRequestSpecPatchArgs:
     @pulumi.getter(name="defaultPartitionTypeAttribute")
     def default_partition_type_attribute(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+        defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 
         A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 
@@ -4822,7 +4874,7 @@ class ResourcePoolStatusRequestSpecPatchArgs:
     @pulumi.getter
     def driver(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+        driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
         """
         return pulumi.get(self, "driver")
 
@@ -4834,7 +4886,7 @@ class ResourcePoolStatusRequestSpecPatchArgs:
     @pulumi.getter
     def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+        limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 
         Default: 100 Minimum: 1 Maximum: 1000
         """
@@ -4848,7 +4900,7 @@ class ResourcePoolStatusRequestSpecPatchArgs:
     @pulumi.getter(name="poolName")
     def pool_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+        poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
         """
         return pulumi.get(self, "pool_name")
 
@@ -4863,17 +4915,17 @@ class ResourcePoolStatusRequestStatusArgsDict(TypedDict):
     """
     pool_count: pulumi.Input[_builtins.int]
     """
-    PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+    poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
     """
     conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['_meta.v1.ConditionArgsDict']]]]]
     """
-    Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+    conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
 
-    Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+    Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
     """
     pools: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PoolStatusArgsDict']]]]]
     """
-    Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+    pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
     """
 
 @pulumi.input_type
@@ -4885,11 +4937,11 @@ class ResourcePoolStatusRequestStatusArgs:
         """
         ResourcePoolStatusRequestStatus contains the calculated pool status information.
 
-        :param pulumi.Input[_builtins.int] pool_count: PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
-        :param pulumi.Input[Sequence[pulumi.Input['_meta.v1.ConditionArgs']]] conditions: Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+        :param pulumi.Input[_builtins.int] pool_count: poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+        :param pulumi.Input[Sequence[pulumi.Input['_meta.v1.ConditionArgs']]] conditions: conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
                
-               Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
-        :param pulumi.Input[Sequence[pulumi.Input['PoolStatusArgs']]] pools: Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+               Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
+        :param pulumi.Input[Sequence[pulumi.Input['PoolStatusArgs']]] pools: pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
         """
         pulumi.set(__self__, "pool_count", pool_count)
         if conditions is not None:
@@ -4901,7 +4953,7 @@ class ResourcePoolStatusRequestStatusArgs:
     @pulumi.getter(name="poolCount")
     def pool_count(self) -> pulumi.Input[_builtins.int]:
         """
-        PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+        poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
         """
         return pulumi.get(self, "pool_count")
 
@@ -4913,9 +4965,9 @@ class ResourcePoolStatusRequestStatusArgs:
     @pulumi.getter
     def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_meta.v1.ConditionArgs']]]]:
         """
-        Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+        conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
 
-        Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+        Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
         """
         return pulumi.get(self, "conditions")
 
@@ -4927,7 +4979,7 @@ class ResourcePoolStatusRequestStatusArgs:
     @pulumi.getter
     def pools(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PoolStatusArgs']]]]:
         """
-        Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+        pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
         """
         return pulumi.get(self, "pools")
 
@@ -5292,19 +5344,19 @@ class ShareableCapacityStatusArgsDict(TypedDict):
     """
     available: pulumi.Input[_builtins.str]
     """
-    Available is Total minus Consumed, never negative.
+    available is Total minus Consumed, never negative.
     """
     consumed: pulumi.Input[_builtins.str]
     """
-    Consumed is the amount drawn by current allocations.
+    consumed is the amount drawn by current allocations.
     """
     name: pulumi.Input[_builtins.str]
     """
-    Name is the capacity name.
+    name is the capacity name.
     """
     total: pulumi.Input[_builtins.str]
     """
-    Total is the sum of this capacity across shareable devices in the pool.
+    total is the sum of this capacity across shareable devices in the pool.
     """
 
 @pulumi.input_type
@@ -5317,10 +5369,10 @@ class ShareableCapacityStatusArgs:
         """
         ShareableCapacityStatus reports aggregate amounts for a single shareable capacity key.
 
-        :param pulumi.Input[_builtins.str] available: Available is Total minus Consumed, never negative.
-        :param pulumi.Input[_builtins.str] consumed: Consumed is the amount drawn by current allocations.
-        :param pulumi.Input[_builtins.str] name: Name is the capacity name.
-        :param pulumi.Input[_builtins.str] total: Total is the sum of this capacity across shareable devices in the pool.
+        :param pulumi.Input[_builtins.str] available: available is Total minus Consumed, never negative.
+        :param pulumi.Input[_builtins.str] consumed: consumed is the amount drawn by current allocations.
+        :param pulumi.Input[_builtins.str] name: name is the capacity name.
+        :param pulumi.Input[_builtins.str] total: total is the sum of this capacity across shareable devices in the pool.
         """
         pulumi.set(__self__, "available", available)
         pulumi.set(__self__, "consumed", consumed)
@@ -5331,7 +5383,7 @@ class ShareableCapacityStatusArgs:
     @pulumi.getter
     def available(self) -> pulumi.Input[_builtins.str]:
         """
-        Available is Total minus Consumed, never negative.
+        available is Total minus Consumed, never negative.
         """
         return pulumi.get(self, "available")
 
@@ -5343,7 +5395,7 @@ class ShareableCapacityStatusArgs:
     @pulumi.getter
     def consumed(self) -> pulumi.Input[_builtins.str]:
         """
-        Consumed is the amount drawn by current allocations.
+        consumed is the amount drawn by current allocations.
         """
         return pulumi.get(self, "consumed")
 
@@ -5355,7 +5407,7 @@ class ShareableCapacityStatusArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        Name is the capacity name.
+        name is the capacity name.
         """
         return pulumi.get(self, "name")
 
@@ -5367,7 +5419,7 @@ class ShareableCapacityStatusArgs:
     @pulumi.getter
     def total(self) -> pulumi.Input[_builtins.str]:
         """
-        Total is the sum of this capacity across shareable devices in the pool.
+        total is the sum of this capacity across shareable devices in the pool.
         """
         return pulumi.get(self, "total")
 
@@ -5382,15 +5434,15 @@ class ShareableSummaryStatusArgsDict(TypedDict):
     """
     fully_available_devices: pulumi.Input[_builtins.int]
     """
-    FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+    fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
     """
     partially_available_devices: pulumi.Input[_builtins.int]
     """
-    PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+    partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
     """
     capacity: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ShareableCapacityStatusArgsDict']]]]]
     """
-    Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+    capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
     """
 
 @pulumi.input_type
@@ -5402,9 +5454,9 @@ class ShareableSummaryStatusArgs:
         """
         ShareableSummaryStatus reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations.
 
-        :param pulumi.Input[_builtins.int] fully_available_devices: FullyAvailableDevices is the number of shareable devices with no capacity consumed.
-        :param pulumi.Input[_builtins.int] partially_available_devices: PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
-        :param pulumi.Input[Sequence[pulumi.Input['ShareableCapacityStatusArgs']]] capacity: Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+        :param pulumi.Input[_builtins.int] fully_available_devices: fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
+        :param pulumi.Input[_builtins.int] partially_available_devices: partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
+        :param pulumi.Input[Sequence[pulumi.Input['ShareableCapacityStatusArgs']]] capacity: capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
         """
         pulumi.set(__self__, "fully_available_devices", fully_available_devices)
         pulumi.set(__self__, "partially_available_devices", partially_available_devices)
@@ -5415,7 +5467,7 @@ class ShareableSummaryStatusArgs:
     @pulumi.getter(name="fullyAvailableDevices")
     def fully_available_devices(self) -> pulumi.Input[_builtins.int]:
         """
-        FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+        fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
         """
         return pulumi.get(self, "fully_available_devices")
 
@@ -5427,7 +5479,7 @@ class ShareableSummaryStatusArgs:
     @pulumi.getter(name="partiallyAvailableDevices")
     def partially_available_devices(self) -> pulumi.Input[_builtins.int]:
         """
-        PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+        partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
         """
         return pulumi.get(self, "partially_available_devices")
 
@@ -5439,7 +5491,7 @@ class ShareableSummaryStatusArgs:
     @pulumi.getter
     def capacity(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ShareableCapacityStatusArgs']]]]:
         """
-        Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+        capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
         """
         return pulumi.get(self, "capacity")
 

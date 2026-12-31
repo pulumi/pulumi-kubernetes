@@ -4,6 +4,7 @@
 package com.pulumi.kubernetes.apps.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.kubernetes.apps.v1.outputs.DeploymentSchedulingConfigurationPatch;
 import com.pulumi.kubernetes.apps.v1.outputs.DeploymentStrategyPatch;
 import com.pulumi.kubernetes.core.v1.outputs.PodTemplateSpecPatch;
 import com.pulumi.kubernetes.meta.v1.outputs.LabelSelectorPatch;
@@ -16,98 +17,114 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeploymentSpecPatch {
     /**
-     * @return Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * @return minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
      * 
      */
     private @Nullable Integer minReadySeconds;
     /**
-     * @return Indicates that the deployment is paused.
+     * @return paused indicates that the deployment is paused.
      * 
      */
     private @Nullable Boolean paused;
     /**
-     * @return The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+     * @return progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
      * 
      */
     private @Nullable Integer progressDeadlineSeconds;
     /**
-     * @return Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+     * @return replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
      * 
      */
     private @Nullable Integer replicas;
     /**
-     * @return The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+     * @return revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
      * 
      */
     private @Nullable Integer revisionHistoryLimit;
     /**
-     * @return Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
+     * @return scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+     * 
+     * - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+     * 
+     */
+    private @Nullable DeploymentSchedulingConfigurationPatch scheduling;
+    /**
+     * @return selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
      * 
      */
     private @Nullable LabelSelectorPatch selector;
     /**
-     * @return The deployment strategy to use to replace existing pods with new ones.
+     * @return strategy to use to replace existing Deployment pods with new ones.
      * 
      */
     private @Nullable DeploymentStrategyPatch strategy;
     /**
-     * @return Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
+     * @return template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
      * 
      */
     private @Nullable PodTemplateSpecPatch template;
 
     private DeploymentSpecPatch() {}
     /**
-     * @return Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * @return minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
      * 
      */
     public Optional<Integer> minReadySeconds() {
         return Optional.ofNullable(this.minReadySeconds);
     }
     /**
-     * @return Indicates that the deployment is paused.
+     * @return paused indicates that the deployment is paused.
      * 
      */
     public Optional<Boolean> paused() {
         return Optional.ofNullable(this.paused);
     }
     /**
-     * @return The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+     * @return progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
      * 
      */
     public Optional<Integer> progressDeadlineSeconds() {
         return Optional.ofNullable(this.progressDeadlineSeconds);
     }
     /**
-     * @return Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+     * @return replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
      * 
      */
     public Optional<Integer> replicas() {
         return Optional.ofNullable(this.replicas);
     }
     /**
-     * @return The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+     * @return revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
      * 
      */
     public Optional<Integer> revisionHistoryLimit() {
         return Optional.ofNullable(this.revisionHistoryLimit);
     }
     /**
-     * @return Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
+     * @return scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+     * 
+     * - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+     * 
+     */
+    public Optional<DeploymentSchedulingConfigurationPatch> scheduling() {
+        return Optional.ofNullable(this.scheduling);
+    }
+    /**
+     * @return selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template&#39;s labels.
      * 
      */
     public Optional<LabelSelectorPatch> selector() {
         return Optional.ofNullable(this.selector);
     }
     /**
-     * @return The deployment strategy to use to replace existing pods with new ones.
+     * @return strategy to use to replace existing Deployment pods with new ones.
      * 
      */
     public Optional<DeploymentStrategyPatch> strategy() {
         return Optional.ofNullable(this.strategy);
     }
     /**
-     * @return Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
+     * @return template describes the pods that will be created. The only allowed template.spec.restartPolicy value is &#34;Always&#34;.
      * 
      */
     public Optional<PodTemplateSpecPatch> template() {
@@ -128,6 +145,7 @@ public final class DeploymentSpecPatch {
         private @Nullable Integer progressDeadlineSeconds;
         private @Nullable Integer replicas;
         private @Nullable Integer revisionHistoryLimit;
+        private @Nullable DeploymentSchedulingConfigurationPatch scheduling;
         private @Nullable LabelSelectorPatch selector;
         private @Nullable DeploymentStrategyPatch strategy;
         private @Nullable PodTemplateSpecPatch template;
@@ -139,6 +157,7 @@ public final class DeploymentSpecPatch {
     	      this.progressDeadlineSeconds = defaults.progressDeadlineSeconds;
     	      this.replicas = defaults.replicas;
     	      this.revisionHistoryLimit = defaults.revisionHistoryLimit;
+    	      this.scheduling = defaults.scheduling;
     	      this.selector = defaults.selector;
     	      this.strategy = defaults.strategy;
     	      this.template = defaults.template;
@@ -175,6 +194,12 @@ public final class DeploymentSpecPatch {
             return this;
         }
         @CustomType.Setter
+        public Builder scheduling(@Nullable DeploymentSchedulingConfigurationPatch scheduling) {
+
+            this.scheduling = scheduling;
+            return this;
+        }
+        @CustomType.Setter
         public Builder selector(@Nullable LabelSelectorPatch selector) {
 
             this.selector = selector;
@@ -199,6 +224,7 @@ public final class DeploymentSpecPatch {
             _resultValue.progressDeadlineSeconds = progressDeadlineSeconds;
             _resultValue.replicas = replicas;
             _resultValue.revisionHistoryLimit = revisionHistoryLimit;
+            _resultValue.scheduling = scheduling;
             _resultValue.selector = selector;
             _resultValue.strategy = strategy;
             _resultValue.template = template;

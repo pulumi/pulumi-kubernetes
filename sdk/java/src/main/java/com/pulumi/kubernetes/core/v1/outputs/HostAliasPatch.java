@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class HostAliasPatch {
     /**
-     * @return Hostnames for the above IP address.
+     * @return hostnames for the above IP address.
      * 
      */
     private @Nullable List<String> hostnames;
     /**
-     * @return IP address of the host file entry.
+     * @return ip address of the host file entry.
      * 
      */
     private @Nullable String ip;
 
     private HostAliasPatch() {}
     /**
-     * @return Hostnames for the above IP address.
+     * @return hostnames for the above IP address.
      * 
      */
     public List<String> hostnames() {
         return this.hostnames == null ? List.of() : this.hostnames;
     }
     /**
-     * @return IP address of the host file entry.
+     * @return ip address of the host file entry.
      * 
      */
     public Optional<String> ip() {

@@ -25,14 +25,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     public static final PoolStatusArgs Empty = new PoolStatusArgs();
 
     /**
-     * AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+     * allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
      * 
      */
     @Import(name="allocatedDevices")
     private @Nullable Output<Integer> allocatedDevices;
 
     /**
-     * @return AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+     * @return allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
      * 
      */
     public Optional<Output<Integer>> allocatedDevices() {
@@ -40,14 +40,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+     * availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
      * 
      */
     @Import(name="availableDevices")
     private @Nullable Output<Integer> availableDevices;
 
     /**
-     * @return AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+     * @return availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
      * 
      */
     public Optional<Output<Integer>> availableDevices() {
@@ -55,14 +55,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
+     * driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
      * 
      */
     @Import(name="driver", required=true)
     private Output<String> driver;
 
     /**
-     * @return Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
+     * @return driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
      * 
      */
     public Output<String> driver() {
@@ -70,14 +70,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+     * generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
      * 
      */
     @Import(name="generation", required=true)
     private Output<Integer> generation;
 
     /**
-     * @return Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+     * @return generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
      * 
      */
     public Output<Integer> generation() {
@@ -85,14 +85,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+     * nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
      * 
      */
     @Import(name="nodeName")
     private @Nullable Output<String> nodeName;
 
     /**
-     * @return NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+     * @return nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
      * 
      */
     public Optional<Output<String>> nodeName() {
@@ -100,14 +100,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+     * partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
      * 
      */
     @Import(name="partitionSummary")
     private @Nullable Output<List<PartitionTypeStatusArgs>> partitionSummary;
 
     /**
-     * @return PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+     * @return partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
      * 
      */
     public Optional<Output<List<PartitionTypeStatusArgs>>> partitionSummary() {
@@ -115,14 +115,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
+     * poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
      * 
      */
     @Import(name="poolName", required=true)
     private Output<String> poolName;
 
     /**
-     * @return PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
+     * @return poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
      * 
      */
     public Output<String> poolName() {
@@ -130,14 +130,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+     * resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
      * 
      */
     @Import(name="resourceSliceCount")
     private @Nullable Output<Integer> resourceSliceCount;
 
     /**
-     * @return ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+     * @return resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
      * 
      */
     public Optional<Output<Integer>> resourceSliceCount() {
@@ -145,14 +145,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+     * shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
      * 
      */
     @Import(name="shareableSummary")
     private @Nullable Output<ShareableSummaryStatusArgs> shareableSummary;
 
     /**
-     * @return ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+     * @return shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
      * 
      */
     public Optional<Output<ShareableSummaryStatusArgs>> shareableSummary() {
@@ -160,14 +160,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+     * totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
      * 
      */
     @Import(name="totalDevices")
     private @Nullable Output<Integer> totalDevices;
 
     /**
-     * @return TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+     * @return totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
      * 
      */
     public Optional<Output<Integer>> totalDevices() {
@@ -175,14 +175,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+     * unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
      * 
      */
     @Import(name="unavailableDevices")
     private @Nullable Output<Integer> unavailableDevices;
 
     /**
-     * @return UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+     * @return unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
      * 
      */
     public Optional<Output<Integer>> unavailableDevices() {
@@ -190,14 +190,14 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ValidationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+     * validationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
      * 
      */
     @Import(name="validationError")
     private @Nullable Output<String> validationError;
 
     /**
-     * @return ValidationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+     * @return validationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
      * 
      */
     public Optional<Output<String>> validationError() {
@@ -240,7 +240,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allocatedDevices AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+         * @param allocatedDevices allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allocatedDevices AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+         * @param allocatedDevices allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availableDevices AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+         * @param availableDevices availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param availableDevices AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+         * @param availableDevices availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
          * 
          * @return builder
          * 
@@ -282,7 +282,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param driver Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
+         * @param driver driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
          * 
          * @return builder
          * 
@@ -293,7 +293,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param driver Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
+         * @param driver driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
          * 
          * @return builder
          * 
@@ -303,7 +303,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param generation Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+         * @param generation generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
          * 
          * @return builder
          * 
@@ -314,7 +314,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param generation Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+         * @param generation generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeName NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+         * @param nodeName nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
          * 
          * @return builder
          * 
@@ -335,7 +335,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeName NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+         * @param nodeName nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
          * 
          * @return builder
          * 
@@ -345,7 +345,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param partitionSummary PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+         * @param partitionSummary partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
          * 
          * @return builder
          * 
@@ -356,7 +356,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param partitionSummary PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+         * @param partitionSummary partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param partitionSummary PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+         * @param partitionSummary partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param poolName PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
+         * @param poolName poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
          * 
          * @return builder
          * 
@@ -387,7 +387,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param poolName PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
+         * @param poolName poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceSliceCount ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+         * @param resourceSliceCount resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceSliceCount ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+         * @param resourceSliceCount resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
          * 
          * @return builder
          * 
@@ -418,7 +418,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shareableSummary ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+         * @param shareableSummary shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
          * 
          * @return builder
          * 
@@ -429,7 +429,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param shareableSummary ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+         * @param shareableSummary shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
          * 
          * @return builder
          * 
@@ -439,7 +439,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param totalDevices TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+         * @param totalDevices totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
          * 
          * @return builder
          * 
@@ -450,7 +450,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param totalDevices TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+         * @param totalDevices totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
          * 
          * @return builder
          * 
@@ -460,7 +460,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param unavailableDevices UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+         * @param unavailableDevices unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
          * 
          * @return builder
          * 
@@ -471,7 +471,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param unavailableDevices UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+         * @param unavailableDevices unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
          * 
          * @return builder
          * 
@@ -481,7 +481,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param validationError ValidationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+         * @param validationError validationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
          * 
          * @return builder
          * 
@@ -492,7 +492,7 @@ public final class PoolStatusArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param validationError ValidationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+         * @param validationError validationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
          * 
          * @return builder
          * 

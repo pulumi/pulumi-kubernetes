@@ -22,14 +22,14 @@ public final class HostAliasArgs extends com.pulumi.resources.ResourceArgs {
     public static final HostAliasArgs Empty = new HostAliasArgs();
 
     /**
-     * Hostnames for the above IP address.
+     * hostnames for the above IP address.
      * 
      */
     @Import(name="hostnames")
     private @Nullable Output<List<String>> hostnames;
 
     /**
-     * @return Hostnames for the above IP address.
+     * @return hostnames for the above IP address.
      * 
      */
     public Optional<Output<List<String>>> hostnames() {
@@ -37,14 +37,14 @@ public final class HostAliasArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * IP address of the host file entry.
+     * ip address of the host file entry.
      * 
      */
     @Import(name="ip", required=true)
     private Output<String> ip;
 
     /**
-     * @return IP address of the host file entry.
+     * @return ip address of the host file entry.
      * 
      */
     public Output<String> ip() {
@@ -77,7 +77,7 @@ public final class HostAliasArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostnames Hostnames for the above IP address.
+         * @param hostnames hostnames for the above IP address.
          * 
          * @return builder
          * 
@@ -88,7 +88,7 @@ public final class HostAliasArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostnames Hostnames for the above IP address.
+         * @param hostnames hostnames for the above IP address.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class HostAliasArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostnames Hostnames for the above IP address.
+         * @param hostnames hostnames for the above IP address.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class HostAliasArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ip IP address of the host file entry.
+         * @param ip ip address of the host file entry.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class HostAliasArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ip IP address of the host file entry.
+         * @param ip ip address of the host file entry.
          * 
          * @return builder
          * 

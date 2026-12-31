@@ -270,42 +270,42 @@ public class StatefulSet extends com.pulumi.resources.CustomResource {
         return this.kind;
     }
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * Spec defines the desired identities of pods in this set.
+     * spec defines the desired identities of pods in this set.
      * 
      */
     @Export(name="spec", refs={StatefulSetSpec.class}, tree="[0]")
     private Output<StatefulSetSpec> spec;
 
     /**
-     * @return Spec defines the desired identities of pods in this set.
+     * @return spec defines the desired identities of pods in this set.
      * 
      */
     public Output<StatefulSetSpec> spec() {
         return this.spec;
     }
     /**
-     * Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+     * status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
      * 
      */
     @Export(name="status", refs={StatefulSetStatus.class}, tree="[0]")
     private Output</* @Nullable */ StatefulSetStatus> status;
 
     /**
-     * @return Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+     * @return status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
      * 
      */
     public Output<Optional<StatefulSetStatus>> status() {

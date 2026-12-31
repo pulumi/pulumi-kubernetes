@@ -53,21 +53,21 @@ public class DeviceTaintRule extends com.pulumi.resources.CustomResource {
         return this.kind;
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * Spec specifies the selector and one taint.
+     * spec specifies the selector and one taint.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -76,7 +76,7 @@ public class DeviceTaintRule extends com.pulumi.resources.CustomResource {
     private Output<DeviceTaintRuleSpec> spec;
 
     /**
-     * @return Spec specifies the selector and one taint.
+     * @return spec specifies the selector and one taint.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -85,14 +85,14 @@ public class DeviceTaintRule extends com.pulumi.resources.CustomResource {
         return this.spec;
     }
     /**
-     * Status provides information about what was requested in the spec.
+     * status provides information about what was requested in the spec.
      * 
      */
     @Export(name="status", refs={DeviceTaintRuleStatus.class}, tree="[0]")
     private Output</* @Nullable */ DeviceTaintRuleStatus> status;
 
     /**
-     * @return Status provides information about what was requested in the spec.
+     * @return status provides information about what was requested in the spec.
      * 
      */
     public Output<Optional<DeviceTaintRuleStatus>> status() {

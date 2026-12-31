@@ -21,14 +21,14 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
     public static final WindowsSecurityContextOptionsArgs Empty = new WindowsSecurityContextOptionsArgs();
 
     /**
-     * GMSACredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
+     * gmsaCredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
      * 
      */
     @Import(name="gmsaCredentialSpec")
     private @Nullable Output<String> gmsaCredentialSpec;
 
     /**
-     * @return GMSACredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
+     * @return gmsaCredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
      * 
      */
     public Optional<Output<String>> gmsaCredentialSpec() {
@@ -36,14 +36,14 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
     }
 
     /**
-     * GMSACredentialSpecName is the name of the GMSA credential spec to use.
+     * gmsaCredentialSpecName is the name of the GMSA credential spec to use.
      * 
      */
     @Import(name="gmsaCredentialSpecName")
     private @Nullable Output<String> gmsaCredentialSpecName;
 
     /**
-     * @return GMSACredentialSpecName is the name of the GMSA credential spec to use.
+     * @return gmsaCredentialSpecName is the name of the GMSA credential spec to use.
      * 
      */
     public Optional<Output<String>> gmsaCredentialSpecName() {
@@ -51,14 +51,14 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
     }
 
     /**
-     * HostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
+     * hostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
      * 
      */
     @Import(name="hostProcess")
     private @Nullable Output<Boolean> hostProcess;
 
     /**
-     * @return HostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
+     * @return hostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
      * 
      */
     public Optional<Output<Boolean>> hostProcess() {
@@ -66,14 +66,14 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
     }
 
     /**
-     * The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+     * runAsUserName is the UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
      * 
      */
     @Import(name="runAsUserName")
     private @Nullable Output<String> runAsUserName;
 
     /**
-     * @return The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+     * @return runAsUserName is the UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
      * 
      */
     public Optional<Output<String>> runAsUserName() {
@@ -108,7 +108,7 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
         }
 
         /**
-         * @param gmsaCredentialSpec GMSACredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
+         * @param gmsaCredentialSpec gmsaCredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
         }
 
         /**
-         * @param gmsaCredentialSpec GMSACredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
+         * @param gmsaCredentialSpec gmsaCredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
         }
 
         /**
-         * @param gmsaCredentialSpecName GMSACredentialSpecName is the name of the GMSA credential spec to use.
+         * @param gmsaCredentialSpecName gmsaCredentialSpecName is the name of the GMSA credential spec to use.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
         }
 
         /**
-         * @param gmsaCredentialSpecName GMSACredentialSpecName is the name of the GMSA credential spec to use.
+         * @param gmsaCredentialSpecName gmsaCredentialSpecName is the name of the GMSA credential spec to use.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
         }
 
         /**
-         * @param hostProcess HostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
+         * @param hostProcess hostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
         }
 
         /**
-         * @param hostProcess HostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
+         * @param hostProcess hostProcess determines if a container should be run as a &#39;Host Process&#39; container. All of a Pod&#39;s containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
         }
 
         /**
-         * @param runAsUserName The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+         * @param runAsUserName runAsUserName is the UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class WindowsSecurityContextOptionsArgs extends com.pulumi.resource
         }
 
         /**
-         * @param runAsUserName The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+         * @param runAsUserName runAsUserName is the UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
          * 
          * @return builder
          * 

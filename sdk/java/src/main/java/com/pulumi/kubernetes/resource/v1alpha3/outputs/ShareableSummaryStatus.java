@@ -14,38 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ShareableSummaryStatus {
     /**
-     * @return Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+     * @return capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
      * 
      */
     private @Nullable List<ShareableCapacityStatus> capacity;
     /**
-     * @return FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+     * @return fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
      * 
      */
     private Integer fullyAvailableDevices;
     /**
-     * @return PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+     * @return partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
      * 
      */
     private Integer partiallyAvailableDevices;
 
     private ShareableSummaryStatus() {}
     /**
-     * @return Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+     * @return capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
      * 
      */
     public List<ShareableCapacityStatus> capacity() {
         return this.capacity == null ? List.of() : this.capacity;
     }
     /**
-     * @return FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+     * @return fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
      * 
      */
     public Integer fullyAvailableDevices() {
         return this.fullyAvailableDevices;
     }
     /**
-     * @return PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+     * @return partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
      * 
      */
     public Integer partiallyAvailableDevices() {

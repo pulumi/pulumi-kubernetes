@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class TopologySelectorLabelRequirementArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The label key that the selector applies to.
+        /// key is the label key that the selector applies to.
         /// </summary>
         [Input("key", required: true)]
         public Input<string> Key { get; set; } = null!;
@@ -25,7 +25,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<string>? _values;
 
         /// <summary>
-        /// An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+        /// values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
         /// </summary>
         public InputList<string> Values
         {

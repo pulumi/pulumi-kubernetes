@@ -1071,7 +1071,7 @@ class HorizontalPodAutoscalerCondition(dict):
         """
         HorizontalPodAutoscalerCondition describes the state of a HorizontalPodAutoscaler at a certain point.
 
-        :param _builtins.str status: status is the status of the condition (True, False, Unknown)
+        :param _builtins.str status: status is the status of the condition, should be one of True, False, Unknown
         :param _builtins.str type: type describes the current condition
         :param _builtins.str last_transition_time: lastTransitionTime is the last time the condition transitioned from one status to another
         :param _builtins.str message: message is a human-readable explanation containing details about the transition
@@ -1093,7 +1093,7 @@ class HorizontalPodAutoscalerCondition(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        status is the status of the condition (True, False, Unknown)
+        status is the status of the condition, should be one of True, False, Unknown
         """
         return pulumi.get(self, "status")
 
@@ -1176,7 +1176,7 @@ class HorizontalPodAutoscalerConditionPatch(dict):
         :param _builtins.str message: message is a human-readable explanation containing details about the transition
         :param _builtins.int observed_generation: observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.
         :param _builtins.str reason: reason is the reason for the condition's last transition.
-        :param _builtins.str status: status is the status of the condition (True, False, Unknown)
+        :param _builtins.str status: status is the status of the condition, should be one of True, False, Unknown
         :param _builtins.str type: type describes the current condition
         """
         if last_transition_time is not None:
@@ -1228,7 +1228,7 @@ class HorizontalPodAutoscalerConditionPatch(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        status is the status of the condition (True, False, Unknown)
+        status is the status of the condition, should be one of True, False, Unknown
         """
         return pulumi.get(self, "status")
 

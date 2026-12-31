@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class LimitResponsePatch {
     /**
-     * @return `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
+     * @return queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
      * 
      */
     private @Nullable QueuingConfigurationPatch queuing;
     /**
-     * @return `type` is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
+     * @return type is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
      * 
      */
     private @Nullable String type;
 
     private LimitResponsePatch() {}
     /**
-     * @return `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
+     * @return queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `&#34;Queue&#34;`.
      * 
      */
     public Optional<QueuingConfigurationPatch> queuing() {
         return Optional.ofNullable(this.queuing);
     }
     /**
-     * @return `type` is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
+     * @return type is &#34;Queue&#34; or &#34;Reject&#34;. &#34;Queue&#34; means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. &#34;Reject&#34; means that requests that can not be executed upon arrival are rejected. Required.
      * 
      */
     public Optional<String> type() {

@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ContainerRestartRuleOnExitCodesArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
+        /// operator represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
         ///   set of specified values.
         /// - NotIn: the requirement is satisfied if the container exit code is
         ///   not in the set of specified values.
@@ -28,7 +28,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<int>? _values;
 
         /// <summary>
-        /// Specifies the set of values to check for container exit codes. At most 255 elements are allowed.
+        /// values specifies the set of values to check for container exit codes. At most 255 elements are allowed.
         /// </summary>
         public InputList<int> Values
         {

@@ -26,17 +26,17 @@ public final class StatefulSet {
      */
     private @Nullable String kind;
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     private @Nullable ObjectMeta metadata;
     /**
-     * @return Spec defines the desired identities of pods in this set.
+     * @return spec defines the desired identities of pods in this set.
      * 
      */
     private StatefulSetSpec spec;
     /**
-     * @return Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+     * @return status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
      * 
      */
     private @Nullable StatefulSetStatus status;
@@ -57,21 +57,21 @@ public final class StatefulSet {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }
     /**
-     * @return Spec defines the desired identities of pods in this set.
+     * @return spec defines the desired identities of pods in this set.
      * 
      */
     public StatefulSetSpec spec() {
         return this.spec;
     }
     /**
-     * @return Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+     * @return status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
      * 
      */
     public Optional<StatefulSetStatus> status() {

@@ -4,6 +4,7 @@
 package com.pulumi.kubernetes.core.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.core.v1.outputs.ObjectReference;
 import java.lang.Boolean;
 import java.lang.String;
@@ -32,7 +33,7 @@ public final class StorageOSPersistentVolumeSource {
      * @return volumeName is the human-readable name of the StorageOS volume.  Volume names are only unique within a namespace.
      * 
      */
-    private @Nullable String volumeName;
+    private String volumeName;
     /**
      * @return volumeNamespace specifies the scope of the volume within StorageOS.  If no namespace is specified then the Pod&#39;s namespace will be used.  This allows the Kubernetes name scoping to be mirrored within StorageOS for tighter integration. Set VolumeName to any name to override the default behaviour. Set to &#34;default&#34; if you are not using namespaces within StorageOS. Namespaces that do not pre-exist within StorageOS will be created.
      * 
@@ -65,8 +66,8 @@ public final class StorageOSPersistentVolumeSource {
      * @return volumeName is the human-readable name of the StorageOS volume.  Volume names are only unique within a namespace.
      * 
      */
-    public Optional<String> volumeName() {
-        return Optional.ofNullable(this.volumeName);
+    public String volumeName() {
+        return this.volumeName;
     }
     /**
      * @return volumeNamespace specifies the scope of the volume within StorageOS.  If no namespace is specified then the Pod&#39;s namespace will be used.  This allows the Kubernetes name scoping to be mirrored within StorageOS for tighter integration. Set VolumeName to any name to override the default behaviour. Set to &#34;default&#34; if you are not using namespaces within StorageOS. Namespaces that do not pre-exist within StorageOS will be created.
@@ -88,7 +89,7 @@ public final class StorageOSPersistentVolumeSource {
         private @Nullable String fsType;
         private @Nullable Boolean readOnly;
         private @Nullable ObjectReference secretRef;
-        private @Nullable String volumeName;
+        private String volumeName;
         private @Nullable String volumeNamespace;
         public Builder() {}
         public Builder(StorageOSPersistentVolumeSource defaults) {
@@ -119,8 +120,10 @@ public final class StorageOSPersistentVolumeSource {
             return this;
         }
         @CustomType.Setter
-        public Builder volumeName(@Nullable String volumeName) {
-
+        public Builder volumeName(String volumeName) {
+            if (volumeName == null) {
+              throw new MissingRequiredPropertyException("StorageOSPersistentVolumeSource", "volumeName");
+            }
             this.volumeName = volumeName;
             return this;
         }

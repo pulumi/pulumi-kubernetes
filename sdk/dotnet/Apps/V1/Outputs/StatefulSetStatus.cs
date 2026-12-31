@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
     public sealed class StatefulSetStatus
     {
         /// <summary>
-        /// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+        /// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
         /// </summary>
         public readonly int AvailableReplicas;
         /// <summary>
@@ -25,7 +25,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
         /// </summary>
         public readonly int CollisionCount;
         /// <summary>
-        /// Represents the latest available observations of a statefulset's current state.
+        /// conditions lists the latest available observations of a StatefulSet's current state.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Apps.V1.StatefulSetCondition> Conditions;
         /// <summary>
@@ -49,7 +49,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
         /// </summary>
         public readonly int Replicas;
         /// <summary>
-        /// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+        /// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
         /// </summary>
         public readonly string UpdateRevision;
         /// <summary>

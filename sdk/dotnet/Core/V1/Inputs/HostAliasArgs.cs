@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<string>? _hostnames;
 
         /// <summary>
-        /// Hostnames for the above IP address.
+        /// hostnames for the above IP address.
         /// </summary>
         public InputList<string> Hostnames
         {
@@ -28,7 +28,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         }
 
         /// <summary>
-        /// IP address of the host file entry.
+        /// ip address of the host file entry.
         /// </summary>
         [Input("ip", required: true)]
         public Input<string> Ip { get; set; } = null!;

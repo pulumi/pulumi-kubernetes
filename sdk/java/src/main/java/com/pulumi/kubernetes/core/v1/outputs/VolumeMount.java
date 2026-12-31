@@ -20,7 +20,7 @@ public final class VolumeMount {
      */
     private @Nullable List<String> bindMountOptions;
     /**
-     * @return Path within the container at which the volume should be mounted.
+     * @return mountPath is the path within the container at which the volume should be mounted.
      * 
      */
     private String mountPath;
@@ -30,17 +30,17 @@ public final class VolumeMount {
      */
     private @Nullable String mountPropagation;
     /**
-     * @return This must match the Name of a Volume.
+     * @return name must match the Name of a Volume.
      * 
      */
     private String name;
     /**
-     * @return Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
+     * @return readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
      * 
      */
     private @Nullable Boolean readOnly;
     /**
-     * @return RecursiveReadOnly specifies whether read-only mounts should be handled recursively.
+     * @return recursiveReadOnly specifies whether read-only mounts should be handled recursively.
      * 
      * If ReadOnly is false, this field has no meaning and must be unspecified.
      * 
@@ -53,12 +53,12 @@ public final class VolumeMount {
      */
     private @Nullable String recursiveReadOnly;
     /**
-     * @return Path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
+     * @return subPath is the path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
      * 
      */
     private @Nullable String subPath;
     /**
-     * @return Expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
+     * @return subPathExpr is the expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
      * 
      */
     private @Nullable String subPathExpr;
@@ -72,7 +72,7 @@ public final class VolumeMount {
         return this.bindMountOptions == null ? List.of() : this.bindMountOptions;
     }
     /**
-     * @return Path within the container at which the volume should be mounted.
+     * @return mountPath is the path within the container at which the volume should be mounted.
      * 
      */
     public String mountPath() {
@@ -86,21 +86,21 @@ public final class VolumeMount {
         return Optional.ofNullable(this.mountPropagation);
     }
     /**
-     * @return This must match the Name of a Volume.
+     * @return name must match the Name of a Volume.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
+     * @return readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
      * 
      */
     public Optional<Boolean> readOnly() {
         return Optional.ofNullable(this.readOnly);
     }
     /**
-     * @return RecursiveReadOnly specifies whether read-only mounts should be handled recursively.
+     * @return recursiveReadOnly specifies whether read-only mounts should be handled recursively.
      * 
      * If ReadOnly is false, this field has no meaning and must be unspecified.
      * 
@@ -115,14 +115,14 @@ public final class VolumeMount {
         return Optional.ofNullable(this.recursiveReadOnly);
     }
     /**
-     * @return Path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
+     * @return subPath is the path within the volume from which the container&#39;s volume should be mounted. Defaults to &#34;&#34; (volume&#39;s root).
      * 
      */
     public Optional<String> subPath() {
         return Optional.ofNullable(this.subPath);
     }
     /**
-     * @return Expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
+     * @return subPathExpr is the expanded path within the volume from which the container&#39;s volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container&#39;s environment. Defaults to &#34;&#34; (volume&#39;s root). SubPathExpr and SubPath are mutually exclusive.
      * 
      */
     public Optional<String> subPathExpr() {

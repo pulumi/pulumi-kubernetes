@@ -118,15 +118,15 @@ public final class ISCSIVolumeSourceArgs extends com.pulumi.resources.ResourceAr
      * lun represents iSCSI Target Lun number.
      * 
      */
-    @Import(name="lun", required=true)
-    private Output<Integer> lun;
+    @Import(name="lun")
+    private @Nullable Output<Integer> lun;
 
     /**
      * @return lun represents iSCSI Target Lun number.
      * 
      */
-    public Output<Integer> lun() {
-        return this.lun;
+    public Optional<Output<Integer>> lun() {
+        return Optional.ofNullable(this.lun);
     }
 
     /**
@@ -355,7 +355,7 @@ public final class ISCSIVolumeSourceArgs extends com.pulumi.resources.ResourceAr
          * @return builder
          * 
          */
-        public Builder lun(Output<Integer> lun) {
+        public Builder lun(@Nullable Output<Integer> lun) {
             $.lun = lun;
             return this;
         }
@@ -467,9 +467,6 @@ public final class ISCSIVolumeSourceArgs extends com.pulumi.resources.ResourceAr
         public ISCSIVolumeSourceArgs build() {
             if ($.iqn == null) {
                 throw new MissingRequiredPropertyException("ISCSIVolumeSourceArgs", "iqn");
-            }
-            if ($.lun == null) {
-                throw new MissingRequiredPropertyException("ISCSIVolumeSourceArgs", "lun");
             }
             if ($.targetPortal == null) {
                 throw new MissingRequiredPropertyException("ISCSIVolumeSourceArgs", "targetPortal");

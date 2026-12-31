@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
     public class DeviceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// AllNodes indicates that all nodes have access to the device.
+        /// allNodes indicates that all nodes have access to the device.
         /// 
         /// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
         /// </summary>
@@ -24,7 +24,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         public Input<bool>? AllNodes { get; set; }
 
         /// <summary>
-        /// AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+        /// allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
         /// 
         /// If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
         /// </summary>
@@ -35,7 +35,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1.DeviceAttributeArgs>? _attributes;
 
         /// <summary>
-        /// Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+        /// attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
         /// 
         /// The maximum number of attributes and capacities combined is 32.
         /// </summary>
@@ -49,13 +49,11 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputList<string>? _bindingConditions;
 
         /// <summary>
-        /// BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+        /// bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
         /// 
         /// The maximum number of binding conditions is 4.
         /// 
         /// The conditions must be a valid condition type string.
-        /// 
-        /// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
         /// </summary>
         public InputList<string> BindingConditions
         {
@@ -67,13 +65,11 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputList<string>? _bindingFailureConditions;
 
         /// <summary>
-        /// BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+        /// bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
         /// 
         /// The maximum number of binding failure conditions is 4.
         /// 
         /// The conditions must be a valid condition type string.
-        /// 
-        /// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
         /// </summary>
         public InputList<string> BindingFailureConditions
         {
@@ -82,9 +78,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         }
 
         /// <summary>
-        /// BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-        /// 
-        /// This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+        /// bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
         /// </summary>
         [Input("bindsToNode")]
         public Input<bool>? BindsToNode { get; set; }
@@ -93,7 +87,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1.DeviceCapacityArgs>? _capacity;
 
         /// <summary>
-        /// Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+        /// capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
         /// 
         /// The maximum number of attributes and capacities combined is 32.
         /// </summary>
@@ -107,7 +101,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1.DeviceCounterConsumptionArgs>? _consumesCounters;
 
         /// <summary>
-        /// ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+        /// consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
         /// 
         /// There can only be a single entry per counterSet.
         /// 
@@ -120,7 +114,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         }
 
         /// <summary>
-        /// Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+        /// name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -141,7 +135,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1.NodeAllocatableResourceArgs>? _nodeAllocatableResources;
 
         /// <summary>
-        /// NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+        /// nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
         /// </summary>
         public InputMap<Pulumi.Kubernetes.Types.Inputs.Resource.V1.NodeAllocatableResourceArgs> NodeAllocatableResources
         {
@@ -150,7 +144,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         }
 
         /// <summary>
-        /// NodeName identifies the node where the device is available.
+        /// nodeName identifies the node where the device is available.
         /// 
         /// Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
         /// </summary>
@@ -158,7 +152,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         public Input<string>? NodeName { get; set; }
 
         /// <summary>
-        /// NodeSelector defines the nodes where the device is available.
+        /// nodeSelector defines the nodes where the device is available.
         /// 
         /// Must use exactly one term.
         /// 
@@ -171,7 +165,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1.DeviceTaintArgs>? _taints;
 
         /// <summary>
-        /// If specified, these are the driver-defined taints.
+        /// taints if specified, these are the driver-defined taints.
         /// 
         /// The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
         /// 

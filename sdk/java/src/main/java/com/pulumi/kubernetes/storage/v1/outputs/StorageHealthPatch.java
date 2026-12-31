@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class StorageHealthPatch {
     /**
-     * @return healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+     * @return healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
      * 
      */
     private @Nullable List<StorageHealthConditionPatch> healthConditions;
@@ -26,7 +26,7 @@ public final class StorageHealthPatch {
 
     private StorageHealthPatch() {}
     /**
-     * @return healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+     * @return healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
      * 
      */
     public List<StorageHealthConditionPatch> healthConditions() {

@@ -127,8 +127,23 @@ export class Event extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
+            if (args?.action === undefined && !opts.urn) {
+                throw new Error("Missing required property 'action'");
+            }
             if (args?.eventTime === undefined && !opts.urn) {
                 throw new Error("Missing required property 'eventTime'");
+            }
+            if (args?.reason === undefined && !opts.urn) {
+                throw new Error("Missing required property 'reason'");
+            }
+            if (args?.reportingController === undefined && !opts.urn) {
+                throw new Error("Missing required property 'reportingController'");
+            }
+            if (args?.reportingInstance === undefined && !opts.urn) {
+                throw new Error("Missing required property 'reportingInstance'");
+            }
+            if (args?.type === undefined && !opts.urn) {
+                throw new Error("Missing required property 'type'");
             }
             resourceInputs["action"] = args?.action;
             resourceInputs["apiVersion"] = "events.k8s.io/v1";
@@ -180,7 +195,7 @@ export interface EventArgs {
     /**
      * action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
      */
-    action?: pulumi.Input<string | undefined>;
+    action: pulumi.Input<string>;
     /**
      * APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
      */
@@ -220,7 +235,7 @@ export interface EventArgs {
     /**
      * reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
      */
-    reason?: pulumi.Input<string | undefined>;
+    reason: pulumi.Input<string>;
     /**
      * regarding contains the object this Event is about. In most cases it's an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object.
      */
@@ -232,11 +247,11 @@ export interface EventArgs {
     /**
      * reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
      */
-    reportingController?: pulumi.Input<string | undefined>;
+    reportingController: pulumi.Input<string>;
     /**
      * reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
      */
-    reportingInstance?: pulumi.Input<string | undefined>;
+    reportingInstance: pulumi.Input<string>;
     /**
      * series is data about the Event series this event represents or nil if it's a singleton Event.
      */
@@ -244,5 +259,5 @@ export interface EventArgs {
     /**
      * type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
      */
-    type?: pulumi.Input<string | undefined>;
+    type: pulumi.Input<string>;
 }

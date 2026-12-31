@@ -25,12 +25,12 @@ public final class ResourceClaimTemplate {
      */
     private @Nullable String kind;
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     private @Nullable ObjectMeta metadata;
     /**
-     * @return Describes the ResourceClaim that is to be generated.
+     * @return spec describes the ResourceClaim that is to be generated.
      * 
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      * 
@@ -53,14 +53,14 @@ public final class ResourceClaimTemplate {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }
     /**
-     * @return Describes the ResourceClaim that is to be generated.
+     * @return spec describes the ResourceClaim that is to be generated.
      * 
      * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
      * 

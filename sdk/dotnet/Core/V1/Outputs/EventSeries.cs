@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class EventSeries
     {
         /// <summary>
-        /// Number of occurrences in this series up to the last heartbeat time
+        /// count is the number of occurrences in this series up to the last heartbeat time
         /// </summary>
         public readonly int Count;
         /// <summary>
-        /// Time of the last occurrence observed
+        /// lastObservedTime is the time of the last occurrence observed
         /// </summary>
         public readonly string LastObservedTime;
         /// <summary>

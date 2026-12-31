@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 
 
 /**
- * CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+ * CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
  * 
  */
 public final class CompositePodGroupSchedulingPolicyArgs extends com.pulumi.resources.ResourceArgs {
@@ -21,14 +21,14 @@ public final class CompositePodGroupSchedulingPolicyArgs extends com.pulumi.reso
     public static final CompositePodGroupSchedulingPolicyArgs Empty = new CompositePodGroupSchedulingPolicyArgs();
 
     /**
-     * basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+     * basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
      * 
      */
     @Import(name="basic")
     private @Nullable Output<CompositeBasicSchedulingPolicyArgs> basic;
 
     /**
-     * @return basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+     * @return basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
      * 
      */
     public Optional<Output<CompositeBasicSchedulingPolicyArgs>> basic() {
@@ -36,14 +36,14 @@ public final class CompositePodGroupSchedulingPolicyArgs extends com.pulumi.reso
     }
 
     /**
-     * gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+     * gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
      * 
      */
     @Import(name="gang")
     private @Nullable Output<CompositeGangSchedulingPolicyArgs> gang;
 
     /**
-     * @return gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+     * @return gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
      * 
      */
     public Optional<Output<CompositeGangSchedulingPolicyArgs>> gang() {
@@ -76,7 +76,7 @@ public final class CompositePodGroupSchedulingPolicyArgs extends com.pulumi.reso
         }
 
         /**
-         * @param basic basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+         * @param basic basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class CompositePodGroupSchedulingPolicyArgs extends com.pulumi.reso
         }
 
         /**
-         * @param basic basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+         * @param basic basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class CompositePodGroupSchedulingPolicyArgs extends com.pulumi.reso
         }
 
         /**
-         * @param gang gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+         * @param gang gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class CompositePodGroupSchedulingPolicyArgs extends com.pulumi.reso
         }
 
         /**
-         * @param gang gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+         * @param gang gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
          * 
          * @return builder
          * 

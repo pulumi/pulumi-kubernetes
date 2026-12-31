@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
     public class DaemonSetUpdateStrategyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Rolling update config params. Present only if type = "RollingUpdate".
+        /// rollingUpdate config params. Present only if type = "RollingUpdate".
         /// </summary>
         [Input("rollingUpdate")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Apps.V1.RollingUpdateDaemonSetArgs>? RollingUpdate { get; set; }
 
         /// <summary>
-        /// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+        /// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

@@ -21,14 +21,14 @@ public final class VolumeResourceRequirementsPatchArgs extends com.pulumi.resour
     public static final VolumeResourceRequirementsPatchArgs Empty = new VolumeResourceRequirementsPatchArgs();
 
     /**
-     * Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     @Import(name="limits")
     private @Nullable Output<Map<String,String>> limits;
 
     /**
-     * @return Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * @return limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     public Optional<Output<Map<String,String>>> limits() {
@@ -36,14 +36,14 @@ public final class VolumeResourceRequirementsPatchArgs extends com.pulumi.resour
     }
 
     /**
-     * Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     @Import(name="requests")
     private @Nullable Output<Map<String,String>> requests;
 
     /**
-     * @return Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * @return requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     public Optional<Output<Map<String,String>>> requests() {
@@ -76,7 +76,7 @@ public final class VolumeResourceRequirementsPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param limits Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+         * @param limits limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class VolumeResourceRequirementsPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param limits Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+         * @param limits limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class VolumeResourceRequirementsPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param requests Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+         * @param requests requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class VolumeResourceRequirementsPatchArgs extends com.pulumi.resour
         }
 
         /**
-         * @param requests Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+         * @param requests requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 

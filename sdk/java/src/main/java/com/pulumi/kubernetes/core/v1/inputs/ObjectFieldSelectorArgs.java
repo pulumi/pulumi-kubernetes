@@ -21,14 +21,14 @@ public final class ObjectFieldSelectorArgs extends com.pulumi.resources.Resource
     public static final ObjectFieldSelectorArgs Empty = new ObjectFieldSelectorArgs();
 
     /**
-     * Version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
+     * apiVersion is the version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
      * 
      */
     @Import(name="apiVersion")
     private @Nullable Output<String> apiVersion;
 
     /**
-     * @return Version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
+     * @return apiVersion is the version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
      * 
      */
     public Optional<Output<String>> apiVersion() {
@@ -36,14 +36,14 @@ public final class ObjectFieldSelectorArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Path of the field to select in the specified API version.
+     * fieldPath is the path of the field to select in the specified API version.
      * 
      */
     @Import(name="fieldPath", required=true)
     private Output<String> fieldPath;
 
     /**
-     * @return Path of the field to select in the specified API version.
+     * @return fieldPath is the path of the field to select in the specified API version.
      * 
      */
     public Output<String> fieldPath() {
@@ -76,7 +76,7 @@ public final class ObjectFieldSelectorArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param apiVersion Version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
+         * @param apiVersion apiVersion is the version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class ObjectFieldSelectorArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param apiVersion Version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
+         * @param apiVersion apiVersion is the version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class ObjectFieldSelectorArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param fieldPath Path of the field to select in the specified API version.
+         * @param fieldPath fieldPath is the path of the field to select in the specified API version.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class ObjectFieldSelectorArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param fieldPath Path of the field to select in the specified API version.
+         * @param fieldPath fieldPath is the path of the field to select in the specified API version.
          * 
          * @return builder
          * 

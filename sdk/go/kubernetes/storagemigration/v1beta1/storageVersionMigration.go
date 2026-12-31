@@ -7,6 +7,7 @@ import (
 	"context"
 	"reflect"
 
+	"errors"
 	metav1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/meta/v1"
 	"github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/utilities"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
@@ -20,11 +21,11 @@ type StorageVersionMigration struct {
 	ApiVersion pulumi.StringOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringOutput `pulumi:"kind"`
-	// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaOutput `pulumi:"metadata"`
-	// Specification of the migration.
+	// spec is the specification of the migration.
 	Spec StorageVersionMigrationSpecOutput `pulumi:"spec"`
-	// Status of the migration.
+	// status is the status of the migration.
 	Status StorageVersionMigrationStatusPtrOutput `pulumi:"status"`
 }
 
@@ -32,9 +33,12 @@ type StorageVersionMigration struct {
 func NewStorageVersionMigration(ctx *pulumi.Context,
 	name string, args *StorageVersionMigrationArgs, opts ...pulumi.ResourceOption) (*StorageVersionMigration, error) {
 	if args == nil {
-		args = &StorageVersionMigrationArgs{}
+		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.Spec == nil {
+		return nil, errors.New("invalid value for required argument 'Spec'")
+	}
 	args.ApiVersion = pulumi.StringPtr("storagemigration.k8s.io/v1beta1")
 	args.Kind = pulumi.StringPtr("StorageVersionMigration")
 	aliases := pulumi.Aliases([]pulumi.Alias{
@@ -89,10 +93,10 @@ type storageVersionMigrationArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Specification of the migration.
-	Spec *StorageVersionMigrationSpec `pulumi:"spec"`
+	// spec is the specification of the migration.
+	Spec StorageVersionMigrationSpec `pulumi:"spec"`
 }
 
 // The set of arguments for constructing a StorageVersionMigration resource.
@@ -101,10 +105,10 @@ type StorageVersionMigrationArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput
-	// Specification of the migration.
-	Spec StorageVersionMigrationSpecPtrInput
+	// spec is the specification of the migration.
+	Spec StorageVersionMigrationSpecInput
 }
 
 func (StorageVersionMigrationArgs) ElementType() reflect.Type {
@@ -204,17 +208,17 @@ func (o StorageVersionMigrationOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v *StorageVersionMigration) pulumi.StringOutput { return v.Kind }).(pulumi.StringOutput)
 }
 
-// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o StorageVersionMigrationOutput) Metadata() metav1.ObjectMetaOutput {
 	return o.ApplyT(func(v *StorageVersionMigration) metav1.ObjectMetaOutput { return v.Metadata }).(metav1.ObjectMetaOutput)
 }
 
-// Specification of the migration.
+// spec is the specification of the migration.
 func (o StorageVersionMigrationOutput) Spec() StorageVersionMigrationSpecOutput {
 	return o.ApplyT(func(v *StorageVersionMigration) StorageVersionMigrationSpecOutput { return v.Spec }).(StorageVersionMigrationSpecOutput)
 }
 
-// Status of the migration.
+// status is the status of the migration.
 func (o StorageVersionMigrationOutput) Status() StorageVersionMigrationStatusPtrOutput {
 	return o.ApplyT(func(v *StorageVersionMigration) StorageVersionMigrationStatusPtrOutput { return v.Status }).(StorageVersionMigrationStatusPtrOutput)
 }

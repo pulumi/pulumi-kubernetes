@@ -14,12 +14,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceClaimConfiguration {
     /**
-     * @return Opaque provides driver-specific configuration parameters.
+     * @return opaque provides driver-specific configuration parameters.
      * 
      */
     private @Nullable OpaqueDeviceConfiguration opaque;
     /**
-     * @return Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+     * @return requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
      * 
      * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
      * 
@@ -28,14 +28,14 @@ public final class DeviceClaimConfiguration {
 
     private DeviceClaimConfiguration() {}
     /**
-     * @return Opaque provides driver-specific configuration parameters.
+     * @return opaque provides driver-specific configuration parameters.
      * 
      */
     public Optional<OpaqueDeviceConfiguration> opaque() {
         return Optional.ofNullable(this.opaque);
     }
     /**
-     * @return Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+     * @return requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
      * 
      * References to subrequests must include the name of the main request and may include the subrequest using the format &lt;main request&gt;[/&lt;subrequest&gt;]. If just the main request is given, the configuration applies to all subrequests.
      * 

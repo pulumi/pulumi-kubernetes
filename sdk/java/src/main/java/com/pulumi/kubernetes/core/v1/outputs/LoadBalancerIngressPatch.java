@@ -14,50 +14,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class LoadBalancerIngressPatch {
     /**
-     * @return Hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
+     * @return hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
      * 
      */
     private @Nullable String hostname;
     /**
-     * @return IP is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
+     * @return ip is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
      * 
      */
     private @Nullable String ip;
     /**
-     * @return IPMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
+     * @return ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
      * 
      */
     private @Nullable String ipMode;
     /**
-     * @return Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
+     * @return ports is a list of records of service ports If used, every port defined in the service should have an entry in it
      * 
      */
     private @Nullable List<PortStatusPatch> ports;
 
     private LoadBalancerIngressPatch() {}
     /**
-     * @return Hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
+     * @return hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)
      * 
      */
     public Optional<String> hostname() {
         return Optional.ofNullable(this.hostname);
     }
     /**
-     * @return IP is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
+     * @return ip is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)
      * 
      */
     public Optional<String> ip() {
         return Optional.ofNullable(this.ip);
     }
     /**
-     * @return IPMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
+     * @return ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to &#34;VIP&#34; indicates that traffic is delivered to the node with the destination set to the load-balancer&#39;s IP and port. Setting this to &#34;Proxy&#34; indicates that traffic is delivered to the node or pod with the destination set to the node&#39;s IP and node port or the pod&#39;s IP and port. Service implementations may use this information to adjust traffic routing.
      * 
      */
     public Optional<String> ipMode() {
         return Optional.ofNullable(this.ipMode);
     }
     /**
-     * @return Ports is a list of records of service ports If used, every port defined in the service should have an entry in it
+     * @return ports is a list of records of service ports If used, every port defined in the service should have an entry in it
      * 
      */
     public List<PortStatusPatch> ports() {

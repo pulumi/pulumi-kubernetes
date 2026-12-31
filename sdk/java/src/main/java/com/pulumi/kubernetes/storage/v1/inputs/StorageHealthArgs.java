@@ -23,14 +23,14 @@ public final class StorageHealthArgs extends com.pulumi.resources.ResourceArgs {
     public static final StorageHealthArgs Empty = new StorageHealthArgs();
 
     /**
-     * healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+     * healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
      * 
      */
     @Import(name="healthConditions")
     private @Nullable Output<List<StorageHealthConditionArgs>> healthConditions;
 
     /**
-     * @return healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+     * @return healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
      * 
      */
     public Optional<Output<List<StorageHealthConditionArgs>>> healthConditions() {
@@ -78,7 +78,7 @@ public final class StorageHealthArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthConditions healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+         * @param healthConditions healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
          * 
          * @return builder
          * 
@@ -89,7 +89,7 @@ public final class StorageHealthArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthConditions healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+         * @param healthConditions healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class StorageHealthArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthConditions healthConditions are the adverse storage backend conditions reported by the CSI driver. At most 16 conditions may be reported.
+         * @param healthConditions healthConditions are the storage backend conditions reported by the CSI driver. At most 16 conditions may be reported. An empty list means the CSI driver either does not support storage health or has not reported it yet. If the driver supports storage health and its storage backend is healthy, the kubelet reports a StorageHealthy condition.
          * 
          * @return builder
          * 

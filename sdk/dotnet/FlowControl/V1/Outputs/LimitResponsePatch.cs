@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.FlowControl.V1
     public sealed class LimitResponsePatch
     {
         /// <summary>
-        /// `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+        /// queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.FlowControl.V1.QueuingConfigurationPatch Queuing;
         /// <summary>
-        /// `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+        /// type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
         /// </summary>
         public readonly string Type;
 

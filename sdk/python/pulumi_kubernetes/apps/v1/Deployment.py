@@ -16,6 +16,7 @@ from ... import _utilities
 from . import outputs
 from ... import core as _core
 from ... import meta as _meta
+from ... import scheduling as _scheduling
 from ._inputs import *
 
 __all__ = ['DeploymentInitArgs', 'Deployment']
@@ -30,10 +31,10 @@ class DeploymentInitArgs:
         """
         The set of arguments for constructing a Deployment resource.
 
-        :param pulumi.Input['DeploymentSpecArgs'] spec: Specification of the desired behavior of the Deployment.
+        :param pulumi.Input['DeploymentSpecArgs'] spec: spec defines the desired behavior of the Deployment.
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['Deployment']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -47,7 +48,7 @@ class DeploymentInitArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['DeploymentSpecArgs']:
         """
-        Specification of the desired behavior of the Deployment.
+        spec defines the desired behavior of the Deployment.
         """
         return pulumi.get(self, "spec")
 
@@ -83,7 +84,7 @@ class DeploymentInitArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -208,8 +209,8 @@ class Deployment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['Deployment']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaArgs', '_meta.v1.ObjectMetaArgsDict', '_meta.v1.outputs.ObjectMeta']] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input[Union['DeploymentSpecArgs', 'DeploymentSpecArgsDict', 'outputs.DeploymentSpec']] spec: Specification of the desired behavior of the Deployment.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaArgs', '_meta.v1.ObjectMetaArgsDict', '_meta.v1.outputs.ObjectMeta']] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input[Union['DeploymentSpecArgs', 'DeploymentSpecArgsDict', 'outputs.DeploymentSpec']] spec: spec defines the desired behavior of the Deployment.
         """
         ...
     @overload
@@ -410,7 +411,7 @@ class Deployment(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output['_meta.v1.outputs.ObjectMeta']:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -418,7 +419,7 @@ class Deployment(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output['outputs.DeploymentSpec']:
         """
-        Specification of the desired behavior of the Deployment.
+        spec defines the desired behavior of the Deployment.
         """
         return pulumi.get(self, "spec")
 
@@ -426,7 +427,7 @@ class Deployment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[Optional['outputs.DeploymentStatus']]:
         """
-        Most recently observed status of the Deployment.
+        status is the most recently observed status of the Deployment.
         """
         return pulumi.get(self, "status")
 

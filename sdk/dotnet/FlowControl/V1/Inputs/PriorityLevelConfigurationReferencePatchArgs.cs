@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.FlowControl.V1
     public class PriorityLevelConfigurationReferencePatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// `name` is the name of the priority level configuration being referenced Required.
+        /// name is the name of the priority level configuration being referenced Required.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

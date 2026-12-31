@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NonResourcePolicyRulePatch {
     /**
-     * @return `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+     * @return nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
      *   - &#34;/healthz&#34; is legal
      *   - &#34;/hea*&#34; is illegal
      *   - &#34;/hea&#34; is legal but matches nothing
@@ -23,14 +23,14 @@ public final class NonResourcePolicyRulePatch {
      */
     private @Nullable List<String> nonResourceURLs;
     /**
-     * @return `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
+     * @return verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
      * 
      */
     private @Nullable List<String> verbs;
 
     private NonResourcePolicyRulePatch() {}
     /**
-     * @return `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+     * @return nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
      *   - &#34;/healthz&#34; is legal
      *   - &#34;/hea*&#34; is illegal
      *   - &#34;/hea&#34; is legal but matches nothing
@@ -43,7 +43,7 @@ public final class NonResourcePolicyRulePatch {
         return this.nonResourceURLs == null ? List.of() : this.nonResourceURLs;
     }
     /**
-     * @return `verbs` is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
+     * @return verbs is a list of matching verbs and may not be empty. &#34;*&#34; matches all verbs. If it is present, it must be the only entry. Required.
      * 
      */
     public List<String> verbs() {

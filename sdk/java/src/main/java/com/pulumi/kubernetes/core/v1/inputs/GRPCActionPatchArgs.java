@@ -36,14 +36,14 @@ public final class GRPCActionPatchArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Port number of the gRPC service. Number must be in the range 1 to 65535.
+     * port is the number of the gRPC service. Number must be in the range 1 to 65535.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return Port number of the gRPC service. Number must be in the range 1 to 65535.
+     * @return port is the number of the gRPC service. Number must be in the range 1 to 65535.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -51,7 +51,7 @@ public final class GRPCActionPatchArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
+     * service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
      * 
      * If this is not specified, the default behavior is defined by gRPC.
      * 
@@ -60,7 +60,7 @@ public final class GRPCActionPatchArgs extends com.pulumi.resources.ResourceArgs
     private @Nullable Output<String> service;
 
     /**
-     * @return Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
+     * @return service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
      * 
      * If this is not specified, the default behavior is defined by gRPC.
      * 
@@ -117,7 +117,7 @@ public final class GRPCActionPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port Port number of the gRPC service. Number must be in the range 1 to 65535.
+         * @param port port is the number of the gRPC service. Number must be in the range 1 to 65535.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class GRPCActionPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port Port number of the gRPC service. Number must be in the range 1 to 65535.
+         * @param port port is the number of the gRPC service. Number must be in the range 1 to 65535.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class GRPCActionPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param service Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
+         * @param service service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
          * 
          * If this is not specified, the default behavior is defined by gRPC.
          * 
@@ -151,7 +151,7 @@ public final class GRPCActionPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param service Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
+         * @param service service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
          * 
          * If this is not specified, the default behavior is defined by gRPC.
          * 

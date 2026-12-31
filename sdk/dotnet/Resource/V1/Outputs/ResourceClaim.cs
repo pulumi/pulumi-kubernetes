@@ -25,15 +25,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta Metadata;
         /// <summary>
-        /// Spec describes what is being requested and how to configure it. The spec is immutable.
+        /// spec describes what is being requested and how to configure it. The spec is immutable.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1.ResourceClaimSpec Spec;
         /// <summary>
-        /// Status describes whether the claim is ready to use and what has been allocated.
+        /// status describes whether the claim is ready to use and what has been allocated.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1.ResourceClaimStatus Status;
 

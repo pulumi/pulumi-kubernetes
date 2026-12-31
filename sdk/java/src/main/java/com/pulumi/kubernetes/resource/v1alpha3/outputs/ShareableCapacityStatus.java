@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class ShareableCapacityStatus {
     /**
-     * @return Available is Total minus Consumed, never negative.
+     * @return available is Total minus Consumed, never negative.
      * 
      */
     private String available;
     /**
-     * @return Consumed is the amount drawn by current allocations.
+     * @return consumed is the amount drawn by current allocations.
      * 
      */
     private String consumed;
     /**
-     * @return Name is the capacity name.
+     * @return name is the capacity name.
      * 
      */
     private String name;
     /**
-     * @return Total is the sum of this capacity across shareable devices in the pool.
+     * @return total is the sum of this capacity across shareable devices in the pool.
      * 
      */
     private String total;
 
     private ShareableCapacityStatus() {}
     /**
-     * @return Available is Total minus Consumed, never negative.
+     * @return available is Total minus Consumed, never negative.
      * 
      */
     public String available() {
         return this.available;
     }
     /**
-     * @return Consumed is the amount drawn by current allocations.
+     * @return consumed is the amount drawn by current allocations.
      * 
      */
     public String consumed() {
         return this.consumed;
     }
     /**
-     * @return Name is the capacity name.
+     * @return name is the capacity name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Total is the sum of this capacity across shareable devices in the pool.
+     * @return total is the sum of this capacity across shareable devices in the pool.
      * 
      */
     public String total() {

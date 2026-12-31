@@ -15,26 +15,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class TCPSocketAction {
     /**
-     * @return Optional: Host name to connect to, defaults to the pod IP.
+     * @return host is the optional host name to connect to, defaults to the pod IP.
      * 
      */
     private @Nullable String host;
     /**
-     * @return Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+     * @return port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
      * 
      */
     private Either<Integer,String> port;
 
     private TCPSocketAction() {}
     /**
-     * @return Optional: Host name to connect to, defaults to the pod IP.
+     * @return host is the optional host name to connect to, defaults to the pod IP.
      * 
      */
     public Optional<String> host() {
         return Optional.ofNullable(this.host);
     }
     /**
-     * @return Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+     * @return port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
      * 
      */
     public Either<Integer,String> port() {

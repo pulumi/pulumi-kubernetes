@@ -20,14 +20,14 @@ public final class ResourceClaimSpecPatchArgs extends com.pulumi.resources.Resou
     public static final ResourceClaimSpecPatchArgs Empty = new ResourceClaimSpecPatchArgs();
 
     /**
-     * Devices defines how to request devices.
+     * devices defines how to request devices.
      * 
      */
     @Import(name="devices")
     private @Nullable Output<DeviceClaimPatchArgs> devices;
 
     /**
-     * @return Devices defines how to request devices.
+     * @return devices defines how to request devices.
      * 
      */
     public Optional<Output<DeviceClaimPatchArgs>> devices() {
@@ -59,7 +59,7 @@ public final class ResourceClaimSpecPatchArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param devices Devices defines how to request devices.
+         * @param devices devices defines how to request devices.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class ResourceClaimSpecPatchArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param devices Devices defines how to request devices.
+         * @param devices devices defines how to request devices.
          * 
          * @return builder
          * 

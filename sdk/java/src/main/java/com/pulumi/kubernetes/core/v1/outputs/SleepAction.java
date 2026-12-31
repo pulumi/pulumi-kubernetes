@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class SleepAction {
     /**
-     * @return Seconds is the number of seconds to sleep.
+     * @return seconds is the number of seconds to sleep.
      * 
      */
     private Integer seconds;
 
     private SleepAction() {}
     /**
-     * @return Seconds is the number of seconds to sleep.
+     * @return seconds is the number of seconds to sleep.
      * 
      */
     public Integer seconds() {

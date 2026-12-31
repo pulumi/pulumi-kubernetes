@@ -11,17 +11,17 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
 {
 
     /// <summary>
-    /// VolumeHealthStatus contains health information for a volume reported by the CSI controller plugin.
+    /// VolumeHealthStatus contains health information for a volume reported by a CSI controller or node plugin.
     /// </summary>
     [OutputType]
     public sealed class VolumeHealthStatusPatch
     {
         /// <summary>
-        /// conditions is the set of adverse conditions reported by the CSI controller plugin. An empty list means no adverse condition. At most 16 conditions may be reported.
+        /// healthConditions is the set of health conditions reported by a CSI plugin. At most 16 conditions may be reported. An empty list means the CSI driver either does not support volume health or has not reported it yet. If the driver supports volume health and the volume is healthy, a Healthy condition is reported.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.VolumeHealthConditionPatch> HealthConditions;
         /// <summary>
-        /// lastTransitionTime is when the current set of conditions first appeared.
+        /// lastTransitionTime is when the current set of (status, reason) pairs first appeared. lastTransitionTime remains unchanged when only message associated with healthConditions change.
         /// </summary>
         public readonly string LastTransitionTime;
 

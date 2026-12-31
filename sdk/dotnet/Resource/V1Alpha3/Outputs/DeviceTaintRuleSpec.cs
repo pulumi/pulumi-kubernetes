@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Alpha3
     public sealed class DeviceTaintRuleSpec
     {
         /// <summary>
-        /// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+        /// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1Alpha3.DeviceTaintSelector DeviceSelector;
         /// <summary>
-        /// The taint that gets applied to matching devices.
+        /// taint is the taint that gets applied to matching devices.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1Alpha3.DeviceTaint Taint;
 

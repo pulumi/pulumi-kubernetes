@@ -22,14 +22,14 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
     public static final DeploymentStatusArgs Empty = new DeploymentStatusArgs();
 
     /**
-     * Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+     * availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
      * 
      */
     @Import(name="availableReplicas")
     private @Nullable Output<Integer> availableReplicas;
 
     /**
-     * @return Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+     * @return availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
      * 
      */
     public Optional<Output<Integer>> availableReplicas() {
@@ -37,14 +37,14 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+     * collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
      * 
      */
     @Import(name="collisionCount")
     private @Nullable Output<Integer> collisionCount;
 
     /**
-     * @return Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+     * @return collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
      * 
      */
     public Optional<Output<Integer>> collisionCount() {
@@ -52,14 +52,14 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Represents the latest available observations of a deployment&#39;s current state.
+     * conditions lists the latest available observations of a deployment&#39;s current state.
      * 
      */
     @Import(name="conditions")
     private @Nullable Output<List<DeploymentConditionArgs>> conditions;
 
     /**
-     * @return Represents the latest available observations of a deployment&#39;s current state.
+     * @return conditions lists the latest available observations of a deployment&#39;s current state.
      * 
      */
     public Optional<Output<List<DeploymentConditionArgs>>> conditions() {
@@ -67,14 +67,14 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The generation observed by the deployment controller.
+     * observedGeneration is the generation observed by the deployment controller.
      * 
      */
     @Import(name="observedGeneration")
     private @Nullable Output<Integer> observedGeneration;
 
     /**
-     * @return The generation observed by the deployment controller.
+     * @return observedGeneration is the generation observed by the deployment controller.
      * 
      */
     public Optional<Output<Integer>> observedGeneration() {
@@ -82,14 +82,14 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+     * readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
      * 
      */
     @Import(name="readyReplicas")
     private @Nullable Output<Integer> readyReplicas;
 
     /**
-     * @return Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+     * @return readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
      * 
      */
     public Optional<Output<Integer>> readyReplicas() {
@@ -97,14 +97,14 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+     * replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
      * 
      */
     @Import(name="replicas")
     private @Nullable Output<Integer> replicas;
 
     /**
-     * @return Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+     * @return replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
      * 
      */
     public Optional<Output<Integer>> replicas() {
@@ -112,7 +112,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+     * terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
      * 
      * This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
      * 
@@ -121,7 +121,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
     private @Nullable Output<Integer> terminatingReplicas;
 
     /**
-     * @return Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+     * @return terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
      * 
      * This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
      * 
@@ -131,14 +131,14 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+     * unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
      * 
      */
     @Import(name="unavailableReplicas")
     private @Nullable Output<Integer> unavailableReplicas;
 
     /**
-     * @return Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+     * @return unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
      * 
      */
     public Optional<Output<Integer>> unavailableReplicas() {
@@ -146,14 +146,14 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+     * updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
      * 
      */
     @Import(name="updatedReplicas")
     private @Nullable Output<Integer> updatedReplicas;
 
     /**
-     * @return Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+     * @return updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
      * 
      */
     public Optional<Output<Integer>> updatedReplicas() {
@@ -193,7 +193,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param availableReplicas Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+         * @param availableReplicas availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param availableReplicas Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+         * @param availableReplicas availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param collisionCount Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+         * @param collisionCount collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param collisionCount Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+         * @param collisionCount collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param conditions Represents the latest available observations of a deployment&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a deployment&#39;s current state.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param conditions Represents the latest available observations of a deployment&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a deployment&#39;s current state.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param conditions Represents the latest available observations of a deployment&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a deployment&#39;s current state.
          * 
          * @return builder
          * 
@@ -266,7 +266,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param observedGeneration The generation observed by the deployment controller.
+         * @param observedGeneration observedGeneration is the generation observed by the deployment controller.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param observedGeneration The generation observed by the deployment controller.
+         * @param observedGeneration observedGeneration is the generation observed by the deployment controller.
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param readyReplicas Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+         * @param readyReplicas readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param readyReplicas Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+         * @param readyReplicas readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
          * 
          * @return builder
          * 
@@ -308,7 +308,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param replicas Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+         * @param replicas replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
          * 
          * @return builder
          * 
@@ -319,7 +319,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param replicas Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+         * @param replicas replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param terminatingReplicas Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+         * @param terminatingReplicas terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
          * 
          * This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
          * 
@@ -342,7 +342,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param terminatingReplicas Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+         * @param terminatingReplicas terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
          * 
          * This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
          * 
@@ -354,7 +354,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param unavailableReplicas Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+         * @param unavailableReplicas unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
          * 
          * @return builder
          * 
@@ -365,7 +365,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param unavailableReplicas Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+         * @param unavailableReplicas unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param updatedReplicas Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+         * @param updatedReplicas updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
          * 
          * @return builder
          * 
@@ -386,7 +386,7 @@ public final class DeploymentStatusArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param updatedReplicas Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+         * @param updatedReplicas updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
          * 
          * @return builder
          * 

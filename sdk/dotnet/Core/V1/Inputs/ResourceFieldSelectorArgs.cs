@@ -16,19 +16,19 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ResourceFieldSelectorArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Container name: required for volumes, optional for env vars
+        /// containerName is the name of the container: required for volumes, optional for env vars
         /// </summary>
         [Input("containerName")]
         public Input<string>? ContainerName { get; set; }
 
         /// <summary>
-        /// Specifies the output format of the exposed resources, defaults to "1"
+        /// divisor optionally indicates how the resource from the container should be scaled. If unset or 0, the resource is not scaled (divisor is treated as 1).
         /// </summary>
         [Input("divisor")]
         public Input<string>? Divisor { get; set; }
 
         /// <summary>
-        /// Required: resource to select
+        /// resource is the resource to select
         /// </summary>
         [Input("resource", required: true)]
         public Input<string> Resource { get; set; } = null!;

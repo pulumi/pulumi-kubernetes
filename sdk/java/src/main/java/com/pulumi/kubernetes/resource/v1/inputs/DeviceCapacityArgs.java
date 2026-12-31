@@ -22,7 +22,7 @@ public final class DeviceCapacityArgs extends com.pulumi.resources.ResourceArgs 
     public static final DeviceCapacityArgs Empty = new DeviceCapacityArgs();
 
     /**
-     * RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+     * requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
      * 
      * The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
      * 
@@ -33,7 +33,7 @@ public final class DeviceCapacityArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<CapacityRequestPolicyArgs> requestPolicy;
 
     /**
-     * @return RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+     * @return requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
      * 
      * The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
      * 
@@ -45,7 +45,7 @@ public final class DeviceCapacityArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Value defines how much of a certain capacity that device has.
+     * value defines how much of a certain capacity that device has.
      * 
      * This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
      * 
@@ -54,7 +54,7 @@ public final class DeviceCapacityArgs extends com.pulumi.resources.ResourceArgs 
     private Output<String> value;
 
     /**
-     * @return Value defines how much of a certain capacity that device has.
+     * @return value defines how much of a certain capacity that device has.
      * 
      * This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
      * 
@@ -89,7 +89,7 @@ public final class DeviceCapacityArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param requestPolicy RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+         * @param requestPolicy requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
          * 
          * The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
          * 
@@ -104,7 +104,7 @@ public final class DeviceCapacityArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param requestPolicy RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+         * @param requestPolicy requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
          * 
          * The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
          * 
@@ -118,7 +118,7 @@ public final class DeviceCapacityArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param value Value defines how much of a certain capacity that device has.
+         * @param value value defines how much of a certain capacity that device has.
          * 
          * This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
          * 
@@ -131,7 +131,7 @@ public final class DeviceCapacityArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param value Value defines how much of a certain capacity that device has.
+         * @param value value defines how much of a certain capacity that device has.
          * 
          * This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
          * 

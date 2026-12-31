@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
     public sealed class DeviceCounterConsumptionPatch
     {
         /// <summary>
-        /// CompatibilityGroups is a list of opaque group names for this counter set consumption.
+        /// compatibilityGroups is a list of opaque group names for this counter set consumption.
         /// 
         /// Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
         /// 
@@ -29,15 +29,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
         /// </summary>
         public readonly ImmutableArray<string> CompatibilityGroups;
         /// <summary>
-        /// CounterSet is the name of the set from which the counters defined will be consumed.
+        /// counterSet is the name of the set from which the counters defined will be consumed.
         /// </summary>
         public readonly string CounterSet;
         /// <summary>
-        /// Counters defines the counters that will be consumed by the device.
+        /// counters defines the counters that will be consumed by the device.
         /// 
         /// The maximum number of counters is 32.
         /// </summary>
-        public readonly ImmutableDictionary<string, Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.Counter> Counters;
+        public readonly ImmutableDictionary<string, Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.CounterRequirement> Counters;
 
         [OutputConstructor]
         private DeviceCounterConsumptionPatch(
@@ -45,7 +45,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
 
             string counterSet,
 
-            ImmutableDictionary<string, Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.Counter> counters)
+            ImmutableDictionary<string, Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2.CounterRequirement> counters)
         {
             CompatibilityGroups = compatibilityGroups;
             CounterSet = counterSet;

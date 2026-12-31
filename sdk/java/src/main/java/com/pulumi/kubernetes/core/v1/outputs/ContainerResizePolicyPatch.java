@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerResizePolicyPatch {
     /**
-     * @return Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+     * @return resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
      * 
      */
     private @Nullable String resourceName;
     /**
-     * @return Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+     * @return restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
      * 
      */
     private @Nullable String restartPolicy;
 
     private ContainerResizePolicyPatch() {}
     /**
-     * @return Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+     * @return resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
      * 
      */
     public Optional<String> resourceName() {
         return Optional.ofNullable(this.resourceName);
     }
     /**
-     * @return Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+     * @return restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
      * 
      */
     public Optional<String> restartPolicy() {

@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class WeightedPodAffinityTerm {
     /**
-     * @return Required. A pod affinity term, associated with the corresponding weight.
+     * @return podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
      * 
      */
     private PodAffinityTerm podAffinityTerm;
@@ -24,7 +24,7 @@ public final class WeightedPodAffinityTerm {
 
     private WeightedPodAffinityTerm() {}
     /**
-     * @return Required. A pod affinity term, associated with the corresponding weight.
+     * @return podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
      * 
      */
     public PodAffinityTerm podAffinityTerm() {

@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class LoadBalancerStatus
     {
         /// <summary>
-        /// Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+        /// ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.LoadBalancerIngress> Ingress;
 

@@ -22,14 +22,14 @@ public final class ContainerStateArgs extends com.pulumi.resources.ResourceArgs 
     public static final ContainerStateArgs Empty = new ContainerStateArgs();
 
     /**
-     * Details about a running container
+     * running is details about a running container
      * 
      */
     @Import(name="running")
     private @Nullable Output<ContainerStateRunningArgs> running;
 
     /**
-     * @return Details about a running container
+     * @return running is details about a running container
      * 
      */
     public Optional<Output<ContainerStateRunningArgs>> running() {
@@ -37,14 +37,14 @@ public final class ContainerStateArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Details about a terminated container
+     * terminated is details about a terminated container
      * 
      */
     @Import(name="terminated")
     private @Nullable Output<ContainerStateTerminatedArgs> terminated;
 
     /**
-     * @return Details about a terminated container
+     * @return terminated is details about a terminated container
      * 
      */
     public Optional<Output<ContainerStateTerminatedArgs>> terminated() {
@@ -52,14 +52,14 @@ public final class ContainerStateArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Details about a waiting container
+     * waiting is details about a waiting container
      * 
      */
     @Import(name="waiting")
     private @Nullable Output<ContainerStateWaitingArgs> waiting;
 
     /**
-     * @return Details about a waiting container
+     * @return waiting is details about a waiting container
      * 
      */
     public Optional<Output<ContainerStateWaitingArgs>> waiting() {
@@ -93,7 +93,7 @@ public final class ContainerStateArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param running Details about a running container
+         * @param running running is details about a running container
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class ContainerStateArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param running Details about a running container
+         * @param running running is details about a running container
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class ContainerStateArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param terminated Details about a terminated container
+         * @param terminated terminated is details about a terminated container
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class ContainerStateArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param terminated Details about a terminated container
+         * @param terminated terminated is details about a terminated container
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class ContainerStateArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param waiting Details about a waiting container
+         * @param waiting waiting is details about a waiting container
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ContainerStateArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param waiting Details about a waiting container
+         * @param waiting waiting is details about a waiting container
          * 
          * @return builder
          * 

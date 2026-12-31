@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ObjectFieldSelector {
     /**
-     * @return Version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
+     * @return apiVersion is the version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
      * 
      */
     private @Nullable String apiVersion;
     /**
-     * @return Path of the field to select in the specified API version.
+     * @return fieldPath is the path of the field to select in the specified API version.
      * 
      */
     private String fieldPath;
 
     private ObjectFieldSelector() {}
     /**
-     * @return Version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
+     * @return apiVersion is the version of the schema the FieldPath is written in terms of, defaults to &#34;v1&#34;.
      * 
      */
     public Optional<String> apiVersion() {
         return Optional.ofNullable(this.apiVersion);
     }
     /**
-     * @return Path of the field to select in the specified API version.
+     * @return fieldPath is the path of the field to select in the specified API version.
      * 
      */
     public String fieldPath() {

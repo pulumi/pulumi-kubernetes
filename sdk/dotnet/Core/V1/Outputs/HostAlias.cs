@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class HostAlias
     {
         /// <summary>
-        /// Hostnames for the above IP address.
+        /// hostnames for the above IP address.
         /// </summary>
         public readonly ImmutableArray<string> Hostnames;
         /// <summary>
-        /// IP address of the host file entry.
+        /// ip address of the host file entry.
         /// </summary>
         public readonly string Ip;
 

@@ -20,14 +20,14 @@ public final class ContainerStateRunningArgs extends com.pulumi.resources.Resour
     public static final ContainerStateRunningArgs Empty = new ContainerStateRunningArgs();
 
     /**
-     * Time at which the container was last (re-)started
+     * startedAt is the time at which the container was last (re-)started
      * 
      */
     @Import(name="startedAt")
     private @Nullable Output<String> startedAt;
 
     /**
-     * @return Time at which the container was last (re-)started
+     * @return startedAt is the time at which the container was last (re-)started
      * 
      */
     public Optional<Output<String>> startedAt() {
@@ -59,7 +59,7 @@ public final class ContainerStateRunningArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param startedAt Time at which the container was last (re-)started
+         * @param startedAt startedAt is the time at which the container was last (re-)started
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class ContainerStateRunningArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param startedAt Time at which the container was last (re-)started
+         * @param startedAt startedAt is the time at which the container was last (re-)started
          * 
          * @return builder
          * 

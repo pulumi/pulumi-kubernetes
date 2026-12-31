@@ -22,14 +22,14 @@ public final class SecretKeySelectorArgs extends com.pulumi.resources.ResourceAr
     public static final SecretKeySelectorArgs Empty = new SecretKeySelectorArgs();
 
     /**
-     * The key of the secret to select from.  Must be a valid secret key.
+     * key is the key of the secret to select from.  Must be a valid secret key.
      * 
      */
     @Import(name="key", required=true)
     private Output<String> key;
 
     /**
-     * @return The key of the secret to select from.  Must be a valid secret key.
+     * @return key is the key of the secret to select from.  Must be a valid secret key.
      * 
      */
     public Output<String> key() {
@@ -37,14 +37,14 @@ public final class SecretKeySelectorArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+     * @return name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
      * 
      */
     public Optional<Output<String>> name() {
@@ -52,14 +52,14 @@ public final class SecretKeySelectorArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Specify whether the Secret or its key must be defined
+     * optional specifies whether the Secret or its key must be defined
      * 
      */
     @Import(name="optional")
     private @Nullable Output<Boolean> optional;
 
     /**
-     * @return Specify whether the Secret or its key must be defined
+     * @return optional specifies whether the Secret or its key must be defined
      * 
      */
     public Optional<Output<Boolean>> optional() {
@@ -93,7 +93,7 @@ public final class SecretKeySelectorArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param key The key of the secret to select from.  Must be a valid secret key.
+         * @param key key is the key of the secret to select from.  Must be a valid secret key.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class SecretKeySelectorArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param key The key of the secret to select from.  Must be a valid secret key.
+         * @param key key is the key of the secret to select from.  Must be a valid secret key.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class SecretKeySelectorArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+         * @param name name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class SecretKeySelectorArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+         * @param name name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class SecretKeySelectorArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param optional Specify whether the Secret or its key must be defined
+         * @param optional optional specifies whether the Secret or its key must be defined
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class SecretKeySelectorArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param optional Specify whether the Secret or its key must be defined
+         * @param optional optional specifies whether the Secret or its key must be defined
          * 
          * @return builder
          * 

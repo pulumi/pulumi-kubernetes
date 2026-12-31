@@ -16,19 +16,19 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ContainerExtendedResourceRequestArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the container requesting resources.
+        /// containerName is the name of the container requesting resources.
         /// </summary>
         [Input("containerName", required: true)]
         public Input<string> ContainerName { get; set; } = null!;
 
         /// <summary>
-        /// The name of the request in the special ResourceClaim which corresponds to the extended resource.
+        /// requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
         /// </summary>
         [Input("requestName", required: true)]
         public Input<string> RequestName { get; set; } = null!;
 
         /// <summary>
-        /// The name of the extended resource in that container which gets backed by DRA.
+        /// resourceName is the name of the extended resource in that container which gets backed by DRA.
         /// </summary>
         [Input("resourceName", required: true)]
         public Input<string> ResourceName { get; set; } = null!;

@@ -28,19 +28,19 @@ namespace Pulumi.Kubernetes.Resource.V1
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Spec describes what is being requested and how to configure it. The spec is immutable.
+        /// spec describes what is being requested and how to configure it. The spec is immutable.
         /// </summary>
         [Output("spec")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Resource.V1.ResourceClaimSpec> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// Status describes whether the claim is ready to use and what has been allocated.
+        /// status describes whether the claim is ready to use and what has been allocated.
         /// </summary>
         [Output("status")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Resource.V1.ResourceClaimStatus> Status { get; private set; } = null!;
@@ -126,13 +126,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// Spec describes what is being requested and how to configure it. The spec is immutable.
+        /// spec describes what is being requested and how to configure it. The spec is immutable.
         /// </summary>
         [Input("spec", required: true)]
         public Input<Pulumi.Kubernetes.Types.Inputs.Resource.V1.ResourceClaimSpecArgs> Spec { get; set; } = null!;

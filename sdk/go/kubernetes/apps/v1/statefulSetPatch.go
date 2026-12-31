@@ -43,11 +43,11 @@ type StatefulSetPatch struct {
 	ApiVersion pulumi.StringPtrOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrOutput `pulumi:"metadata"`
-	// Spec defines the desired identities of pods in this set.
+	// spec defines the desired identities of pods in this set.
 	Spec StatefulSetSpecPatchPtrOutput `pulumi:"spec"`
-	// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+	// status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
 	Status StatefulSetStatusPatchPtrOutput `pulumi:"status"`
 }
 
@@ -112,9 +112,9 @@ type statefulSetPatchArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec defines the desired identities of pods in this set.
+	// spec defines the desired identities of pods in this set.
 	Spec *StatefulSetSpecPatch `pulumi:"spec"`
 }
 
@@ -124,9 +124,9 @@ type StatefulSetPatchArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput
-	// Spec defines the desired identities of pods in this set.
+	// spec defines the desired identities of pods in this set.
 	Spec StatefulSetSpecPatchPtrInput
 }
 
@@ -227,17 +227,17 @@ func (o StatefulSetPatchOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatefulSetPatch) pulumi.StringPtrOutput { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o StatefulSetPatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *StatefulSetPatch) metav1.ObjectMetaPatchPtrOutput { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec defines the desired identities of pods in this set.
+// spec defines the desired identities of pods in this set.
 func (o StatefulSetPatchOutput) Spec() StatefulSetSpecPatchPtrOutput {
 	return o.ApplyT(func(v *StatefulSetPatch) StatefulSetSpecPatchPtrOutput { return v.Spec }).(StatefulSetSpecPatchPtrOutput)
 }
 
-// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+// status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
 func (o StatefulSetPatchOutput) Status() StatefulSetStatusPatchPtrOutput {
 	return o.ApplyT(func(v *StatefulSetPatch) StatefulSetStatusPatchPtrOutput { return v.Status }).(StatefulSetStatusPatchPtrOutput)
 }

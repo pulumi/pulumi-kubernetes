@@ -22,14 +22,14 @@ public final class EnvFromSourcePatchArgs extends com.pulumi.resources.ResourceA
     public static final EnvFromSourcePatchArgs Empty = new EnvFromSourcePatchArgs();
 
     /**
-     * The ConfigMap to select from
+     * configMapRef is the ConfigMap to select from
      * 
      */
     @Import(name="configMapRef")
     private @Nullable Output<ConfigMapEnvSourcePatchArgs> configMapRef;
 
     /**
-     * @return The ConfigMap to select from
+     * @return configMapRef is the ConfigMap to select from
      * 
      */
     public Optional<Output<ConfigMapEnvSourcePatchArgs>> configMapRef() {
@@ -37,14 +37,14 @@ public final class EnvFromSourcePatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+     * prefix is the text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
      * 
      */
     @Import(name="prefix")
     private @Nullable Output<String> prefix;
 
     /**
-     * @return Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+     * @return prefix is the text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
      * 
      */
     public Optional<Output<String>> prefix() {
@@ -52,14 +52,14 @@ public final class EnvFromSourcePatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The Secret to select from
+     * secretRef is the Secret to select from
      * 
      */
     @Import(name="secretRef")
     private @Nullable Output<SecretEnvSourcePatchArgs> secretRef;
 
     /**
-     * @return The Secret to select from
+     * @return secretRef is the Secret to select from
      * 
      */
     public Optional<Output<SecretEnvSourcePatchArgs>> secretRef() {
@@ -93,7 +93,7 @@ public final class EnvFromSourcePatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param configMapRef The ConfigMap to select from
+         * @param configMapRef configMapRef is the ConfigMap to select from
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class EnvFromSourcePatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param configMapRef The ConfigMap to select from
+         * @param configMapRef configMapRef is the ConfigMap to select from
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class EnvFromSourcePatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param prefix Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+         * @param prefix prefix is the text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class EnvFromSourcePatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param prefix Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
+         * @param prefix prefix is the text to prepend to the name of each environment variable. May consist of any printable ASCII characters except &#39;=&#39;.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class EnvFromSourcePatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param secretRef The Secret to select from
+         * @param secretRef secretRef is the Secret to select from
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class EnvFromSourcePatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param secretRef The Secret to select from
+         * @param secretRef secretRef is the Secret to select from
          * 
          * @return builder
          * 

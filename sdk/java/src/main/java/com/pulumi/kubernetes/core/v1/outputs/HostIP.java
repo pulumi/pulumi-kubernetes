@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class HostIP {
     /**
-     * @return IP is the IP address assigned to the host
+     * @return ip is the IP address assigned to the host
      * 
      */
     private String ip;
 
     private HostIP() {}
     /**
-     * @return IP is the IP address assigned to the host
+     * @return ip is the IP address assigned to the host
      * 
      */
     public String ip() {

@@ -30,14 +30,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     public static final ContainerStatusArgs Empty = new ContainerStatusArgs();
 
     /**
-     * AllocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
+     * allocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
      * 
      */
     @Import(name="allocatedResources")
     private @Nullable Output<Map<String,String>> allocatedResources;
 
     /**
-     * @return AllocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
+     * @return allocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
      * 
      */
     public Optional<Output<Map<String,String>>> allocatedResources() {
@@ -45,14 +45,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * AllocatedResourcesStatus represents the status of various resources allocated for this Pod.
+     * allocatedResourcesStatus represents the status of various resources allocated for this Pod.
      * 
      */
     @Import(name="allocatedResourcesStatus")
     private @Nullable Output<List<ResourceStatusArgs>> allocatedResourcesStatus;
 
     /**
-     * @return AllocatedResourcesStatus represents the status of various resources allocated for this Pod.
+     * @return allocatedResourcesStatus represents the status of various resources allocated for this Pod.
      * 
      */
     public Optional<Output<List<ResourceStatusArgs>>> allocatedResourcesStatus() {
@@ -60,14 +60,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * ContainerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
+     * containerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
      * 
      */
     @Import(name="containerID")
     private @Nullable Output<String> containerID;
 
     /**
-     * @return ContainerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
+     * @return containerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
      * 
      */
     public Optional<Output<String>> containerID() {
@@ -75,14 +75,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
+     * image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
      * 
      */
     @Import(name="image", required=true)
     private Output<String> image;
 
     /**
-     * @return Image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
+     * @return image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
      * 
      */
     public Output<String> image() {
@@ -90,14 +90,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * ImageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
+     * imageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
      * 
      */
     @Import(name="imageID", required=true)
     private Output<String> imageID;
 
     /**
-     * @return ImageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
+     * @return imageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
      * 
      */
     public Output<String> imageID() {
@@ -105,14 +105,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * LastTerminationState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
+     * lastState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
      * 
      */
     @Import(name="lastState")
     private @Nullable Output<ContainerStateArgs> lastState;
 
     /**
-     * @return LastTerminationState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
+     * @return lastState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
      * 
      */
     public Optional<Output<ContainerStateArgs>> lastState() {
@@ -120,14 +120,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
+     * name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
+     * @return name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
      * 
      */
     public Output<String> name() {
@@ -135,7 +135,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
+     * ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
      * 
      * The value is typically used to determine whether a container is ready to accept traffic.
      * 
@@ -144,7 +144,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     private Output<Boolean> ready;
 
     /**
-     * @return Ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
+     * @return ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
      * 
      * The value is typically used to determine whether a container is ready to accept traffic.
      * 
@@ -154,14 +154,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
+     * resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
      * 
      */
     @Import(name="resources")
     private @Nullable Output<ResourceRequirementsArgs> resources;
 
     /**
-     * @return Resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
+     * @return resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
      * 
      */
     public Optional<Output<ResourceRequirementsArgs>> resources() {
@@ -169,14 +169,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * RestartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
+     * restartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
      * 
      */
     @Import(name="restartCount", required=true)
     private Output<Integer> restartCount;
 
     /**
-     * @return RestartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
+     * @return restartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
      * 
      */
     public Output<Integer> restartCount() {
@@ -184,14 +184,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
+     * started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
      * 
      */
     @Import(name="started")
     private @Nullable Output<Boolean> started;
 
     /**
-     * @return Started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
+     * @return started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
      * 
      */
     public Optional<Output<Boolean>> started() {
@@ -199,14 +199,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * State holds details about the container&#39;s current condition.
+     * state holds details about the container&#39;s current condition.
      * 
      */
     @Import(name="state")
     private @Nullable Output<ContainerStateArgs> state;
 
     /**
-     * @return State holds details about the container&#39;s current condition.
+     * @return state holds details about the container&#39;s current condition.
      * 
      */
     public Optional<Output<ContainerStateArgs>> state() {
@@ -214,14 +214,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * StopSignal reports the effective stop signal for this container
+     * stopSignal reports the effective stop signal for this container
      * 
      */
     @Import(name="stopSignal")
     private @Nullable Output<String> stopSignal;
 
     /**
-     * @return StopSignal reports the effective stop signal for this container
+     * @return stopSignal reports the effective stop signal for this container
      * 
      */
     public Optional<Output<String>> stopSignal() {
@@ -229,14 +229,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * User represents user identity information initially attached to the first process of the container
+     * user represents user identity information initially attached to the first process of the container
      * 
      */
     @Import(name="user")
     private @Nullable Output<ContainerUserArgs> user;
 
     /**
-     * @return User represents user identity information initially attached to the first process of the container
+     * @return user represents user identity information initially attached to the first process of the container
      * 
      */
     public Optional<Output<ContainerUserArgs>> user() {
@@ -244,14 +244,14 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Status of volume mounts.
+     * volumeMounts represents the status of volume mounts.
      * 
      */
     @Import(name="volumeMounts")
     private @Nullable Output<List<VolumeMountStatusArgs>> volumeMounts;
 
     /**
-     * @return Status of volume mounts.
+     * @return volumeMounts represents the status of volume mounts.
      * 
      */
     public Optional<Output<List<VolumeMountStatusArgs>>> volumeMounts() {
@@ -297,7 +297,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param allocatedResources AllocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
+         * @param allocatedResources allocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
          * 
          * @return builder
          * 
@@ -308,7 +308,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param allocatedResources AllocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
+         * @param allocatedResources allocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param allocatedResourcesStatus AllocatedResourcesStatus represents the status of various resources allocated for this Pod.
+         * @param allocatedResourcesStatus allocatedResourcesStatus represents the status of various resources allocated for this Pod.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param allocatedResourcesStatus AllocatedResourcesStatus represents the status of various resources allocated for this Pod.
+         * @param allocatedResourcesStatus allocatedResourcesStatus represents the status of various resources allocated for this Pod.
          * 
          * @return builder
          * 
@@ -339,7 +339,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param allocatedResourcesStatus AllocatedResourcesStatus represents the status of various resources allocated for this Pod.
+         * @param allocatedResourcesStatus allocatedResourcesStatus represents the status of various resources allocated for this Pod.
          * 
          * @return builder
          * 
@@ -349,7 +349,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param containerID ContainerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
+         * @param containerID containerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param containerID ContainerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
+         * @param containerID containerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param image Image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
+         * @param image image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
          * 
          * @return builder
          * 
@@ -381,7 +381,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param image Image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
+         * @param image image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param imageID ImageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
+         * @param imageID imageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
          * 
          * @return builder
          * 
@@ -402,7 +402,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param imageID ImageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
+         * @param imageID imageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
          * 
          * @return builder
          * 
@@ -412,7 +412,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param lastState LastTerminationState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
+         * @param lastState lastState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
          * 
          * @return builder
          * 
@@ -423,7 +423,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param lastState LastTerminationState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
+         * @param lastState lastState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
          * 
          * @return builder
          * 
@@ -433,7 +433,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param name Name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
+         * @param name name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
          * 
          * @return builder
          * 
@@ -444,7 +444,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param name Name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
+         * @param name name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
          * 
          * @return builder
          * 
@@ -454,7 +454,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ready Ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
+         * @param ready ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
          * 
          * The value is typically used to determine whether a container is ready to accept traffic.
          * 
@@ -467,7 +467,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param ready Ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
+         * @param ready ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
          * 
          * The value is typically used to determine whether a container is ready to accept traffic.
          * 
@@ -479,7 +479,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param resources Resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
+         * @param resources resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
          * 
          * @return builder
          * 
@@ -490,7 +490,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param resources Resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
+         * @param resources resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
          * 
          * @return builder
          * 
@@ -500,7 +500,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param restartCount RestartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
+         * @param restartCount restartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
          * 
          * @return builder
          * 
@@ -511,7 +511,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param restartCount RestartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
+         * @param restartCount restartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
          * 
          * @return builder
          * 
@@ -521,7 +521,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param started Started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
+         * @param started started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
          * 
          * @return builder
          * 
@@ -532,7 +532,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param started Started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
+         * @param started started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
          * 
          * @return builder
          * 
@@ -542,7 +542,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param state State holds details about the container&#39;s current condition.
+         * @param state state holds details about the container&#39;s current condition.
          * 
          * @return builder
          * 
@@ -553,7 +553,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param state State holds details about the container&#39;s current condition.
+         * @param state state holds details about the container&#39;s current condition.
          * 
          * @return builder
          * 
@@ -563,7 +563,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param stopSignal StopSignal reports the effective stop signal for this container
+         * @param stopSignal stopSignal reports the effective stop signal for this container
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param stopSignal StopSignal reports the effective stop signal for this container
+         * @param stopSignal stopSignal reports the effective stop signal for this container
          * 
          * @return builder
          * 
@@ -584,7 +584,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param user User represents user identity information initially attached to the first process of the container
+         * @param user user represents user identity information initially attached to the first process of the container
          * 
          * @return builder
          * 
@@ -595,7 +595,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param user User represents user identity information initially attached to the first process of the container
+         * @param user user represents user identity information initially attached to the first process of the container
          * 
          * @return builder
          * 
@@ -605,7 +605,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param volumeMounts Status of volume mounts.
+         * @param volumeMounts volumeMounts represents the status of volume mounts.
          * 
          * @return builder
          * 
@@ -616,7 +616,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param volumeMounts Status of volume mounts.
+         * @param volumeMounts volumeMounts represents the status of volume mounts.
          * 
          * @return builder
          * 
@@ -626,7 +626,7 @@ public final class ContainerStatusArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param volumeMounts Status of volume mounts.
+         * @param volumeMounts volumeMounts represents the status of volume mounts.
          * 
          * @return builder
          * 

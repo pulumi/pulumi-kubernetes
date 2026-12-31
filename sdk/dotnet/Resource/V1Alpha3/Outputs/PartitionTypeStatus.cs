@@ -17,19 +17,19 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Alpha3
     public sealed class PartitionTypeStatus
     {
         /// <summary>
-        /// Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+        /// allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
         /// </summary>
         public readonly int Allocatable;
         /// <summary>
-        /// Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+        /// attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
         /// </summary>
         public readonly string Attribute;
         /// <summary>
-        /// Total is the number of devices of this partition type in the pool.
+        /// total is the number of devices of this partition type in the pool.
         /// </summary>
         public readonly int Total;
         /// <summary>
-        /// Type is the partition type value (e.g. "Full" or "Half").
+        /// type is the partition type value (e.g. "Full" or "Half").
         /// </summary>
         public readonly string Type;
 

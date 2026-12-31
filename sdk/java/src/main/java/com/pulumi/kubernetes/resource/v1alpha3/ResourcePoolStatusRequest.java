@@ -17,7 +17,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+ * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
  * 
  */
 @ResourceType(type="kubernetes:resource.k8s.io/v1alpha3:ResourcePoolStatusRequest")
@@ -51,42 +51,42 @@ public class ResourcePoolStatusRequest extends com.pulumi.resources.CustomResour
         return this.kind;
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * spec defines the filters for which pools to include in the status. The spec is immutable once created.
      * 
      */
     @Export(name="spec", refs={ResourcePoolStatusRequestSpec.class}, tree="[0]")
     private Output<ResourcePoolStatusRequestSpec> spec;
 
     /**
-     * @return Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * @return spec defines the filters for which pools to include in the status. The spec is immutable once created.
      * 
      */
     public Output<ResourcePoolStatusRequestSpec> spec() {
         return this.spec;
     }
     /**
-     * Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+     * status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
      * 
      */
     @Export(name="status", refs={ResourcePoolStatusRequestStatus.class}, tree="[0]")
     private Output</* @Nullable */ ResourcePoolStatusRequestStatus> status;
 
     /**
-     * @return Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+     * @return status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
      * 
      */
     public Output<Optional<ResourcePoolStatusRequestStatus>> status() {

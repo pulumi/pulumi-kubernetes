@@ -449,6 +449,7 @@ func parseYamlObject(ctx *pulumi.Context, obj map[string]interface{}, transforma
 		"scheduling.k8s.io/v1alpha3/CompositePodGroupList",
 		"scheduling.k8s.io/v1alpha3/PodGroupList",
 		"scheduling.k8s.io/v1alpha3/WorkloadList",
+		"scheduling.k8s.io/v1beta1/CompositePodGroupList",
 		"scheduling.k8s.io/v1beta1/PodGroupList",
 		"scheduling.k8s.io/v1beta1/PriorityClassList",
 		"scheduling.k8s.io/v1beta1/WorkloadList",
@@ -1662,6 +1663,13 @@ func parseYamlObject(ctx *pulumi.Context, obj map[string]interface{}, transforma
 	case "scheduling.k8s.io/v1alpha3/Workload":
 		var res schedulingv1alpha3.Workload
 		err := ctx.RegisterResource("kubernetes:scheduling.k8s.io/v1alpha3:Workload", metaName, kubernetes.UntypedArgs(obj), &res, opts...)
+		if err != nil {
+			return nil, err
+		}
+		return []resourceTuple{{Name: key, Resource: &res}}, nil
+	case "scheduling.k8s.io/v1beta1/CompositePodGroup":
+		var res schedulingv1beta1.CompositePodGroup
+		err := ctx.RegisterResource("kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroup", metaName, kubernetes.UntypedArgs(obj), &res, opts...)
 		if err != nil {
 			return nil, err
 		}

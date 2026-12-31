@@ -20,14 +20,14 @@ public final class PodFailurePolicyOnPodConditionsPatternPatchArgs extends com.p
     public static final PodFailurePolicyOnPodConditionsPatternPatchArgs Empty = new PodFailurePolicyOnPodConditionsPatternPatchArgs();
 
     /**
-     * Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+     * status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+     * @return status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
      * 
      */
     public Optional<Output<String>> status() {
@@ -35,14 +35,14 @@ public final class PodFailurePolicyOnPodConditionsPatternPatchArgs extends com.p
     }
 
     /**
-     * Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+     * type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+     * @return type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
      * 
      */
     public Optional<Output<String>> type() {
@@ -75,7 +75,7 @@ public final class PodFailurePolicyOnPodConditionsPatternPatchArgs extends com.p
         }
 
         /**
-         * @param status Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+         * @param status status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class PodFailurePolicyOnPodConditionsPatternPatchArgs extends com.p
         }
 
         /**
-         * @param status Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+         * @param status status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
          * 
          * @return builder
          * 
@@ -96,7 +96,7 @@ public final class PodFailurePolicyOnPodConditionsPatternPatchArgs extends com.p
         }
 
         /**
-         * @param type Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+         * @param type type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class PodFailurePolicyOnPodConditionsPatternPatchArgs extends com.p
         }
 
         /**
-         * @param type Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+         * @param type type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
          * 
          * @return builder
          * 

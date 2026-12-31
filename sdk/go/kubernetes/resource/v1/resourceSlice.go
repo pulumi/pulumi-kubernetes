@@ -29,9 +29,9 @@ type ResourceSlice struct {
 	ApiVersion pulumi.StringOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringOutput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object's metadata.
 	Metadata metav1.ObjectMetaOutput `pulumi:"metadata"`
-	// Contains the information published by the driver.
+	// spec contains the information published by the driver.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec ResourceSliceSpecOutput `pulumi:"spec"`
@@ -107,9 +107,9 @@ type resourceSliceArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object's metadata.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Contains the information published by the driver.
+	// spec contains the information published by the driver.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec ResourceSliceSpec `pulumi:"spec"`
@@ -121,9 +121,9 @@ type ResourceSliceArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata
+	// metadata is the standard object's metadata.
 	Metadata metav1.ObjectMetaPtrInput
-	// Contains the information published by the driver.
+	// spec contains the information published by the driver.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec ResourceSliceSpecInput
@@ -226,12 +226,12 @@ func (o ResourceSliceOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceSlice) pulumi.StringOutput { return v.Kind }).(pulumi.StringOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object's metadata.
 func (o ResourceSliceOutput) Metadata() metav1.ObjectMetaOutput {
 	return o.ApplyT(func(v *ResourceSlice) metav1.ObjectMetaOutput { return v.Metadata }).(metav1.ObjectMetaOutput)
 }
 
-// Contains the information published by the driver.
+// spec contains the information published by the driver.
 //
 // Changing the spec automatically increments the metadata.generation number.
 func (o ResourceSliceOutput) Spec() ResourceSliceSpecOutput {

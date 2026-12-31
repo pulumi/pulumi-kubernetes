@@ -47,15 +47,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Apps.V1
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta Metadata;
         /// <summary>
-        /// Specification of the desired behavior of the Deployment.
+        /// spec defines the desired behavior of the Deployment.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Apps.V1.DeploymentSpec Spec;
         /// <summary>
-        /// Most recently observed status of the Deployment.
+        /// status is the most recently observed status of the Deployment.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Apps.V1.DeploymentStatus Status;
 

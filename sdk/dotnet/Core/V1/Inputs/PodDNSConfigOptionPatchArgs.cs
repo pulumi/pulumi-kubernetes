@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class PodDNSConfigOptionPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Name is this DNS resolver option's name. Required.
+        /// name is this DNS resolver option's name. Required.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Value is this DNS resolver option's value.
+        /// value is this DNS resolver option's value.
         /// </summary>
         [Input("value")]
         public Input<string>? Value { get; set; }

@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ContainerResizePolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+        /// resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
         /// </summary>
         [Input("resourceName", required: true)]
         public Input<string> ResourceName { get; set; } = null!;
 
         /// <summary>
-        /// Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+        /// restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
         /// </summary>
         [Input("restartPolicy", required: true)]
         public Input<string> RestartPolicy { get; set; } = null!;

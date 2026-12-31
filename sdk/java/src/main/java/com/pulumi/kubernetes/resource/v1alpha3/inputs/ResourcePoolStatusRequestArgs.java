@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 
 
 /**
- * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+ * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
  * 
  */
 public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.ResourceArgs {
@@ -55,14 +55,14 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Import(name="metadata", required=true)
     private Output<ObjectMetaArgs> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Output<ObjectMetaArgs> metadata() {
@@ -70,14 +70,14 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * spec defines the filters for which pools to include in the status. The spec is immutable once created.
      * 
      */
     @Import(name="spec", required=true)
     private Output<ResourcePoolStatusRequestSpecArgs> spec;
 
     /**
-     * @return Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * @return spec defines the filters for which pools to include in the status. The spec is immutable once created.
      * 
      */
     public Output<ResourcePoolStatusRequestSpecArgs> spec() {
@@ -85,14 +85,14 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+     * status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
      * 
      */
     @Import(name="status")
     private @Nullable Output<ResourcePoolStatusRequestStatusArgs> status;
 
     /**
-     * @return Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+     * @return status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
      * 
      */
     public Optional<Output<ResourcePoolStatusRequestStatusArgs>> status() {
@@ -182,7 +182,7 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param spec Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+         * @param spec spec defines the filters for which pools to include in the status. The spec is immutable once created.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param spec Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+         * @param spec spec defines the filters for which pools to include in the status. The spec is immutable once created.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param status Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+         * @param status status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class ResourcePoolStatusRequestArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param status Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+         * @param status status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
          * 
          * @return builder
          * 

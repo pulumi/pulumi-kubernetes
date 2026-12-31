@@ -33,11 +33,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object's metadata.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta Metadata;
         /// <summary>
-        /// Contains the information published by the driver.
+        /// spec contains the information published by the driver.
         /// 
         /// Changing the spec automatically increments the metadata.generation number.
         /// </summary>

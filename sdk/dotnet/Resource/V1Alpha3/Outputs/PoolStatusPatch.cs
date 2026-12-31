@@ -17,51 +17,51 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Alpha3
     public sealed class PoolStatusPatch
     {
         /// <summary>
-        /// AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+        /// allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
         /// </summary>
         public readonly int AllocatedDevices;
         /// <summary>
-        /// AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+        /// availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
         /// </summary>
         public readonly int AvailableDevices;
         /// <summary>
-        /// Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+        /// driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
         /// </summary>
         public readonly string Driver;
         /// <summary>
-        /// Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+        /// generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
         /// </summary>
         public readonly int Generation;
         /// <summary>
-        /// NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+        /// nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
         /// </summary>
         public readonly string NodeName;
         /// <summary>
-        /// PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+        /// partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Resource.V1Alpha3.PartitionTypeStatusPatch> PartitionSummary;
         /// <summary>
-        /// PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+        /// poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
         /// </summary>
         public readonly string PoolName;
         /// <summary>
-        /// ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+        /// resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
         /// </summary>
         public readonly int ResourceSliceCount;
         /// <summary>
-        /// ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+        /// shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Resource.V1Alpha3.ShareableSummaryStatusPatch ShareableSummary;
         /// <summary>
-        /// TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+        /// totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
         /// </summary>
         public readonly int TotalDevices;
         /// <summary>
-        /// UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+        /// unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
         /// </summary>
         public readonly int UnavailableDevices;
         /// <summary>
-        /// ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+        /// validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
         /// </summary>
         public readonly string ValidationError;
 

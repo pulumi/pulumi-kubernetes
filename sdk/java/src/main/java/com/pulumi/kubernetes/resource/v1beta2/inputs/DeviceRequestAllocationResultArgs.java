@@ -6,6 +6,7 @@ package com.pulumi.kubernetes.resource.v1beta2.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.kubernetes.resource.v1beta2.inputs.CounterSetConsumptionArgs;
 import com.pulumi.kubernetes.resource.v1beta2.inputs.DeviceTolerationArgs;
 import java.lang.Boolean;
 import java.lang.String;
@@ -25,7 +26,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     public static final DeviceRequestAllocationResultArgs Empty = new DeviceRequestAllocationResultArgs();
 
     /**
-     * AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+     * adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
      * 
      * This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
      * 
@@ -34,7 +35,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     private @Nullable Output<Boolean> adminAccess;
 
     /**
-     * @return AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+     * @return adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
      * 
      * This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
      * 
@@ -44,18 +45,14 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     }
 
     /**
-     * BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
      * 
      */
     @Import(name="bindingConditions")
     private @Nullable Output<List<String>> bindingConditions;
 
     /**
-     * @return BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * @return bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
      * 
      */
     public Optional<Output<List<String>>> bindingConditions() {
@@ -63,18 +60,14 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     }
 
     /**
-     * BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
      * 
      */
     @Import(name="bindingFailureConditions")
     private @Nullable Output<List<String>> bindingFailureConditions;
 
     /**
-     * @return BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * @return bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
      * 
      */
     public Optional<Output<List<String>>> bindingFailureConditions() {
@@ -82,22 +75,26 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     }
 
     /**
-     * ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+     * consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
      * 
      * The total consumed capacity for each device must not exceed the DeviceCapacity&#39;s Value.
      * 
-     * This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+     * This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+     * 
+     * ConsumedCapacity may have at most 32 entries. The values must not be negative.
      * 
      */
     @Import(name="consumedCapacity")
     private @Nullable Output<Map<String,String>> consumedCapacity;
 
     /**
-     * @return ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+     * @return consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
      * 
      * The total consumed capacity for each device must not exceed the DeviceCapacity&#39;s Value.
      * 
-     * This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+     * This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+     * 
+     * ConsumedCapacity may have at most 32 entries. The values must not be negative.
      * 
      */
     public Optional<Output<Map<String,String>>> consumedCapacity() {
@@ -105,14 +102,57 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     }
 
     /**
-     * Device references one device instance via its name in the driver&#39;s resource pool. It must be a DNS label.
+     * consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device&#39;s pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+     * 
+     * Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter&#39;s policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+     * 
+     * The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation&#39;s consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+     * 
+     * Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+     * 
+     * Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+     * 
+     * ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+     * 
+     * This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation&#39;s request-dependent counter consumption as zero. It does not reconstruct that consumption from the device&#39;s current valueFrom mappings.
+     * 
+     * The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+     * 
+     */
+    @Import(name="consumedCounters")
+    private @Nullable Output<List<CounterSetConsumptionArgs>> consumedCounters;
+
+    /**
+     * @return consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device&#39;s pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+     * 
+     * Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter&#39;s policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+     * 
+     * The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation&#39;s consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+     * 
+     * Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+     * 
+     * Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+     * 
+     * ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+     * 
+     * This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation&#39;s request-dependent counter consumption as zero. It does not reconstruct that consumption from the device&#39;s current valueFrom mappings.
+     * 
+     * The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+     * 
+     */
+    public Optional<Output<List<CounterSetConsumptionArgs>>> consumedCounters() {
+        return Optional.ofNullable(this.consumedCounters);
+    }
+
+    /**
+     * device references one device instance via its name in the driver&#39;s resource pool. It must be a DNS label.
      * 
      */
     @Import(name="device", required=true)
     private Output<String> device;
 
     /**
-     * @return Device references one device instance via its name in the driver&#39;s resource pool. It must be a DNS label.
+     * @return device references one device instance via its name in the driver&#39;s resource pool. It must be a DNS label.
      * 
      */
     public Output<String> device() {
@@ -120,7 +160,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     }
 
     /**
-     * Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+     * driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
      * 
      * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
      * 
@@ -129,7 +169,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     private Output<String> driver;
 
     /**
-     * @return Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+     * @return driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
      * 
      * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
      * 
@@ -139,7 +179,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     }
 
     /**
-     * This name together with the driver name and the device name field identify which device was allocated (`&lt;driver name&gt;/&lt;pool name&gt;/&lt;device name&gt;`).
+     * pool together with the driver name and the device name field identify which device was allocated (`&lt;driver name&gt;/&lt;pool name&gt;/&lt;device name&gt;`).
      * 
      * Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
      * 
@@ -148,7 +188,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     private Output<String> pool;
 
     /**
-     * @return This name together with the driver name and the device name field identify which device was allocated (`&lt;driver name&gt;/&lt;pool name&gt;/&lt;device name&gt;`).
+     * @return pool together with the driver name and the device name field identify which device was allocated (`&lt;driver name&gt;/&lt;pool name&gt;/&lt;device name&gt;`).
      * 
      * Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
      * 
@@ -158,7 +198,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     }
 
     /**
-     * Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format &lt;main request&gt;/&lt;subrequest&gt;.
+     * request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format &lt;main request&gt;/&lt;subrequest&gt;.
      * 
      * Multiple devices may have been allocated per request.
      * 
@@ -167,7 +207,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     private Output<String> request;
 
     /**
-     * @return Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format &lt;main request&gt;/&lt;subrequest&gt;.
+     * @return request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format &lt;main request&gt;/&lt;subrequest&gt;.
      * 
      * Multiple devices may have been allocated per request.
      * 
@@ -177,14 +217,14 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     }
 
     /**
-     * ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+     * shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
      * 
      */
     @Import(name="shareID")
     private @Nullable Output<String> shareID;
 
     /**
-     * @return ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+     * @return shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
      * 
      */
     public Optional<Output<String>> shareID() {
@@ -192,14 +232,14 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     }
 
     /**
-     * SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+     * skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
      * 
      */
     @Import(name="skipNodeOperations")
     private @Nullable Output<List<String>> skipNodeOperations;
 
     /**
-     * @return SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+     * @return skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
      * 
      */
     public Optional<Output<List<String>>> skipNodeOperations() {
@@ -207,7 +247,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     }
 
     /**
-     * A copy of all tolerations specified in the request at the time when the device got allocated.
+     * tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
      * 
      * The maximum number of tolerations is 16.
      * 
@@ -218,7 +258,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
     private @Nullable Output<List<DeviceTolerationArgs>> tolerations;
 
     /**
-     * @return A copy of all tolerations specified in the request at the time when the device got allocated.
+     * @return tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
      * 
      * The maximum number of tolerations is 16.
      * 
@@ -236,6 +276,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         this.bindingConditions = $.bindingConditions;
         this.bindingFailureConditions = $.bindingFailureConditions;
         this.consumedCapacity = $.consumedCapacity;
+        this.consumedCounters = $.consumedCounters;
         this.device = $.device;
         this.driver = $.driver;
         this.pool = $.pool;
@@ -264,7 +305,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param adminAccess AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+         * @param adminAccess adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
          * 
          * This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
          * 
@@ -277,7 +318,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param adminAccess AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+         * @param adminAccess adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
          * 
          * This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
          * 
@@ -289,9 +330,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param bindingConditions BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * @param bindingConditions bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
          * 
          * @return builder
          * 
@@ -302,9 +341,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param bindingConditions BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * @param bindingConditions bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
          * 
          * @return builder
          * 
@@ -314,9 +351,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param bindingConditions BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * @param bindingConditions bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
          * 
          * @return builder
          * 
@@ -326,9 +361,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param bindingFailureConditions BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * @param bindingFailureConditions bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
          * 
          * @return builder
          * 
@@ -339,9 +372,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param bindingFailureConditions BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * @param bindingFailureConditions bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
          * 
          * @return builder
          * 
@@ -351,9 +382,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param bindingFailureConditions BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * @param bindingFailureConditions bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
          * 
          * @return builder
          * 
@@ -363,11 +392,13 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param consumedCapacity ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+         * @param consumedCapacity consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
          * 
          * The total consumed capacity for each device must not exceed the DeviceCapacity&#39;s Value.
          * 
-         * This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+         * This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+         * 
+         * ConsumedCapacity may have at most 32 entries. The values must not be negative.
          * 
          * @return builder
          * 
@@ -378,11 +409,13 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param consumedCapacity ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+         * @param consumedCapacity consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
          * 
          * The total consumed capacity for each device must not exceed the DeviceCapacity&#39;s Value.
          * 
-         * This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+         * This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+         * 
+         * ConsumedCapacity may have at most 32 entries. The values must not be negative.
          * 
          * @return builder
          * 
@@ -392,7 +425,80 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param device Device references one device instance via its name in the driver&#39;s resource pool. It must be a DNS label.
+         * @param consumedCounters consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device&#39;s pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+         * 
+         * Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter&#39;s policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+         * 
+         * The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation&#39;s consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+         * 
+         * Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+         * 
+         * Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+         * 
+         * ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+         * 
+         * This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation&#39;s request-dependent counter consumption as zero. It does not reconstruct that consumption from the device&#39;s current valueFrom mappings.
+         * 
+         * The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder consumedCounters(@Nullable Output<List<CounterSetConsumptionArgs>> consumedCounters) {
+            $.consumedCounters = consumedCounters;
+            return this;
+        }
+
+        /**
+         * @param consumedCounters consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device&#39;s pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+         * 
+         * Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter&#39;s policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+         * 
+         * The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation&#39;s consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+         * 
+         * Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+         * 
+         * Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+         * 
+         * ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+         * 
+         * This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation&#39;s request-dependent counter consumption as zero. It does not reconstruct that consumption from the device&#39;s current valueFrom mappings.
+         * 
+         * The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder consumedCounters(List<CounterSetConsumptionArgs> consumedCounters) {
+            return consumedCounters(Output.of(consumedCounters));
+        }
+
+        /**
+         * @param consumedCounters consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device&#39;s pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+         * 
+         * Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter&#39;s policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+         * 
+         * The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation&#39;s consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+         * 
+         * Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+         * 
+         * Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+         * 
+         * ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+         * 
+         * This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation&#39;s request-dependent counter consumption as zero. It does not reconstruct that consumption from the device&#39;s current valueFrom mappings.
+         * 
+         * The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder consumedCounters(CounterSetConsumptionArgs... consumedCounters) {
+            return consumedCounters(List.of(consumedCounters));
+        }
+
+        /**
+         * @param device device references one device instance via its name in the driver&#39;s resource pool. It must be a DNS label.
          * 
          * @return builder
          * 
@@ -403,7 +509,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param device Device references one device instance via its name in the driver&#39;s resource pool. It must be a DNS label.
+         * @param device device references one device instance via its name in the driver&#39;s resource pool. It must be a DNS label.
          * 
          * @return builder
          * 
@@ -413,7 +519,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param driver Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+         * @param driver driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
          * 
          * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
          * 
@@ -426,7 +532,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param driver Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+         * @param driver driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
          * 
          * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
          * 
@@ -438,7 +544,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param pool This name together with the driver name and the device name field identify which device was allocated (`&lt;driver name&gt;/&lt;pool name&gt;/&lt;device name&gt;`).
+         * @param pool pool together with the driver name and the device name field identify which device was allocated (`&lt;driver name&gt;/&lt;pool name&gt;/&lt;device name&gt;`).
          * 
          * Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
          * 
@@ -451,7 +557,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param pool This name together with the driver name and the device name field identify which device was allocated (`&lt;driver name&gt;/&lt;pool name&gt;/&lt;device name&gt;`).
+         * @param pool pool together with the driver name and the device name field identify which device was allocated (`&lt;driver name&gt;/&lt;pool name&gt;/&lt;device name&gt;`).
          * 
          * Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
          * 
@@ -463,7 +569,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param request Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format &lt;main request&gt;/&lt;subrequest&gt;.
+         * @param request request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format &lt;main request&gt;/&lt;subrequest&gt;.
          * 
          * Multiple devices may have been allocated per request.
          * 
@@ -476,7 +582,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param request Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format &lt;main request&gt;/&lt;subrequest&gt;.
+         * @param request request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format &lt;main request&gt;/&lt;subrequest&gt;.
          * 
          * Multiple devices may have been allocated per request.
          * 
@@ -488,7 +594,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param shareID ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+         * @param shareID shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
          * 
          * @return builder
          * 
@@ -499,7 +605,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param shareID ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+         * @param shareID shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
          * 
          * @return builder
          * 
@@ -509,7 +615,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param skipNodeOperations SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+         * @param skipNodeOperations skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
          * 
          * @return builder
          * 
@@ -520,7 +626,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param skipNodeOperations SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+         * @param skipNodeOperations skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
          * 
          * @return builder
          * 
@@ -530,7 +636,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param skipNodeOperations SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+         * @param skipNodeOperations skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
          * 
          * @return builder
          * 
@@ -540,7 +646,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param tolerations A copy of all tolerations specified in the request at the time when the device got allocated.
+         * @param tolerations tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
          * 
          * The maximum number of tolerations is 16.
          * 
@@ -555,7 +661,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param tolerations A copy of all tolerations specified in the request at the time when the device got allocated.
+         * @param tolerations tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
          * 
          * The maximum number of tolerations is 16.
          * 
@@ -569,7 +675,7 @@ public final class DeviceRequestAllocationResultArgs extends com.pulumi.resource
         }
 
         /**
-         * @param tolerations A copy of all tolerations specified in the request at the time when the device got allocated.
+         * @param tolerations tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
          * 
          * The maximum number of tolerations is 16.
          * 

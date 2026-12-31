@@ -40,15 +40,15 @@ public final class ConditionArgs extends com.pulumi.resources.ResourceArgs {
      * message is a human readable message indicating details about the transition. This may be an empty string.
      * 
      */
-    @Import(name="message", required=true)
-    private Output<String> message;
+    @Import(name="message")
+    private @Nullable Output<String> message;
 
     /**
      * @return message is a human readable message indicating details about the transition. This may be an empty string.
      * 
      */
-    public Output<String> message() {
-        return this.message;
+    public Optional<Output<String>> message() {
+        return Optional.ofNullable(this.message);
     }
 
     /**
@@ -167,7 +167,7 @@ public final class ConditionArgs extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder message(Output<String> message) {
+        public Builder message(@Nullable Output<String> message) {
             $.message = message;
             return this;
         }
@@ -269,9 +269,6 @@ public final class ConditionArgs extends com.pulumi.resources.ResourceArgs {
         public ConditionArgs build() {
             if ($.lastTransitionTime == null) {
                 throw new MissingRequiredPropertyException("ConditionArgs", "lastTransitionTime");
-            }
-            if ($.message == null) {
-                throw new MissingRequiredPropertyException("ConditionArgs", "message");
             }
             if ($.reason == null) {
                 throw new MissingRequiredPropertyException("ConditionArgs", "reason");

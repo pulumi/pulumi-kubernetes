@@ -49,14 +49,14 @@ public final class DeploymentPatchArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaPatchArgs> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<Output<ObjectMetaPatchArgs>> metadata() {
@@ -64,14 +64,14 @@ public final class DeploymentPatchArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Specification of the desired behavior of the Deployment.
+     * spec defines the desired behavior of the Deployment.
      * 
      */
     @Import(name="spec")
     private @Nullable Output<DeploymentSpecPatchArgs> spec;
 
     /**
-     * @return Specification of the desired behavior of the Deployment.
+     * @return spec defines the desired behavior of the Deployment.
      * 
      */
     public Optional<Output<DeploymentSpecPatchArgs>> spec() {
@@ -160,7 +160,7 @@ public final class DeploymentPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param metadata Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class DeploymentPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param metadata Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class DeploymentPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param spec Specification of the desired behavior of the Deployment.
+         * @param spec spec defines the desired behavior of the Deployment.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class DeploymentPatchArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param spec Specification of the desired behavior of the Deployment.
+         * @param spec spec defines the desired behavior of the Deployment.
          * 
          * @return builder
          * 

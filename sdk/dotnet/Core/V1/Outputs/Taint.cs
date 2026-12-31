@@ -17,19 +17,19 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class Taint
     {
         /// <summary>
-        /// Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+        /// effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
         /// </summary>
         public readonly string Effect;
         /// <summary>
-        /// Required. The taint key to be applied to a node.
+        /// key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// TimeAdded represents the time at which the taint was added.
+        /// timeAdded represents the time at which the taint was added.
         /// </summary>
         public readonly string TimeAdded;
         /// <summary>
-        /// The taint value corresponding to the taint key.
+        /// value is the taint value corresponding to the taint key.
         /// </summary>
         public readonly string Value;
 

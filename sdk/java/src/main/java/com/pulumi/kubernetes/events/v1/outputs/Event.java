@@ -21,7 +21,7 @@ public final class Event {
      * @return action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    private @Nullable String action;
+    private String action;
     /**
      * @return APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
      * 
@@ -71,7 +71,7 @@ public final class Event {
      * @return reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    private @Nullable String reason;
+    private String reason;
     /**
      * @return regarding contains the object this Event is about. In most cases it&#39;s an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object.
      * 
@@ -86,12 +86,12 @@ public final class Event {
      * @return reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
      * 
      */
-    private @Nullable String reportingController;
+    private String reportingController;
     /**
      * @return reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    private @Nullable String reportingInstance;
+    private String reportingInstance;
     /**
      * @return series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
      * 
@@ -101,15 +101,15 @@ public final class Event {
      * @return type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
      * 
      */
-    private @Nullable String type;
+    private String type;
 
     private Event() {}
     /**
      * @return action is what action was taken/failed regarding to the regarding object. It is machine-readable. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    public Optional<String> action() {
-        return Optional.ofNullable(this.action);
+    public String action() {
+        return this.action;
     }
     /**
      * @return APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
@@ -178,8 +178,8 @@ public final class Event {
      * @return reason is why the action was taken. It is human-readable. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    public Optional<String> reason() {
-        return Optional.ofNullable(this.reason);
+    public String reason() {
+        return this.reason;
     }
     /**
      * @return regarding contains the object this Event is about. In most cases it&#39;s an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object.
@@ -199,15 +199,15 @@ public final class Event {
      * @return reportingController is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`. This field cannot be empty for new Events.
      * 
      */
-    public Optional<String> reportingController() {
-        return Optional.ofNullable(this.reportingController);
+    public String reportingController() {
+        return this.reportingController;
     }
     /**
      * @return reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
      * 
      */
-    public Optional<String> reportingInstance() {
-        return Optional.ofNullable(this.reportingInstance);
+    public String reportingInstance() {
+        return this.reportingInstance;
     }
     /**
      * @return series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
@@ -220,8 +220,8 @@ public final class Event {
      * @return type is the type of this event (Normal, Warning), new types could be added in the future. It is machine-readable. This field cannot be empty for new Events.
      * 
      */
-    public Optional<String> type() {
-        return Optional.ofNullable(this.type);
+    public String type() {
+        return this.type;
     }
 
     public static Builder builder() {
@@ -233,7 +233,7 @@ public final class Event {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String action;
+        private String action;
         private @Nullable String apiVersion;
         private @Nullable Integer deprecatedCount;
         private @Nullable String deprecatedFirstTimestamp;
@@ -243,13 +243,13 @@ public final class Event {
         private @Nullable String kind;
         private @Nullable ObjectMeta metadata;
         private @Nullable String note;
-        private @Nullable String reason;
+        private String reason;
         private @Nullable ObjectReference regarding;
         private @Nullable ObjectReference related;
-        private @Nullable String reportingController;
-        private @Nullable String reportingInstance;
+        private String reportingController;
+        private String reportingInstance;
         private @Nullable EventSeries series;
-        private @Nullable String type;
+        private String type;
         public Builder() {}
         public Builder(Event defaults) {
     	      Objects.requireNonNull(defaults);
@@ -273,8 +273,10 @@ public final class Event {
         }
 
         @CustomType.Setter
-        public Builder action(@Nullable String action) {
-
+        public Builder action(String action) {
+            if (action == null) {
+              throw new MissingRequiredPropertyException("Event", "action");
+            }
             this.action = action;
             return this;
         }
@@ -335,8 +337,10 @@ public final class Event {
             return this;
         }
         @CustomType.Setter
-        public Builder reason(@Nullable String reason) {
-
+        public Builder reason(String reason) {
+            if (reason == null) {
+              throw new MissingRequiredPropertyException("Event", "reason");
+            }
             this.reason = reason;
             return this;
         }
@@ -353,14 +357,18 @@ public final class Event {
             return this;
         }
         @CustomType.Setter
-        public Builder reportingController(@Nullable String reportingController) {
-
+        public Builder reportingController(String reportingController) {
+            if (reportingController == null) {
+              throw new MissingRequiredPropertyException("Event", "reportingController");
+            }
             this.reportingController = reportingController;
             return this;
         }
         @CustomType.Setter
-        public Builder reportingInstance(@Nullable String reportingInstance) {
-
+        public Builder reportingInstance(String reportingInstance) {
+            if (reportingInstance == null) {
+              throw new MissingRequiredPropertyException("Event", "reportingInstance");
+            }
             this.reportingInstance = reportingInstance;
             return this;
         }
@@ -371,8 +379,10 @@ public final class Event {
             return this;
         }
         @CustomType.Setter
-        public Builder type(@Nullable String type) {
-
+        public Builder type(String type) {
+            if (type == null) {
+              throw new MissingRequiredPropertyException("Event", "type");
+            }
             this.type = type;
             return this;
         }

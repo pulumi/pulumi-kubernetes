@@ -16,49 +16,57 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
     public class DeploymentSpecPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        /// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
         /// </summary>
         [Input("minReadySeconds")]
         public Input<int>? MinReadySeconds { get; set; }
 
         /// <summary>
-        /// Indicates that the deployment is paused.
+        /// paused indicates that the deployment is paused.
         /// </summary>
         [Input("paused")]
         public Input<bool>? Paused { get; set; }
 
         /// <summary>
-        /// The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+        /// progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
         /// </summary>
         [Input("progressDeadlineSeconds")]
         public Input<int>? ProgressDeadlineSeconds { get; set; }
 
         /// <summary>
-        /// Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+        /// replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
         /// </summary>
         [Input("replicas")]
         public Input<int>? Replicas { get; set; }
 
         /// <summary>
-        /// The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+        /// revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
         /// </summary>
         [Input("revisionHistoryLimit")]
         public Input<int>? RevisionHistoryLimit { get; set; }
 
         /// <summary>
-        /// Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+        /// scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+        /// 
+        /// - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+        /// </summary>
+        [Input("scheduling")]
+        public Input<Pulumi.Kubernetes.Types.Inputs.Apps.V1.DeploymentSchedulingConfigurationPatchArgs>? Scheduling { get; set; }
+
+        /// <summary>
+        /// selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
         /// </summary>
         [Input("selector")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.LabelSelectorPatchArgs>? Selector { get; set; }
 
         /// <summary>
-        /// The deployment strategy to use to replace existing pods with new ones.
+        /// strategy to use to replace existing Deployment pods with new ones.
         /// </summary>
         [Input("strategy")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Apps.V1.DeploymentStrategyPatchArgs>? Strategy { get; set; }
 
         /// <summary>
-        /// Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+        /// template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
         /// </summary>
         [Input("template")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.PodTemplateSpecPatchArgs>? Template { get; set; }

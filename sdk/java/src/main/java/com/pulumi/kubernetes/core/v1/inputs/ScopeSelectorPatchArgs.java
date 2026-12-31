@@ -21,14 +21,14 @@ public final class ScopeSelectorPatchArgs extends com.pulumi.resources.ResourceA
     public static final ScopeSelectorPatchArgs Empty = new ScopeSelectorPatchArgs();
 
     /**
-     * A list of scope selector requirements by scope of the resources.
+     * matchExpressions is a list of scope selector requirements by scope of the resources.
      * 
      */
     @Import(name="matchExpressions")
     private @Nullable Output<List<ScopedResourceSelectorRequirementPatchArgs>> matchExpressions;
 
     /**
-     * @return A list of scope selector requirements by scope of the resources.
+     * @return matchExpressions is a list of scope selector requirements by scope of the resources.
      * 
      */
     public Optional<Output<List<ScopedResourceSelectorRequirementPatchArgs>>> matchExpressions() {
@@ -60,7 +60,7 @@ public final class ScopeSelectorPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param matchExpressions A list of scope selector requirements by scope of the resources.
+         * @param matchExpressions matchExpressions is a list of scope selector requirements by scope of the resources.
          * 
          * @return builder
          * 
@@ -71,7 +71,7 @@ public final class ScopeSelectorPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param matchExpressions A list of scope selector requirements by scope of the resources.
+         * @param matchExpressions matchExpressions is a list of scope selector requirements by scope of the resources.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class ScopeSelectorPatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param matchExpressions A list of scope selector requirements by scope of the resources.
+         * @param matchExpressions matchExpressions is a list of scope selector requirements by scope of the resources.
          * 
          * @return builder
          * 

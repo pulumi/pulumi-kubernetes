@@ -19,14 +19,14 @@ public final class AttachedVolumeArgs extends com.pulumi.resources.ResourceArgs 
     public static final AttachedVolumeArgs Empty = new AttachedVolumeArgs();
 
     /**
-     * DevicePath represents the device path where the volume should be available
+     * devicePath represents the path where the attached volume is available on the node. On Linux nodes, this is the host block-device node (e.g. /dev/xvdX) that the kubelet uses to mount and format the volume. On Windows nodes there is no /dev device tree, so this carries the CSI VolumeID (the attach identity reported by the CSI driver) instead of a device path.
      * 
      */
     @Import(name="devicePath", required=true)
     private Output<String> devicePath;
 
     /**
-     * @return DevicePath represents the device path where the volume should be available
+     * @return devicePath represents the path where the attached volume is available on the node. On Linux nodes, this is the host block-device node (e.g. /dev/xvdX) that the kubelet uses to mount and format the volume. On Windows nodes there is no /dev device tree, so this carries the CSI VolumeID (the attach identity reported by the CSI driver) instead of a device path.
      * 
      */
     public Output<String> devicePath() {
@@ -34,14 +34,14 @@ public final class AttachedVolumeArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Name of the attached volume
+     * name of the attached volume
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name of the attached volume
+     * @return name of the attached volume
      * 
      */
     public Output<String> name() {
@@ -74,7 +74,7 @@ public final class AttachedVolumeArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param devicePath DevicePath represents the device path where the volume should be available
+         * @param devicePath devicePath represents the path where the attached volume is available on the node. On Linux nodes, this is the host block-device node (e.g. /dev/xvdX) that the kubelet uses to mount and format the volume. On Windows nodes there is no /dev device tree, so this carries the CSI VolumeID (the attach identity reported by the CSI driver) instead of a device path.
          * 
          * @return builder
          * 
@@ -85,7 +85,7 @@ public final class AttachedVolumeArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param devicePath DevicePath represents the device path where the volume should be available
+         * @param devicePath devicePath represents the path where the attached volume is available on the node. On Linux nodes, this is the host block-device node (e.g. /dev/xvdX) that the kubelet uses to mount and format the volume. On Windows nodes there is no /dev device tree, so this carries the CSI VolumeID (the attach identity reported by the CSI driver) instead of a device path.
          * 
          * @return builder
          * 
@@ -95,7 +95,7 @@ public final class AttachedVolumeArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name Name of the attached volume
+         * @param name name of the attached volume
          * 
          * @return builder
          * 
@@ -106,7 +106,7 @@ public final class AttachedVolumeArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name Name of the attached volume
+         * @param name name of the attached volume
          * 
          * @return builder
          * 

@@ -95,6 +95,8 @@ export class CompositePodGroup extends pulumi.CustomResource {
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const aliasOpts = { aliases: [{ type: "kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroup" }] };
+        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(CompositePodGroup.__pulumiType, name, resourceInputs, opts);
     }
 }

@@ -26,11 +26,11 @@ type ResourceClaimPatch struct {
 	ApiVersion pulumi.StringPtrOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrOutput `pulumi:"metadata"`
-	// Spec describes what is being requested and how to configure it. The spec is immutable.
+	// spec describes what is being requested and how to configure it. The spec is immutable.
 	Spec ResourceClaimSpecPatchPtrOutput `pulumi:"spec"`
-	// Status describes whether the claim is ready to use and what has been allocated.
+	// status describes whether the claim is ready to use and what has been allocated.
 	Status ResourceClaimStatusPatchPtrOutput `pulumi:"status"`
 }
 
@@ -104,9 +104,9 @@ type resourceClaimPatchArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec describes what is being requested and how to configure it. The spec is immutable.
+	// spec describes what is being requested and how to configure it. The spec is immutable.
 	Spec *ResourceClaimSpecPatch `pulumi:"spec"`
 }
 
@@ -116,9 +116,9 @@ type ResourceClaimPatchArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput
-	// Spec describes what is being requested and how to configure it. The spec is immutable.
+	// spec describes what is being requested and how to configure it. The spec is immutable.
 	Spec ResourceClaimSpecPatchPtrInput
 }
 
@@ -219,17 +219,17 @@ func (o ResourceClaimPatchOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimPatch) pulumi.StringPtrOutput { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourceClaimPatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimPatch) metav1.ObjectMetaPatchPtrOutput { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec describes what is being requested and how to configure it. The spec is immutable.
+// spec describes what is being requested and how to configure it. The spec is immutable.
 func (o ResourceClaimPatchOutput) Spec() ResourceClaimSpecPatchPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimPatch) ResourceClaimSpecPatchPtrOutput { return v.Spec }).(ResourceClaimSpecPatchPtrOutput)
 }
 
-// Status describes whether the claim is ready to use and what has been allocated.
+// status describes whether the claim is ready to use and what has been allocated.
 func (o ResourceClaimPatchOutput) Status() ResourceClaimStatusPatchPtrOutput {
 	return o.ApplyT(func(v *ResourceClaimPatch) ResourceClaimStatusPatchPtrOutput { return v.Status }).(ResourceClaimStatusPatchPtrOutput)
 }

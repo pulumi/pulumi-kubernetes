@@ -34,13 +34,13 @@ namespace Pulumi.Kubernetes.Resource.V1
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object's metadata.
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMetaPatch> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Spec specifies the selector and one taint.
+        /// spec specifies the selector and one taint.
         /// 
         /// Changing the spec automatically increments the metadata.generation number.
         /// </summary>
@@ -48,7 +48,7 @@ namespace Pulumi.Kubernetes.Resource.V1
         public Output<Pulumi.Kubernetes.Types.Outputs.Resource.V1.DeviceTaintRuleSpecPatch> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// Status provides information about what was requested in the spec.
+        /// status provides information about what was requested in the spec.
         /// </summary>
         [Output("status")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Resource.V1.DeviceTaintRuleStatusPatch> Status { get; private set; } = null!;
@@ -131,13 +131,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object's metadata.
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaPatchArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// Spec specifies the selector and one taint.
+        /// spec specifies the selector and one taint.
         /// 
         /// Changing the spec automatically increments the metadata.generation number.
         /// </summary>

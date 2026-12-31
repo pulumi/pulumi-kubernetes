@@ -9,6 +9,7 @@ import (
 
 	corev1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/core/v1"
 	metav1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/meta/v1"
+	schedulingv1 "github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/scheduling/v1"
 	"github.com/pulumi/pulumi-kubernetes/sdk/v4/go/kubernetes/utilities"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -19,13 +20,13 @@ var _ = utilities.GetEnvOrDefault
 type ControllerRevisionType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
-	// Data is the serialized representation of the state.
+	// data is the serialized representation of the state.
 	Data interface{} `pulumi:"data"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Revision indicates the revision of the state represented by Data.
+	// revision indicates the revision of the state represented by Data.
 	Revision *int `pulumi:"revision"`
 }
 
@@ -44,13 +45,13 @@ type ControllerRevisionTypeInput interface {
 type ControllerRevisionTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
-	// Data is the serialized representation of the state.
+	// data is the serialized representation of the state.
 	Data pulumi.Input `pulumi:"data"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Revision indicates the revision of the state represented by Data.
+	// revision indicates the revision of the state represented by Data.
 	Revision pulumi.IntPtrInput `pulumi:"revision"`
 }
 
@@ -111,7 +112,7 @@ func (o ControllerRevisionTypeOutput) ApiVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ControllerRevisionType) *string { return v.ApiVersion }).(pulumi.StringPtrOutput)
 }
 
-// Data is the serialized representation of the state.
+// data is the serialized representation of the state.
 func (o ControllerRevisionTypeOutput) Data() pulumi.AnyOutput {
 	return o.ApplyT(func(v ControllerRevisionType) interface{} { return v.Data }).(pulumi.AnyOutput)
 }
@@ -121,12 +122,12 @@ func (o ControllerRevisionTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ControllerRevisionType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o ControllerRevisionTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v ControllerRevisionType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Revision indicates the revision of the state represented by Data.
+// revision indicates the revision of the state represented by Data.
 func (o ControllerRevisionTypeOutput) Revision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ControllerRevisionType) *int { return v.Revision }).(pulumi.IntPtrOutput)
 }
@@ -237,13 +238,13 @@ func (o ControllerRevisionListTypeOutput) Metadata() metav1.ListMetaPtrOutput {
 type ControllerRevisionPatchType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
-	// Data is the serialized representation of the state.
+	// data is the serialized representation of the state.
 	Data interface{} `pulumi:"data"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Revision indicates the revision of the state represented by Data.
+	// revision indicates the revision of the state represented by Data.
 	Revision *int `pulumi:"revision"`
 }
 
@@ -262,13 +263,13 @@ type ControllerRevisionPatchTypeInput interface {
 type ControllerRevisionPatchTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
-	// Data is the serialized representation of the state.
+	// data is the serialized representation of the state.
 	Data pulumi.Input `pulumi:"data"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Revision indicates the revision of the state represented by Data.
+	// revision indicates the revision of the state represented by Data.
 	Revision pulumi.IntPtrInput `pulumi:"revision"`
 }
 
@@ -304,7 +305,7 @@ func (o ControllerRevisionPatchTypeOutput) ApiVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ControllerRevisionPatchType) *string { return v.ApiVersion }).(pulumi.StringPtrOutput)
 }
 
-// Data is the serialized representation of the state.
+// data is the serialized representation of the state.
 func (o ControllerRevisionPatchTypeOutput) Data() pulumi.AnyOutput {
 	return o.ApplyT(func(v ControllerRevisionPatchType) interface{} { return v.Data }).(pulumi.AnyOutput)
 }
@@ -314,12 +315,12 @@ func (o ControllerRevisionPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ControllerRevisionPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o ControllerRevisionPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v ControllerRevisionPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Revision indicates the revision of the state represented by Data.
+// revision indicates the revision of the state represented by Data.
 func (o ControllerRevisionPatchTypeOutput) Revision() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ControllerRevisionPatchType) *int { return v.Revision }).(pulumi.IntPtrOutput)
 }
@@ -330,11 +331,11 @@ type DaemonSetType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec DaemonSetSpec `pulumi:"spec"`
-	// The current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *DaemonSetStatus `pulumi:"status"`
 }
 
@@ -355,11 +356,11 @@ type DaemonSetTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec DaemonSetSpecInput `pulumi:"spec"`
-	// The current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status DaemonSetStatusPtrInput `pulumi:"status"`
 }
 
@@ -425,17 +426,17 @@ func (o DaemonSetTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o DaemonSetTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v DaemonSetType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o DaemonSetTypeOutput) Spec() DaemonSetSpecOutput {
 	return o.ApplyT(func(v DaemonSetType) DaemonSetSpec { return v.Spec }).(DaemonSetSpecOutput)
 }
 
-// The current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o DaemonSetTypeOutput) Status() DaemonSetStatusPtrOutput {
 	return o.ApplyT(func(v DaemonSetType) *DaemonSetStatus { return v.Status }).(DaemonSetStatusPtrOutput)
 }
@@ -462,15 +463,15 @@ func (o DaemonSetTypeArrayOutput) Index(i pulumi.IntInput) DaemonSetTypeOutput {
 
 // DaemonSetCondition describes the state of a DaemonSet at a certain point.
 type DaemonSetCondition struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message *string `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status string `pulumi:"status"`
-	// Type of DaemonSet condition.
+	// type of DaemonSet condition.
 	Type string `pulumi:"type"`
 }
 
@@ -487,15 +488,15 @@ type DaemonSetConditionInput interface {
 
 // DaemonSetCondition describes the state of a DaemonSet at a certain point.
 type DaemonSetConditionArgs struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Type of DaemonSet condition.
+	// type of DaemonSet condition.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -551,27 +552,27 @@ func (o DaemonSetConditionOutput) ToDaemonSetConditionOutputWithContext(ctx cont
 	return o
 }
 
-// Last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o DaemonSetConditionOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetCondition) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// A human readable message indicating details about the transition.
+// message is a human readable string indicating details about the transition.
 func (o DaemonSetConditionOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetCondition) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// The reason for the condition's last transition.
+// reason for the condition's last transition.
 func (o DaemonSetConditionOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetCondition) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Status of the condition, one of True, False, Unknown.
+// status of the condition, one of True, False, Unknown.
 func (o DaemonSetConditionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v DaemonSetCondition) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Type of DaemonSet condition.
+// type of DaemonSet condition.
 func (o DaemonSetConditionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v DaemonSetCondition) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -598,15 +599,15 @@ func (o DaemonSetConditionArrayOutput) Index(i pulumi.IntInput) DaemonSetConditi
 
 // DaemonSetCondition describes the state of a DaemonSet at a certain point.
 type DaemonSetConditionPatch struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message *string `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status *string `pulumi:"status"`
-	// Type of DaemonSet condition.
+	// type of DaemonSet condition.
 	Type *string `pulumi:"type"`
 }
 
@@ -623,15 +624,15 @@ type DaemonSetConditionPatchInput interface {
 
 // DaemonSetCondition describes the state of a DaemonSet at a certain point.
 type DaemonSetConditionPatchArgs struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Type of DaemonSet condition.
+	// type of DaemonSet condition.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -687,27 +688,27 @@ func (o DaemonSetConditionPatchOutput) ToDaemonSetConditionPatchOutputWithContex
 	return o
 }
 
-// Last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o DaemonSetConditionPatchOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetConditionPatch) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// A human readable message indicating details about the transition.
+// message is a human readable string indicating details about the transition.
 func (o DaemonSetConditionPatchOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetConditionPatch) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// The reason for the condition's last transition.
+// reason for the condition's last transition.
 func (o DaemonSetConditionPatchOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetConditionPatch) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Status of the condition, one of True, False, Unknown.
+// status of the condition, one of True, False, Unknown.
 func (o DaemonSetConditionPatchOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetConditionPatch) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Type of DaemonSet condition.
+// type of DaemonSet condition.
 func (o DaemonSetConditionPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetConditionPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -820,11 +821,11 @@ type DaemonSetPatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec *DaemonSetSpecPatch `pulumi:"spec"`
-	// The current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *DaemonSetStatusPatch `pulumi:"status"`
 }
 
@@ -845,11 +846,11 @@ type DaemonSetPatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec DaemonSetSpecPatchPtrInput `pulumi:"spec"`
-	// The current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status DaemonSetStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -890,32 +891,32 @@ func (o DaemonSetPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o DaemonSetPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v DaemonSetPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o DaemonSetPatchTypeOutput) Spec() DaemonSetSpecPatchPtrOutput {
 	return o.ApplyT(func(v DaemonSetPatchType) *DaemonSetSpecPatch { return v.Spec }).(DaemonSetSpecPatchPtrOutput)
 }
 
-// The current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o DaemonSetPatchTypeOutput) Status() DaemonSetStatusPatchPtrOutput {
 	return o.ApplyT(func(v DaemonSetPatchType) *DaemonSetStatusPatch { return v.Status }).(DaemonSetStatusPatchPtrOutput)
 }
 
 // DaemonSetSpec is the specification of a daemon set.
 type DaemonSetSpec struct {
-	// The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+	// minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 	MinReadySeconds *int `pulumi:"minReadySeconds"`
-	// The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+	// revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 	RevisionHistoryLimit *int `pulumi:"revisionHistoryLimit"`
-	// A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector metav1.LabelSelector `pulumi:"selector"`
-	// An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+	// template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
 	Template corev1.PodTemplateSpec `pulumi:"template"`
-	// An update strategy to replace existing DaemonSet pods with new pods.
+	// updateStrategy to replace existing DaemonSet pods with new pods.
 	UpdateStrategy *DaemonSetUpdateStrategy `pulumi:"updateStrategy"`
 }
 
@@ -932,15 +933,15 @@ type DaemonSetSpecInput interface {
 
 // DaemonSetSpec is the specification of a daemon set.
 type DaemonSetSpecArgs struct {
-	// The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+	// minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 	MinReadySeconds pulumi.IntPtrInput `pulumi:"minReadySeconds"`
-	// The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+	// revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 	RevisionHistoryLimit pulumi.IntPtrInput `pulumi:"revisionHistoryLimit"`
-	// A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector metav1.LabelSelectorInput `pulumi:"selector"`
-	// An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+	// template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
 	Template corev1.PodTemplateSpecInput `pulumi:"template"`
-	// An update strategy to replace existing DaemonSet pods with new pods.
+	// updateStrategy to replace existing DaemonSet pods with new pods.
 	UpdateStrategy DaemonSetUpdateStrategyPtrInput `pulumi:"updateStrategy"`
 }
 
@@ -971,42 +972,42 @@ func (o DaemonSetSpecOutput) ToDaemonSetSpecOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+// minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 func (o DaemonSetSpecOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetSpec) *int { return v.MinReadySeconds }).(pulumi.IntPtrOutput)
 }
 
-// The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+// revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 func (o DaemonSetSpecOutput) RevisionHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetSpec) *int { return v.RevisionHistoryLimit }).(pulumi.IntPtrOutput)
 }
 
-// A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+// selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 func (o DaemonSetSpecOutput) Selector() metav1.LabelSelectorOutput {
 	return o.ApplyT(func(v DaemonSetSpec) metav1.LabelSelector { return v.Selector }).(metav1.LabelSelectorOutput)
 }
 
-// An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+// template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
 func (o DaemonSetSpecOutput) Template() corev1.PodTemplateSpecOutput {
 	return o.ApplyT(func(v DaemonSetSpec) corev1.PodTemplateSpec { return v.Template }).(corev1.PodTemplateSpecOutput)
 }
 
-// An update strategy to replace existing DaemonSet pods with new pods.
+// updateStrategy to replace existing DaemonSet pods with new pods.
 func (o DaemonSetSpecOutput) UpdateStrategy() DaemonSetUpdateStrategyPtrOutput {
 	return o.ApplyT(func(v DaemonSetSpec) *DaemonSetUpdateStrategy { return v.UpdateStrategy }).(DaemonSetUpdateStrategyPtrOutput)
 }
 
 // DaemonSetSpec is the specification of a daemon set.
 type DaemonSetSpecPatch struct {
-	// The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+	// minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 	MinReadySeconds *int `pulumi:"minReadySeconds"`
-	// The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+	// revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 	RevisionHistoryLimit *int `pulumi:"revisionHistoryLimit"`
-	// A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector *metav1.LabelSelectorPatch `pulumi:"selector"`
-	// An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+	// template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
 	Template *corev1.PodTemplateSpecPatch `pulumi:"template"`
-	// An update strategy to replace existing DaemonSet pods with new pods.
+	// updateStrategy to replace existing DaemonSet pods with new pods.
 	UpdateStrategy *DaemonSetUpdateStrategyPatch `pulumi:"updateStrategy"`
 }
 
@@ -1023,15 +1024,15 @@ type DaemonSetSpecPatchInput interface {
 
 // DaemonSetSpec is the specification of a daemon set.
 type DaemonSetSpecPatchArgs struct {
-	// The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+	// minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 	MinReadySeconds pulumi.IntPtrInput `pulumi:"minReadySeconds"`
-	// The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+	// revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 	RevisionHistoryLimit pulumi.IntPtrInput `pulumi:"revisionHistoryLimit"`
-	// A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector metav1.LabelSelectorPatchPtrInput `pulumi:"selector"`
-	// An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+	// template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
 	Template corev1.PodTemplateSpecPatchPtrInput `pulumi:"template"`
-	// An update strategy to replace existing DaemonSet pods with new pods.
+	// updateStrategy to replace existing DaemonSet pods with new pods.
 	UpdateStrategy DaemonSetUpdateStrategyPatchPtrInput `pulumi:"updateStrategy"`
 }
 
@@ -1113,27 +1114,27 @@ func (o DaemonSetSpecPatchOutput) ToDaemonSetSpecPatchPtrOutputWithContext(ctx c
 	}).(DaemonSetSpecPatchPtrOutput)
 }
 
-// The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+// minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 func (o DaemonSetSpecPatchOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetSpecPatch) *int { return v.MinReadySeconds }).(pulumi.IntPtrOutput)
 }
 
-// The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+// revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 func (o DaemonSetSpecPatchOutput) RevisionHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetSpecPatch) *int { return v.RevisionHistoryLimit }).(pulumi.IntPtrOutput)
 }
 
-// A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+// selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 func (o DaemonSetSpecPatchOutput) Selector() metav1.LabelSelectorPatchPtrOutput {
 	return o.ApplyT(func(v DaemonSetSpecPatch) *metav1.LabelSelectorPatch { return v.Selector }).(metav1.LabelSelectorPatchPtrOutput)
 }
 
-// An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+// template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
 func (o DaemonSetSpecPatchOutput) Template() corev1.PodTemplateSpecPatchPtrOutput {
 	return o.ApplyT(func(v DaemonSetSpecPatch) *corev1.PodTemplateSpecPatch { return v.Template }).(corev1.PodTemplateSpecPatchPtrOutput)
 }
 
-// An update strategy to replace existing DaemonSet pods with new pods.
+// updateStrategy to replace existing DaemonSet pods with new pods.
 func (o DaemonSetSpecPatchOutput) UpdateStrategy() DaemonSetUpdateStrategyPatchPtrOutput {
 	return o.ApplyT(func(v DaemonSetSpecPatch) *DaemonSetUpdateStrategyPatch { return v.UpdateStrategy }).(DaemonSetUpdateStrategyPatchPtrOutput)
 }
@@ -1162,7 +1163,7 @@ func (o DaemonSetSpecPatchPtrOutput) Elem() DaemonSetSpecPatchOutput {
 	}).(DaemonSetSpecPatchOutput)
 }
 
-// The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+// minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 func (o DaemonSetSpecPatchPtrOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetSpecPatch) *int {
 		if v == nil {
@@ -1172,7 +1173,7 @@ func (o DaemonSetSpecPatchPtrOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+// revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 func (o DaemonSetSpecPatchPtrOutput) RevisionHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetSpecPatch) *int {
 		if v == nil {
@@ -1182,7 +1183,7 @@ func (o DaemonSetSpecPatchPtrOutput) RevisionHistoryLimit() pulumi.IntPtrOutput 
 	}).(pulumi.IntPtrOutput)
 }
 
-// A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+// selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 func (o DaemonSetSpecPatchPtrOutput) Selector() metav1.LabelSelectorPatchPtrOutput {
 	return o.ApplyT(func(v *DaemonSetSpecPatch) *metav1.LabelSelectorPatch {
 		if v == nil {
@@ -1192,7 +1193,7 @@ func (o DaemonSetSpecPatchPtrOutput) Selector() metav1.LabelSelectorPatchPtrOutp
 	}).(metav1.LabelSelectorPatchPtrOutput)
 }
 
-// An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+// template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
 func (o DaemonSetSpecPatchPtrOutput) Template() corev1.PodTemplateSpecPatchPtrOutput {
 	return o.ApplyT(func(v *DaemonSetSpecPatch) *corev1.PodTemplateSpecPatch {
 		if v == nil {
@@ -1202,7 +1203,7 @@ func (o DaemonSetSpecPatchPtrOutput) Template() corev1.PodTemplateSpecPatchPtrOu
 	}).(corev1.PodTemplateSpecPatchPtrOutput)
 }
 
-// An update strategy to replace existing DaemonSet pods with new pods.
+// updateStrategy to replace existing DaemonSet pods with new pods.
 func (o DaemonSetSpecPatchPtrOutput) UpdateStrategy() DaemonSetUpdateStrategyPatchPtrOutput {
 	return o.ApplyT(func(v *DaemonSetSpecPatch) *DaemonSetUpdateStrategyPatch {
 		if v == nil {
@@ -1214,25 +1215,25 @@ func (o DaemonSetSpecPatchPtrOutput) UpdateStrategy() DaemonSetUpdateStrategyPat
 
 // DaemonSetStatus represents the current status of a daemon set.
 type DaemonSetStatus struct {
-	// Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+	// collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 	CollisionCount *int `pulumi:"collisionCount"`
-	// Represents the latest available observations of a DaemonSet's current state.
+	// conditions lists the latest available observations of a DaemonSet's current state.
 	Conditions []DaemonSetCondition `pulumi:"conditions"`
-	// The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	CurrentNumberScheduled int `pulumi:"currentNumberScheduled"`
-	// The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	DesiredNumberScheduled int `pulumi:"desiredNumberScheduled"`
-	// The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+	// numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
 	NumberAvailable *int `pulumi:"numberAvailable"`
-	// The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	NumberMisscheduled int `pulumi:"numberMisscheduled"`
 	// numberReady is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running with a Ready Condition.
 	NumberReady int `pulumi:"numberReady"`
-	// The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+	// numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
 	NumberUnavailable *int `pulumi:"numberUnavailable"`
-	// The most recent generation observed by the daemon set controller.
+	// observedGeneration is the most recent generation observed by the daemon set controller.
 	ObservedGeneration *int `pulumi:"observedGeneration"`
-	// The total number of nodes that are running updated daemon pod
+	// updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
 	UpdatedNumberScheduled *int `pulumi:"updatedNumberScheduled"`
 }
 
@@ -1249,25 +1250,25 @@ type DaemonSetStatusInput interface {
 
 // DaemonSetStatus represents the current status of a daemon set.
 type DaemonSetStatusArgs struct {
-	// Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+	// collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 	CollisionCount pulumi.IntPtrInput `pulumi:"collisionCount"`
-	// Represents the latest available observations of a DaemonSet's current state.
+	// conditions lists the latest available observations of a DaemonSet's current state.
 	Conditions DaemonSetConditionArrayInput `pulumi:"conditions"`
-	// The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	CurrentNumberScheduled pulumi.IntInput `pulumi:"currentNumberScheduled"`
-	// The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	DesiredNumberScheduled pulumi.IntInput `pulumi:"desiredNumberScheduled"`
-	// The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+	// numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
 	NumberAvailable pulumi.IntPtrInput `pulumi:"numberAvailable"`
-	// The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	NumberMisscheduled pulumi.IntInput `pulumi:"numberMisscheduled"`
 	// numberReady is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running with a Ready Condition.
 	NumberReady pulumi.IntInput `pulumi:"numberReady"`
-	// The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+	// numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
 	NumberUnavailable pulumi.IntPtrInput `pulumi:"numberUnavailable"`
-	// The most recent generation observed by the daemon set controller.
+	// observedGeneration is the most recent generation observed by the daemon set controller.
 	ObservedGeneration pulumi.IntPtrInput `pulumi:"observedGeneration"`
-	// The total number of nodes that are running updated daemon pod
+	// updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
 	UpdatedNumberScheduled pulumi.IntPtrInput `pulumi:"updatedNumberScheduled"`
 }
 
@@ -1349,32 +1350,32 @@ func (o DaemonSetStatusOutput) ToDaemonSetStatusPtrOutputWithContext(ctx context
 	}).(DaemonSetStatusPtrOutput)
 }
 
-// Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+// collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 func (o DaemonSetStatusOutput) CollisionCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatus) *int { return v.CollisionCount }).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a DaemonSet's current state.
+// conditions lists the latest available observations of a DaemonSet's current state.
 func (o DaemonSetStatusOutput) Conditions() DaemonSetConditionArrayOutput {
 	return o.ApplyT(func(v DaemonSetStatus) []DaemonSetCondition { return v.Conditions }).(DaemonSetConditionArrayOutput)
 }
 
-// The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusOutput) CurrentNumberScheduled() pulumi.IntOutput {
 	return o.ApplyT(func(v DaemonSetStatus) int { return v.CurrentNumberScheduled }).(pulumi.IntOutput)
 }
 
-// The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusOutput) DesiredNumberScheduled() pulumi.IntOutput {
 	return o.ApplyT(func(v DaemonSetStatus) int { return v.DesiredNumberScheduled }).(pulumi.IntOutput)
 }
 
-// The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+// numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
 func (o DaemonSetStatusOutput) NumberAvailable() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatus) *int { return v.NumberAvailable }).(pulumi.IntPtrOutput)
 }
 
-// The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusOutput) NumberMisscheduled() pulumi.IntOutput {
 	return o.ApplyT(func(v DaemonSetStatus) int { return v.NumberMisscheduled }).(pulumi.IntOutput)
 }
@@ -1384,17 +1385,17 @@ func (o DaemonSetStatusOutput) NumberReady() pulumi.IntOutput {
 	return o.ApplyT(func(v DaemonSetStatus) int { return v.NumberReady }).(pulumi.IntOutput)
 }
 
-// The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+// numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
 func (o DaemonSetStatusOutput) NumberUnavailable() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatus) *int { return v.NumberUnavailable }).(pulumi.IntPtrOutput)
 }
 
-// The most recent generation observed by the daemon set controller.
+// observedGeneration is the most recent generation observed by the daemon set controller.
 func (o DaemonSetStatusOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatus) *int { return v.ObservedGeneration }).(pulumi.IntPtrOutput)
 }
 
-// The total number of nodes that are running updated daemon pod
+// updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
 func (o DaemonSetStatusOutput) UpdatedNumberScheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatus) *int { return v.UpdatedNumberScheduled }).(pulumi.IntPtrOutput)
 }
@@ -1423,7 +1424,7 @@ func (o DaemonSetStatusPtrOutput) Elem() DaemonSetStatusOutput {
 	}).(DaemonSetStatusOutput)
 }
 
-// Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+// collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 func (o DaemonSetStatusPtrOutput) CollisionCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatus) *int {
 		if v == nil {
@@ -1433,7 +1434,7 @@ func (o DaemonSetStatusPtrOutput) CollisionCount() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a DaemonSet's current state.
+// conditions lists the latest available observations of a DaemonSet's current state.
 func (o DaemonSetStatusPtrOutput) Conditions() DaemonSetConditionArrayOutput {
 	return o.ApplyT(func(v *DaemonSetStatus) []DaemonSetCondition {
 		if v == nil {
@@ -1443,7 +1444,7 @@ func (o DaemonSetStatusPtrOutput) Conditions() DaemonSetConditionArrayOutput {
 	}).(DaemonSetConditionArrayOutput)
 }
 
-// The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusPtrOutput) CurrentNumberScheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatus) *int {
 		if v == nil {
@@ -1453,7 +1454,7 @@ func (o DaemonSetStatusPtrOutput) CurrentNumberScheduled() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusPtrOutput) DesiredNumberScheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatus) *int {
 		if v == nil {
@@ -1463,7 +1464,7 @@ func (o DaemonSetStatusPtrOutput) DesiredNumberScheduled() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+// numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
 func (o DaemonSetStatusPtrOutput) NumberAvailable() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatus) *int {
 		if v == nil {
@@ -1473,7 +1474,7 @@ func (o DaemonSetStatusPtrOutput) NumberAvailable() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusPtrOutput) NumberMisscheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatus) *int {
 		if v == nil {
@@ -1493,7 +1494,7 @@ func (o DaemonSetStatusPtrOutput) NumberReady() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+// numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
 func (o DaemonSetStatusPtrOutput) NumberUnavailable() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatus) *int {
 		if v == nil {
@@ -1503,7 +1504,7 @@ func (o DaemonSetStatusPtrOutput) NumberUnavailable() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The most recent generation observed by the daemon set controller.
+// observedGeneration is the most recent generation observed by the daemon set controller.
 func (o DaemonSetStatusPtrOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatus) *int {
 		if v == nil {
@@ -1513,7 +1514,7 @@ func (o DaemonSetStatusPtrOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The total number of nodes that are running updated daemon pod
+// updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
 func (o DaemonSetStatusPtrOutput) UpdatedNumberScheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatus) *int {
 		if v == nil {
@@ -1525,25 +1526,25 @@ func (o DaemonSetStatusPtrOutput) UpdatedNumberScheduled() pulumi.IntPtrOutput {
 
 // DaemonSetStatus represents the current status of a daemon set.
 type DaemonSetStatusPatch struct {
-	// Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+	// collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 	CollisionCount *int `pulumi:"collisionCount"`
-	// Represents the latest available observations of a DaemonSet's current state.
+	// conditions lists the latest available observations of a DaemonSet's current state.
 	Conditions []DaemonSetConditionPatch `pulumi:"conditions"`
-	// The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	CurrentNumberScheduled *int `pulumi:"currentNumberScheduled"`
-	// The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	DesiredNumberScheduled *int `pulumi:"desiredNumberScheduled"`
-	// The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+	// numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
 	NumberAvailable *int `pulumi:"numberAvailable"`
-	// The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	NumberMisscheduled *int `pulumi:"numberMisscheduled"`
 	// numberReady is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running with a Ready Condition.
 	NumberReady *int `pulumi:"numberReady"`
-	// The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+	// numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
 	NumberUnavailable *int `pulumi:"numberUnavailable"`
-	// The most recent generation observed by the daemon set controller.
+	// observedGeneration is the most recent generation observed by the daemon set controller.
 	ObservedGeneration *int `pulumi:"observedGeneration"`
-	// The total number of nodes that are running updated daemon pod
+	// updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
 	UpdatedNumberScheduled *int `pulumi:"updatedNumberScheduled"`
 }
 
@@ -1560,25 +1561,25 @@ type DaemonSetStatusPatchInput interface {
 
 // DaemonSetStatus represents the current status of a daemon set.
 type DaemonSetStatusPatchArgs struct {
-	// Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+	// collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 	CollisionCount pulumi.IntPtrInput `pulumi:"collisionCount"`
-	// Represents the latest available observations of a DaemonSet's current state.
+	// conditions lists the latest available observations of a DaemonSet's current state.
 	Conditions DaemonSetConditionPatchArrayInput `pulumi:"conditions"`
-	// The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	CurrentNumberScheduled pulumi.IntPtrInput `pulumi:"currentNumberScheduled"`
-	// The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	DesiredNumberScheduled pulumi.IntPtrInput `pulumi:"desiredNumberScheduled"`
-	// The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+	// numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
 	NumberAvailable pulumi.IntPtrInput `pulumi:"numberAvailable"`
-	// The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+	// numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	NumberMisscheduled pulumi.IntPtrInput `pulumi:"numberMisscheduled"`
 	// numberReady is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running with a Ready Condition.
 	NumberReady pulumi.IntPtrInput `pulumi:"numberReady"`
-	// The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+	// numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
 	NumberUnavailable pulumi.IntPtrInput `pulumi:"numberUnavailable"`
-	// The most recent generation observed by the daemon set controller.
+	// observedGeneration is the most recent generation observed by the daemon set controller.
 	ObservedGeneration pulumi.IntPtrInput `pulumi:"observedGeneration"`
-	// The total number of nodes that are running updated daemon pod
+	// updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
 	UpdatedNumberScheduled pulumi.IntPtrInput `pulumi:"updatedNumberScheduled"`
 }
 
@@ -1660,32 +1661,32 @@ func (o DaemonSetStatusPatchOutput) ToDaemonSetStatusPatchPtrOutputWithContext(c
 	}).(DaemonSetStatusPatchPtrOutput)
 }
 
-// Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+// collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 func (o DaemonSetStatusPatchOutput) CollisionCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatusPatch) *int { return v.CollisionCount }).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a DaemonSet's current state.
+// conditions lists the latest available observations of a DaemonSet's current state.
 func (o DaemonSetStatusPatchOutput) Conditions() DaemonSetConditionPatchArrayOutput {
 	return o.ApplyT(func(v DaemonSetStatusPatch) []DaemonSetConditionPatch { return v.Conditions }).(DaemonSetConditionPatchArrayOutput)
 }
 
-// The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusPatchOutput) CurrentNumberScheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatusPatch) *int { return v.CurrentNumberScheduled }).(pulumi.IntPtrOutput)
 }
 
-// The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusPatchOutput) DesiredNumberScheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatusPatch) *int { return v.DesiredNumberScheduled }).(pulumi.IntPtrOutput)
 }
 
-// The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+// numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
 func (o DaemonSetStatusPatchOutput) NumberAvailable() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatusPatch) *int { return v.NumberAvailable }).(pulumi.IntPtrOutput)
 }
 
-// The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusPatchOutput) NumberMisscheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatusPatch) *int { return v.NumberMisscheduled }).(pulumi.IntPtrOutput)
 }
@@ -1695,17 +1696,17 @@ func (o DaemonSetStatusPatchOutput) NumberReady() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatusPatch) *int { return v.NumberReady }).(pulumi.IntPtrOutput)
 }
 
-// The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+// numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
 func (o DaemonSetStatusPatchOutput) NumberUnavailable() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatusPatch) *int { return v.NumberUnavailable }).(pulumi.IntPtrOutput)
 }
 
-// The most recent generation observed by the daemon set controller.
+// observedGeneration is the most recent generation observed by the daemon set controller.
 func (o DaemonSetStatusPatchOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatusPatch) *int { return v.ObservedGeneration }).(pulumi.IntPtrOutput)
 }
 
-// The total number of nodes that are running updated daemon pod
+// updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
 func (o DaemonSetStatusPatchOutput) UpdatedNumberScheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DaemonSetStatusPatch) *int { return v.UpdatedNumberScheduled }).(pulumi.IntPtrOutput)
 }
@@ -1734,7 +1735,7 @@ func (o DaemonSetStatusPatchPtrOutput) Elem() DaemonSetStatusPatchOutput {
 	}).(DaemonSetStatusPatchOutput)
 }
 
-// Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+// collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 func (o DaemonSetStatusPatchPtrOutput) CollisionCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatusPatch) *int {
 		if v == nil {
@@ -1744,7 +1745,7 @@ func (o DaemonSetStatusPatchPtrOutput) CollisionCount() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a DaemonSet's current state.
+// conditions lists the latest available observations of a DaemonSet's current state.
 func (o DaemonSetStatusPatchPtrOutput) Conditions() DaemonSetConditionPatchArrayOutput {
 	return o.ApplyT(func(v *DaemonSetStatusPatch) []DaemonSetConditionPatch {
 		if v == nil {
@@ -1754,7 +1755,7 @@ func (o DaemonSetStatusPatchPtrOutput) Conditions() DaemonSetConditionPatchArray
 	}).(DaemonSetConditionPatchArrayOutput)
 }
 
-// The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusPatchPtrOutput) CurrentNumberScheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatusPatch) *int {
 		if v == nil {
@@ -1764,7 +1765,7 @@ func (o DaemonSetStatusPatchPtrOutput) CurrentNumberScheduled() pulumi.IntPtrOut
 	}).(pulumi.IntPtrOutput)
 }
 
-// The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusPatchPtrOutput) DesiredNumberScheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatusPatch) *int {
 		if v == nil {
@@ -1774,7 +1775,7 @@ func (o DaemonSetStatusPatchPtrOutput) DesiredNumberScheduled() pulumi.IntPtrOut
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+// numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
 func (o DaemonSetStatusPatchPtrOutput) NumberAvailable() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatusPatch) *int {
 		if v == nil {
@@ -1784,7 +1785,7 @@ func (o DaemonSetStatusPatchPtrOutput) NumberAvailable() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+// numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 func (o DaemonSetStatusPatchPtrOutput) NumberMisscheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatusPatch) *int {
 		if v == nil {
@@ -1804,7 +1805,7 @@ func (o DaemonSetStatusPatchPtrOutput) NumberReady() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+// numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
 func (o DaemonSetStatusPatchPtrOutput) NumberUnavailable() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatusPatch) *int {
 		if v == nil {
@@ -1814,7 +1815,7 @@ func (o DaemonSetStatusPatchPtrOutput) NumberUnavailable() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The most recent generation observed by the daemon set controller.
+// observedGeneration is the most recent generation observed by the daemon set controller.
 func (o DaemonSetStatusPatchPtrOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatusPatch) *int {
 		if v == nil {
@@ -1824,7 +1825,7 @@ func (o DaemonSetStatusPatchPtrOutput) ObservedGeneration() pulumi.IntPtrOutput 
 	}).(pulumi.IntPtrOutput)
 }
 
-// The total number of nodes that are running updated daemon pod
+// updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
 func (o DaemonSetStatusPatchPtrOutput) UpdatedNumberScheduled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DaemonSetStatusPatch) *int {
 		if v == nil {
@@ -1836,9 +1837,9 @@ func (o DaemonSetStatusPatchPtrOutput) UpdatedNumberScheduled() pulumi.IntPtrOut
 
 // DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.
 type DaemonSetUpdateStrategy struct {
-	// Rolling update config params. Present only if type = "RollingUpdate".
+	// rollingUpdate config params. Present only if type = "RollingUpdate".
 	RollingUpdate *RollingUpdateDaemonSet `pulumi:"rollingUpdate"`
-	// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+	// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
 	Type *string `pulumi:"type"`
 }
 
@@ -1855,9 +1856,9 @@ type DaemonSetUpdateStrategyInput interface {
 
 // DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.
 type DaemonSetUpdateStrategyArgs struct {
-	// Rolling update config params. Present only if type = "RollingUpdate".
+	// rollingUpdate config params. Present only if type = "RollingUpdate".
 	RollingUpdate RollingUpdateDaemonSetPtrInput `pulumi:"rollingUpdate"`
-	// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+	// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -1939,12 +1940,12 @@ func (o DaemonSetUpdateStrategyOutput) ToDaemonSetUpdateStrategyPtrOutputWithCon
 	}).(DaemonSetUpdateStrategyPtrOutput)
 }
 
-// Rolling update config params. Present only if type = "RollingUpdate".
+// rollingUpdate config params. Present only if type = "RollingUpdate".
 func (o DaemonSetUpdateStrategyOutput) RollingUpdate() RollingUpdateDaemonSetPtrOutput {
 	return o.ApplyT(func(v DaemonSetUpdateStrategy) *RollingUpdateDaemonSet { return v.RollingUpdate }).(RollingUpdateDaemonSetPtrOutput)
 }
 
-// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
 func (o DaemonSetUpdateStrategyOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetUpdateStrategy) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -1973,7 +1974,7 @@ func (o DaemonSetUpdateStrategyPtrOutput) Elem() DaemonSetUpdateStrategyOutput {
 	}).(DaemonSetUpdateStrategyOutput)
 }
 
-// Rolling update config params. Present only if type = "RollingUpdate".
+// rollingUpdate config params. Present only if type = "RollingUpdate".
 func (o DaemonSetUpdateStrategyPtrOutput) RollingUpdate() RollingUpdateDaemonSetPtrOutput {
 	return o.ApplyT(func(v *DaemonSetUpdateStrategy) *RollingUpdateDaemonSet {
 		if v == nil {
@@ -1983,7 +1984,7 @@ func (o DaemonSetUpdateStrategyPtrOutput) RollingUpdate() RollingUpdateDaemonSet
 	}).(RollingUpdateDaemonSetPtrOutput)
 }
 
-// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
 func (o DaemonSetUpdateStrategyPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DaemonSetUpdateStrategy) *string {
 		if v == nil {
@@ -1995,9 +1996,9 @@ func (o DaemonSetUpdateStrategyPtrOutput) Type() pulumi.StringPtrOutput {
 
 // DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.
 type DaemonSetUpdateStrategyPatch struct {
-	// Rolling update config params. Present only if type = "RollingUpdate".
+	// rollingUpdate config params. Present only if type = "RollingUpdate".
 	RollingUpdate *RollingUpdateDaemonSetPatch `pulumi:"rollingUpdate"`
-	// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+	// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
 	Type *string `pulumi:"type"`
 }
 
@@ -2014,9 +2015,9 @@ type DaemonSetUpdateStrategyPatchInput interface {
 
 // DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.
 type DaemonSetUpdateStrategyPatchArgs struct {
-	// Rolling update config params. Present only if type = "RollingUpdate".
+	// rollingUpdate config params. Present only if type = "RollingUpdate".
 	RollingUpdate RollingUpdateDaemonSetPatchPtrInput `pulumi:"rollingUpdate"`
-	// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+	// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -2098,12 +2099,12 @@ func (o DaemonSetUpdateStrategyPatchOutput) ToDaemonSetUpdateStrategyPatchPtrOut
 	}).(DaemonSetUpdateStrategyPatchPtrOutput)
 }
 
-// Rolling update config params. Present only if type = "RollingUpdate".
+// rollingUpdate config params. Present only if type = "RollingUpdate".
 func (o DaemonSetUpdateStrategyPatchOutput) RollingUpdate() RollingUpdateDaemonSetPatchPtrOutput {
 	return o.ApplyT(func(v DaemonSetUpdateStrategyPatch) *RollingUpdateDaemonSetPatch { return v.RollingUpdate }).(RollingUpdateDaemonSetPatchPtrOutput)
 }
 
-// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
 func (o DaemonSetUpdateStrategyPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DaemonSetUpdateStrategyPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -2132,7 +2133,7 @@ func (o DaemonSetUpdateStrategyPatchPtrOutput) Elem() DaemonSetUpdateStrategyPat
 	}).(DaemonSetUpdateStrategyPatchOutput)
 }
 
-// Rolling update config params. Present only if type = "RollingUpdate".
+// rollingUpdate config params. Present only if type = "RollingUpdate".
 func (o DaemonSetUpdateStrategyPatchPtrOutput) RollingUpdate() RollingUpdateDaemonSetPatchPtrOutput {
 	return o.ApplyT(func(v *DaemonSetUpdateStrategyPatch) *RollingUpdateDaemonSetPatch {
 		if v == nil {
@@ -2142,7 +2143,7 @@ func (o DaemonSetUpdateStrategyPatchPtrOutput) RollingUpdate() RollingUpdateDaem
 	}).(RollingUpdateDaemonSetPatchPtrOutput)
 }
 
-// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
 func (o DaemonSetUpdateStrategyPatchPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DaemonSetUpdateStrategyPatch) *string {
 		if v == nil {
@@ -2180,11 +2181,11 @@ type DeploymentType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Specification of the desired behavior of the Deployment.
+	// spec defines the desired behavior of the Deployment.
 	Spec DeploymentSpec `pulumi:"spec"`
-	// Most recently observed status of the Deployment.
+	// status is the most recently observed status of the Deployment.
 	Status *DeploymentStatus `pulumi:"status"`
 }
 
@@ -2227,11 +2228,11 @@ type DeploymentTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Specification of the desired behavior of the Deployment.
+	// spec defines the desired behavior of the Deployment.
 	Spec DeploymentSpecInput `pulumi:"spec"`
-	// Most recently observed status of the Deployment.
+	// status is the most recently observed status of the Deployment.
 	Status DeploymentStatusPtrInput `pulumi:"status"`
 }
 
@@ -2319,17 +2320,17 @@ func (o DeploymentTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o DeploymentTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v DeploymentType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Specification of the desired behavior of the Deployment.
+// spec defines the desired behavior of the Deployment.
 func (o DeploymentTypeOutput) Spec() DeploymentSpecOutput {
 	return o.ApplyT(func(v DeploymentType) DeploymentSpec { return v.Spec }).(DeploymentSpecOutput)
 }
 
-// Most recently observed status of the Deployment.
+// status is the most recently observed status of the Deployment.
 func (o DeploymentTypeOutput) Status() DeploymentStatusPtrOutput {
 	return o.ApplyT(func(v DeploymentType) *DeploymentStatus { return v.Status }).(DeploymentStatusPtrOutput)
 }
@@ -2356,17 +2357,17 @@ func (o DeploymentTypeArrayOutput) Index(i pulumi.IntInput) DeploymentTypeOutput
 
 // DeploymentCondition describes the state of a deployment at a certain point.
 type DeploymentCondition struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// The last time this condition was updated.
+	// lastUpdateTime is the last time this condition was updated.
 	LastUpdateTime *string `pulumi:"lastUpdateTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message *string `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status string `pulumi:"status"`
-	// Type of deployment condition.
+	// type of deployment condition.
 	Type string `pulumi:"type"`
 }
 
@@ -2383,17 +2384,17 @@ type DeploymentConditionInput interface {
 
 // DeploymentCondition describes the state of a deployment at a certain point.
 type DeploymentConditionArgs struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// The last time this condition was updated.
+	// lastUpdateTime is the last time this condition was updated.
 	LastUpdateTime pulumi.StringPtrInput `pulumi:"lastUpdateTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Type of deployment condition.
+	// type of deployment condition.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -2449,32 +2450,32 @@ func (o DeploymentConditionOutput) ToDeploymentConditionOutputWithContext(ctx co
 	return o
 }
 
-// Last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o DeploymentConditionOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentCondition) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// The last time this condition was updated.
+// lastUpdateTime is the last time this condition was updated.
 func (o DeploymentConditionOutput) LastUpdateTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentCondition) *string { return v.LastUpdateTime }).(pulumi.StringPtrOutput)
 }
 
-// A human readable message indicating details about the transition.
+// message is a human readable string indicating details about the transition.
 func (o DeploymentConditionOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentCondition) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// The reason for the condition's last transition.
+// reason for the condition's last transition.
 func (o DeploymentConditionOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentCondition) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Status of the condition, one of True, False, Unknown.
+// status of the condition, one of True, False, Unknown.
 func (o DeploymentConditionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v DeploymentCondition) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Type of deployment condition.
+// type of deployment condition.
 func (o DeploymentConditionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v DeploymentCondition) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -2501,17 +2502,17 @@ func (o DeploymentConditionArrayOutput) Index(i pulumi.IntInput) DeploymentCondi
 
 // DeploymentCondition describes the state of a deployment at a certain point.
 type DeploymentConditionPatch struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// The last time this condition was updated.
+	// lastUpdateTime is the last time this condition was updated.
 	LastUpdateTime *string `pulumi:"lastUpdateTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message *string `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status *string `pulumi:"status"`
-	// Type of deployment condition.
+	// type of deployment condition.
 	Type *string `pulumi:"type"`
 }
 
@@ -2528,17 +2529,17 @@ type DeploymentConditionPatchInput interface {
 
 // DeploymentCondition describes the state of a deployment at a certain point.
 type DeploymentConditionPatchArgs struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// The last time this condition was updated.
+	// lastUpdateTime is the last time this condition was updated.
 	LastUpdateTime pulumi.StringPtrInput `pulumi:"lastUpdateTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Type of deployment condition.
+	// type of deployment condition.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -2594,32 +2595,32 @@ func (o DeploymentConditionPatchOutput) ToDeploymentConditionPatchOutputWithCont
 	return o
 }
 
-// Last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o DeploymentConditionPatchOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentConditionPatch) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// The last time this condition was updated.
+// lastUpdateTime is the last time this condition was updated.
 func (o DeploymentConditionPatchOutput) LastUpdateTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentConditionPatch) *string { return v.LastUpdateTime }).(pulumi.StringPtrOutput)
 }
 
-// A human readable message indicating details about the transition.
+// message is a human readable string indicating details about the transition.
 func (o DeploymentConditionPatchOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentConditionPatch) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// The reason for the condition's last transition.
+// reason for the condition's last transition.
 func (o DeploymentConditionPatchOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentConditionPatch) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Status of the condition, one of True, False, Unknown.
+// status of the condition, one of True, False, Unknown.
 func (o DeploymentConditionPatchOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentConditionPatch) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Type of deployment condition.
+// type of deployment condition.
 func (o DeploymentConditionPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentConditionPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -2648,11 +2649,11 @@ func (o DeploymentConditionPatchArrayOutput) Index(i pulumi.IntInput) Deployment
 type DeploymentListType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
-	// Items is the list of Deployments.
+	// items is the list of Deployments.
 	Items []DeploymentType `pulumi:"items"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard list metadata.
+	// metadata is the standard list metadata.
 	Metadata *metav1.ListMeta `pulumi:"metadata"`
 }
 
@@ -2671,11 +2672,11 @@ type DeploymentListTypeInput interface {
 type DeploymentListTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
-	// Items is the list of Deployments.
+	// items is the list of Deployments.
 	Items DeploymentTypeArrayInput `pulumi:"items"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard list metadata.
+	// metadata is the standard list metadata.
 	Metadata metav1.ListMetaPtrInput `pulumi:"metadata"`
 }
 
@@ -2711,7 +2712,7 @@ func (o DeploymentListTypeOutput) ApiVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentListType) *string { return v.ApiVersion }).(pulumi.StringPtrOutput)
 }
 
-// Items is the list of Deployments.
+// items is the list of Deployments.
 func (o DeploymentListTypeOutput) Items() DeploymentTypeArrayOutput {
 	return o.ApplyT(func(v DeploymentListType) []DeploymentType { return v.Items }).(DeploymentTypeArrayOutput)
 }
@@ -2721,7 +2722,7 @@ func (o DeploymentListTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentListType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard list metadata.
+// metadata is the standard list metadata.
 func (o DeploymentListTypeOutput) Metadata() metav1.ListMetaPtrOutput {
 	return o.ApplyT(func(v DeploymentListType) *metav1.ListMeta { return v.Metadata }).(metav1.ListMetaPtrOutput)
 }
@@ -2754,11 +2755,11 @@ type DeploymentPatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Specification of the desired behavior of the Deployment.
+	// spec defines the desired behavior of the Deployment.
 	Spec *DeploymentSpecPatch `pulumi:"spec"`
-	// Most recently observed status of the Deployment.
+	// status is the most recently observed status of the Deployment.
 	Status *DeploymentStatusPatch `pulumi:"status"`
 }
 
@@ -2801,11 +2802,11 @@ type DeploymentPatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Specification of the desired behavior of the Deployment.
+	// spec defines the desired behavior of the Deployment.
 	Spec DeploymentSpecPatchPtrInput `pulumi:"spec"`
-	// Most recently observed status of the Deployment.
+	// status is the most recently observed status of the Deployment.
 	Status DeploymentStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -2868,38 +2869,452 @@ func (o DeploymentPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o DeploymentPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v DeploymentPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Specification of the desired behavior of the Deployment.
+// spec defines the desired behavior of the Deployment.
 func (o DeploymentPatchTypeOutput) Spec() DeploymentSpecPatchPtrOutput {
 	return o.ApplyT(func(v DeploymentPatchType) *DeploymentSpecPatch { return v.Spec }).(DeploymentSpecPatchPtrOutput)
 }
 
-// Most recently observed status of the Deployment.
+// status is the most recently observed status of the Deployment.
 func (o DeploymentPatchTypeOutput) Status() DeploymentStatusPatchPtrOutput {
 	return o.ApplyT(func(v DeploymentPatchType) *DeploymentStatusPatch { return v.Status }).(DeploymentStatusPatchPtrOutput)
 }
 
+// DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+type DeploymentSchedulingConfiguration struct {
+	// disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+	DisruptionMode *schedulingv1.WorkloadPodGroupDisruptionMode `pulumi:"disruptionMode"`
+	// resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+	ResourceClaims []schedulingv1.WorkloadPodGroupResourceClaim `pulumi:"resourceClaims"`
+	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+	SchedulingConstraints *schedulingv1.WorkloadPodGroupSchedulingConstraints `pulumi:"schedulingConstraints"`
+	// schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+	SchedulingPolicy *schedulingv1.WorkloadPodGroupSchedulingPolicy `pulumi:"schedulingPolicy"`
+}
+
+// DeploymentSchedulingConfigurationInput is an input type that accepts DeploymentSchedulingConfigurationArgs and DeploymentSchedulingConfigurationOutput values.
+// You can construct a concrete instance of `DeploymentSchedulingConfigurationInput` via:
+//
+//	DeploymentSchedulingConfigurationArgs{...}
+type DeploymentSchedulingConfigurationInput interface {
+	pulumi.Input
+
+	ToDeploymentSchedulingConfigurationOutput() DeploymentSchedulingConfigurationOutput
+	ToDeploymentSchedulingConfigurationOutputWithContext(context.Context) DeploymentSchedulingConfigurationOutput
+}
+
+// DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+type DeploymentSchedulingConfigurationArgs struct {
+	// disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+	DisruptionMode schedulingv1.WorkloadPodGroupDisruptionModePtrInput `pulumi:"disruptionMode"`
+	// resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+	ResourceClaims schedulingv1.WorkloadPodGroupResourceClaimArrayInput `pulumi:"resourceClaims"`
+	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+	SchedulingConstraints schedulingv1.WorkloadPodGroupSchedulingConstraintsPtrInput `pulumi:"schedulingConstraints"`
+	// schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+	SchedulingPolicy schedulingv1.WorkloadPodGroupSchedulingPolicyPtrInput `pulumi:"schedulingPolicy"`
+}
+
+func (DeploymentSchedulingConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeploymentSchedulingConfiguration)(nil)).Elem()
+}
+
+func (i DeploymentSchedulingConfigurationArgs) ToDeploymentSchedulingConfigurationOutput() DeploymentSchedulingConfigurationOutput {
+	return i.ToDeploymentSchedulingConfigurationOutputWithContext(context.Background())
+}
+
+func (i DeploymentSchedulingConfigurationArgs) ToDeploymentSchedulingConfigurationOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeploymentSchedulingConfigurationOutput)
+}
+
+func (i DeploymentSchedulingConfigurationArgs) ToDeploymentSchedulingConfigurationPtrOutput() DeploymentSchedulingConfigurationPtrOutput {
+	return i.ToDeploymentSchedulingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i DeploymentSchedulingConfigurationArgs) ToDeploymentSchedulingConfigurationPtrOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeploymentSchedulingConfigurationOutput).ToDeploymentSchedulingConfigurationPtrOutputWithContext(ctx)
+}
+
+// DeploymentSchedulingConfigurationPtrInput is an input type that accepts DeploymentSchedulingConfigurationArgs, DeploymentSchedulingConfigurationPtr and DeploymentSchedulingConfigurationPtrOutput values.
+// You can construct a concrete instance of `DeploymentSchedulingConfigurationPtrInput` via:
+//
+//	        DeploymentSchedulingConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeploymentSchedulingConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToDeploymentSchedulingConfigurationPtrOutput() DeploymentSchedulingConfigurationPtrOutput
+	ToDeploymentSchedulingConfigurationPtrOutputWithContext(context.Context) DeploymentSchedulingConfigurationPtrOutput
+}
+
+type deploymentSchedulingConfigurationPtrType DeploymentSchedulingConfigurationArgs
+
+func DeploymentSchedulingConfigurationPtr(v *DeploymentSchedulingConfigurationArgs) DeploymentSchedulingConfigurationPtrInput {
+	return (*deploymentSchedulingConfigurationPtrType)(v)
+}
+
+func (*deploymentSchedulingConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeploymentSchedulingConfiguration)(nil)).Elem()
+}
+
+func (i *deploymentSchedulingConfigurationPtrType) ToDeploymentSchedulingConfigurationPtrOutput() DeploymentSchedulingConfigurationPtrOutput {
+	return i.ToDeploymentSchedulingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *deploymentSchedulingConfigurationPtrType) ToDeploymentSchedulingConfigurationPtrOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeploymentSchedulingConfigurationPtrOutput)
+}
+
+// DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+type DeploymentSchedulingConfigurationOutput struct{ *pulumi.OutputState }
+
+func (DeploymentSchedulingConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeploymentSchedulingConfiguration)(nil)).Elem()
+}
+
+func (o DeploymentSchedulingConfigurationOutput) ToDeploymentSchedulingConfigurationOutput() DeploymentSchedulingConfigurationOutput {
+	return o
+}
+
+func (o DeploymentSchedulingConfigurationOutput) ToDeploymentSchedulingConfigurationOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationOutput {
+	return o
+}
+
+func (o DeploymentSchedulingConfigurationOutput) ToDeploymentSchedulingConfigurationPtrOutput() DeploymentSchedulingConfigurationPtrOutput {
+	return o.ToDeploymentSchedulingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o DeploymentSchedulingConfigurationOutput) ToDeploymentSchedulingConfigurationPtrOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeploymentSchedulingConfiguration) *DeploymentSchedulingConfiguration {
+		return &v
+	}).(DeploymentSchedulingConfigurationPtrOutput)
+}
+
+// disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+func (o DeploymentSchedulingConfigurationOutput) DisruptionMode() schedulingv1.WorkloadPodGroupDisruptionModePtrOutput {
+	return o.ApplyT(func(v DeploymentSchedulingConfiguration) *schedulingv1.WorkloadPodGroupDisruptionMode {
+		return v.DisruptionMode
+	}).(schedulingv1.WorkloadPodGroupDisruptionModePtrOutput)
+}
+
+// resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+func (o DeploymentSchedulingConfigurationOutput) ResourceClaims() schedulingv1.WorkloadPodGroupResourceClaimArrayOutput {
+	return o.ApplyT(func(v DeploymentSchedulingConfiguration) []schedulingv1.WorkloadPodGroupResourceClaim {
+		return v.ResourceClaims
+	}).(schedulingv1.WorkloadPodGroupResourceClaimArrayOutput)
+}
+
+// schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+func (o DeploymentSchedulingConfigurationOutput) SchedulingConstraints() schedulingv1.WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return o.ApplyT(func(v DeploymentSchedulingConfiguration) *schedulingv1.WorkloadPodGroupSchedulingConstraints {
+		return v.SchedulingConstraints
+	}).(schedulingv1.WorkloadPodGroupSchedulingConstraintsPtrOutput)
+}
+
+// schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+func (o DeploymentSchedulingConfigurationOutput) SchedulingPolicy() schedulingv1.WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return o.ApplyT(func(v DeploymentSchedulingConfiguration) *schedulingv1.WorkloadPodGroupSchedulingPolicy {
+		return v.SchedulingPolicy
+	}).(schedulingv1.WorkloadPodGroupSchedulingPolicyPtrOutput)
+}
+
+type DeploymentSchedulingConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (DeploymentSchedulingConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeploymentSchedulingConfiguration)(nil)).Elem()
+}
+
+func (o DeploymentSchedulingConfigurationPtrOutput) ToDeploymentSchedulingConfigurationPtrOutput() DeploymentSchedulingConfigurationPtrOutput {
+	return o
+}
+
+func (o DeploymentSchedulingConfigurationPtrOutput) ToDeploymentSchedulingConfigurationPtrOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationPtrOutput {
+	return o
+}
+
+func (o DeploymentSchedulingConfigurationPtrOutput) Elem() DeploymentSchedulingConfigurationOutput {
+	return o.ApplyT(func(v *DeploymentSchedulingConfiguration) DeploymentSchedulingConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret DeploymentSchedulingConfiguration
+		return ret
+	}).(DeploymentSchedulingConfigurationOutput)
+}
+
+// disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+func (o DeploymentSchedulingConfigurationPtrOutput) DisruptionMode() schedulingv1.WorkloadPodGroupDisruptionModePtrOutput {
+	return o.ApplyT(func(v *DeploymentSchedulingConfiguration) *schedulingv1.WorkloadPodGroupDisruptionMode {
+		if v == nil {
+			return nil
+		}
+		return v.DisruptionMode
+	}).(schedulingv1.WorkloadPodGroupDisruptionModePtrOutput)
+}
+
+// resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+func (o DeploymentSchedulingConfigurationPtrOutput) ResourceClaims() schedulingv1.WorkloadPodGroupResourceClaimArrayOutput {
+	return o.ApplyT(func(v *DeploymentSchedulingConfiguration) []schedulingv1.WorkloadPodGroupResourceClaim {
+		if v == nil {
+			return nil
+		}
+		return v.ResourceClaims
+	}).(schedulingv1.WorkloadPodGroupResourceClaimArrayOutput)
+}
+
+// schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+func (o DeploymentSchedulingConfigurationPtrOutput) SchedulingConstraints() schedulingv1.WorkloadPodGroupSchedulingConstraintsPtrOutput {
+	return o.ApplyT(func(v *DeploymentSchedulingConfiguration) *schedulingv1.WorkloadPodGroupSchedulingConstraints {
+		if v == nil {
+			return nil
+		}
+		return v.SchedulingConstraints
+	}).(schedulingv1.WorkloadPodGroupSchedulingConstraintsPtrOutput)
+}
+
+// schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+func (o DeploymentSchedulingConfigurationPtrOutput) SchedulingPolicy() schedulingv1.WorkloadPodGroupSchedulingPolicyPtrOutput {
+	return o.ApplyT(func(v *DeploymentSchedulingConfiguration) *schedulingv1.WorkloadPodGroupSchedulingPolicy {
+		if v == nil {
+			return nil
+		}
+		return v.SchedulingPolicy
+	}).(schedulingv1.WorkloadPodGroupSchedulingPolicyPtrOutput)
+}
+
+// DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+type DeploymentSchedulingConfigurationPatch struct {
+	// disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+	DisruptionMode *schedulingv1.WorkloadPodGroupDisruptionModePatch `pulumi:"disruptionMode"`
+	// resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+	ResourceClaims []schedulingv1.WorkloadPodGroupResourceClaimPatch `pulumi:"resourceClaims"`
+	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+	SchedulingConstraints *schedulingv1.WorkloadPodGroupSchedulingConstraintsPatch `pulumi:"schedulingConstraints"`
+	// schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+	SchedulingPolicy *schedulingv1.WorkloadPodGroupSchedulingPolicyPatch `pulumi:"schedulingPolicy"`
+}
+
+// DeploymentSchedulingConfigurationPatchInput is an input type that accepts DeploymentSchedulingConfigurationPatchArgs and DeploymentSchedulingConfigurationPatchOutput values.
+// You can construct a concrete instance of `DeploymentSchedulingConfigurationPatchInput` via:
+//
+//	DeploymentSchedulingConfigurationPatchArgs{...}
+type DeploymentSchedulingConfigurationPatchInput interface {
+	pulumi.Input
+
+	ToDeploymentSchedulingConfigurationPatchOutput() DeploymentSchedulingConfigurationPatchOutput
+	ToDeploymentSchedulingConfigurationPatchOutputWithContext(context.Context) DeploymentSchedulingConfigurationPatchOutput
+}
+
+// DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+type DeploymentSchedulingConfigurationPatchArgs struct {
+	// disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+	DisruptionMode schedulingv1.WorkloadPodGroupDisruptionModePatchPtrInput `pulumi:"disruptionMode"`
+	// resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+	ResourceClaims schedulingv1.WorkloadPodGroupResourceClaimPatchArrayInput `pulumi:"resourceClaims"`
+	// schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+	SchedulingConstraints schedulingv1.WorkloadPodGroupSchedulingConstraintsPatchPtrInput `pulumi:"schedulingConstraints"`
+	// schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+	SchedulingPolicy schedulingv1.WorkloadPodGroupSchedulingPolicyPatchPtrInput `pulumi:"schedulingPolicy"`
+}
+
+func (DeploymentSchedulingConfigurationPatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeploymentSchedulingConfigurationPatch)(nil)).Elem()
+}
+
+func (i DeploymentSchedulingConfigurationPatchArgs) ToDeploymentSchedulingConfigurationPatchOutput() DeploymentSchedulingConfigurationPatchOutput {
+	return i.ToDeploymentSchedulingConfigurationPatchOutputWithContext(context.Background())
+}
+
+func (i DeploymentSchedulingConfigurationPatchArgs) ToDeploymentSchedulingConfigurationPatchOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationPatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeploymentSchedulingConfigurationPatchOutput)
+}
+
+func (i DeploymentSchedulingConfigurationPatchArgs) ToDeploymentSchedulingConfigurationPatchPtrOutput() DeploymentSchedulingConfigurationPatchPtrOutput {
+	return i.ToDeploymentSchedulingConfigurationPatchPtrOutputWithContext(context.Background())
+}
+
+func (i DeploymentSchedulingConfigurationPatchArgs) ToDeploymentSchedulingConfigurationPatchPtrOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeploymentSchedulingConfigurationPatchOutput).ToDeploymentSchedulingConfigurationPatchPtrOutputWithContext(ctx)
+}
+
+// DeploymentSchedulingConfigurationPatchPtrInput is an input type that accepts DeploymentSchedulingConfigurationPatchArgs, DeploymentSchedulingConfigurationPatchPtr and DeploymentSchedulingConfigurationPatchPtrOutput values.
+// You can construct a concrete instance of `DeploymentSchedulingConfigurationPatchPtrInput` via:
+//
+//	        DeploymentSchedulingConfigurationPatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeploymentSchedulingConfigurationPatchPtrInput interface {
+	pulumi.Input
+
+	ToDeploymentSchedulingConfigurationPatchPtrOutput() DeploymentSchedulingConfigurationPatchPtrOutput
+	ToDeploymentSchedulingConfigurationPatchPtrOutputWithContext(context.Context) DeploymentSchedulingConfigurationPatchPtrOutput
+}
+
+type deploymentSchedulingConfigurationPatchPtrType DeploymentSchedulingConfigurationPatchArgs
+
+func DeploymentSchedulingConfigurationPatchPtr(v *DeploymentSchedulingConfigurationPatchArgs) DeploymentSchedulingConfigurationPatchPtrInput {
+	return (*deploymentSchedulingConfigurationPatchPtrType)(v)
+}
+
+func (*deploymentSchedulingConfigurationPatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeploymentSchedulingConfigurationPatch)(nil)).Elem()
+}
+
+func (i *deploymentSchedulingConfigurationPatchPtrType) ToDeploymentSchedulingConfigurationPatchPtrOutput() DeploymentSchedulingConfigurationPatchPtrOutput {
+	return i.ToDeploymentSchedulingConfigurationPatchPtrOutputWithContext(context.Background())
+}
+
+func (i *deploymentSchedulingConfigurationPatchPtrType) ToDeploymentSchedulingConfigurationPatchPtrOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationPatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeploymentSchedulingConfigurationPatchPtrOutput)
+}
+
+// DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+type DeploymentSchedulingConfigurationPatchOutput struct{ *pulumi.OutputState }
+
+func (DeploymentSchedulingConfigurationPatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeploymentSchedulingConfigurationPatch)(nil)).Elem()
+}
+
+func (o DeploymentSchedulingConfigurationPatchOutput) ToDeploymentSchedulingConfigurationPatchOutput() DeploymentSchedulingConfigurationPatchOutput {
+	return o
+}
+
+func (o DeploymentSchedulingConfigurationPatchOutput) ToDeploymentSchedulingConfigurationPatchOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationPatchOutput {
+	return o
+}
+
+func (o DeploymentSchedulingConfigurationPatchOutput) ToDeploymentSchedulingConfigurationPatchPtrOutput() DeploymentSchedulingConfigurationPatchPtrOutput {
+	return o.ToDeploymentSchedulingConfigurationPatchPtrOutputWithContext(context.Background())
+}
+
+func (o DeploymentSchedulingConfigurationPatchOutput) ToDeploymentSchedulingConfigurationPatchPtrOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationPatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeploymentSchedulingConfigurationPatch) *DeploymentSchedulingConfigurationPatch {
+		return &v
+	}).(DeploymentSchedulingConfigurationPatchPtrOutput)
+}
+
+// disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+func (o DeploymentSchedulingConfigurationPatchOutput) DisruptionMode() schedulingv1.WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return o.ApplyT(func(v DeploymentSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupDisruptionModePatch {
+		return v.DisruptionMode
+	}).(schedulingv1.WorkloadPodGroupDisruptionModePatchPtrOutput)
+}
+
+// resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+func (o DeploymentSchedulingConfigurationPatchOutput) ResourceClaims() schedulingv1.WorkloadPodGroupResourceClaimPatchArrayOutput {
+	return o.ApplyT(func(v DeploymentSchedulingConfigurationPatch) []schedulingv1.WorkloadPodGroupResourceClaimPatch {
+		return v.ResourceClaims
+	}).(schedulingv1.WorkloadPodGroupResourceClaimPatchArrayOutput)
+}
+
+// schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+func (o DeploymentSchedulingConfigurationPatchOutput) SchedulingConstraints() schedulingv1.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return o.ApplyT(func(v DeploymentSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupSchedulingConstraintsPatch {
+		return v.SchedulingConstraints
+	}).(schedulingv1.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput)
+}
+
+// schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+func (o DeploymentSchedulingConfigurationPatchOutput) SchedulingPolicy() schedulingv1.WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return o.ApplyT(func(v DeploymentSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupSchedulingPolicyPatch {
+		return v.SchedulingPolicy
+	}).(schedulingv1.WorkloadPodGroupSchedulingPolicyPatchPtrOutput)
+}
+
+type DeploymentSchedulingConfigurationPatchPtrOutput struct{ *pulumi.OutputState }
+
+func (DeploymentSchedulingConfigurationPatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeploymentSchedulingConfigurationPatch)(nil)).Elem()
+}
+
+func (o DeploymentSchedulingConfigurationPatchPtrOutput) ToDeploymentSchedulingConfigurationPatchPtrOutput() DeploymentSchedulingConfigurationPatchPtrOutput {
+	return o
+}
+
+func (o DeploymentSchedulingConfigurationPatchPtrOutput) ToDeploymentSchedulingConfigurationPatchPtrOutputWithContext(ctx context.Context) DeploymentSchedulingConfigurationPatchPtrOutput {
+	return o
+}
+
+func (o DeploymentSchedulingConfigurationPatchPtrOutput) Elem() DeploymentSchedulingConfigurationPatchOutput {
+	return o.ApplyT(func(v *DeploymentSchedulingConfigurationPatch) DeploymentSchedulingConfigurationPatch {
+		if v != nil {
+			return *v
+		}
+		var ret DeploymentSchedulingConfigurationPatch
+		return ret
+	}).(DeploymentSchedulingConfigurationPatchOutput)
+}
+
+// disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+func (o DeploymentSchedulingConfigurationPatchPtrOutput) DisruptionMode() schedulingv1.WorkloadPodGroupDisruptionModePatchPtrOutput {
+	return o.ApplyT(func(v *DeploymentSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupDisruptionModePatch {
+		if v == nil {
+			return nil
+		}
+		return v.DisruptionMode
+	}).(schedulingv1.WorkloadPodGroupDisruptionModePatchPtrOutput)
+}
+
+// resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+func (o DeploymentSchedulingConfigurationPatchPtrOutput) ResourceClaims() schedulingv1.WorkloadPodGroupResourceClaimPatchArrayOutput {
+	return o.ApplyT(func(v *DeploymentSchedulingConfigurationPatch) []schedulingv1.WorkloadPodGroupResourceClaimPatch {
+		if v == nil {
+			return nil
+		}
+		return v.ResourceClaims
+	}).(schedulingv1.WorkloadPodGroupResourceClaimPatchArrayOutput)
+}
+
+// schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+func (o DeploymentSchedulingConfigurationPatchPtrOutput) SchedulingConstraints() schedulingv1.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput {
+	return o.ApplyT(func(v *DeploymentSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupSchedulingConstraintsPatch {
+		if v == nil {
+			return nil
+		}
+		return v.SchedulingConstraints
+	}).(schedulingv1.WorkloadPodGroupSchedulingConstraintsPatchPtrOutput)
+}
+
+// schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+func (o DeploymentSchedulingConfigurationPatchPtrOutput) SchedulingPolicy() schedulingv1.WorkloadPodGroupSchedulingPolicyPatchPtrOutput {
+	return o.ApplyT(func(v *DeploymentSchedulingConfigurationPatch) *schedulingv1.WorkloadPodGroupSchedulingPolicyPatch {
+		if v == nil {
+			return nil
+		}
+		return v.SchedulingPolicy
+	}).(schedulingv1.WorkloadPodGroupSchedulingPolicyPatchPtrOutput)
+}
+
 // DeploymentSpec is the specification of the desired behavior of the Deployment.
 type DeploymentSpec struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 	MinReadySeconds *int `pulumi:"minReadySeconds"`
-	// Indicates that the deployment is paused.
+	// paused indicates that the deployment is paused.
 	Paused *bool `pulumi:"paused"`
-	// The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+	// progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
 	ProgressDeadlineSeconds *int `pulumi:"progressDeadlineSeconds"`
-	// Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+	// replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
 	Replicas *int `pulumi:"replicas"`
-	// The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+	// revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 	RevisionHistoryLimit *int `pulumi:"revisionHistoryLimit"`
-	// Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+	// scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+	//
+	// - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+	Scheduling *DeploymentSchedulingConfiguration `pulumi:"scheduling"`
+	// selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
 	Selector metav1.LabelSelector `pulumi:"selector"`
-	// The deployment strategy to use to replace existing pods with new ones.
+	// strategy to use to replace existing Deployment pods with new ones.
 	Strategy *DeploymentStrategy `pulumi:"strategy"`
-	// Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+	// template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
 	Template corev1.PodTemplateSpec `pulumi:"template"`
 }
 
@@ -2916,21 +3331,25 @@ type DeploymentSpecInput interface {
 
 // DeploymentSpec is the specification of the desired behavior of the Deployment.
 type DeploymentSpecArgs struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 	MinReadySeconds pulumi.IntPtrInput `pulumi:"minReadySeconds"`
-	// Indicates that the deployment is paused.
+	// paused indicates that the deployment is paused.
 	Paused pulumi.BoolPtrInput `pulumi:"paused"`
-	// The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+	// progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
 	ProgressDeadlineSeconds pulumi.IntPtrInput `pulumi:"progressDeadlineSeconds"`
-	// Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+	// replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
 	Replicas pulumi.IntPtrInput `pulumi:"replicas"`
-	// The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+	// revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 	RevisionHistoryLimit pulumi.IntPtrInput `pulumi:"revisionHistoryLimit"`
-	// Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+	// scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+	//
+	// - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+	Scheduling DeploymentSchedulingConfigurationPtrInput `pulumi:"scheduling"`
+	// selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
 	Selector metav1.LabelSelectorInput `pulumi:"selector"`
-	// The deployment strategy to use to replace existing pods with new ones.
+	// strategy to use to replace existing Deployment pods with new ones.
 	Strategy DeploymentStrategyPtrInput `pulumi:"strategy"`
-	// Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+	// template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
 	Template corev1.PodTemplateSpecInput `pulumi:"template"`
 }
 
@@ -2961,63 +3380,74 @@ func (o DeploymentSpecOutput) ToDeploymentSpecOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 func (o DeploymentSpecOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentSpec) *int { return v.MinReadySeconds }).(pulumi.IntPtrOutput)
 }
 
-// Indicates that the deployment is paused.
+// paused indicates that the deployment is paused.
 func (o DeploymentSpecOutput) Paused() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DeploymentSpec) *bool { return v.Paused }).(pulumi.BoolPtrOutput)
 }
 
-// The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+// progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
 func (o DeploymentSpecOutput) ProgressDeadlineSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentSpec) *int { return v.ProgressDeadlineSeconds }).(pulumi.IntPtrOutput)
 }
 
-// Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+// replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
 func (o DeploymentSpecOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentSpec) *int { return v.Replicas }).(pulumi.IntPtrOutput)
 }
 
-// The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+// revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 func (o DeploymentSpecOutput) RevisionHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentSpec) *int { return v.RevisionHistoryLimit }).(pulumi.IntPtrOutput)
 }
 
-// Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+// scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+//
+// - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+func (o DeploymentSpecOutput) Scheduling() DeploymentSchedulingConfigurationPtrOutput {
+	return o.ApplyT(func(v DeploymentSpec) *DeploymentSchedulingConfiguration { return v.Scheduling }).(DeploymentSchedulingConfigurationPtrOutput)
+}
+
+// selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
 func (o DeploymentSpecOutput) Selector() metav1.LabelSelectorOutput {
 	return o.ApplyT(func(v DeploymentSpec) metav1.LabelSelector { return v.Selector }).(metav1.LabelSelectorOutput)
 }
 
-// The deployment strategy to use to replace existing pods with new ones.
+// strategy to use to replace existing Deployment pods with new ones.
 func (o DeploymentSpecOutput) Strategy() DeploymentStrategyPtrOutput {
 	return o.ApplyT(func(v DeploymentSpec) *DeploymentStrategy { return v.Strategy }).(DeploymentStrategyPtrOutput)
 }
 
-// Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+// template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
 func (o DeploymentSpecOutput) Template() corev1.PodTemplateSpecOutput {
 	return o.ApplyT(func(v DeploymentSpec) corev1.PodTemplateSpec { return v.Template }).(corev1.PodTemplateSpecOutput)
 }
 
 // DeploymentSpec is the specification of the desired behavior of the Deployment.
 type DeploymentSpecPatch struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 	MinReadySeconds *int `pulumi:"minReadySeconds"`
-	// Indicates that the deployment is paused.
+	// paused indicates that the deployment is paused.
 	Paused *bool `pulumi:"paused"`
-	// The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+	// progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
 	ProgressDeadlineSeconds *int `pulumi:"progressDeadlineSeconds"`
-	// Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+	// replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
 	Replicas *int `pulumi:"replicas"`
-	// The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+	// revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 	RevisionHistoryLimit *int `pulumi:"revisionHistoryLimit"`
-	// Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+	// scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+	//
+	// - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+	Scheduling *DeploymentSchedulingConfigurationPatch `pulumi:"scheduling"`
+	// selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
 	Selector *metav1.LabelSelectorPatch `pulumi:"selector"`
-	// The deployment strategy to use to replace existing pods with new ones.
+	// strategy to use to replace existing Deployment pods with new ones.
 	Strategy *DeploymentStrategyPatch `pulumi:"strategy"`
-	// Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+	// template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
 	Template *corev1.PodTemplateSpecPatch `pulumi:"template"`
 }
 
@@ -3034,21 +3464,25 @@ type DeploymentSpecPatchInput interface {
 
 // DeploymentSpec is the specification of the desired behavior of the Deployment.
 type DeploymentSpecPatchArgs struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 	MinReadySeconds pulumi.IntPtrInput `pulumi:"minReadySeconds"`
-	// Indicates that the deployment is paused.
+	// paused indicates that the deployment is paused.
 	Paused pulumi.BoolPtrInput `pulumi:"paused"`
-	// The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+	// progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
 	ProgressDeadlineSeconds pulumi.IntPtrInput `pulumi:"progressDeadlineSeconds"`
-	// Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+	// replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
 	Replicas pulumi.IntPtrInput `pulumi:"replicas"`
-	// The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+	// revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 	RevisionHistoryLimit pulumi.IntPtrInput `pulumi:"revisionHistoryLimit"`
-	// Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+	// scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+	//
+	// - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+	Scheduling DeploymentSchedulingConfigurationPatchPtrInput `pulumi:"scheduling"`
+	// selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
 	Selector metav1.LabelSelectorPatchPtrInput `pulumi:"selector"`
-	// The deployment strategy to use to replace existing pods with new ones.
+	// strategy to use to replace existing Deployment pods with new ones.
 	Strategy DeploymentStrategyPatchPtrInput `pulumi:"strategy"`
-	// Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+	// template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
 	Template corev1.PodTemplateSpecPatchPtrInput `pulumi:"template"`
 }
 
@@ -3130,42 +3564,49 @@ func (o DeploymentSpecPatchOutput) ToDeploymentSpecPatchPtrOutputWithContext(ctx
 	}).(DeploymentSpecPatchPtrOutput)
 }
 
-// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 func (o DeploymentSpecPatchOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentSpecPatch) *int { return v.MinReadySeconds }).(pulumi.IntPtrOutput)
 }
 
-// Indicates that the deployment is paused.
+// paused indicates that the deployment is paused.
 func (o DeploymentSpecPatchOutput) Paused() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DeploymentSpecPatch) *bool { return v.Paused }).(pulumi.BoolPtrOutput)
 }
 
-// The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+// progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
 func (o DeploymentSpecPatchOutput) ProgressDeadlineSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentSpecPatch) *int { return v.ProgressDeadlineSeconds }).(pulumi.IntPtrOutput)
 }
 
-// Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+// replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
 func (o DeploymentSpecPatchOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentSpecPatch) *int { return v.Replicas }).(pulumi.IntPtrOutput)
 }
 
-// The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+// revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 func (o DeploymentSpecPatchOutput) RevisionHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentSpecPatch) *int { return v.RevisionHistoryLimit }).(pulumi.IntPtrOutput)
 }
 
-// Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+// scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+//
+// - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+func (o DeploymentSpecPatchOutput) Scheduling() DeploymentSchedulingConfigurationPatchPtrOutput {
+	return o.ApplyT(func(v DeploymentSpecPatch) *DeploymentSchedulingConfigurationPatch { return v.Scheduling }).(DeploymentSchedulingConfigurationPatchPtrOutput)
+}
+
+// selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
 func (o DeploymentSpecPatchOutput) Selector() metav1.LabelSelectorPatchPtrOutput {
 	return o.ApplyT(func(v DeploymentSpecPatch) *metav1.LabelSelectorPatch { return v.Selector }).(metav1.LabelSelectorPatchPtrOutput)
 }
 
-// The deployment strategy to use to replace existing pods with new ones.
+// strategy to use to replace existing Deployment pods with new ones.
 func (o DeploymentSpecPatchOutput) Strategy() DeploymentStrategyPatchPtrOutput {
 	return o.ApplyT(func(v DeploymentSpecPatch) *DeploymentStrategyPatch { return v.Strategy }).(DeploymentStrategyPatchPtrOutput)
 }
 
-// Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+// template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
 func (o DeploymentSpecPatchOutput) Template() corev1.PodTemplateSpecPatchPtrOutput {
 	return o.ApplyT(func(v DeploymentSpecPatch) *corev1.PodTemplateSpecPatch { return v.Template }).(corev1.PodTemplateSpecPatchPtrOutput)
 }
@@ -3194,7 +3635,7 @@ func (o DeploymentSpecPatchPtrOutput) Elem() DeploymentSpecPatchOutput {
 	}).(DeploymentSpecPatchOutput)
 }
 
-// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
 func (o DeploymentSpecPatchPtrOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentSpecPatch) *int {
 		if v == nil {
@@ -3204,7 +3645,7 @@ func (o DeploymentSpecPatchPtrOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Indicates that the deployment is paused.
+// paused indicates that the deployment is paused.
 func (o DeploymentSpecPatchPtrOutput) Paused() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DeploymentSpecPatch) *bool {
 		if v == nil {
@@ -3214,7 +3655,7 @@ func (o DeploymentSpecPatchPtrOutput) Paused() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+// progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
 func (o DeploymentSpecPatchPtrOutput) ProgressDeadlineSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentSpecPatch) *int {
 		if v == nil {
@@ -3224,7 +3665,7 @@ func (o DeploymentSpecPatchPtrOutput) ProgressDeadlineSeconds() pulumi.IntPtrOut
 	}).(pulumi.IntPtrOutput)
 }
 
-// Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+// replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
 func (o DeploymentSpecPatchPtrOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentSpecPatch) *int {
 		if v == nil {
@@ -3234,7 +3675,7 @@ func (o DeploymentSpecPatchPtrOutput) Replicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+// revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
 func (o DeploymentSpecPatchPtrOutput) RevisionHistoryLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentSpecPatch) *int {
 		if v == nil {
@@ -3244,7 +3685,19 @@ func (o DeploymentSpecPatchPtrOutput) RevisionHistoryLimit() pulumi.IntPtrOutput
 	}).(pulumi.IntPtrOutput)
 }
 
-// Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+// scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+//
+// - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+func (o DeploymentSpecPatchPtrOutput) Scheduling() DeploymentSchedulingConfigurationPatchPtrOutput {
+	return o.ApplyT(func(v *DeploymentSpecPatch) *DeploymentSchedulingConfigurationPatch {
+		if v == nil {
+			return nil
+		}
+		return v.Scheduling
+	}).(DeploymentSchedulingConfigurationPatchPtrOutput)
+}
+
+// selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
 func (o DeploymentSpecPatchPtrOutput) Selector() metav1.LabelSelectorPatchPtrOutput {
 	return o.ApplyT(func(v *DeploymentSpecPatch) *metav1.LabelSelectorPatch {
 		if v == nil {
@@ -3254,7 +3707,7 @@ func (o DeploymentSpecPatchPtrOutput) Selector() metav1.LabelSelectorPatchPtrOut
 	}).(metav1.LabelSelectorPatchPtrOutput)
 }
 
-// The deployment strategy to use to replace existing pods with new ones.
+// strategy to use to replace existing Deployment pods with new ones.
 func (o DeploymentSpecPatchPtrOutput) Strategy() DeploymentStrategyPatchPtrOutput {
 	return o.ApplyT(func(v *DeploymentSpecPatch) *DeploymentStrategyPatch {
 		if v == nil {
@@ -3264,7 +3717,7 @@ func (o DeploymentSpecPatchPtrOutput) Strategy() DeploymentStrategyPatchPtrOutpu
 	}).(DeploymentStrategyPatchPtrOutput)
 }
 
-// Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+// template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
 func (o DeploymentSpecPatchPtrOutput) Template() corev1.PodTemplateSpecPatchPtrOutput {
 	return o.ApplyT(func(v *DeploymentSpecPatch) *corev1.PodTemplateSpecPatch {
 		if v == nil {
@@ -3276,25 +3729,25 @@ func (o DeploymentSpecPatchPtrOutput) Template() corev1.PodTemplateSpecPatchPtrO
 
 // DeploymentStatus is the most recently observed status of the Deployment.
 type DeploymentStatus struct {
-	// Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+	// availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
 	AvailableReplicas *int `pulumi:"availableReplicas"`
-	// Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+	// collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
 	CollisionCount *int `pulumi:"collisionCount"`
-	// Represents the latest available observations of a deployment's current state.
+	// conditions lists the latest available observations of a deployment's current state.
 	Conditions []DeploymentCondition `pulumi:"conditions"`
-	// The generation observed by the deployment controller.
+	// observedGeneration is the generation observed by the deployment controller.
 	ObservedGeneration *int `pulumi:"observedGeneration"`
-	// Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+	// readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
 	ReadyReplicas *int `pulumi:"readyReplicas"`
-	// Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+	// replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
 	Replicas *int `pulumi:"replicas"`
-	// Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+	// terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 	//
 	// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 	TerminatingReplicas *int `pulumi:"terminatingReplicas"`
-	// Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+	// unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
 	UnavailableReplicas *int `pulumi:"unavailableReplicas"`
-	// Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+	// updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
 	UpdatedReplicas *int `pulumi:"updatedReplicas"`
 }
 
@@ -3311,25 +3764,25 @@ type DeploymentStatusInput interface {
 
 // DeploymentStatus is the most recently observed status of the Deployment.
 type DeploymentStatusArgs struct {
-	// Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+	// availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
 	AvailableReplicas pulumi.IntPtrInput `pulumi:"availableReplicas"`
-	// Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+	// collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
 	CollisionCount pulumi.IntPtrInput `pulumi:"collisionCount"`
-	// Represents the latest available observations of a deployment's current state.
+	// conditions lists the latest available observations of a deployment's current state.
 	Conditions DeploymentConditionArrayInput `pulumi:"conditions"`
-	// The generation observed by the deployment controller.
+	// observedGeneration is the generation observed by the deployment controller.
 	ObservedGeneration pulumi.IntPtrInput `pulumi:"observedGeneration"`
-	// Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+	// readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
 	ReadyReplicas pulumi.IntPtrInput `pulumi:"readyReplicas"`
-	// Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+	// replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
 	Replicas pulumi.IntPtrInput `pulumi:"replicas"`
-	// Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+	// terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 	//
 	// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 	TerminatingReplicas pulumi.IntPtrInput `pulumi:"terminatingReplicas"`
-	// Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+	// unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
 	UnavailableReplicas pulumi.IntPtrInput `pulumi:"unavailableReplicas"`
-	// Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+	// updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
 	UpdatedReplicas pulumi.IntPtrInput `pulumi:"updatedReplicas"`
 }
 
@@ -3411,49 +3864,49 @@ func (o DeploymentStatusOutput) ToDeploymentStatusPtrOutputWithContext(ctx conte
 	}).(DeploymentStatusPtrOutput)
 }
 
-// Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+// availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
 func (o DeploymentStatusOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatus) *int { return v.AvailableReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+// collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
 func (o DeploymentStatusOutput) CollisionCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatus) *int { return v.CollisionCount }).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a deployment's current state.
+// conditions lists the latest available observations of a deployment's current state.
 func (o DeploymentStatusOutput) Conditions() DeploymentConditionArrayOutput {
 	return o.ApplyT(func(v DeploymentStatus) []DeploymentCondition { return v.Conditions }).(DeploymentConditionArrayOutput)
 }
 
-// The generation observed by the deployment controller.
+// observedGeneration is the generation observed by the deployment controller.
 func (o DeploymentStatusOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatus) *int { return v.ObservedGeneration }).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+// readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
 func (o DeploymentStatusOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatus) *int { return v.ReadyReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+// replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
 func (o DeploymentStatusOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatus) *int { return v.Replicas }).(pulumi.IntPtrOutput)
 }
 
-// Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+// terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 //
 // This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 func (o DeploymentStatusOutput) TerminatingReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatus) *int { return v.TerminatingReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+// unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
 func (o DeploymentStatusOutput) UnavailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatus) *int { return v.UnavailableReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+// updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
 func (o DeploymentStatusOutput) UpdatedReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatus) *int { return v.UpdatedReplicas }).(pulumi.IntPtrOutput)
 }
@@ -3482,7 +3935,7 @@ func (o DeploymentStatusPtrOutput) Elem() DeploymentStatusOutput {
 	}).(DeploymentStatusOutput)
 }
 
-// Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+// availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
 func (o DeploymentStatusPtrOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatus) *int {
 		if v == nil {
@@ -3492,7 +3945,7 @@ func (o DeploymentStatusPtrOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+// collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
 func (o DeploymentStatusPtrOutput) CollisionCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatus) *int {
 		if v == nil {
@@ -3502,7 +3955,7 @@ func (o DeploymentStatusPtrOutput) CollisionCount() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a deployment's current state.
+// conditions lists the latest available observations of a deployment's current state.
 func (o DeploymentStatusPtrOutput) Conditions() DeploymentConditionArrayOutput {
 	return o.ApplyT(func(v *DeploymentStatus) []DeploymentCondition {
 		if v == nil {
@@ -3512,7 +3965,7 @@ func (o DeploymentStatusPtrOutput) Conditions() DeploymentConditionArrayOutput {
 	}).(DeploymentConditionArrayOutput)
 }
 
-// The generation observed by the deployment controller.
+// observedGeneration is the generation observed by the deployment controller.
 func (o DeploymentStatusPtrOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatus) *int {
 		if v == nil {
@@ -3522,7 +3975,7 @@ func (o DeploymentStatusPtrOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+// readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
 func (o DeploymentStatusPtrOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatus) *int {
 		if v == nil {
@@ -3532,7 +3985,7 @@ func (o DeploymentStatusPtrOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+// replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
 func (o DeploymentStatusPtrOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatus) *int {
 		if v == nil {
@@ -3542,7 +3995,7 @@ func (o DeploymentStatusPtrOutput) Replicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+// terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 //
 // This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 func (o DeploymentStatusPtrOutput) TerminatingReplicas() pulumi.IntPtrOutput {
@@ -3554,7 +4007,7 @@ func (o DeploymentStatusPtrOutput) TerminatingReplicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+// unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
 func (o DeploymentStatusPtrOutput) UnavailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatus) *int {
 		if v == nil {
@@ -3564,7 +4017,7 @@ func (o DeploymentStatusPtrOutput) UnavailableReplicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+// updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
 func (o DeploymentStatusPtrOutput) UpdatedReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatus) *int {
 		if v == nil {
@@ -3576,25 +4029,25 @@ func (o DeploymentStatusPtrOutput) UpdatedReplicas() pulumi.IntPtrOutput {
 
 // DeploymentStatus is the most recently observed status of the Deployment.
 type DeploymentStatusPatch struct {
-	// Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+	// availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
 	AvailableReplicas *int `pulumi:"availableReplicas"`
-	// Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+	// collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
 	CollisionCount *int `pulumi:"collisionCount"`
-	// Represents the latest available observations of a deployment's current state.
+	// conditions lists the latest available observations of a deployment's current state.
 	Conditions []DeploymentConditionPatch `pulumi:"conditions"`
-	// The generation observed by the deployment controller.
+	// observedGeneration is the generation observed by the deployment controller.
 	ObservedGeneration *int `pulumi:"observedGeneration"`
-	// Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+	// readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
 	ReadyReplicas *int `pulumi:"readyReplicas"`
-	// Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+	// replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
 	Replicas *int `pulumi:"replicas"`
-	// Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+	// terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 	//
 	// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 	TerminatingReplicas *int `pulumi:"terminatingReplicas"`
-	// Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+	// unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
 	UnavailableReplicas *int `pulumi:"unavailableReplicas"`
-	// Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+	// updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
 	UpdatedReplicas *int `pulumi:"updatedReplicas"`
 }
 
@@ -3611,25 +4064,25 @@ type DeploymentStatusPatchInput interface {
 
 // DeploymentStatus is the most recently observed status of the Deployment.
 type DeploymentStatusPatchArgs struct {
-	// Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+	// availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
 	AvailableReplicas pulumi.IntPtrInput `pulumi:"availableReplicas"`
-	// Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+	// collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
 	CollisionCount pulumi.IntPtrInput `pulumi:"collisionCount"`
-	// Represents the latest available observations of a deployment's current state.
+	// conditions lists the latest available observations of a deployment's current state.
 	Conditions DeploymentConditionPatchArrayInput `pulumi:"conditions"`
-	// The generation observed by the deployment controller.
+	// observedGeneration is the generation observed by the deployment controller.
 	ObservedGeneration pulumi.IntPtrInput `pulumi:"observedGeneration"`
-	// Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+	// readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
 	ReadyReplicas pulumi.IntPtrInput `pulumi:"readyReplicas"`
-	// Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+	// replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
 	Replicas pulumi.IntPtrInput `pulumi:"replicas"`
-	// Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+	// terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 	//
 	// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 	TerminatingReplicas pulumi.IntPtrInput `pulumi:"terminatingReplicas"`
-	// Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+	// unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
 	UnavailableReplicas pulumi.IntPtrInput `pulumi:"unavailableReplicas"`
-	// Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+	// updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
 	UpdatedReplicas pulumi.IntPtrInput `pulumi:"updatedReplicas"`
 }
 
@@ -3711,49 +4164,49 @@ func (o DeploymentStatusPatchOutput) ToDeploymentStatusPatchPtrOutputWithContext
 	}).(DeploymentStatusPatchPtrOutput)
 }
 
-// Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+// availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
 func (o DeploymentStatusPatchOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatusPatch) *int { return v.AvailableReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+// collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
 func (o DeploymentStatusPatchOutput) CollisionCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatusPatch) *int { return v.CollisionCount }).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a deployment's current state.
+// conditions lists the latest available observations of a deployment's current state.
 func (o DeploymentStatusPatchOutput) Conditions() DeploymentConditionPatchArrayOutput {
 	return o.ApplyT(func(v DeploymentStatusPatch) []DeploymentConditionPatch { return v.Conditions }).(DeploymentConditionPatchArrayOutput)
 }
 
-// The generation observed by the deployment controller.
+// observedGeneration is the generation observed by the deployment controller.
 func (o DeploymentStatusPatchOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatusPatch) *int { return v.ObservedGeneration }).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+// readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
 func (o DeploymentStatusPatchOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatusPatch) *int { return v.ReadyReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+// replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
 func (o DeploymentStatusPatchOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatusPatch) *int { return v.Replicas }).(pulumi.IntPtrOutput)
 }
 
-// Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+// terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 //
 // This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 func (o DeploymentStatusPatchOutput) TerminatingReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatusPatch) *int { return v.TerminatingReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+// unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
 func (o DeploymentStatusPatchOutput) UnavailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatusPatch) *int { return v.UnavailableReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+// updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
 func (o DeploymentStatusPatchOutput) UpdatedReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DeploymentStatusPatch) *int { return v.UpdatedReplicas }).(pulumi.IntPtrOutput)
 }
@@ -3782,7 +4235,7 @@ func (o DeploymentStatusPatchPtrOutput) Elem() DeploymentStatusPatchOutput {
 	}).(DeploymentStatusPatchOutput)
 }
 
-// Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+// availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
 func (o DeploymentStatusPatchPtrOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatusPatch) *int {
 		if v == nil {
@@ -3792,7 +4245,7 @@ func (o DeploymentStatusPatchPtrOutput) AvailableReplicas() pulumi.IntPtrOutput 
 	}).(pulumi.IntPtrOutput)
 }
 
-// Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+// collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
 func (o DeploymentStatusPatchPtrOutput) CollisionCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatusPatch) *int {
 		if v == nil {
@@ -3802,7 +4255,7 @@ func (o DeploymentStatusPatchPtrOutput) CollisionCount() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a deployment's current state.
+// conditions lists the latest available observations of a deployment's current state.
 func (o DeploymentStatusPatchPtrOutput) Conditions() DeploymentConditionPatchArrayOutput {
 	return o.ApplyT(func(v *DeploymentStatusPatch) []DeploymentConditionPatch {
 		if v == nil {
@@ -3812,7 +4265,7 @@ func (o DeploymentStatusPatchPtrOutput) Conditions() DeploymentConditionPatchArr
 	}).(DeploymentConditionPatchArrayOutput)
 }
 
-// The generation observed by the deployment controller.
+// observedGeneration is the generation observed by the deployment controller.
 func (o DeploymentStatusPatchPtrOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatusPatch) *int {
 		if v == nil {
@@ -3822,7 +4275,7 @@ func (o DeploymentStatusPatchPtrOutput) ObservedGeneration() pulumi.IntPtrOutput
 	}).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+// readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
 func (o DeploymentStatusPatchPtrOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatusPatch) *int {
 		if v == nil {
@@ -3832,7 +4285,7 @@ func (o DeploymentStatusPatchPtrOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+// replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
 func (o DeploymentStatusPatchPtrOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatusPatch) *int {
 		if v == nil {
@@ -3842,7 +4295,7 @@ func (o DeploymentStatusPatchPtrOutput) Replicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+// terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 //
 // This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 func (o DeploymentStatusPatchPtrOutput) TerminatingReplicas() pulumi.IntPtrOutput {
@@ -3854,7 +4307,7 @@ func (o DeploymentStatusPatchPtrOutput) TerminatingReplicas() pulumi.IntPtrOutpu
 	}).(pulumi.IntPtrOutput)
 }
 
-// Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+// unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
 func (o DeploymentStatusPatchPtrOutput) UnavailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatusPatch) *int {
 		if v == nil {
@@ -3864,7 +4317,7 @@ func (o DeploymentStatusPatchPtrOutput) UnavailableReplicas() pulumi.IntPtrOutpu
 	}).(pulumi.IntPtrOutput)
 }
 
-// Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+// updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
 func (o DeploymentStatusPatchPtrOutput) UpdatedReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DeploymentStatusPatch) *int {
 		if v == nil {
@@ -3876,9 +4329,9 @@ func (o DeploymentStatusPatchPtrOutput) UpdatedReplicas() pulumi.IntPtrOutput {
 
 // DeploymentStrategy describes how to replace existing pods with new ones.
 type DeploymentStrategy struct {
-	// Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+	// rollingUpdate config params. Present only if type = RollingUpdate.
 	RollingUpdate *RollingUpdateDeployment `pulumi:"rollingUpdate"`
-	// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+	// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
 	Type *string `pulumi:"type"`
 }
 
@@ -3895,9 +4348,9 @@ type DeploymentStrategyInput interface {
 
 // DeploymentStrategy describes how to replace existing pods with new ones.
 type DeploymentStrategyArgs struct {
-	// Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+	// rollingUpdate config params. Present only if type = RollingUpdate.
 	RollingUpdate RollingUpdateDeploymentPtrInput `pulumi:"rollingUpdate"`
-	// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+	// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -3979,12 +4432,12 @@ func (o DeploymentStrategyOutput) ToDeploymentStrategyPtrOutputWithContext(ctx c
 	}).(DeploymentStrategyPtrOutput)
 }
 
-// Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+// rollingUpdate config params. Present only if type = RollingUpdate.
 func (o DeploymentStrategyOutput) RollingUpdate() RollingUpdateDeploymentPtrOutput {
 	return o.ApplyT(func(v DeploymentStrategy) *RollingUpdateDeployment { return v.RollingUpdate }).(RollingUpdateDeploymentPtrOutput)
 }
 
-// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
 func (o DeploymentStrategyOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentStrategy) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -4013,7 +4466,7 @@ func (o DeploymentStrategyPtrOutput) Elem() DeploymentStrategyOutput {
 	}).(DeploymentStrategyOutput)
 }
 
-// Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+// rollingUpdate config params. Present only if type = RollingUpdate.
 func (o DeploymentStrategyPtrOutput) RollingUpdate() RollingUpdateDeploymentPtrOutput {
 	return o.ApplyT(func(v *DeploymentStrategy) *RollingUpdateDeployment {
 		if v == nil {
@@ -4023,7 +4476,7 @@ func (o DeploymentStrategyPtrOutput) RollingUpdate() RollingUpdateDeploymentPtrO
 	}).(RollingUpdateDeploymentPtrOutput)
 }
 
-// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
 func (o DeploymentStrategyPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeploymentStrategy) *string {
 		if v == nil {
@@ -4035,9 +4488,9 @@ func (o DeploymentStrategyPtrOutput) Type() pulumi.StringPtrOutput {
 
 // DeploymentStrategy describes how to replace existing pods with new ones.
 type DeploymentStrategyPatch struct {
-	// Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+	// rollingUpdate config params. Present only if type = RollingUpdate.
 	RollingUpdate *RollingUpdateDeploymentPatch `pulumi:"rollingUpdate"`
-	// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+	// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
 	Type *string `pulumi:"type"`
 }
 
@@ -4054,9 +4507,9 @@ type DeploymentStrategyPatchInput interface {
 
 // DeploymentStrategy describes how to replace existing pods with new ones.
 type DeploymentStrategyPatchArgs struct {
-	// Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+	// rollingUpdate config params. Present only if type = RollingUpdate.
 	RollingUpdate RollingUpdateDeploymentPatchPtrInput `pulumi:"rollingUpdate"`
-	// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+	// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -4138,12 +4591,12 @@ func (o DeploymentStrategyPatchOutput) ToDeploymentStrategyPatchPtrOutputWithCon
 	}).(DeploymentStrategyPatchPtrOutput)
 }
 
-// Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+// rollingUpdate config params. Present only if type = RollingUpdate.
 func (o DeploymentStrategyPatchOutput) RollingUpdate() RollingUpdateDeploymentPatchPtrOutput {
 	return o.ApplyT(func(v DeploymentStrategyPatch) *RollingUpdateDeploymentPatch { return v.RollingUpdate }).(RollingUpdateDeploymentPatchPtrOutput)
 }
 
-// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
 func (o DeploymentStrategyPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentStrategyPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -4172,7 +4625,7 @@ func (o DeploymentStrategyPatchPtrOutput) Elem() DeploymentStrategyPatchOutput {
 	}).(DeploymentStrategyPatchOutput)
 }
 
-// Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+// rollingUpdate config params. Present only if type = RollingUpdate.
 func (o DeploymentStrategyPatchPtrOutput) RollingUpdate() RollingUpdateDeploymentPatchPtrOutput {
 	return o.ApplyT(func(v *DeploymentStrategyPatch) *RollingUpdateDeploymentPatch {
 		if v == nil {
@@ -4182,7 +4635,7 @@ func (o DeploymentStrategyPatchPtrOutput) RollingUpdate() RollingUpdateDeploymen
 	}).(RollingUpdateDeploymentPatchPtrOutput)
 }
 
-// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
 func (o DeploymentStrategyPatchPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeploymentStrategyPatch) *string {
 		if v == nil {
@@ -4198,11 +4651,11 @@ type ReplicaSetType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec ReplicaSetSpec `pulumi:"spec"`
-	// Status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *ReplicaSetStatus `pulumi:"status"`
 }
 
@@ -4223,11 +4676,11 @@ type ReplicaSetTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec ReplicaSetSpecInput `pulumi:"spec"`
-	// Status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status ReplicaSetStatusPtrInput `pulumi:"status"`
 }
 
@@ -4293,17 +4746,17 @@ func (o ReplicaSetTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReplicaSetType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o ReplicaSetTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v ReplicaSetType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o ReplicaSetTypeOutput) Spec() ReplicaSetSpecOutput {
 	return o.ApplyT(func(v ReplicaSetType) ReplicaSetSpec { return v.Spec }).(ReplicaSetSpecOutput)
 }
 
-// Status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o ReplicaSetTypeOutput) Status() ReplicaSetStatusPtrOutput {
 	return o.ApplyT(func(v ReplicaSetType) *ReplicaSetStatus { return v.Status }).(ReplicaSetStatusPtrOutput)
 }
@@ -4330,15 +4783,15 @@ func (o ReplicaSetTypeArrayOutput) Index(i pulumi.IntInput) ReplicaSetTypeOutput
 
 // ReplicaSetCondition describes the state of a replica set at a certain point.
 type ReplicaSetCondition struct {
-	// The last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message *string `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status string `pulumi:"status"`
-	// Type of replica set condition.
+	// type of replica set condition.
 	Type string `pulumi:"type"`
 }
 
@@ -4355,15 +4808,15 @@ type ReplicaSetConditionInput interface {
 
 // ReplicaSetCondition describes the state of a replica set at a certain point.
 type ReplicaSetConditionArgs struct {
-	// The last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Type of replica set condition.
+	// type of replica set condition.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -4419,27 +4872,27 @@ func (o ReplicaSetConditionOutput) ToReplicaSetConditionOutputWithContext(ctx co
 	return o
 }
 
-// The last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o ReplicaSetConditionOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReplicaSetCondition) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// A human readable message indicating details about the transition.
+// message is a human readable string indicating details about the transition.
 func (o ReplicaSetConditionOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReplicaSetCondition) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// The reason for the condition's last transition.
+// reason for the condition's last transition.
 func (o ReplicaSetConditionOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReplicaSetCondition) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Status of the condition, one of True, False, Unknown.
+// status of the condition, one of True, False, Unknown.
 func (o ReplicaSetConditionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v ReplicaSetCondition) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Type of replica set condition.
+// type of replica set condition.
 func (o ReplicaSetConditionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v ReplicaSetCondition) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -4466,15 +4919,15 @@ func (o ReplicaSetConditionArrayOutput) Index(i pulumi.IntInput) ReplicaSetCondi
 
 // ReplicaSetCondition describes the state of a replica set at a certain point.
 type ReplicaSetConditionPatch struct {
-	// The last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message *string `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status *string `pulumi:"status"`
-	// Type of replica set condition.
+	// type of replica set condition.
 	Type *string `pulumi:"type"`
 }
 
@@ -4491,15 +4944,15 @@ type ReplicaSetConditionPatchInput interface {
 
 // ReplicaSetCondition describes the state of a replica set at a certain point.
 type ReplicaSetConditionPatchArgs struct {
-	// The last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Type of replica set condition.
+	// type of replica set condition.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -4555,27 +5008,27 @@ func (o ReplicaSetConditionPatchOutput) ToReplicaSetConditionPatchOutputWithCont
 	return o
 }
 
-// The last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o ReplicaSetConditionPatchOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReplicaSetConditionPatch) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// A human readable message indicating details about the transition.
+// message is a human readable string indicating details about the transition.
 func (o ReplicaSetConditionPatchOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReplicaSetConditionPatch) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// The reason for the condition's last transition.
+// reason for the condition's last transition.
 func (o ReplicaSetConditionPatchOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReplicaSetConditionPatch) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Status of the condition, one of True, False, Unknown.
+// status of the condition, one of True, False, Unknown.
 func (o ReplicaSetConditionPatchOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReplicaSetConditionPatch) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Type of replica set condition.
+// type of replica set condition.
 func (o ReplicaSetConditionPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReplicaSetConditionPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -4688,11 +5141,11 @@ type ReplicaSetPatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec *ReplicaSetSpecPatch `pulumi:"spec"`
-	// Status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status *ReplicaSetStatusPatch `pulumi:"status"`
 }
 
@@ -4713,11 +5166,11 @@ type ReplicaSetPatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Spec ReplicaSetSpecPatchPtrInput `pulumi:"spec"`
-	// Status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	Status ReplicaSetStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -4758,30 +5211,30 @@ func (o ReplicaSetPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReplicaSetPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o ReplicaSetPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v ReplicaSetPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o ReplicaSetPatchTypeOutput) Spec() ReplicaSetSpecPatchPtrOutput {
 	return o.ApplyT(func(v ReplicaSetPatchType) *ReplicaSetSpecPatch { return v.Spec }).(ReplicaSetSpecPatchPtrOutput)
 }
 
-// Status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+// status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 func (o ReplicaSetPatchTypeOutput) Status() ReplicaSetStatusPatchPtrOutput {
 	return o.ApplyT(func(v ReplicaSetPatchType) *ReplicaSetStatusPatch { return v.Status }).(ReplicaSetStatusPatchPtrOutput)
 }
 
 // ReplicaSetSpec is the specification of a ReplicaSet.
 type ReplicaSetSpec struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 	MinReadySeconds *int `pulumi:"minReadySeconds"`
-	// Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+	// replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	Replicas *int `pulumi:"replicas"`
-	// Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector metav1.LabelSelector `pulumi:"selector"`
-	// Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+	// template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
 	Template *corev1.PodTemplateSpec `pulumi:"template"`
 }
 
@@ -4798,13 +5251,13 @@ type ReplicaSetSpecInput interface {
 
 // ReplicaSetSpec is the specification of a ReplicaSet.
 type ReplicaSetSpecArgs struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 	MinReadySeconds pulumi.IntPtrInput `pulumi:"minReadySeconds"`
-	// Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+	// replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	Replicas pulumi.IntPtrInput `pulumi:"replicas"`
-	// Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector metav1.LabelSelectorInput `pulumi:"selector"`
-	// Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+	// template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
 	Template corev1.PodTemplateSpecPtrInput `pulumi:"template"`
 }
 
@@ -4835,35 +5288,35 @@ func (o ReplicaSetSpecOutput) ToReplicaSetSpecOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 func (o ReplicaSetSpecOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetSpec) *int { return v.MinReadySeconds }).(pulumi.IntPtrOutput)
 }
 
-// Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+// replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 func (o ReplicaSetSpecOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetSpec) *int { return v.Replicas }).(pulumi.IntPtrOutput)
 }
 
-// Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+// selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 func (o ReplicaSetSpecOutput) Selector() metav1.LabelSelectorOutput {
 	return o.ApplyT(func(v ReplicaSetSpec) metav1.LabelSelector { return v.Selector }).(metav1.LabelSelectorOutput)
 }
 
-// Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+// template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
 func (o ReplicaSetSpecOutput) Template() corev1.PodTemplateSpecPtrOutput {
 	return o.ApplyT(func(v ReplicaSetSpec) *corev1.PodTemplateSpec { return v.Template }).(corev1.PodTemplateSpecPtrOutput)
 }
 
 // ReplicaSetSpec is the specification of a ReplicaSet.
 type ReplicaSetSpecPatch struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 	MinReadySeconds *int `pulumi:"minReadySeconds"`
-	// Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+	// replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	Replicas *int `pulumi:"replicas"`
-	// Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector *metav1.LabelSelectorPatch `pulumi:"selector"`
-	// Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+	// template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
 	Template *corev1.PodTemplateSpecPatch `pulumi:"template"`
 }
 
@@ -4880,13 +5333,13 @@ type ReplicaSetSpecPatchInput interface {
 
 // ReplicaSetSpec is the specification of a ReplicaSet.
 type ReplicaSetSpecPatchArgs struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 	MinReadySeconds pulumi.IntPtrInput `pulumi:"minReadySeconds"`
-	// Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+	// replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	Replicas pulumi.IntPtrInput `pulumi:"replicas"`
-	// Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+	// selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	Selector metav1.LabelSelectorPatchPtrInput `pulumi:"selector"`
-	// Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+	// template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
 	Template corev1.PodTemplateSpecPatchPtrInput `pulumi:"template"`
 }
 
@@ -4968,22 +5421,22 @@ func (o ReplicaSetSpecPatchOutput) ToReplicaSetSpecPatchPtrOutputWithContext(ctx
 	}).(ReplicaSetSpecPatchPtrOutput)
 }
 
-// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 func (o ReplicaSetSpecPatchOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetSpecPatch) *int { return v.MinReadySeconds }).(pulumi.IntPtrOutput)
 }
 
-// Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+// replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 func (o ReplicaSetSpecPatchOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetSpecPatch) *int { return v.Replicas }).(pulumi.IntPtrOutput)
 }
 
-// Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+// selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 func (o ReplicaSetSpecPatchOutput) Selector() metav1.LabelSelectorPatchPtrOutput {
 	return o.ApplyT(func(v ReplicaSetSpecPatch) *metav1.LabelSelectorPatch { return v.Selector }).(metav1.LabelSelectorPatchPtrOutput)
 }
 
-// Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+// template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
 func (o ReplicaSetSpecPatchOutput) Template() corev1.PodTemplateSpecPatchPtrOutput {
 	return o.ApplyT(func(v ReplicaSetSpecPatch) *corev1.PodTemplateSpecPatch { return v.Template }).(corev1.PodTemplateSpecPatchPtrOutput)
 }
@@ -5012,7 +5465,7 @@ func (o ReplicaSetSpecPatchPtrOutput) Elem() ReplicaSetSpecPatchOutput {
 	}).(ReplicaSetSpecPatchOutput)
 }
 
-// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 func (o ReplicaSetSpecPatchPtrOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetSpecPatch) *int {
 		if v == nil {
@@ -5022,7 +5475,7 @@ func (o ReplicaSetSpecPatchPtrOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+// replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 func (o ReplicaSetSpecPatchPtrOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetSpecPatch) *int {
 		if v == nil {
@@ -5032,7 +5485,7 @@ func (o ReplicaSetSpecPatchPtrOutput) Replicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+// selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 func (o ReplicaSetSpecPatchPtrOutput) Selector() metav1.LabelSelectorPatchPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetSpecPatch) *metav1.LabelSelectorPatch {
 		if v == nil {
@@ -5042,7 +5495,7 @@ func (o ReplicaSetSpecPatchPtrOutput) Selector() metav1.LabelSelectorPatchPtrOut
 	}).(metav1.LabelSelectorPatchPtrOutput)
 }
 
-// Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+// template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
 func (o ReplicaSetSpecPatchPtrOutput) Template() corev1.PodTemplateSpecPatchPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetSpecPatch) *corev1.PodTemplateSpecPatch {
 		if v == nil {
@@ -5054,19 +5507,19 @@ func (o ReplicaSetSpecPatchPtrOutput) Template() corev1.PodTemplateSpecPatchPtrO
 
 // ReplicaSetStatus represents the current status of a ReplicaSet.
 type ReplicaSetStatus struct {
-	// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+	// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
 	AvailableReplicas *int `pulumi:"availableReplicas"`
-	// Represents the latest available observations of a replica set's current state.
+	// conditions lists the latest available observations of a ReplicaSet's current state.
 	Conditions []ReplicaSetCondition `pulumi:"conditions"`
-	// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+	// fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
 	FullyLabeledReplicas *int `pulumi:"fullyLabeledReplicas"`
-	// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+	// observedGeneration reflects the generation of the most recently observed ReplicaSet.
 	ObservedGeneration *int `pulumi:"observedGeneration"`
-	// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+	// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
 	ReadyReplicas *int `pulumi:"readyReplicas"`
-	// Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+	// replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	Replicas int `pulumi:"replicas"`
-	// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+	// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 	//
 	// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 	TerminatingReplicas *int `pulumi:"terminatingReplicas"`
@@ -5085,19 +5538,19 @@ type ReplicaSetStatusInput interface {
 
 // ReplicaSetStatus represents the current status of a ReplicaSet.
 type ReplicaSetStatusArgs struct {
-	// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+	// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
 	AvailableReplicas pulumi.IntPtrInput `pulumi:"availableReplicas"`
-	// Represents the latest available observations of a replica set's current state.
+	// conditions lists the latest available observations of a ReplicaSet's current state.
 	Conditions ReplicaSetConditionArrayInput `pulumi:"conditions"`
-	// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+	// fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
 	FullyLabeledReplicas pulumi.IntPtrInput `pulumi:"fullyLabeledReplicas"`
-	// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+	// observedGeneration reflects the generation of the most recently observed ReplicaSet.
 	ObservedGeneration pulumi.IntPtrInput `pulumi:"observedGeneration"`
-	// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+	// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
 	ReadyReplicas pulumi.IntPtrInput `pulumi:"readyReplicas"`
-	// Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+	// replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	Replicas pulumi.IntInput `pulumi:"replicas"`
-	// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+	// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 	//
 	// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 	TerminatingReplicas pulumi.IntPtrInput `pulumi:"terminatingReplicas"`
@@ -5181,37 +5634,37 @@ func (o ReplicaSetStatusOutput) ToReplicaSetStatusPtrOutputWithContext(ctx conte
 	}).(ReplicaSetStatusPtrOutput)
 }
 
-// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
 func (o ReplicaSetStatusOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetStatus) *int { return v.AvailableReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a replica set's current state.
+// conditions lists the latest available observations of a ReplicaSet's current state.
 func (o ReplicaSetStatusOutput) Conditions() ReplicaSetConditionArrayOutput {
 	return o.ApplyT(func(v ReplicaSetStatus) []ReplicaSetCondition { return v.Conditions }).(ReplicaSetConditionArrayOutput)
 }
 
-// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+// fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
 func (o ReplicaSetStatusOutput) FullyLabeledReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetStatus) *int { return v.FullyLabeledReplicas }).(pulumi.IntPtrOutput)
 }
 
-// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+// observedGeneration reflects the generation of the most recently observed ReplicaSet.
 func (o ReplicaSetStatusOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetStatus) *int { return v.ObservedGeneration }).(pulumi.IntPtrOutput)
 }
 
-// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
 func (o ReplicaSetStatusOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetStatus) *int { return v.ReadyReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+// replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 func (o ReplicaSetStatusOutput) Replicas() pulumi.IntOutput {
 	return o.ApplyT(func(v ReplicaSetStatus) int { return v.Replicas }).(pulumi.IntOutput)
 }
 
-// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 //
 // This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 func (o ReplicaSetStatusOutput) TerminatingReplicas() pulumi.IntPtrOutput {
@@ -5242,7 +5695,7 @@ func (o ReplicaSetStatusPtrOutput) Elem() ReplicaSetStatusOutput {
 	}).(ReplicaSetStatusOutput)
 }
 
-// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
 func (o ReplicaSetStatusPtrOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetStatus) *int {
 		if v == nil {
@@ -5252,7 +5705,7 @@ func (o ReplicaSetStatusPtrOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a replica set's current state.
+// conditions lists the latest available observations of a ReplicaSet's current state.
 func (o ReplicaSetStatusPtrOutput) Conditions() ReplicaSetConditionArrayOutput {
 	return o.ApplyT(func(v *ReplicaSetStatus) []ReplicaSetCondition {
 		if v == nil {
@@ -5262,7 +5715,7 @@ func (o ReplicaSetStatusPtrOutput) Conditions() ReplicaSetConditionArrayOutput {
 	}).(ReplicaSetConditionArrayOutput)
 }
 
-// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+// fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
 func (o ReplicaSetStatusPtrOutput) FullyLabeledReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetStatus) *int {
 		if v == nil {
@@ -5272,7 +5725,7 @@ func (o ReplicaSetStatusPtrOutput) FullyLabeledReplicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+// observedGeneration reflects the generation of the most recently observed ReplicaSet.
 func (o ReplicaSetStatusPtrOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetStatus) *int {
 		if v == nil {
@@ -5282,7 +5735,7 @@ func (o ReplicaSetStatusPtrOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
 func (o ReplicaSetStatusPtrOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetStatus) *int {
 		if v == nil {
@@ -5292,7 +5745,7 @@ func (o ReplicaSetStatusPtrOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+// replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 func (o ReplicaSetStatusPtrOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetStatus) *int {
 		if v == nil {
@@ -5302,7 +5755,7 @@ func (o ReplicaSetStatusPtrOutput) Replicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 //
 // This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 func (o ReplicaSetStatusPtrOutput) TerminatingReplicas() pulumi.IntPtrOutput {
@@ -5316,19 +5769,19 @@ func (o ReplicaSetStatusPtrOutput) TerminatingReplicas() pulumi.IntPtrOutput {
 
 // ReplicaSetStatus represents the current status of a ReplicaSet.
 type ReplicaSetStatusPatch struct {
-	// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+	// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
 	AvailableReplicas *int `pulumi:"availableReplicas"`
-	// Represents the latest available observations of a replica set's current state.
+	// conditions lists the latest available observations of a ReplicaSet's current state.
 	Conditions []ReplicaSetConditionPatch `pulumi:"conditions"`
-	// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+	// fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
 	FullyLabeledReplicas *int `pulumi:"fullyLabeledReplicas"`
-	// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+	// observedGeneration reflects the generation of the most recently observed ReplicaSet.
 	ObservedGeneration *int `pulumi:"observedGeneration"`
-	// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+	// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
 	ReadyReplicas *int `pulumi:"readyReplicas"`
-	// Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+	// replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	Replicas *int `pulumi:"replicas"`
-	// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+	// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 	//
 	// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 	TerminatingReplicas *int `pulumi:"terminatingReplicas"`
@@ -5347,19 +5800,19 @@ type ReplicaSetStatusPatchInput interface {
 
 // ReplicaSetStatus represents the current status of a ReplicaSet.
 type ReplicaSetStatusPatchArgs struct {
-	// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+	// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
 	AvailableReplicas pulumi.IntPtrInput `pulumi:"availableReplicas"`
-	// Represents the latest available observations of a replica set's current state.
+	// conditions lists the latest available observations of a ReplicaSet's current state.
 	Conditions ReplicaSetConditionPatchArrayInput `pulumi:"conditions"`
-	// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+	// fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
 	FullyLabeledReplicas pulumi.IntPtrInput `pulumi:"fullyLabeledReplicas"`
-	// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+	// observedGeneration reflects the generation of the most recently observed ReplicaSet.
 	ObservedGeneration pulumi.IntPtrInput `pulumi:"observedGeneration"`
-	// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+	// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
 	ReadyReplicas pulumi.IntPtrInput `pulumi:"readyReplicas"`
-	// Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+	// replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	Replicas pulumi.IntPtrInput `pulumi:"replicas"`
-	// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+	// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 	//
 	// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 	TerminatingReplicas pulumi.IntPtrInput `pulumi:"terminatingReplicas"`
@@ -5443,37 +5896,37 @@ func (o ReplicaSetStatusPatchOutput) ToReplicaSetStatusPatchPtrOutputWithContext
 	}).(ReplicaSetStatusPatchPtrOutput)
 }
 
-// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
 func (o ReplicaSetStatusPatchOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetStatusPatch) *int { return v.AvailableReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a replica set's current state.
+// conditions lists the latest available observations of a ReplicaSet's current state.
 func (o ReplicaSetStatusPatchOutput) Conditions() ReplicaSetConditionPatchArrayOutput {
 	return o.ApplyT(func(v ReplicaSetStatusPatch) []ReplicaSetConditionPatch { return v.Conditions }).(ReplicaSetConditionPatchArrayOutput)
 }
 
-// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+// fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
 func (o ReplicaSetStatusPatchOutput) FullyLabeledReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetStatusPatch) *int { return v.FullyLabeledReplicas }).(pulumi.IntPtrOutput)
 }
 
-// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+// observedGeneration reflects the generation of the most recently observed ReplicaSet.
 func (o ReplicaSetStatusPatchOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetStatusPatch) *int { return v.ObservedGeneration }).(pulumi.IntPtrOutput)
 }
 
-// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
 func (o ReplicaSetStatusPatchOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetStatusPatch) *int { return v.ReadyReplicas }).(pulumi.IntPtrOutput)
 }
 
-// Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+// replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 func (o ReplicaSetStatusPatchOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ReplicaSetStatusPatch) *int { return v.Replicas }).(pulumi.IntPtrOutput)
 }
 
-// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 //
 // This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 func (o ReplicaSetStatusPatchOutput) TerminatingReplicas() pulumi.IntPtrOutput {
@@ -5504,7 +5957,7 @@ func (o ReplicaSetStatusPatchPtrOutput) Elem() ReplicaSetStatusPatchOutput {
 	}).(ReplicaSetStatusPatchOutput)
 }
 
-// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
 func (o ReplicaSetStatusPatchPtrOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetStatusPatch) *int {
 		if v == nil {
@@ -5514,7 +5967,7 @@ func (o ReplicaSetStatusPatchPtrOutput) AvailableReplicas() pulumi.IntPtrOutput 
 	}).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a replica set's current state.
+// conditions lists the latest available observations of a ReplicaSet's current state.
 func (o ReplicaSetStatusPatchPtrOutput) Conditions() ReplicaSetConditionPatchArrayOutput {
 	return o.ApplyT(func(v *ReplicaSetStatusPatch) []ReplicaSetConditionPatch {
 		if v == nil {
@@ -5524,7 +5977,7 @@ func (o ReplicaSetStatusPatchPtrOutput) Conditions() ReplicaSetConditionPatchArr
 	}).(ReplicaSetConditionPatchArrayOutput)
 }
 
-// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+// fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
 func (o ReplicaSetStatusPatchPtrOutput) FullyLabeledReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetStatusPatch) *int {
 		if v == nil {
@@ -5534,7 +5987,7 @@ func (o ReplicaSetStatusPatchPtrOutput) FullyLabeledReplicas() pulumi.IntPtrOutp
 	}).(pulumi.IntPtrOutput)
 }
 
-// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+// observedGeneration reflects the generation of the most recently observed ReplicaSet.
 func (o ReplicaSetStatusPatchPtrOutput) ObservedGeneration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetStatusPatch) *int {
 		if v == nil {
@@ -5544,7 +5997,7 @@ func (o ReplicaSetStatusPatchPtrOutput) ObservedGeneration() pulumi.IntPtrOutput
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
 func (o ReplicaSetStatusPatchPtrOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetStatusPatch) *int {
 		if v == nil {
@@ -5554,7 +6007,7 @@ func (o ReplicaSetStatusPatchPtrOutput) ReadyReplicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+// replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 func (o ReplicaSetStatusPatchPtrOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReplicaSetStatusPatch) *int {
 		if v == nil {
@@ -5564,7 +6017,7 @@ func (o ReplicaSetStatusPatchPtrOutput) Replicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 //
 // This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 func (o ReplicaSetStatusPatchPtrOutput) TerminatingReplicas() pulumi.IntPtrOutput {
@@ -5578,9 +6031,9 @@ func (o ReplicaSetStatusPatchPtrOutput) TerminatingReplicas() pulumi.IntPtrOutpu
 
 // Spec to control the desired behavior of daemon set rolling update.
 type RollingUpdateDaemonSet struct {
-	// The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+	// maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
 	MaxSurge interface{} `pulumi:"maxSurge"`
-	// The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+	// maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
 	MaxUnavailable interface{} `pulumi:"maxUnavailable"`
 }
 
@@ -5597,9 +6050,9 @@ type RollingUpdateDaemonSetInput interface {
 
 // Spec to control the desired behavior of daemon set rolling update.
 type RollingUpdateDaemonSetArgs struct {
-	// The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+	// maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
 	MaxSurge pulumi.Input `pulumi:"maxSurge"`
-	// The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+	// maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
 	MaxUnavailable pulumi.Input `pulumi:"maxUnavailable"`
 }
 
@@ -5681,12 +6134,12 @@ func (o RollingUpdateDaemonSetOutput) ToRollingUpdateDaemonSetPtrOutputWithConte
 	}).(RollingUpdateDaemonSetPtrOutput)
 }
 
-// The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+// maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
 func (o RollingUpdateDaemonSetOutput) MaxSurge() pulumi.AnyOutput {
 	return o.ApplyT(func(v RollingUpdateDaemonSet) interface{} { return v.MaxSurge }).(pulumi.AnyOutput)
 }
 
-// The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+// maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
 func (o RollingUpdateDaemonSetOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v RollingUpdateDaemonSet) interface{} { return v.MaxUnavailable }).(pulumi.AnyOutput)
 }
@@ -5715,7 +6168,7 @@ func (o RollingUpdateDaemonSetPtrOutput) Elem() RollingUpdateDaemonSetOutput {
 	}).(RollingUpdateDaemonSetOutput)
 }
 
-// The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+// maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
 func (o RollingUpdateDaemonSetPtrOutput) MaxSurge() pulumi.AnyOutput {
 	return o.ApplyT(func(v *RollingUpdateDaemonSet) interface{} {
 		if v == nil {
@@ -5725,7 +6178,7 @@ func (o RollingUpdateDaemonSetPtrOutput) MaxSurge() pulumi.AnyOutput {
 	}).(pulumi.AnyOutput)
 }
 
-// The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+// maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
 func (o RollingUpdateDaemonSetPtrOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v *RollingUpdateDaemonSet) interface{} {
 		if v == nil {
@@ -5737,9 +6190,9 @@ func (o RollingUpdateDaemonSetPtrOutput) MaxUnavailable() pulumi.AnyOutput {
 
 // Spec to control the desired behavior of daemon set rolling update.
 type RollingUpdateDaemonSetPatch struct {
-	// The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+	// maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
 	MaxSurge interface{} `pulumi:"maxSurge"`
-	// The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+	// maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
 	MaxUnavailable interface{} `pulumi:"maxUnavailable"`
 }
 
@@ -5756,9 +6209,9 @@ type RollingUpdateDaemonSetPatchInput interface {
 
 // Spec to control the desired behavior of daemon set rolling update.
 type RollingUpdateDaemonSetPatchArgs struct {
-	// The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+	// maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
 	MaxSurge pulumi.Input `pulumi:"maxSurge"`
-	// The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+	// maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
 	MaxUnavailable pulumi.Input `pulumi:"maxUnavailable"`
 }
 
@@ -5840,12 +6293,12 @@ func (o RollingUpdateDaemonSetPatchOutput) ToRollingUpdateDaemonSetPatchPtrOutpu
 	}).(RollingUpdateDaemonSetPatchPtrOutput)
 }
 
-// The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+// maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
 func (o RollingUpdateDaemonSetPatchOutput) MaxSurge() pulumi.AnyOutput {
 	return o.ApplyT(func(v RollingUpdateDaemonSetPatch) interface{} { return v.MaxSurge }).(pulumi.AnyOutput)
 }
 
-// The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+// maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
 func (o RollingUpdateDaemonSetPatchOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v RollingUpdateDaemonSetPatch) interface{} { return v.MaxUnavailable }).(pulumi.AnyOutput)
 }
@@ -5874,7 +6327,7 @@ func (o RollingUpdateDaemonSetPatchPtrOutput) Elem() RollingUpdateDaemonSetPatch
 	}).(RollingUpdateDaemonSetPatchOutput)
 }
 
-// The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+// maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
 func (o RollingUpdateDaemonSetPatchPtrOutput) MaxSurge() pulumi.AnyOutput {
 	return o.ApplyT(func(v *RollingUpdateDaemonSetPatch) interface{} {
 		if v == nil {
@@ -5884,7 +6337,7 @@ func (o RollingUpdateDaemonSetPatchPtrOutput) MaxSurge() pulumi.AnyOutput {
 	}).(pulumi.AnyOutput)
 }
 
-// The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+// maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
 func (o RollingUpdateDaemonSetPatchPtrOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v *RollingUpdateDaemonSetPatch) interface{} {
 		if v == nil {
@@ -5896,9 +6349,9 @@ func (o RollingUpdateDaemonSetPatchPtrOutput) MaxUnavailable() pulumi.AnyOutput 
 
 // Spec to control the desired behavior of rolling update.
 type RollingUpdateDeployment struct {
-	// The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+	// maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
 	MaxSurge interface{} `pulumi:"maxSurge"`
-	// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+	// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
 	MaxUnavailable interface{} `pulumi:"maxUnavailable"`
 }
 
@@ -5915,9 +6368,9 @@ type RollingUpdateDeploymentInput interface {
 
 // Spec to control the desired behavior of rolling update.
 type RollingUpdateDeploymentArgs struct {
-	// The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+	// maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
 	MaxSurge pulumi.Input `pulumi:"maxSurge"`
-	// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+	// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
 	MaxUnavailable pulumi.Input `pulumi:"maxUnavailable"`
 }
 
@@ -5999,12 +6452,12 @@ func (o RollingUpdateDeploymentOutput) ToRollingUpdateDeploymentPtrOutputWithCon
 	}).(RollingUpdateDeploymentPtrOutput)
 }
 
-// The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+// maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
 func (o RollingUpdateDeploymentOutput) MaxSurge() pulumi.AnyOutput {
 	return o.ApplyT(func(v RollingUpdateDeployment) interface{} { return v.MaxSurge }).(pulumi.AnyOutput)
 }
 
-// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
 func (o RollingUpdateDeploymentOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v RollingUpdateDeployment) interface{} { return v.MaxUnavailable }).(pulumi.AnyOutput)
 }
@@ -6033,7 +6486,7 @@ func (o RollingUpdateDeploymentPtrOutput) Elem() RollingUpdateDeploymentOutput {
 	}).(RollingUpdateDeploymentOutput)
 }
 
-// The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+// maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
 func (o RollingUpdateDeploymentPtrOutput) MaxSurge() pulumi.AnyOutput {
 	return o.ApplyT(func(v *RollingUpdateDeployment) interface{} {
 		if v == nil {
@@ -6043,7 +6496,7 @@ func (o RollingUpdateDeploymentPtrOutput) MaxSurge() pulumi.AnyOutput {
 	}).(pulumi.AnyOutput)
 }
 
-// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
 func (o RollingUpdateDeploymentPtrOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v *RollingUpdateDeployment) interface{} {
 		if v == nil {
@@ -6055,9 +6508,9 @@ func (o RollingUpdateDeploymentPtrOutput) MaxUnavailable() pulumi.AnyOutput {
 
 // Spec to control the desired behavior of rolling update.
 type RollingUpdateDeploymentPatch struct {
-	// The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+	// maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
 	MaxSurge interface{} `pulumi:"maxSurge"`
-	// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+	// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
 	MaxUnavailable interface{} `pulumi:"maxUnavailable"`
 }
 
@@ -6074,9 +6527,9 @@ type RollingUpdateDeploymentPatchInput interface {
 
 // Spec to control the desired behavior of rolling update.
 type RollingUpdateDeploymentPatchArgs struct {
-	// The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+	// maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
 	MaxSurge pulumi.Input `pulumi:"maxSurge"`
-	// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+	// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
 	MaxUnavailable pulumi.Input `pulumi:"maxUnavailable"`
 }
 
@@ -6158,12 +6611,12 @@ func (o RollingUpdateDeploymentPatchOutput) ToRollingUpdateDeploymentPatchPtrOut
 	}).(RollingUpdateDeploymentPatchPtrOutput)
 }
 
-// The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+// maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
 func (o RollingUpdateDeploymentPatchOutput) MaxSurge() pulumi.AnyOutput {
 	return o.ApplyT(func(v RollingUpdateDeploymentPatch) interface{} { return v.MaxSurge }).(pulumi.AnyOutput)
 }
 
-// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
 func (o RollingUpdateDeploymentPatchOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v RollingUpdateDeploymentPatch) interface{} { return v.MaxUnavailable }).(pulumi.AnyOutput)
 }
@@ -6192,7 +6645,7 @@ func (o RollingUpdateDeploymentPatchPtrOutput) Elem() RollingUpdateDeploymentPat
 	}).(RollingUpdateDeploymentPatchOutput)
 }
 
-// The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+// maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
 func (o RollingUpdateDeploymentPatchPtrOutput) MaxSurge() pulumi.AnyOutput {
 	return o.ApplyT(func(v *RollingUpdateDeploymentPatch) interface{} {
 		if v == nil {
@@ -6202,7 +6655,7 @@ func (o RollingUpdateDeploymentPatchPtrOutput) MaxSurge() pulumi.AnyOutput {
 	}).(pulumi.AnyOutput)
 }
 
-// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
 func (o RollingUpdateDeploymentPatchPtrOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v *RollingUpdateDeploymentPatch) interface{} {
 		if v == nil {
@@ -6214,9 +6667,9 @@ func (o RollingUpdateDeploymentPatchPtrOutput) MaxUnavailable() pulumi.AnyOutput
 
 // RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
 type RollingUpdateStatefulSetStrategy struct {
-	// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+	// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
 	MaxUnavailable interface{} `pulumi:"maxUnavailable"`
-	// Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+	// partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
 	Partition *int `pulumi:"partition"`
 }
 
@@ -6233,9 +6686,9 @@ type RollingUpdateStatefulSetStrategyInput interface {
 
 // RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
 type RollingUpdateStatefulSetStrategyArgs struct {
-	// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+	// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
 	MaxUnavailable pulumi.Input `pulumi:"maxUnavailable"`
-	// Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+	// partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
 	Partition pulumi.IntPtrInput `pulumi:"partition"`
 }
 
@@ -6317,12 +6770,12 @@ func (o RollingUpdateStatefulSetStrategyOutput) ToRollingUpdateStatefulSetStrate
 	}).(RollingUpdateStatefulSetStrategyPtrOutput)
 }
 
-// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
 func (o RollingUpdateStatefulSetStrategyOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v RollingUpdateStatefulSetStrategy) interface{} { return v.MaxUnavailable }).(pulumi.AnyOutput)
 }
 
-// Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+// partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
 func (o RollingUpdateStatefulSetStrategyOutput) Partition() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v RollingUpdateStatefulSetStrategy) *int { return v.Partition }).(pulumi.IntPtrOutput)
 }
@@ -6351,7 +6804,7 @@ func (o RollingUpdateStatefulSetStrategyPtrOutput) Elem() RollingUpdateStatefulS
 	}).(RollingUpdateStatefulSetStrategyOutput)
 }
 
-// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
 func (o RollingUpdateStatefulSetStrategyPtrOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v *RollingUpdateStatefulSetStrategy) interface{} {
 		if v == nil {
@@ -6361,7 +6814,7 @@ func (o RollingUpdateStatefulSetStrategyPtrOutput) MaxUnavailable() pulumi.AnyOu
 	}).(pulumi.AnyOutput)
 }
 
-// Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+// partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
 func (o RollingUpdateStatefulSetStrategyPtrOutput) Partition() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *RollingUpdateStatefulSetStrategy) *int {
 		if v == nil {
@@ -6373,9 +6826,9 @@ func (o RollingUpdateStatefulSetStrategyPtrOutput) Partition() pulumi.IntPtrOutp
 
 // RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
 type RollingUpdateStatefulSetStrategyPatch struct {
-	// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+	// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
 	MaxUnavailable interface{} `pulumi:"maxUnavailable"`
-	// Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+	// partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
 	Partition *int `pulumi:"partition"`
 }
 
@@ -6392,9 +6845,9 @@ type RollingUpdateStatefulSetStrategyPatchInput interface {
 
 // RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
 type RollingUpdateStatefulSetStrategyPatchArgs struct {
-	// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+	// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
 	MaxUnavailable pulumi.Input `pulumi:"maxUnavailable"`
-	// Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+	// partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
 	Partition pulumi.IntPtrInput `pulumi:"partition"`
 }
 
@@ -6476,12 +6929,12 @@ func (o RollingUpdateStatefulSetStrategyPatchOutput) ToRollingUpdateStatefulSetS
 	}).(RollingUpdateStatefulSetStrategyPatchPtrOutput)
 }
 
-// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
 func (o RollingUpdateStatefulSetStrategyPatchOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v RollingUpdateStatefulSetStrategyPatch) interface{} { return v.MaxUnavailable }).(pulumi.AnyOutput)
 }
 
-// Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+// partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
 func (o RollingUpdateStatefulSetStrategyPatchOutput) Partition() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v RollingUpdateStatefulSetStrategyPatch) *int { return v.Partition }).(pulumi.IntPtrOutput)
 }
@@ -6510,7 +6963,7 @@ func (o RollingUpdateStatefulSetStrategyPatchPtrOutput) Elem() RollingUpdateStat
 	}).(RollingUpdateStatefulSetStrategyPatchOutput)
 }
 
-// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+// maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
 func (o RollingUpdateStatefulSetStrategyPatchPtrOutput) MaxUnavailable() pulumi.AnyOutput {
 	return o.ApplyT(func(v *RollingUpdateStatefulSetStrategyPatch) interface{} {
 		if v == nil {
@@ -6520,7 +6973,7 @@ func (o RollingUpdateStatefulSetStrategyPatchPtrOutput) MaxUnavailable() pulumi.
 	}).(pulumi.AnyOutput)
 }
 
-// Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+// partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
 func (o RollingUpdateStatefulSetStrategyPatchPtrOutput) Partition() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *RollingUpdateStatefulSetStrategyPatch) *int {
 		if v == nil {
@@ -6553,11 +7006,11 @@ type StatefulSetType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Spec defines the desired identities of pods in this set.
+	// spec defines the desired identities of pods in this set.
 	Spec StatefulSetSpec `pulumi:"spec"`
-	// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+	// status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
 	Status *StatefulSetStatus `pulumi:"status"`
 }
 
@@ -6595,11 +7048,11 @@ type StatefulSetTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Spec defines the desired identities of pods in this set.
+	// spec defines the desired identities of pods in this set.
 	Spec StatefulSetSpecInput `pulumi:"spec"`
-	// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+	// status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
 	Status StatefulSetStatusPtrInput `pulumi:"status"`
 }
 
@@ -6682,17 +7135,17 @@ func (o StatefulSetTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o StatefulSetTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v StatefulSetType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Spec defines the desired identities of pods in this set.
+// spec defines the desired identities of pods in this set.
 func (o StatefulSetTypeOutput) Spec() StatefulSetSpecOutput {
 	return o.ApplyT(func(v StatefulSetType) StatefulSetSpec { return v.Spec }).(StatefulSetSpecOutput)
 }
 
-// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+// status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
 func (o StatefulSetTypeOutput) Status() StatefulSetStatusPtrOutput {
 	return o.ApplyT(func(v StatefulSetType) *StatefulSetStatus { return v.Status }).(StatefulSetStatusPtrOutput)
 }
@@ -6719,15 +7172,15 @@ func (o StatefulSetTypeArrayOutput) Index(i pulumi.IntInput) StatefulSetTypeOutp
 
 // StatefulSetCondition describes the state of a statefulset at a certain point.
 type StatefulSetCondition struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message *string `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status string `pulumi:"status"`
-	// Type of statefulset condition.
+	// type of statefulset condition.
 	Type string `pulumi:"type"`
 }
 
@@ -6744,15 +7197,15 @@ type StatefulSetConditionInput interface {
 
 // StatefulSetCondition describes the state of a statefulset at a certain point.
 type StatefulSetConditionArgs struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Type of statefulset condition.
+	// type of statefulset condition.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -6808,27 +7261,27 @@ func (o StatefulSetConditionOutput) ToStatefulSetConditionOutputWithContext(ctx 
 	return o
 }
 
-// Last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o StatefulSetConditionOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetCondition) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// A human readable message indicating details about the transition.
+// message is a human readable string indicating details about the transition.
 func (o StatefulSetConditionOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetCondition) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// The reason for the condition's last transition.
+// reason for the condition's last transition.
 func (o StatefulSetConditionOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetCondition) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Status of the condition, one of True, False, Unknown.
+// status of the condition, one of True, False, Unknown.
 func (o StatefulSetConditionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v StatefulSetCondition) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Type of statefulset condition.
+// type of statefulset condition.
 func (o StatefulSetConditionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v StatefulSetCondition) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -6855,15 +7308,15 @@ func (o StatefulSetConditionArrayOutput) Index(i pulumi.IntInput) StatefulSetCon
 
 // StatefulSetCondition describes the state of a statefulset at a certain point.
 type StatefulSetConditionPatch struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime *string `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message *string `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status *string `pulumi:"status"`
-	// Type of statefulset condition.
+	// type of statefulset condition.
 	Type *string `pulumi:"type"`
 }
 
@@ -6880,15 +7333,15 @@ type StatefulSetConditionPatchInput interface {
 
 // StatefulSetCondition describes the state of a statefulset at a certain point.
 type StatefulSetConditionPatchArgs struct {
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	LastTransitionTime pulumi.StringPtrInput `pulumi:"lastTransitionTime"`
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// Type of statefulset condition.
+	// type of statefulset condition.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -6944,27 +7397,27 @@ func (o StatefulSetConditionPatchOutput) ToStatefulSetConditionPatchOutputWithCo
 	return o
 }
 
-// Last time the condition transitioned from one status to another.
+// lastTransitionTime is the last time the condition transitioned from one status to another.
 func (o StatefulSetConditionPatchOutput) LastTransitionTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetConditionPatch) *string { return v.LastTransitionTime }).(pulumi.StringPtrOutput)
 }
 
-// A human readable message indicating details about the transition.
+// message is a human readable string indicating details about the transition.
 func (o StatefulSetConditionPatchOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetConditionPatch) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// The reason for the condition's last transition.
+// reason for the condition's last transition.
 func (o StatefulSetConditionPatchOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetConditionPatch) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// Status of the condition, one of True, False, Unknown.
+// status of the condition, one of True, False, Unknown.
 func (o StatefulSetConditionPatchOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetConditionPatch) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// Type of statefulset condition.
+// type of statefulset condition.
 func (o StatefulSetConditionPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetConditionPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -7410,11 +7863,11 @@ type StatefulSetPatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec defines the desired identities of pods in this set.
+	// spec defines the desired identities of pods in this set.
 	Spec *StatefulSetSpecPatch `pulumi:"spec"`
-	// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+	// status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
 	Status *StatefulSetStatusPatch `pulumi:"status"`
 }
 
@@ -7452,11 +7905,11 @@ type StatefulSetPatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Spec defines the desired identities of pods in this set.
+	// spec defines the desired identities of pods in this set.
 	Spec StatefulSetSpecPatchPtrInput `pulumi:"spec"`
-	// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+	// status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
 	Status StatefulSetStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -7514,26 +7967,26 @@ func (o StatefulSetPatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 func (o StatefulSetPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v StatefulSetPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec defines the desired identities of pods in this set.
+// spec defines the desired identities of pods in this set.
 func (o StatefulSetPatchTypeOutput) Spec() StatefulSetSpecPatchPtrOutput {
 	return o.ApplyT(func(v StatefulSetPatchType) *StatefulSetSpecPatch { return v.Spec }).(StatefulSetSpecPatchPtrOutput)
 }
 
-// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+// status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
 func (o StatefulSetPatchTypeOutput) Status() StatefulSetStatusPatchPtrOutput {
 	return o.ApplyT(func(v StatefulSetPatchType) *StatefulSetStatusPatch { return v.Status }).(StatefulSetStatusPatchPtrOutput)
 }
 
 // StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs created from the StatefulSet VolumeClaimTemplates.
 type StatefulSetPersistentVolumeClaimRetentionPolicy struct {
-	// WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+	// whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
 	WhenDeleted *string `pulumi:"whenDeleted"`
-	// WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+	// whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
 	WhenScaled *string `pulumi:"whenScaled"`
 }
 
@@ -7550,9 +8003,9 @@ type StatefulSetPersistentVolumeClaimRetentionPolicyInput interface {
 
 // StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs created from the StatefulSet VolumeClaimTemplates.
 type StatefulSetPersistentVolumeClaimRetentionPolicyArgs struct {
-	// WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+	// whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
 	WhenDeleted pulumi.StringPtrInput `pulumi:"whenDeleted"`
-	// WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+	// whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
 	WhenScaled pulumi.StringPtrInput `pulumi:"whenScaled"`
 }
 
@@ -7634,12 +8087,12 @@ func (o StatefulSetPersistentVolumeClaimRetentionPolicyOutput) ToStatefulSetPers
 	}).(StatefulSetPersistentVolumeClaimRetentionPolicyPtrOutput)
 }
 
-// WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+// whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
 func (o StatefulSetPersistentVolumeClaimRetentionPolicyOutput) WhenDeleted() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetPersistentVolumeClaimRetentionPolicy) *string { return v.WhenDeleted }).(pulumi.StringPtrOutput)
 }
 
-// WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+// whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
 func (o StatefulSetPersistentVolumeClaimRetentionPolicyOutput) WhenScaled() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetPersistentVolumeClaimRetentionPolicy) *string { return v.WhenScaled }).(pulumi.StringPtrOutput)
 }
@@ -7668,7 +8121,7 @@ func (o StatefulSetPersistentVolumeClaimRetentionPolicyPtrOutput) Elem() Statefu
 	}).(StatefulSetPersistentVolumeClaimRetentionPolicyOutput)
 }
 
-// WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+// whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
 func (o StatefulSetPersistentVolumeClaimRetentionPolicyPtrOutput) WhenDeleted() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatefulSetPersistentVolumeClaimRetentionPolicy) *string {
 		if v == nil {
@@ -7678,7 +8131,7 @@ func (o StatefulSetPersistentVolumeClaimRetentionPolicyPtrOutput) WhenDeleted() 
 	}).(pulumi.StringPtrOutput)
 }
 
-// WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+// whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
 func (o StatefulSetPersistentVolumeClaimRetentionPolicyPtrOutput) WhenScaled() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatefulSetPersistentVolumeClaimRetentionPolicy) *string {
 		if v == nil {
@@ -7690,9 +8143,9 @@ func (o StatefulSetPersistentVolumeClaimRetentionPolicyPtrOutput) WhenScaled() p
 
 // StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs created from the StatefulSet VolumeClaimTemplates.
 type StatefulSetPersistentVolumeClaimRetentionPolicyPatch struct {
-	// WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+	// whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
 	WhenDeleted *string `pulumi:"whenDeleted"`
-	// WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+	// whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
 	WhenScaled *string `pulumi:"whenScaled"`
 }
 
@@ -7709,9 +8162,9 @@ type StatefulSetPersistentVolumeClaimRetentionPolicyPatchInput interface {
 
 // StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs created from the StatefulSet VolumeClaimTemplates.
 type StatefulSetPersistentVolumeClaimRetentionPolicyPatchArgs struct {
-	// WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+	// whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
 	WhenDeleted pulumi.StringPtrInput `pulumi:"whenDeleted"`
-	// WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+	// whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
 	WhenScaled pulumi.StringPtrInput `pulumi:"whenScaled"`
 }
 
@@ -7793,12 +8246,12 @@ func (o StatefulSetPersistentVolumeClaimRetentionPolicyPatchOutput) ToStatefulSe
 	}).(StatefulSetPersistentVolumeClaimRetentionPolicyPatchPtrOutput)
 }
 
-// WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+// whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
 func (o StatefulSetPersistentVolumeClaimRetentionPolicyPatchOutput) WhenDeleted() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetPersistentVolumeClaimRetentionPolicyPatch) *string { return v.WhenDeleted }).(pulumi.StringPtrOutput)
 }
 
-// WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+// whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
 func (o StatefulSetPersistentVolumeClaimRetentionPolicyPatchOutput) WhenScaled() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetPersistentVolumeClaimRetentionPolicyPatch) *string { return v.WhenScaled }).(pulumi.StringPtrOutput)
 }
@@ -7827,7 +8280,7 @@ func (o StatefulSetPersistentVolumeClaimRetentionPolicyPatchPtrOutput) Elem() St
 	}).(StatefulSetPersistentVolumeClaimRetentionPolicyPatchOutput)
 }
 
-// WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+// whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
 func (o StatefulSetPersistentVolumeClaimRetentionPolicyPatchPtrOutput) WhenDeleted() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatefulSetPersistentVolumeClaimRetentionPolicyPatch) *string {
 		if v == nil {
@@ -7837,7 +8290,7 @@ func (o StatefulSetPersistentVolumeClaimRetentionPolicyPatchPtrOutput) WhenDelet
 	}).(pulumi.StringPtrOutput)
 }
 
-// WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+// whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
 func (o StatefulSetPersistentVolumeClaimRetentionPolicyPatchPtrOutput) WhenScaled() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatefulSetPersistentVolumeClaimRetentionPolicyPatch) *string {
 		if v == nil {
@@ -7849,7 +8302,7 @@ func (o StatefulSetPersistentVolumeClaimRetentionPolicyPatchPtrOutput) WhenScale
 
 // A StatefulSetSpec is the specification of a StatefulSet.
 type StatefulSetSpec struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 	MinReadySeconds *int `pulumi:"minReadySeconds"`
 	// ordinals controls the numbering of replica indices in a StatefulSet. The default ordinals behavior assigns a "0" index to the first replica and increments the index by one for each additional replica requested.
 	Ordinals *StatefulSetOrdinals `pulumi:"ordinals"`
@@ -7886,7 +8339,7 @@ type StatefulSetSpecInput interface {
 
 // A StatefulSetSpec is the specification of a StatefulSet.
 type StatefulSetSpecArgs struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 	MinReadySeconds pulumi.IntPtrInput `pulumi:"minReadySeconds"`
 	// ordinals controls the numbering of replica indices in a StatefulSet. The default ordinals behavior assigns a "0" index to the first replica and increments the index by one for each additional replica requested.
 	Ordinals StatefulSetOrdinalsPtrInput `pulumi:"ordinals"`
@@ -7937,7 +8390,7 @@ func (o StatefulSetSpecOutput) ToStatefulSetSpecOutputWithContext(ctx context.Co
 	return o
 }
 
-// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 func (o StatefulSetSpecOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StatefulSetSpec) *int { return v.MinReadySeconds }).(pulumi.IntPtrOutput)
 }
@@ -7996,7 +8449,7 @@ func (o StatefulSetSpecOutput) VolumeClaimTemplates() corev1.PersistentVolumeCla
 
 // A StatefulSetSpec is the specification of a StatefulSet.
 type StatefulSetSpecPatch struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 	MinReadySeconds *int `pulumi:"minReadySeconds"`
 	// ordinals controls the numbering of replica indices in a StatefulSet. The default ordinals behavior assigns a "0" index to the first replica and increments the index by one for each additional replica requested.
 	Ordinals *StatefulSetOrdinalsPatch `pulumi:"ordinals"`
@@ -8033,7 +8486,7 @@ type StatefulSetSpecPatchInput interface {
 
 // A StatefulSetSpec is the specification of a StatefulSet.
 type StatefulSetSpecPatchArgs struct {
-	// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 	MinReadySeconds pulumi.IntPtrInput `pulumi:"minReadySeconds"`
 	// ordinals controls the numbering of replica indices in a StatefulSet. The default ordinals behavior assigns a "0" index to the first replica and increments the index by one for each additional replica requested.
 	Ordinals StatefulSetOrdinalsPatchPtrInput `pulumi:"ordinals"`
@@ -8135,7 +8588,7 @@ func (o StatefulSetSpecPatchOutput) ToStatefulSetSpecPatchPtrOutputWithContext(c
 	}).(StatefulSetSpecPatchPtrOutput)
 }
 
-// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 func (o StatefulSetSpecPatchOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StatefulSetSpecPatch) *int { return v.MinReadySeconds }).(pulumi.IntPtrOutput)
 }
@@ -8216,7 +8669,7 @@ func (o StatefulSetSpecPatchPtrOutput) Elem() StatefulSetSpecPatchOutput {
 	}).(StatefulSetSpecPatchOutput)
 }
 
-// Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
 func (o StatefulSetSpecPatchPtrOutput) MinReadySeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *StatefulSetSpecPatch) *int {
 		if v == nil {
@@ -8328,11 +8781,11 @@ func (o StatefulSetSpecPatchPtrOutput) VolumeClaimTemplates() corev1.PersistentV
 
 // StatefulSetStatus represents the current state of a StatefulSet.
 type StatefulSetStatus struct {
-	// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+	// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
 	AvailableReplicas *int `pulumi:"availableReplicas"`
 	// collisionCount is the count of hash collisions for the StatefulSet. The StatefulSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 	CollisionCount *int `pulumi:"collisionCount"`
-	// Represents the latest available observations of a statefulset's current state.
+	// conditions lists the latest available observations of a StatefulSet's current state.
 	Conditions []StatefulSetCondition `pulumi:"conditions"`
 	// currentReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by currentRevision.
 	CurrentReplicas *int `pulumi:"currentReplicas"`
@@ -8344,7 +8797,7 @@ type StatefulSetStatus struct {
 	ReadyReplicas *int `pulumi:"readyReplicas"`
 	// replicas is the number of Pods created by the StatefulSet controller.
 	Replicas int `pulumi:"replicas"`
-	// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+	// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
 	UpdateRevision *string `pulumi:"updateRevision"`
 	// updatedReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by updateRevision.
 	UpdatedReplicas *int `pulumi:"updatedReplicas"`
@@ -8363,11 +8816,11 @@ type StatefulSetStatusInput interface {
 
 // StatefulSetStatus represents the current state of a StatefulSet.
 type StatefulSetStatusArgs struct {
-	// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+	// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
 	AvailableReplicas pulumi.IntPtrInput `pulumi:"availableReplicas"`
 	// collisionCount is the count of hash collisions for the StatefulSet. The StatefulSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 	CollisionCount pulumi.IntPtrInput `pulumi:"collisionCount"`
-	// Represents the latest available observations of a statefulset's current state.
+	// conditions lists the latest available observations of a StatefulSet's current state.
 	Conditions StatefulSetConditionArrayInput `pulumi:"conditions"`
 	// currentReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by currentRevision.
 	CurrentReplicas pulumi.IntPtrInput `pulumi:"currentReplicas"`
@@ -8379,7 +8832,7 @@ type StatefulSetStatusArgs struct {
 	ReadyReplicas pulumi.IntPtrInput `pulumi:"readyReplicas"`
 	// replicas is the number of Pods created by the StatefulSet controller.
 	Replicas pulumi.IntInput `pulumi:"replicas"`
-	// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+	// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
 	UpdateRevision pulumi.StringPtrInput `pulumi:"updateRevision"`
 	// updatedReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by updateRevision.
 	UpdatedReplicas pulumi.IntPtrInput `pulumi:"updatedReplicas"`
@@ -8463,7 +8916,7 @@ func (o StatefulSetStatusOutput) ToStatefulSetStatusPtrOutputWithContext(ctx con
 	}).(StatefulSetStatusPtrOutput)
 }
 
-// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
 func (o StatefulSetStatusOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StatefulSetStatus) *int { return v.AvailableReplicas }).(pulumi.IntPtrOutput)
 }
@@ -8473,7 +8926,7 @@ func (o StatefulSetStatusOutput) CollisionCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StatefulSetStatus) *int { return v.CollisionCount }).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a statefulset's current state.
+// conditions lists the latest available observations of a StatefulSet's current state.
 func (o StatefulSetStatusOutput) Conditions() StatefulSetConditionArrayOutput {
 	return o.ApplyT(func(v StatefulSetStatus) []StatefulSetCondition { return v.Conditions }).(StatefulSetConditionArrayOutput)
 }
@@ -8503,7 +8956,7 @@ func (o StatefulSetStatusOutput) Replicas() pulumi.IntOutput {
 	return o.ApplyT(func(v StatefulSetStatus) int { return v.Replicas }).(pulumi.IntOutput)
 }
 
-// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
 func (o StatefulSetStatusOutput) UpdateRevision() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetStatus) *string { return v.UpdateRevision }).(pulumi.StringPtrOutput)
 }
@@ -8537,7 +8990,7 @@ func (o StatefulSetStatusPtrOutput) Elem() StatefulSetStatusOutput {
 	}).(StatefulSetStatusOutput)
 }
 
-// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
 func (o StatefulSetStatusPtrOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *StatefulSetStatus) *int {
 		if v == nil {
@@ -8557,7 +9010,7 @@ func (o StatefulSetStatusPtrOutput) CollisionCount() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a statefulset's current state.
+// conditions lists the latest available observations of a StatefulSet's current state.
 func (o StatefulSetStatusPtrOutput) Conditions() StatefulSetConditionArrayOutput {
 	return o.ApplyT(func(v *StatefulSetStatus) []StatefulSetCondition {
 		if v == nil {
@@ -8617,7 +9070,7 @@ func (o StatefulSetStatusPtrOutput) Replicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
 func (o StatefulSetStatusPtrOutput) UpdateRevision() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatefulSetStatus) *string {
 		if v == nil {
@@ -8639,11 +9092,11 @@ func (o StatefulSetStatusPtrOutput) UpdatedReplicas() pulumi.IntPtrOutput {
 
 // StatefulSetStatus represents the current state of a StatefulSet.
 type StatefulSetStatusPatch struct {
-	// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+	// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
 	AvailableReplicas *int `pulumi:"availableReplicas"`
 	// collisionCount is the count of hash collisions for the StatefulSet. The StatefulSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 	CollisionCount *int `pulumi:"collisionCount"`
-	// Represents the latest available observations of a statefulset's current state.
+	// conditions lists the latest available observations of a StatefulSet's current state.
 	Conditions []StatefulSetConditionPatch `pulumi:"conditions"`
 	// currentReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by currentRevision.
 	CurrentReplicas *int `pulumi:"currentReplicas"`
@@ -8655,7 +9108,7 @@ type StatefulSetStatusPatch struct {
 	ReadyReplicas *int `pulumi:"readyReplicas"`
 	// replicas is the number of Pods created by the StatefulSet controller.
 	Replicas *int `pulumi:"replicas"`
-	// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+	// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
 	UpdateRevision *string `pulumi:"updateRevision"`
 	// updatedReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by updateRevision.
 	UpdatedReplicas *int `pulumi:"updatedReplicas"`
@@ -8674,11 +9127,11 @@ type StatefulSetStatusPatchInput interface {
 
 // StatefulSetStatus represents the current state of a StatefulSet.
 type StatefulSetStatusPatchArgs struct {
-	// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+	// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
 	AvailableReplicas pulumi.IntPtrInput `pulumi:"availableReplicas"`
 	// collisionCount is the count of hash collisions for the StatefulSet. The StatefulSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
 	CollisionCount pulumi.IntPtrInput `pulumi:"collisionCount"`
-	// Represents the latest available observations of a statefulset's current state.
+	// conditions lists the latest available observations of a StatefulSet's current state.
 	Conditions StatefulSetConditionPatchArrayInput `pulumi:"conditions"`
 	// currentReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by currentRevision.
 	CurrentReplicas pulumi.IntPtrInput `pulumi:"currentReplicas"`
@@ -8690,7 +9143,7 @@ type StatefulSetStatusPatchArgs struct {
 	ReadyReplicas pulumi.IntPtrInput `pulumi:"readyReplicas"`
 	// replicas is the number of Pods created by the StatefulSet controller.
 	Replicas pulumi.IntPtrInput `pulumi:"replicas"`
-	// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+	// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
 	UpdateRevision pulumi.StringPtrInput `pulumi:"updateRevision"`
 	// updatedReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by updateRevision.
 	UpdatedReplicas pulumi.IntPtrInput `pulumi:"updatedReplicas"`
@@ -8774,7 +9227,7 @@ func (o StatefulSetStatusPatchOutput) ToStatefulSetStatusPatchPtrOutputWithConte
 	}).(StatefulSetStatusPatchPtrOutput)
 }
 
-// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
 func (o StatefulSetStatusPatchOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StatefulSetStatusPatch) *int { return v.AvailableReplicas }).(pulumi.IntPtrOutput)
 }
@@ -8784,7 +9237,7 @@ func (o StatefulSetStatusPatchOutput) CollisionCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StatefulSetStatusPatch) *int { return v.CollisionCount }).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a statefulset's current state.
+// conditions lists the latest available observations of a StatefulSet's current state.
 func (o StatefulSetStatusPatchOutput) Conditions() StatefulSetConditionPatchArrayOutput {
 	return o.ApplyT(func(v StatefulSetStatusPatch) []StatefulSetConditionPatch { return v.Conditions }).(StatefulSetConditionPatchArrayOutput)
 }
@@ -8814,7 +9267,7 @@ func (o StatefulSetStatusPatchOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StatefulSetStatusPatch) *int { return v.Replicas }).(pulumi.IntPtrOutput)
 }
 
-// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
 func (o StatefulSetStatusPatchOutput) UpdateRevision() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetStatusPatch) *string { return v.UpdateRevision }).(pulumi.StringPtrOutput)
 }
@@ -8848,7 +9301,7 @@ func (o StatefulSetStatusPatchPtrOutput) Elem() StatefulSetStatusPatchOutput {
 	}).(StatefulSetStatusPatchOutput)
 }
 
-// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+// availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
 func (o StatefulSetStatusPatchPtrOutput) AvailableReplicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *StatefulSetStatusPatch) *int {
 		if v == nil {
@@ -8868,7 +9321,7 @@ func (o StatefulSetStatusPatchPtrOutput) CollisionCount() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Represents the latest available observations of a statefulset's current state.
+// conditions lists the latest available observations of a StatefulSet's current state.
 func (o StatefulSetStatusPatchPtrOutput) Conditions() StatefulSetConditionPatchArrayOutput {
 	return o.ApplyT(func(v *StatefulSetStatusPatch) []StatefulSetConditionPatch {
 		if v == nil {
@@ -8928,7 +9381,7 @@ func (o StatefulSetStatusPatchPtrOutput) Replicas() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
 func (o StatefulSetStatusPatchPtrOutput) UpdateRevision() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatefulSetStatusPatch) *string {
 		if v == nil {
@@ -8950,9 +9403,9 @@ func (o StatefulSetStatusPatchPtrOutput) UpdatedReplicas() pulumi.IntPtrOutput {
 
 // StatefulSetUpdateStrategy indicates the strategy that the StatefulSet controller will use to perform updates. It includes any additional parameters necessary to perform the update for the indicated strategy.
 type StatefulSetUpdateStrategy struct {
-	// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+	// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
 	RollingUpdate *RollingUpdateStatefulSetStrategy `pulumi:"rollingUpdate"`
-	// Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+	// type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
 	Type *string `pulumi:"type"`
 }
 
@@ -8969,9 +9422,9 @@ type StatefulSetUpdateStrategyInput interface {
 
 // StatefulSetUpdateStrategy indicates the strategy that the StatefulSet controller will use to perform updates. It includes any additional parameters necessary to perform the update for the indicated strategy.
 type StatefulSetUpdateStrategyArgs struct {
-	// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+	// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
 	RollingUpdate RollingUpdateStatefulSetStrategyPtrInput `pulumi:"rollingUpdate"`
-	// Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+	// type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -9053,12 +9506,12 @@ func (o StatefulSetUpdateStrategyOutput) ToStatefulSetUpdateStrategyPtrOutputWit
 	}).(StatefulSetUpdateStrategyPtrOutput)
 }
 
-// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
 func (o StatefulSetUpdateStrategyOutput) RollingUpdate() RollingUpdateStatefulSetStrategyPtrOutput {
 	return o.ApplyT(func(v StatefulSetUpdateStrategy) *RollingUpdateStatefulSetStrategy { return v.RollingUpdate }).(RollingUpdateStatefulSetStrategyPtrOutput)
 }
 
-// Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+// type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
 func (o StatefulSetUpdateStrategyOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetUpdateStrategy) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -9087,7 +9540,7 @@ func (o StatefulSetUpdateStrategyPtrOutput) Elem() StatefulSetUpdateStrategyOutp
 	}).(StatefulSetUpdateStrategyOutput)
 }
 
-// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
 func (o StatefulSetUpdateStrategyPtrOutput) RollingUpdate() RollingUpdateStatefulSetStrategyPtrOutput {
 	return o.ApplyT(func(v *StatefulSetUpdateStrategy) *RollingUpdateStatefulSetStrategy {
 		if v == nil {
@@ -9097,7 +9550,7 @@ func (o StatefulSetUpdateStrategyPtrOutput) RollingUpdate() RollingUpdateStatefu
 	}).(RollingUpdateStatefulSetStrategyPtrOutput)
 }
 
-// Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+// type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
 func (o StatefulSetUpdateStrategyPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatefulSetUpdateStrategy) *string {
 		if v == nil {
@@ -9109,9 +9562,9 @@ func (o StatefulSetUpdateStrategyPtrOutput) Type() pulumi.StringPtrOutput {
 
 // StatefulSetUpdateStrategy indicates the strategy that the StatefulSet controller will use to perform updates. It includes any additional parameters necessary to perform the update for the indicated strategy.
 type StatefulSetUpdateStrategyPatch struct {
-	// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+	// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
 	RollingUpdate *RollingUpdateStatefulSetStrategyPatch `pulumi:"rollingUpdate"`
-	// Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+	// type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
 	Type *string `pulumi:"type"`
 }
 
@@ -9128,9 +9581,9 @@ type StatefulSetUpdateStrategyPatchInput interface {
 
 // StatefulSetUpdateStrategy indicates the strategy that the StatefulSet controller will use to perform updates. It includes any additional parameters necessary to perform the update for the indicated strategy.
 type StatefulSetUpdateStrategyPatchArgs struct {
-	// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+	// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
 	RollingUpdate RollingUpdateStatefulSetStrategyPatchPtrInput `pulumi:"rollingUpdate"`
-	// Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+	// type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -9212,12 +9665,12 @@ func (o StatefulSetUpdateStrategyPatchOutput) ToStatefulSetUpdateStrategyPatchPt
 	}).(StatefulSetUpdateStrategyPatchPtrOutput)
 }
 
-// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
 func (o StatefulSetUpdateStrategyPatchOutput) RollingUpdate() RollingUpdateStatefulSetStrategyPatchPtrOutput {
 	return o.ApplyT(func(v StatefulSetUpdateStrategyPatch) *RollingUpdateStatefulSetStrategyPatch { return v.RollingUpdate }).(RollingUpdateStatefulSetStrategyPatchPtrOutput)
 }
 
-// Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+// type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
 func (o StatefulSetUpdateStrategyPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StatefulSetUpdateStrategyPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -9246,7 +9699,7 @@ func (o StatefulSetUpdateStrategyPatchPtrOutput) Elem() StatefulSetUpdateStrateg
 	}).(StatefulSetUpdateStrategyPatchOutput)
 }
 
-// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
 func (o StatefulSetUpdateStrategyPatchPtrOutput) RollingUpdate() RollingUpdateStatefulSetStrategyPatchPtrOutput {
 	return o.ApplyT(func(v *StatefulSetUpdateStrategyPatch) *RollingUpdateStatefulSetStrategyPatch {
 		if v == nil {
@@ -9256,7 +9709,7 @@ func (o StatefulSetUpdateStrategyPatchPtrOutput) RollingUpdate() RollingUpdateSt
 	}).(RollingUpdateStatefulSetStrategyPatchPtrOutput)
 }
 
-// Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+// type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
 func (o StatefulSetUpdateStrategyPatchPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StatefulSetUpdateStrategyPatch) *string {
 		if v == nil {
@@ -9298,6 +9751,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentConditionPatchArrayInput)(nil)).Elem(), DeploymentConditionPatchArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentListTypeInput)(nil)).Elem(), DeploymentListTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentPatchTypeInput)(nil)).Elem(), DeploymentPatchTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentSchedulingConfigurationInput)(nil)).Elem(), DeploymentSchedulingConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentSchedulingConfigurationPtrInput)(nil)).Elem(), DeploymentSchedulingConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentSchedulingConfigurationPatchInput)(nil)).Elem(), DeploymentSchedulingConfigurationPatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentSchedulingConfigurationPatchPtrInput)(nil)).Elem(), DeploymentSchedulingConfigurationPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentSpecInput)(nil)).Elem(), DeploymentSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentSpecPatchInput)(nil)).Elem(), DeploymentSpecPatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentSpecPatchPtrInput)(nil)).Elem(), DeploymentSpecPatchArgs{})
@@ -9394,6 +9851,10 @@ func init() {
 	pulumi.RegisterOutputType(DeploymentConditionPatchArrayOutput{})
 	pulumi.RegisterOutputType(DeploymentListTypeOutput{})
 	pulumi.RegisterOutputType(DeploymentPatchTypeOutput{})
+	pulumi.RegisterOutputType(DeploymentSchedulingConfigurationOutput{})
+	pulumi.RegisterOutputType(DeploymentSchedulingConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(DeploymentSchedulingConfigurationPatchOutput{})
+	pulumi.RegisterOutputType(DeploymentSchedulingConfigurationPatchPtrOutput{})
 	pulumi.RegisterOutputType(DeploymentSpecOutput{})
 	pulumi.RegisterOutputType(DeploymentSpecPatchOutput{})
 	pulumi.RegisterOutputType(DeploymentSpecPatchPtrOutput{})

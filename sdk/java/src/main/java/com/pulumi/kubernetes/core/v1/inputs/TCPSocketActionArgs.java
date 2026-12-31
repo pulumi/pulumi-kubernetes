@@ -23,14 +23,14 @@ public final class TCPSocketActionArgs extends com.pulumi.resources.ResourceArgs
     public static final TCPSocketActionArgs Empty = new TCPSocketActionArgs();
 
     /**
-     * Optional: Host name to connect to, defaults to the pod IP.
+     * host is the optional host name to connect to, defaults to the pod IP.
      * 
      */
     @Import(name="host")
     private @Nullable Output<String> host;
 
     /**
-     * @return Optional: Host name to connect to, defaults to the pod IP.
+     * @return host is the optional host name to connect to, defaults to the pod IP.
      * 
      */
     public Optional<Output<String>> host() {
@@ -38,14 +38,14 @@ public final class TCPSocketActionArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+     * port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
      * 
      */
     @Import(name="port", required=true)
     private Output<Either<Integer,String>> port;
 
     /**
-     * @return Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+     * @return port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
      * 
      */
     public Output<Either<Integer,String>> port() {
@@ -78,7 +78,7 @@ public final class TCPSocketActionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param host Optional: Host name to connect to, defaults to the pod IP.
+         * @param host host is the optional host name to connect to, defaults to the pod IP.
          * 
          * @return builder
          * 
@@ -89,7 +89,7 @@ public final class TCPSocketActionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param host Optional: Host name to connect to, defaults to the pod IP.
+         * @param host host is the optional host name to connect to, defaults to the pod IP.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class TCPSocketActionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class TCPSocketActionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class TCPSocketActionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class TCPSocketActionArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+         * @param port port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
          * 
          * @return builder
          * 

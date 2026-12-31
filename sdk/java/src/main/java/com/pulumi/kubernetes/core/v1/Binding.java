@@ -15,7 +15,7 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+ * Binding assigns a pod to a node.
  * 
  */
 @ResourceType(type="kubernetes:core/v1:Binding")
@@ -49,28 +49,28 @@ public class Binding extends com.pulumi.resources.CustomResource {
         return this.kind;
     }
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * The target object that you want to bind to the standard object.
+     * target is the node that you want to bind the pod to.
      * 
      */
     @Export(name="target", refs={ObjectReference.class}, tree="[0]")
     private Output<ObjectReference> target;
 
     /**
-     * @return The target object that you want to bind to the standard object.
+     * @return target is the node that you want to bind the pod to.
      * 
      */
     public Output<ObjectReference> target() {

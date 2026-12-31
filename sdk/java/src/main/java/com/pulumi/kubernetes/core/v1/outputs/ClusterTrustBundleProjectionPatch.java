@@ -15,74 +15,74 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ClusterTrustBundleProjectionPatch {
     /**
-     * @return Select all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
+     * @return labelSelector selects all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
      * 
      */
     private @Nullable LabelSelectorPatch labelSelector;
     /**
-     * @return Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
+     * @return name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
      * 
      */
     private @Nullable String name;
     /**
-     * @return If true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
+     * @return optional indicates that if true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
      * 
      */
     private @Nullable Boolean optional;
     /**
-     * @return Relative path from the volume root to write the bundle.
+     * @return path is the relative path from the volume root to write the bundle.
      * 
      */
     private @Nullable String path;
     /**
-     * @return Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
+     * @return signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
      * 
      */
     private @Nullable String signerName;
     /**
-     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     private @Nullable Integer user;
 
     private ClusterTrustBundleProjectionPatch() {}
     /**
-     * @return Select all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
+     * @return labelSelector selects all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as &#34;match nothing&#34;.  If set but empty, interpreted as &#34;match everything&#34;.
      * 
      */
     public Optional<LabelSelectorPatch> labelSelector() {
         return Optional.ofNullable(this.labelSelector);
     }
     /**
-     * @return Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
+     * @return name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return If true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
+     * @return optional indicates that if true, don&#39;t block pod startup if the referenced ClusterTrustBundle(s) aren&#39;t available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
      * 
      */
     public Optional<Boolean> optional() {
         return Optional.ofNullable(this.optional);
     }
     /**
-     * @return Relative path from the volume root to write the bundle.
+     * @return path is the relative path from the volume root to write the bundle.
      * 
      */
     public Optional<String> path() {
         return Optional.ofNullable(this.path);
     }
     /**
-     * @return Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
+     * @return signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
      * 
      */
     public Optional<String> signerName() {
         return Optional.ofNullable(this.signerName);
     }
     /**
-     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     public Optional<Integer> user() {

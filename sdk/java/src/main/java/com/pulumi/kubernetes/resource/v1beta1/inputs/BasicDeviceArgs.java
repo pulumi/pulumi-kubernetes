@@ -10,7 +10,6 @@ import com.pulumi.kubernetes.resource.v1beta1.inputs.DeviceAttributeArgs;
 import com.pulumi.kubernetes.resource.v1beta1.inputs.DeviceCapacityArgs;
 import com.pulumi.kubernetes.resource.v1beta1.inputs.DeviceCounterConsumptionArgs;
 import com.pulumi.kubernetes.resource.v1beta1.inputs.DeviceTaintArgs;
-import com.pulumi.kubernetes.resource.v1beta1.inputs.NodeAllocatableResourceArgs;
 import com.pulumi.kubernetes.resource.v1beta1.inputs.NodeAllocatableResourceMappingArgs;
 import java.lang.Boolean;
 import java.lang.String;
@@ -93,7 +92,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
      * 
      * The conditions must be a valid condition type string.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     @Import(name="bindingConditions")
@@ -106,7 +105,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
      * 
      * The conditions must be a valid condition type string.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     public Optional<Output<List<String>>> bindingConditions() {
@@ -120,7 +119,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
      * 
      * The conditions must be a valid condition type string.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     @Import(name="bindingFailureConditions")
@@ -133,7 +132,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
      * 
      * The conditions must be a valid condition type string.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     public Optional<Output<List<String>>> bindingFailureConditions() {
@@ -143,7 +142,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     @Import(name="bindsToNode")
@@ -152,7 +151,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     public Optional<Output<Boolean>> bindsToNode() {
@@ -217,21 +216,6 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
-     * 
-     */
-    @Import(name="nodeAllocatableResources")
-    private @Nullable Output<Map<String,NodeAllocatableResourceArgs>> nodeAllocatableResources;
-
-    /**
-     * @return NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
-     * 
-     */
-    public Optional<Output<Map<String,NodeAllocatableResourceArgs>>> nodeAllocatableResources() {
-        return Optional.ofNullable(this.nodeAllocatableResources);
-    }
-
-    /**
      * NodeName identifies the node where the device is available.
      * 
      * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
@@ -278,7 +262,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
      * 
      * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
      * 
-     * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+     * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
      * 
      */
     @Import(name="taints")
@@ -289,7 +273,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
      * 
      * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
      * 
-     * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+     * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
      * 
      */
     public Optional<Output<List<DeviceTaintArgs>>> taints() {
@@ -308,7 +292,6 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
         this.capacity = $.capacity;
         this.consumesCounters = $.consumesCounters;
         this.nodeAllocatableResourceMappings = $.nodeAllocatableResourceMappings;
-        this.nodeAllocatableResources = $.nodeAllocatableResources;
         this.nodeName = $.nodeName;
         this.nodeSelector = $.nodeSelector;
         this.taints = $.taints;
@@ -414,7 +397,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * The conditions must be a valid condition type string.
          * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -431,7 +414,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * The conditions must be a valid condition type string.
          * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -447,7 +430,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * The conditions must be a valid condition type string.
          * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -463,7 +446,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * The conditions must be a valid condition type string.
          * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -480,7 +463,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * The conditions must be a valid condition type string.
          * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -496,7 +479,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * The conditions must be a valid condition type string.
          * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -508,7 +491,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param bindsToNode BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
          * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -521,7 +504,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param bindsToNode BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
          * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+         * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
          * 
          * @return builder
          * 
@@ -620,27 +603,6 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeAllocatableResources NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder nodeAllocatableResources(@Nullable Output<Map<String,NodeAllocatableResourceArgs>> nodeAllocatableResources) {
-            $.nodeAllocatableResources = nodeAllocatableResources;
-            return this;
-        }
-
-        /**
-         * @param nodeAllocatableResources NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include &#34;cpu&#34;, &#34;memory&#34;, &#34;ephemeral-storage&#34;, and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., &#34;cpu&#34;, &#34;memory&#34;). Extended resource names are not permitted as keys.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder nodeAllocatableResources(Map<String,NodeAllocatableResourceArgs> nodeAllocatableResources) {
-            return nodeAllocatableResources(Output.of(nodeAllocatableResources));
-        }
-
-        /**
          * @param nodeName NodeName identifies the node where the device is available.
          * 
          * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
@@ -699,7 +661,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
          * 
-         * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+         * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
          * 
          * @return builder
          * 
@@ -714,7 +676,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
          * 
-         * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+         * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
          * 
          * @return builder
          * 
@@ -728,7 +690,7 @@ public final class BasicDeviceArgs extends com.pulumi.resources.ResourceArgs {
          * 
          * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
          * 
-         * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+         * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
          * 
          * @return builder
          * 

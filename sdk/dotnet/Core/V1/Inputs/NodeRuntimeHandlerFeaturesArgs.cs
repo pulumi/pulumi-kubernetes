@@ -16,13 +16,19 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class NodeRuntimeHandlerFeaturesArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
+        /// cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.
+        /// </summary>
+        [Input("cgroupNamespaces")]
+        public Input<bool>? CgroupNamespaces { get; set; }
+
+        /// <summary>
+        /// recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
         /// </summary>
         [Input("recursiveReadOnlyMounts")]
         public Input<bool>? RecursiveReadOnlyMounts { get; set; }
 
         /// <summary>
-        /// UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+        /// userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
         /// </summary>
         [Input("userNamespaces")]
         public Input<bool>? UserNamespaces { get; set; }

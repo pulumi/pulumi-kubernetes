@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class TopologySelectorTermPatch {
     /**
-     * @return A list of topology selector requirements by labels.
+     * @return matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
      * 
      */
     private @Nullable List<TopologySelectorLabelRequirementPatch> matchLabelExpressions;
 
     private TopologySelectorTermPatch() {}
     /**
-     * @return A list of topology selector requirements by labels.
+     * @return matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
      * 
      */
     public List<TopologySelectorLabelRequirementPatch> matchLabelExpressions() {

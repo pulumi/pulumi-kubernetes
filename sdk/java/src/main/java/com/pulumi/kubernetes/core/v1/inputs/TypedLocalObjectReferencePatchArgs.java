@@ -20,14 +20,14 @@ public final class TypedLocalObjectReferencePatchArgs extends com.pulumi.resourc
     public static final TypedLocalObjectReferencePatchArgs Empty = new TypedLocalObjectReferencePatchArgs();
 
     /**
-     * APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+     * apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
      * 
      */
     @Import(name="apiGroup")
     private @Nullable Output<String> apiGroup;
 
     /**
-     * @return APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+     * @return apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
      * 
      */
     public Optional<Output<String>> apiGroup() {
@@ -35,14 +35,14 @@ public final class TypedLocalObjectReferencePatchArgs extends com.pulumi.resourc
     }
 
     /**
-     * Kind is the type of resource being referenced
+     * kind is the type of resource being referenced
      * 
      */
     @Import(name="kind")
     private @Nullable Output<String> kind;
 
     /**
-     * @return Kind is the type of resource being referenced
+     * @return kind is the type of resource being referenced
      * 
      */
     public Optional<Output<String>> kind() {
@@ -50,14 +50,14 @@ public final class TypedLocalObjectReferencePatchArgs extends com.pulumi.resourc
     }
 
     /**
-     * Name is the name of resource being referenced
+     * name is the name of resource being referenced
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name is the name of resource being referenced
+     * @return name is the name of resource being referenced
      * 
      */
     public Optional<Output<String>> name() {
@@ -91,7 +91,7 @@ public final class TypedLocalObjectReferencePatchArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param apiGroup APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+         * @param apiGroup apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class TypedLocalObjectReferencePatchArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param apiGroup APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+         * @param apiGroup apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
          * 
          * @return builder
          * 
@@ -112,7 +112,7 @@ public final class TypedLocalObjectReferencePatchArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param kind Kind is the type of resource being referenced
+         * @param kind kind is the type of resource being referenced
          * 
          * @return builder
          * 
@@ -123,7 +123,7 @@ public final class TypedLocalObjectReferencePatchArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param kind Kind is the type of resource being referenced
+         * @param kind kind is the type of resource being referenced
          * 
          * @return builder
          * 
@@ -133,7 +133,7 @@ public final class TypedLocalObjectReferencePatchArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param name Name is the name of resource being referenced
+         * @param name name is the name of resource being referenced
          * 
          * @return builder
          * 
@@ -144,7 +144,7 @@ public final class TypedLocalObjectReferencePatchArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param name Name is the name of resource being referenced
+         * @param name name is the name of resource being referenced
          * 
          * @return builder
          * 

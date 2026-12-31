@@ -4764,17 +4764,17 @@ func (o DeviceSelectorPatchArrayOutput) Index(i pulumi.IntInput) DeviceSelectorP
 
 // The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 type DeviceTaint struct {
-	// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+	// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 	//
 	// Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 	Effect string `pulumi:"effect"`
-	// The taint key to be applied to a device. Must be a label name.
+	// key is the taint key to be applied to a device. Must be a label name.
 	Key string `pulumi:"key"`
-	// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+	// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 	//
 	// In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 	TimeAdded *string `pulumi:"timeAdded"`
-	// The taint value corresponding to the taint key. Must be a label value.
+	// value is the taint value corresponding to the taint key. Must be a label value.
 	Value *string `pulumi:"value"`
 }
 
@@ -4791,17 +4791,17 @@ type DeviceTaintInput interface {
 
 // The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 type DeviceTaintArgs struct {
-	// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+	// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 	//
 	// Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 	Effect pulumi.StringInput `pulumi:"effect"`
-	// The taint key to be applied to a device. Must be a label name.
+	// key is the taint key to be applied to a device. Must be a label name.
 	Key pulumi.StringInput `pulumi:"key"`
-	// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+	// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 	//
 	// In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 	TimeAdded pulumi.StringPtrInput `pulumi:"timeAdded"`
-	// The taint value corresponding to the taint key. Must be a label value.
+	// value is the taint value corresponding to the taint key. Must be a label value.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -4832,43 +4832,43 @@ func (o DeviceTaintOutput) ToDeviceTaintOutputWithContext(ctx context.Context) D
 	return o
 }
 
-// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 //
 // Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 func (o DeviceTaintOutput) Effect() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceTaint) string { return v.Effect }).(pulumi.StringOutput)
 }
 
-// The taint key to be applied to a device. Must be a label name.
+// key is the taint key to be applied to a device. Must be a label name.
 func (o DeviceTaintOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v DeviceTaint) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 //
 // In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 func (o DeviceTaintOutput) TimeAdded() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaint) *string { return v.TimeAdded }).(pulumi.StringPtrOutput)
 }
 
-// The taint value corresponding to the taint key. Must be a label value.
+// value is the taint value corresponding to the taint key. Must be a label value.
 func (o DeviceTaintOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaint) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
 
 // The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 type DeviceTaintPatch struct {
-	// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+	// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 	//
 	// Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 	Effect *string `pulumi:"effect"`
-	// The taint key to be applied to a device. Must be a label name.
+	// key is the taint key to be applied to a device. Must be a label name.
 	Key *string `pulumi:"key"`
-	// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+	// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 	//
 	// In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 	TimeAdded *string `pulumi:"timeAdded"`
-	// The taint value corresponding to the taint key. Must be a label value.
+	// value is the taint value corresponding to the taint key. Must be a label value.
 	Value *string `pulumi:"value"`
 }
 
@@ -4885,17 +4885,17 @@ type DeviceTaintPatchInput interface {
 
 // The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 type DeviceTaintPatchArgs struct {
-	// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+	// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 	//
 	// Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 	Effect pulumi.StringPtrInput `pulumi:"effect"`
-	// The taint key to be applied to a device. Must be a label name.
+	// key is the taint key to be applied to a device. Must be a label name.
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+	// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 	//
 	// In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 	TimeAdded pulumi.StringPtrInput `pulumi:"timeAdded"`
-	// The taint value corresponding to the taint key. Must be a label value.
+	// value is the taint value corresponding to the taint key. Must be a label value.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -4977,26 +4977,26 @@ func (o DeviceTaintPatchOutput) ToDeviceTaintPatchPtrOutputWithContext(ctx conte
 	}).(DeviceTaintPatchPtrOutput)
 }
 
-// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 //
 // Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 func (o DeviceTaintPatchOutput) Effect() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintPatch) *string { return v.Effect }).(pulumi.StringPtrOutput)
 }
 
-// The taint key to be applied to a device. Must be a label name.
+// key is the taint key to be applied to a device. Must be a label name.
 func (o DeviceTaintPatchOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintPatch) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 //
 // In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 func (o DeviceTaintPatchOutput) TimeAdded() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintPatch) *string { return v.TimeAdded }).(pulumi.StringPtrOutput)
 }
 
-// The taint value corresponding to the taint key. Must be a label value.
+// value is the taint value corresponding to the taint key. Must be a label value.
 func (o DeviceTaintPatchOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintPatch) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
@@ -5025,7 +5025,7 @@ func (o DeviceTaintPatchPtrOutput) Elem() DeviceTaintPatchOutput {
 	}).(DeviceTaintPatchOutput)
 }
 
-// The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+// effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 //
 // Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
 func (o DeviceTaintPatchPtrOutput) Effect() pulumi.StringPtrOutput {
@@ -5037,7 +5037,7 @@ func (o DeviceTaintPatchPtrOutput) Effect() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The taint key to be applied to a device. Must be a label name.
+// key is the taint key to be applied to a device. Must be a label name.
 func (o DeviceTaintPatchPtrOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintPatch) *string {
 		if v == nil {
@@ -5047,7 +5047,7 @@ func (o DeviceTaintPatchPtrOutput) Key() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+// timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 //
 // In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
 func (o DeviceTaintPatchPtrOutput) TimeAdded() pulumi.StringPtrOutput {
@@ -5059,7 +5059,7 @@ func (o DeviceTaintPatchPtrOutput) TimeAdded() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The taint value corresponding to the taint key. Must be a label value.
+// value is the taint value corresponding to the taint key. Must be a label value.
 func (o DeviceTaintPatchPtrOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintPatch) *string {
 		if v == nil {
@@ -5075,13 +5075,13 @@ type DeviceTaintRuleType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec DeviceTaintRuleSpec `pulumi:"spec"`
-	// Status provides information about what was requested in the spec.
+	// status provides information about what was requested in the spec.
 	Status *DeviceTaintRuleStatus `pulumi:"status"`
 }
 
@@ -5102,13 +5102,13 @@ type DeviceTaintRuleTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPtrInput `pulumi:"metadata"`
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec DeviceTaintRuleSpecInput `pulumi:"spec"`
-	// Status provides information about what was requested in the spec.
+	// status provides information about what was requested in the spec.
 	Status DeviceTaintRuleStatusPtrInput `pulumi:"status"`
 }
 
@@ -5174,19 +5174,19 @@ func (o DeviceTaintRuleTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o DeviceTaintRuleTypeOutput) Metadata() metav1.ObjectMetaPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleType) *metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaPtrOutput)
 }
 
-// Spec specifies the selector and one taint.
+// spec specifies the selector and one taint.
 //
 // Changing the spec automatically increments the metadata.generation number.
 func (o DeviceTaintRuleTypeOutput) Spec() DeviceTaintRuleSpecOutput {
 	return o.ApplyT(func(v DeviceTaintRuleType) DeviceTaintRuleSpec { return v.Spec }).(DeviceTaintRuleSpecOutput)
 }
 
-// Status provides information about what was requested in the spec.
+// status provides information about what was requested in the spec.
 func (o DeviceTaintRuleTypeOutput) Status() DeviceTaintRuleStatusPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleType) *DeviceTaintRuleStatus { return v.Status }).(DeviceTaintRuleStatusPtrOutput)
 }
@@ -5299,13 +5299,13 @@ type DeviceTaintRulePatchType struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec *DeviceTaintRuleSpecPatch `pulumi:"spec"`
-	// Status provides information about what was requested in the spec.
+	// status provides information about what was requested in the spec.
 	Status *DeviceTaintRuleStatusPatch `pulumi:"status"`
 }
 
@@ -5326,13 +5326,13 @@ type DeviceTaintRulePatchTypeArgs struct {
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec DeviceTaintRuleSpecPatchPtrInput `pulumi:"spec"`
-	// Status provides information about what was requested in the spec.
+	// status provides information about what was requested in the spec.
 	Status DeviceTaintRuleStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -5373,28 +5373,28 @@ func (o DeviceTaintRulePatchTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRulePatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o DeviceTaintRulePatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRulePatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec specifies the selector and one taint.
+// spec specifies the selector and one taint.
 //
 // Changing the spec automatically increments the metadata.generation number.
 func (o DeviceTaintRulePatchTypeOutput) Spec() DeviceTaintRuleSpecPatchPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRulePatchType) *DeviceTaintRuleSpecPatch { return v.Spec }).(DeviceTaintRuleSpecPatchPtrOutput)
 }
 
-// Status provides information about what was requested in the spec.
+// status provides information about what was requested in the spec.
 func (o DeviceTaintRulePatchTypeOutput) Status() DeviceTaintRuleStatusPatchPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRulePatchType) *DeviceTaintRuleStatusPatch { return v.Status }).(DeviceTaintRuleStatusPatchPtrOutput)
 }
 
 // DeviceTaintRuleSpec specifies the selector and one taint.
 type DeviceTaintRuleSpec struct {
-	// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+	// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 	DeviceSelector *DeviceTaintSelector `pulumi:"deviceSelector"`
-	// The taint that gets applied to matching devices.
+	// taint is the taint that gets applied to matching devices.
 	Taint DeviceTaint `pulumi:"taint"`
 }
 
@@ -5411,9 +5411,9 @@ type DeviceTaintRuleSpecInput interface {
 
 // DeviceTaintRuleSpec specifies the selector and one taint.
 type DeviceTaintRuleSpecArgs struct {
-	// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+	// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 	DeviceSelector DeviceTaintSelectorPtrInput `pulumi:"deviceSelector"`
-	// The taint that gets applied to matching devices.
+	// taint is the taint that gets applied to matching devices.
 	Taint DeviceTaintInput `pulumi:"taint"`
 }
 
@@ -5444,21 +5444,21 @@ func (o DeviceTaintRuleSpecOutput) ToDeviceTaintRuleSpecOutputWithContext(ctx co
 	return o
 }
 
-// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 func (o DeviceTaintRuleSpecOutput) DeviceSelector() DeviceTaintSelectorPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleSpec) *DeviceTaintSelector { return v.DeviceSelector }).(DeviceTaintSelectorPtrOutput)
 }
 
-// The taint that gets applied to matching devices.
+// taint is the taint that gets applied to matching devices.
 func (o DeviceTaintRuleSpecOutput) Taint() DeviceTaintOutput {
 	return o.ApplyT(func(v DeviceTaintRuleSpec) DeviceTaint { return v.Taint }).(DeviceTaintOutput)
 }
 
 // DeviceTaintRuleSpec specifies the selector and one taint.
 type DeviceTaintRuleSpecPatch struct {
-	// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+	// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 	DeviceSelector *DeviceTaintSelectorPatch `pulumi:"deviceSelector"`
-	// The taint that gets applied to matching devices.
+	// taint is the taint that gets applied to matching devices.
 	Taint *DeviceTaintPatch `pulumi:"taint"`
 }
 
@@ -5475,9 +5475,9 @@ type DeviceTaintRuleSpecPatchInput interface {
 
 // DeviceTaintRuleSpec specifies the selector and one taint.
 type DeviceTaintRuleSpecPatchArgs struct {
-	// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+	// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 	DeviceSelector DeviceTaintSelectorPatchPtrInput `pulumi:"deviceSelector"`
-	// The taint that gets applied to matching devices.
+	// taint is the taint that gets applied to matching devices.
 	Taint DeviceTaintPatchPtrInput `pulumi:"taint"`
 }
 
@@ -5559,12 +5559,12 @@ func (o DeviceTaintRuleSpecPatchOutput) ToDeviceTaintRuleSpecPatchPtrOutputWithC
 	}).(DeviceTaintRuleSpecPatchPtrOutput)
 }
 
-// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 func (o DeviceTaintRuleSpecPatchOutput) DeviceSelector() DeviceTaintSelectorPatchPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleSpecPatch) *DeviceTaintSelectorPatch { return v.DeviceSelector }).(DeviceTaintSelectorPatchPtrOutput)
 }
 
-// The taint that gets applied to matching devices.
+// taint is the taint that gets applied to matching devices.
 func (o DeviceTaintRuleSpecPatchOutput) Taint() DeviceTaintPatchPtrOutput {
 	return o.ApplyT(func(v DeviceTaintRuleSpecPatch) *DeviceTaintPatch { return v.Taint }).(DeviceTaintPatchPtrOutput)
 }
@@ -5593,7 +5593,7 @@ func (o DeviceTaintRuleSpecPatchPtrOutput) Elem() DeviceTaintRuleSpecPatchOutput
 	}).(DeviceTaintRuleSpecPatchOutput)
 }
 
-// DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+// deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
 func (o DeviceTaintRuleSpecPatchPtrOutput) DeviceSelector() DeviceTaintSelectorPatchPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintRuleSpecPatch) *DeviceTaintSelectorPatch {
 		if v == nil {
@@ -5603,7 +5603,7 @@ func (o DeviceTaintRuleSpecPatchPtrOutput) DeviceSelector() DeviceTaintSelectorP
 	}).(DeviceTaintSelectorPatchPtrOutput)
 }
 
-// The taint that gets applied to matching devices.
+// taint is the taint that gets applied to matching devices.
 func (o DeviceTaintRuleSpecPatchPtrOutput) Taint() DeviceTaintPatchPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintRuleSpecPatch) *DeviceTaintPatch {
 		if v == nil {
@@ -5615,7 +5615,7 @@ func (o DeviceTaintRuleSpecPatchPtrOutput) Taint() DeviceTaintPatchPtrOutput {
 
 // DeviceTaintRuleStatus provides information about an on-going pod eviction.
 type DeviceTaintRuleStatus struct {
-	// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+	// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 	//
 	// The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 	//   (includes the effects which don't cause eviction).
@@ -5641,7 +5641,7 @@ type DeviceTaintRuleStatusInput interface {
 
 // DeviceTaintRuleStatus provides information about an on-going pod eviction.
 type DeviceTaintRuleStatusArgs struct {
-	// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+	// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 	//
 	// The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 	//   (includes the effects which don't cause eviction).
@@ -5732,7 +5732,7 @@ func (o DeviceTaintRuleStatusOutput) ToDeviceTaintRuleStatusPtrOutputWithContext
 	}).(DeviceTaintRuleStatusPtrOutput)
 }
 
-// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 //
 // The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 //
@@ -5771,7 +5771,7 @@ func (o DeviceTaintRuleStatusPtrOutput) Elem() DeviceTaintRuleStatusOutput {
 	}).(DeviceTaintRuleStatusOutput)
 }
 
-// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 //
 // The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 //
@@ -5793,7 +5793,7 @@ func (o DeviceTaintRuleStatusPtrOutput) Conditions() metav1.ConditionArrayOutput
 
 // DeviceTaintRuleStatus provides information about an on-going pod eviction.
 type DeviceTaintRuleStatusPatch struct {
-	// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+	// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 	//
 	// The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 	//   (includes the effects which don't cause eviction).
@@ -5819,7 +5819,7 @@ type DeviceTaintRuleStatusPatchInput interface {
 
 // DeviceTaintRuleStatus provides information about an on-going pod eviction.
 type DeviceTaintRuleStatusPatchArgs struct {
-	// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+	// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 	//
 	// The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 	//   (includes the effects which don't cause eviction).
@@ -5910,7 +5910,7 @@ func (o DeviceTaintRuleStatusPatchOutput) ToDeviceTaintRuleStatusPatchPtrOutputW
 	}).(DeviceTaintRuleStatusPatchPtrOutput)
 }
 
-// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 //
 // The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 //
@@ -5949,7 +5949,7 @@ func (o DeviceTaintRuleStatusPatchPtrOutput) Elem() DeviceTaintRuleStatusPatchOu
 	}).(DeviceTaintRuleStatusPatchOutput)
 }
 
-// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 //
 // The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
 //
@@ -5971,13 +5971,17 @@ func (o DeviceTaintRuleStatusPatchPtrOutput) Conditions() metav1.ConditionPatchA
 
 // DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 type DeviceTaintSelector struct {
-	// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+	// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+	//
+	// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+	All *bool `pulumi:"all"`
+	// device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 	//
 	// Setting also driver and pool may be required to avoid ambiguity, but is not required.
 	Device *string `pulumi:"device"`
-	// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+	// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 	Driver *string `pulumi:"driver"`
-	// If pool is set, only devices in that pool are selected.
+	// pool is the pool name. If pool is set, only devices in that pool are selected.
 	//
 	// Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 	Pool *string `pulumi:"pool"`
@@ -5996,13 +6000,17 @@ type DeviceTaintSelectorInput interface {
 
 // DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 type DeviceTaintSelectorArgs struct {
-	// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+	// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+	//
+	// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+	All pulumi.BoolPtrInput `pulumi:"all"`
+	// device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 	//
 	// Setting also driver and pool may be required to avoid ambiguity, but is not required.
 	Device pulumi.StringPtrInput `pulumi:"device"`
-	// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+	// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 	Driver pulumi.StringPtrInput `pulumi:"driver"`
-	// If pool is set, only devices in that pool are selected.
+	// pool is the pool name. If pool is set, only devices in that pool are selected.
 	//
 	// Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 	Pool pulumi.StringPtrInput `pulumi:"pool"`
@@ -6086,19 +6094,26 @@ func (o DeviceTaintSelectorOutput) ToDeviceTaintSelectorPtrOutputWithContext(ctx
 	}).(DeviceTaintSelectorPtrOutput)
 }
 
-// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+//
+// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+func (o DeviceTaintSelectorOutput) All() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceTaintSelector) *bool { return v.All }).(pulumi.BoolPtrOutput)
+}
+
+// device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 //
 // Setting also driver and pool may be required to avoid ambiguity, but is not required.
 func (o DeviceTaintSelectorOutput) Device() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintSelector) *string { return v.Device }).(pulumi.StringPtrOutput)
 }
 
-// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 func (o DeviceTaintSelectorOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintSelector) *string { return v.Driver }).(pulumi.StringPtrOutput)
 }
 
-// If pool is set, only devices in that pool are selected.
+// pool is the pool name. If pool is set, only devices in that pool are selected.
 //
 // Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 func (o DeviceTaintSelectorOutput) Pool() pulumi.StringPtrOutput {
@@ -6129,7 +6144,19 @@ func (o DeviceTaintSelectorPtrOutput) Elem() DeviceTaintSelectorOutput {
 	}).(DeviceTaintSelectorOutput)
 }
 
-// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+//
+// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+func (o DeviceTaintSelectorPtrOutput) All() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceTaintSelector) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.All
+	}).(pulumi.BoolPtrOutput)
+}
+
+// device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 //
 // Setting also driver and pool may be required to avoid ambiguity, but is not required.
 func (o DeviceTaintSelectorPtrOutput) Device() pulumi.StringPtrOutput {
@@ -6141,7 +6168,7 @@ func (o DeviceTaintSelectorPtrOutput) Device() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 func (o DeviceTaintSelectorPtrOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintSelector) *string {
 		if v == nil {
@@ -6151,7 +6178,7 @@ func (o DeviceTaintSelectorPtrOutput) Driver() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// If pool is set, only devices in that pool are selected.
+// pool is the pool name. If pool is set, only devices in that pool are selected.
 //
 // Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 func (o DeviceTaintSelectorPtrOutput) Pool() pulumi.StringPtrOutput {
@@ -6165,13 +6192,17 @@ func (o DeviceTaintSelectorPtrOutput) Pool() pulumi.StringPtrOutput {
 
 // DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 type DeviceTaintSelectorPatch struct {
-	// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+	// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+	//
+	// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+	All *bool `pulumi:"all"`
+	// device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 	//
 	// Setting also driver and pool may be required to avoid ambiguity, but is not required.
 	Device *string `pulumi:"device"`
-	// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+	// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 	Driver *string `pulumi:"driver"`
-	// If pool is set, only devices in that pool are selected.
+	// pool is the pool name. If pool is set, only devices in that pool are selected.
 	//
 	// Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 	Pool *string `pulumi:"pool"`
@@ -6190,13 +6221,17 @@ type DeviceTaintSelectorPatchInput interface {
 
 // DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 type DeviceTaintSelectorPatchArgs struct {
-	// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+	// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+	//
+	// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+	All pulumi.BoolPtrInput `pulumi:"all"`
+	// device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 	//
 	// Setting also driver and pool may be required to avoid ambiguity, but is not required.
 	Device pulumi.StringPtrInput `pulumi:"device"`
-	// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+	// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 	Driver pulumi.StringPtrInput `pulumi:"driver"`
-	// If pool is set, only devices in that pool are selected.
+	// pool is the pool name. If pool is set, only devices in that pool are selected.
 	//
 	// Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 	Pool pulumi.StringPtrInput `pulumi:"pool"`
@@ -6280,19 +6315,26 @@ func (o DeviceTaintSelectorPatchOutput) ToDeviceTaintSelectorPatchPtrOutputWithC
 	}).(DeviceTaintSelectorPatchPtrOutput)
 }
 
-// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+//
+// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+func (o DeviceTaintSelectorPatchOutput) All() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceTaintSelectorPatch) *bool { return v.All }).(pulumi.BoolPtrOutput)
+}
+
+// device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 //
 // Setting also driver and pool may be required to avoid ambiguity, but is not required.
 func (o DeviceTaintSelectorPatchOutput) Device() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintSelectorPatch) *string { return v.Device }).(pulumi.StringPtrOutput)
 }
 
-// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 func (o DeviceTaintSelectorPatchOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceTaintSelectorPatch) *string { return v.Driver }).(pulumi.StringPtrOutput)
 }
 
-// If pool is set, only devices in that pool are selected.
+// pool is the pool name. If pool is set, only devices in that pool are selected.
 //
 // Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 func (o DeviceTaintSelectorPatchOutput) Pool() pulumi.StringPtrOutput {
@@ -6323,7 +6365,19 @@ func (o DeviceTaintSelectorPatchPtrOutput) Elem() DeviceTaintSelectorPatchOutput
 	}).(DeviceTaintSelectorPatchOutput)
 }
 
-// If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+// all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+//
+// Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+func (o DeviceTaintSelectorPatchPtrOutput) All() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceTaintSelectorPatch) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.All
+	}).(pulumi.BoolPtrOutput)
+}
+
+// device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 //
 // Setting also driver and pool may be required to avoid ambiguity, but is not required.
 func (o DeviceTaintSelectorPatchPtrOutput) Device() pulumi.StringPtrOutput {
@@ -6335,7 +6389,7 @@ func (o DeviceTaintSelectorPatchPtrOutput) Device() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+// driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
 func (o DeviceTaintSelectorPatchPtrOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintSelectorPatch) *string {
 		if v == nil {
@@ -6345,7 +6399,7 @@ func (o DeviceTaintSelectorPatchPtrOutput) Driver() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// If pool is set, only devices in that pool are selected.
+// pool is the pool name. If pool is set, only devices in that pool are selected.
 //
 // Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
 func (o DeviceTaintSelectorPatchPtrOutput) Pool() pulumi.StringPtrOutput {
@@ -6709,13 +6763,13 @@ func (o OpaqueDeviceConfigurationPatchPtrOutput) Parameters() pulumi.AnyOutput {
 
 // PartitionTypeStatus reports allocatability for a single partition type, identified by the value of a grouping attribute.
 type PartitionTypeStatus struct {
-	// Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+	// allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
 	Allocatable int `pulumi:"allocatable"`
-	// Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+	// attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
 	Attribute string `pulumi:"attribute"`
-	// Total is the number of devices of this partition type in the pool.
+	// total is the number of devices of this partition type in the pool.
 	Total int `pulumi:"total"`
-	// Type is the partition type value (e.g. "Full" or "Half").
+	// type is the partition type value (e.g. "Full" or "Half").
 	Type string `pulumi:"type"`
 }
 
@@ -6732,13 +6786,13 @@ type PartitionTypeStatusInput interface {
 
 // PartitionTypeStatus reports allocatability for a single partition type, identified by the value of a grouping attribute.
 type PartitionTypeStatusArgs struct {
-	// Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+	// allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
 	Allocatable pulumi.IntInput `pulumi:"allocatable"`
-	// Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+	// attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
 	Attribute pulumi.StringInput `pulumi:"attribute"`
-	// Total is the number of devices of this partition type in the pool.
+	// total is the number of devices of this partition type in the pool.
 	Total pulumi.IntInput `pulumi:"total"`
-	// Type is the partition type value (e.g. "Full" or "Half").
+	// type is the partition type value (e.g. "Full" or "Half").
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -6794,22 +6848,22 @@ func (o PartitionTypeStatusOutput) ToPartitionTypeStatusOutputWithContext(ctx co
 	return o
 }
 
-// Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+// allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
 func (o PartitionTypeStatusOutput) Allocatable() pulumi.IntOutput {
 	return o.ApplyT(func(v PartitionTypeStatus) int { return v.Allocatable }).(pulumi.IntOutput)
 }
 
-// Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+// attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
 func (o PartitionTypeStatusOutput) Attribute() pulumi.StringOutput {
 	return o.ApplyT(func(v PartitionTypeStatus) string { return v.Attribute }).(pulumi.StringOutput)
 }
 
-// Total is the number of devices of this partition type in the pool.
+// total is the number of devices of this partition type in the pool.
 func (o PartitionTypeStatusOutput) Total() pulumi.IntOutput {
 	return o.ApplyT(func(v PartitionTypeStatus) int { return v.Total }).(pulumi.IntOutput)
 }
 
-// Type is the partition type value (e.g. "Full" or "Half").
+// type is the partition type value (e.g. "Full" or "Half").
 func (o PartitionTypeStatusOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v PartitionTypeStatus) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -6836,13 +6890,13 @@ func (o PartitionTypeStatusArrayOutput) Index(i pulumi.IntInput) PartitionTypeSt
 
 // PartitionTypeStatus reports allocatability for a single partition type, identified by the value of a grouping attribute.
 type PartitionTypeStatusPatch struct {
-	// Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+	// allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
 	Allocatable *int `pulumi:"allocatable"`
-	// Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+	// attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
 	Attribute *string `pulumi:"attribute"`
-	// Total is the number of devices of this partition type in the pool.
+	// total is the number of devices of this partition type in the pool.
 	Total *int `pulumi:"total"`
-	// Type is the partition type value (e.g. "Full" or "Half").
+	// type is the partition type value (e.g. "Full" or "Half").
 	Type *string `pulumi:"type"`
 }
 
@@ -6859,13 +6913,13 @@ type PartitionTypeStatusPatchInput interface {
 
 // PartitionTypeStatus reports allocatability for a single partition type, identified by the value of a grouping attribute.
 type PartitionTypeStatusPatchArgs struct {
-	// Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+	// allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
 	Allocatable pulumi.IntPtrInput `pulumi:"allocatable"`
-	// Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+	// attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
 	Attribute pulumi.StringPtrInput `pulumi:"attribute"`
-	// Total is the number of devices of this partition type in the pool.
+	// total is the number of devices of this partition type in the pool.
 	Total pulumi.IntPtrInput `pulumi:"total"`
-	// Type is the partition type value (e.g. "Full" or "Half").
+	// type is the partition type value (e.g. "Full" or "Half").
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -6921,22 +6975,22 @@ func (o PartitionTypeStatusPatchOutput) ToPartitionTypeStatusPatchOutputWithCont
 	return o
 }
 
-// Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+// allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
 func (o PartitionTypeStatusPatchOutput) Allocatable() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PartitionTypeStatusPatch) *int { return v.Allocatable }).(pulumi.IntPtrOutput)
 }
 
-// Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
+// attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices' own slice, or the default named in the request when their slice declares none.
 func (o PartitionTypeStatusPatchOutput) Attribute() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PartitionTypeStatusPatch) *string { return v.Attribute }).(pulumi.StringPtrOutput)
 }
 
-// Total is the number of devices of this partition type in the pool.
+// total is the number of devices of this partition type in the pool.
 func (o PartitionTypeStatusPatchOutput) Total() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PartitionTypeStatusPatch) *int { return v.Total }).(pulumi.IntPtrOutput)
 }
 
-// Type is the partition type value (e.g. "Full" or "Half").
+// type is the partition type value (e.g. "Full" or "Half").
 func (o PartitionTypeStatusPatchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PartitionTypeStatusPatch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -7801,29 +7855,29 @@ func (o PodSchedulingContextStatusPatchPtrOutput) ResourceClaims() ResourceClaim
 
 // PoolStatus contains status information for a single resource pool.
 type PoolStatus struct {
-	// AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+	// allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
 	AllocatedDevices *int `pulumi:"allocatedDevices"`
-	// AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+	// availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
 	AvailableDevices *int `pulumi:"availableDevices"`
-	// Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+	// driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
 	Driver string `pulumi:"driver"`
-	// Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+	// generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
 	Generation int `pulumi:"generation"`
-	// NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+	// nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
 	NodeName *string `pulumi:"nodeName"`
-	// PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+	// partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
 	PartitionSummary []PartitionTypeStatus `pulumi:"partitionSummary"`
-	// PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+	// poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
 	PoolName string `pulumi:"poolName"`
-	// ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+	// resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
 	ResourceSliceCount *int `pulumi:"resourceSliceCount"`
-	// ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+	// shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
 	ShareableSummary *ShareableSummaryStatus `pulumi:"shareableSummary"`
-	// TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+	// totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
 	TotalDevices *int `pulumi:"totalDevices"`
-	// UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+	// unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
 	UnavailableDevices *int `pulumi:"unavailableDevices"`
-	// ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+	// validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
 	ValidationError *string `pulumi:"validationError"`
 }
 
@@ -7840,29 +7894,29 @@ type PoolStatusInput interface {
 
 // PoolStatus contains status information for a single resource pool.
 type PoolStatusArgs struct {
-	// AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+	// allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
 	AllocatedDevices pulumi.IntPtrInput `pulumi:"allocatedDevices"`
-	// AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+	// availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
 	AvailableDevices pulumi.IntPtrInput `pulumi:"availableDevices"`
-	// Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+	// driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
 	Driver pulumi.StringInput `pulumi:"driver"`
-	// Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+	// generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
 	Generation pulumi.IntInput `pulumi:"generation"`
-	// NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+	// nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
 	NodeName pulumi.StringPtrInput `pulumi:"nodeName"`
-	// PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+	// partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
 	PartitionSummary PartitionTypeStatusArrayInput `pulumi:"partitionSummary"`
-	// PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+	// poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
 	PoolName pulumi.StringInput `pulumi:"poolName"`
-	// ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+	// resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
 	ResourceSliceCount pulumi.IntPtrInput `pulumi:"resourceSliceCount"`
-	// ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+	// shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
 	ShareableSummary ShareableSummaryStatusPtrInput `pulumi:"shareableSummary"`
-	// TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+	// totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
 	TotalDevices pulumi.IntPtrInput `pulumi:"totalDevices"`
-	// UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+	// unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
 	UnavailableDevices pulumi.IntPtrInput `pulumi:"unavailableDevices"`
-	// ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+	// validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
 	ValidationError pulumi.StringPtrInput `pulumi:"validationError"`
 }
 
@@ -7918,62 +7972,62 @@ func (o PoolStatusOutput) ToPoolStatusOutputWithContext(ctx context.Context) Poo
 	return o
 }
 
-// AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+// allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
 func (o PoolStatusOutput) AllocatedDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatus) *int { return v.AllocatedDevices }).(pulumi.IntPtrOutput)
 }
 
-// AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+// availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
 func (o PoolStatusOutput) AvailableDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatus) *int { return v.AvailableDevices }).(pulumi.IntPtrOutput)
 }
 
-// Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+// driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
 func (o PoolStatusOutput) Driver() pulumi.StringOutput {
 	return o.ApplyT(func(v PoolStatus) string { return v.Driver }).(pulumi.StringOutput)
 }
 
-// Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+// generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
 func (o PoolStatusOutput) Generation() pulumi.IntOutput {
 	return o.ApplyT(func(v PoolStatus) int { return v.Generation }).(pulumi.IntOutput)
 }
 
-// NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+// nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
 func (o PoolStatusOutput) NodeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PoolStatus) *string { return v.NodeName }).(pulumi.StringPtrOutput)
 }
 
-// PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+// partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
 func (o PoolStatusOutput) PartitionSummary() PartitionTypeStatusArrayOutput {
 	return o.ApplyT(func(v PoolStatus) []PartitionTypeStatus { return v.PartitionSummary }).(PartitionTypeStatusArrayOutput)
 }
 
-// PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+// poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
 func (o PoolStatusOutput) PoolName() pulumi.StringOutput {
 	return o.ApplyT(func(v PoolStatus) string { return v.PoolName }).(pulumi.StringOutput)
 }
 
-// ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+// resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
 func (o PoolStatusOutput) ResourceSliceCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatus) *int { return v.ResourceSliceCount }).(pulumi.IntPtrOutput)
 }
 
-// ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+// shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
 func (o PoolStatusOutput) ShareableSummary() ShareableSummaryStatusPtrOutput {
 	return o.ApplyT(func(v PoolStatus) *ShareableSummaryStatus { return v.ShareableSummary }).(ShareableSummaryStatusPtrOutput)
 }
 
-// TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+// totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
 func (o PoolStatusOutput) TotalDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatus) *int { return v.TotalDevices }).(pulumi.IntPtrOutput)
 }
 
-// UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+// unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
 func (o PoolStatusOutput) UnavailableDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatus) *int { return v.UnavailableDevices }).(pulumi.IntPtrOutput)
 }
 
-// ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+// validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
 func (o PoolStatusOutput) ValidationError() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PoolStatus) *string { return v.ValidationError }).(pulumi.StringPtrOutput)
 }
@@ -8000,29 +8054,29 @@ func (o PoolStatusArrayOutput) Index(i pulumi.IntInput) PoolStatusOutput {
 
 // PoolStatus contains status information for a single resource pool.
 type PoolStatusPatch struct {
-	// AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+	// allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
 	AllocatedDevices *int `pulumi:"allocatedDevices"`
-	// AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+	// availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
 	AvailableDevices *int `pulumi:"availableDevices"`
-	// Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+	// driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
 	Driver *string `pulumi:"driver"`
-	// Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+	// generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
 	Generation *int `pulumi:"generation"`
-	// NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+	// nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
 	NodeName *string `pulumi:"nodeName"`
-	// PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+	// partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
 	PartitionSummary []PartitionTypeStatusPatch `pulumi:"partitionSummary"`
-	// PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+	// poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
 	PoolName *string `pulumi:"poolName"`
-	// ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+	// resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
 	ResourceSliceCount *int `pulumi:"resourceSliceCount"`
-	// ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+	// shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
 	ShareableSummary *ShareableSummaryStatusPatch `pulumi:"shareableSummary"`
-	// TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+	// totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
 	TotalDevices *int `pulumi:"totalDevices"`
-	// UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+	// unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
 	UnavailableDevices *int `pulumi:"unavailableDevices"`
-	// ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+	// validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
 	ValidationError *string `pulumi:"validationError"`
 }
 
@@ -8039,29 +8093,29 @@ type PoolStatusPatchInput interface {
 
 // PoolStatus contains status information for a single resource pool.
 type PoolStatusPatchArgs struct {
-	// AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+	// allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
 	AllocatedDevices pulumi.IntPtrInput `pulumi:"allocatedDevices"`
-	// AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+	// availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
 	AvailableDevices pulumi.IntPtrInput `pulumi:"availableDevices"`
-	// Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+	// driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
 	Driver pulumi.StringPtrInput `pulumi:"driver"`
-	// Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+	// generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
 	Generation pulumi.IntPtrInput `pulumi:"generation"`
-	// NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+	// nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
 	NodeName pulumi.StringPtrInput `pulumi:"nodeName"`
-	// PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+	// partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
 	PartitionSummary PartitionTypeStatusPatchArrayInput `pulumi:"partitionSummary"`
-	// PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+	// poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
 	PoolName pulumi.StringPtrInput `pulumi:"poolName"`
-	// ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+	// resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
 	ResourceSliceCount pulumi.IntPtrInput `pulumi:"resourceSliceCount"`
-	// ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+	// shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
 	ShareableSummary ShareableSummaryStatusPatchPtrInput `pulumi:"shareableSummary"`
-	// TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+	// totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
 	TotalDevices pulumi.IntPtrInput `pulumi:"totalDevices"`
-	// UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+	// unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
 	UnavailableDevices pulumi.IntPtrInput `pulumi:"unavailableDevices"`
-	// ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+	// validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
 	ValidationError pulumi.StringPtrInput `pulumi:"validationError"`
 }
 
@@ -8117,62 +8171,62 @@ func (o PoolStatusPatchOutput) ToPoolStatusPatchOutputWithContext(ctx context.Co
 	return o
 }
 
-// AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+// allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
 func (o PoolStatusPatchOutput) AllocatedDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *int { return v.AllocatedDevices }).(pulumi.IntPtrOutput)
 }
 
-// AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+// availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
 func (o PoolStatusPatchOutput) AvailableDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *int { return v.AvailableDevices }).(pulumi.IntPtrOutput)
 }
 
-// Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
+// driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., "gpu.example.com").
 func (o PoolStatusPatchOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *string { return v.Driver }).(pulumi.StringPtrOutput)
 }
 
-// Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+// generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
 func (o PoolStatusPatchOutput) Generation() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *int { return v.Generation }).(pulumi.IntPtrOutput)
 }
 
-// NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+// nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
 func (o PoolStatusPatchOutput) NodeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *string { return v.NodeName }).(pulumi.StringPtrOutput)
 }
 
-// PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+// partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device's own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
 func (o PoolStatusPatchOutput) PartitionSummary() PartitionTypeStatusPatchArrayOutput {
 	return o.ApplyT(func(v PoolStatusPatch) []PartitionTypeStatusPatch { return v.PartitionSummary }).(PartitionTypeStatusPatchArrayOutput)
 }
 
-// PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
+// poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by "/").
 func (o PoolStatusPatchOutput) PoolName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *string { return v.PoolName }).(pulumi.StringPtrOutput)
 }
 
-// ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+// resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
 func (o PoolStatusPatchOutput) ResourceSliceCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *int { return v.ResourceSliceCount }).(pulumi.IntPtrOutput)
 }
 
-// ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+// shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
 func (o PoolStatusPatchOutput) ShareableSummary() ShareableSummaryStatusPatchPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *ShareableSummaryStatusPatch { return v.ShareableSummary }).(ShareableSummaryStatusPatchPtrOutput)
 }
 
-// TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+// totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
 func (o PoolStatusPatchOutput) TotalDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *int { return v.TotalDevices }).(pulumi.IntPtrOutput)
 }
 
-// UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+// unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
 func (o PoolStatusPatchOutput) UnavailableDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *int { return v.UnavailableDevices }).(pulumi.IntPtrOutput)
 }
 
-// ValidationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+// validationError is set when the pool's data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
 func (o PoolStatusPatchOutput) ValidationError() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PoolStatusPatch) *string { return v.ValidationError }).(pulumi.StringPtrOutput)
 }
@@ -10520,17 +10574,17 @@ func (o ResourcePoolPatchPtrOutput) ResourceSliceCount() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
 type ResourcePoolStatusRequestType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMeta `pulumi:"metadata"`
-	// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+	// spec defines the filters for which pools to include in the status. The spec is immutable once created.
 	Spec ResourcePoolStatusRequestSpec `pulumi:"spec"`
-	// Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+	// status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
 	Status *ResourcePoolStatusRequestStatus `pulumi:"status"`
 }
 
@@ -10545,17 +10599,17 @@ type ResourcePoolStatusRequestTypeInput interface {
 	ToResourcePoolStatusRequestTypeOutputWithContext(context.Context) ResourcePoolStatusRequestTypeOutput
 }
 
-// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
 type ResourcePoolStatusRequestTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaInput `pulumi:"metadata"`
-	// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+	// spec defines the filters for which pools to include in the status. The spec is immutable once created.
 	Spec ResourcePoolStatusRequestSpecInput `pulumi:"spec"`
-	// Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+	// status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
 	Status ResourcePoolStatusRequestStatusPtrInput `pulumi:"status"`
 }
 
@@ -10596,7 +10650,7 @@ func (i ResourcePoolStatusRequestTypeArray) ToResourcePoolStatusRequestTypeArray
 	return pulumi.ToOutputWithContext(ctx, i).(ResourcePoolStatusRequestTypeArrayOutput)
 }
 
-// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
 type ResourcePoolStatusRequestTypeOutput struct{ *pulumi.OutputState }
 
 func (ResourcePoolStatusRequestTypeOutput) ElementType() reflect.Type {
@@ -10621,17 +10675,17 @@ func (o ResourcePoolStatusRequestTypeOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourcePoolStatusRequestTypeOutput) Metadata() metav1.ObjectMetaOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestType) metav1.ObjectMeta { return v.Metadata }).(metav1.ObjectMetaOutput)
 }
 
-// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+// spec defines the filters for which pools to include in the status. The spec is immutable once created.
 func (o ResourcePoolStatusRequestTypeOutput) Spec() ResourcePoolStatusRequestSpecOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestType) ResourcePoolStatusRequestSpec { return v.Spec }).(ResourcePoolStatusRequestSpecOutput)
 }
 
-// Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+// status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
 func (o ResourcePoolStatusRequestTypeOutput) Status() ResourcePoolStatusRequestStatusPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestType) *ResourcePoolStatusRequestStatus { return v.Status }).(ResourcePoolStatusRequestStatusPtrOutput)
 }
@@ -10738,17 +10792,17 @@ func (o ResourcePoolStatusRequestListTypeOutput) Metadata() metav1.ListMetaPtrOu
 	return o.ApplyT(func(v ResourcePoolStatusRequestListType) *metav1.ListMeta { return v.Metadata }).(metav1.ListMetaPtrOutput)
 }
 
-// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
 type ResourcePoolStatusRequestPatchType struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+	// spec defines the filters for which pools to include in the status. The spec is immutable once created.
 	Spec *ResourcePoolStatusRequestSpecPatch `pulumi:"spec"`
-	// Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+	// status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
 	Status *ResourcePoolStatusRequestStatusPatch `pulumi:"status"`
 }
 
@@ -10763,17 +10817,17 @@ type ResourcePoolStatusRequestPatchTypeInput interface {
 	ToResourcePoolStatusRequestPatchTypeOutputWithContext(context.Context) ResourcePoolStatusRequestPatchTypeOutput
 }
 
-// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
 type ResourcePoolStatusRequestPatchTypeArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput `pulumi:"metadata"`
-	// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+	// spec defines the filters for which pools to include in the status. The spec is immutable once created.
 	Spec ResourcePoolStatusRequestSpecPatchPtrInput `pulumi:"spec"`
-	// Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+	// status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
 	Status ResourcePoolStatusRequestStatusPatchPtrInput `pulumi:"status"`
 }
 
@@ -10789,7 +10843,7 @@ func (i ResourcePoolStatusRequestPatchTypeArgs) ToResourcePoolStatusRequestPatch
 	return pulumi.ToOutputWithContext(ctx, i).(ResourcePoolStatusRequestPatchTypeOutput)
 }
 
-// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
 type ResourcePoolStatusRequestPatchTypeOutput struct{ *pulumi.OutputState }
 
 func (ResourcePoolStatusRequestPatchTypeOutput) ElementType() reflect.Type {
@@ -10814,36 +10868,36 @@ func (o ResourcePoolStatusRequestPatchTypeOutput) Kind() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v ResourcePoolStatusRequestPatchType) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourcePoolStatusRequestPatchTypeOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestPatchType) *metav1.ObjectMetaPatch { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+// spec defines the filters for which pools to include in the status. The spec is immutable once created.
 func (o ResourcePoolStatusRequestPatchTypeOutput) Spec() ResourcePoolStatusRequestSpecPatchPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestPatchType) *ResourcePoolStatusRequestSpecPatch { return v.Spec }).(ResourcePoolStatusRequestSpecPatchPtrOutput)
 }
 
-// Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+// status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
 func (o ResourcePoolStatusRequestPatchTypeOutput) Status() ResourcePoolStatusRequestStatusPatchPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestPatchType) *ResourcePoolStatusRequestStatusPatch { return v.Status }).(ResourcePoolStatusRequestStatusPatchPtrOutput)
 }
 
 // ResourcePoolStatusRequestSpec defines the filters for the pool status request.
 type ResourcePoolStatusRequestSpec struct {
-	// DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+	// defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 	//
 	// A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 	//
 	// Must include the domain qualifier.
 	DefaultPartitionTypeAttribute *string `pulumi:"defaultPartitionTypeAttribute"`
-	// Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+	// driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
 	Driver string `pulumi:"driver"`
-	// Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+	// limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 	//
 	// Default: 100 Minimum: 1 Maximum: 1000
 	Limit *int `pulumi:"limit"`
-	// PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+	// poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
 	PoolName *string `pulumi:"poolName"`
 }
 
@@ -10860,19 +10914,19 @@ type ResourcePoolStatusRequestSpecInput interface {
 
 // ResourcePoolStatusRequestSpec defines the filters for the pool status request.
 type ResourcePoolStatusRequestSpecArgs struct {
-	// DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+	// defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 	//
 	// A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 	//
 	// Must include the domain qualifier.
 	DefaultPartitionTypeAttribute pulumi.StringPtrInput `pulumi:"defaultPartitionTypeAttribute"`
-	// Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+	// driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
 	Driver pulumi.StringInput `pulumi:"driver"`
-	// Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+	// limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 	//
 	// Default: 100 Minimum: 1 Maximum: 1000
 	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+	// poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
 	PoolName pulumi.StringPtrInput `pulumi:"poolName"`
 }
 
@@ -10903,7 +10957,7 @@ func (o ResourcePoolStatusRequestSpecOutput) ToResourcePoolStatusRequestSpecOutp
 	return o
 }
 
-// DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+// defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 //
 // A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 //
@@ -10912,38 +10966,38 @@ func (o ResourcePoolStatusRequestSpecOutput) DefaultPartitionTypeAttribute() pul
 	return o.ApplyT(func(v ResourcePoolStatusRequestSpec) *string { return v.DefaultPartitionTypeAttribute }).(pulumi.StringPtrOutput)
 }
 
-// Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+// driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
 func (o ResourcePoolStatusRequestSpecOutput) Driver() pulumi.StringOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestSpec) string { return v.Driver }).(pulumi.StringOutput)
 }
 
-// Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+// limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 //
 // Default: 100 Minimum: 1 Maximum: 1000
 func (o ResourcePoolStatusRequestSpecOutput) Limit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestSpec) *int { return v.Limit }).(pulumi.IntPtrOutput)
 }
 
-// PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+// poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
 func (o ResourcePoolStatusRequestSpecOutput) PoolName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestSpec) *string { return v.PoolName }).(pulumi.StringPtrOutput)
 }
 
 // ResourcePoolStatusRequestSpec defines the filters for the pool status request.
 type ResourcePoolStatusRequestSpecPatch struct {
-	// DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+	// defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 	//
 	// A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 	//
 	// Must include the domain qualifier.
 	DefaultPartitionTypeAttribute *string `pulumi:"defaultPartitionTypeAttribute"`
-	// Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+	// driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
 	Driver *string `pulumi:"driver"`
-	// Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+	// limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 	//
 	// Default: 100 Minimum: 1 Maximum: 1000
 	Limit *int `pulumi:"limit"`
-	// PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+	// poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
 	PoolName *string `pulumi:"poolName"`
 }
 
@@ -10960,19 +11014,19 @@ type ResourcePoolStatusRequestSpecPatchInput interface {
 
 // ResourcePoolStatusRequestSpec defines the filters for the pool status request.
 type ResourcePoolStatusRequestSpecPatchArgs struct {
-	// DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+	// defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 	//
 	// A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 	//
 	// Must include the domain qualifier.
 	DefaultPartitionTypeAttribute pulumi.StringPtrInput `pulumi:"defaultPartitionTypeAttribute"`
-	// Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+	// driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
 	Driver pulumi.StringPtrInput `pulumi:"driver"`
-	// Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+	// limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 	//
 	// Default: 100 Minimum: 1 Maximum: 1000
 	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+	// poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
 	PoolName pulumi.StringPtrInput `pulumi:"poolName"`
 }
 
@@ -11054,7 +11108,7 @@ func (o ResourcePoolStatusRequestSpecPatchOutput) ToResourcePoolStatusRequestSpe
 	}).(ResourcePoolStatusRequestSpecPatchPtrOutput)
 }
 
-// DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+// defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 //
 // A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 //
@@ -11063,19 +11117,19 @@ func (o ResourcePoolStatusRequestSpecPatchOutput) DefaultPartitionTypeAttribute(
 	return o.ApplyT(func(v ResourcePoolStatusRequestSpecPatch) *string { return v.DefaultPartitionTypeAttribute }).(pulumi.StringPtrOutput)
 }
 
-// Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+// driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
 func (o ResourcePoolStatusRequestSpecPatchOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestSpecPatch) *string { return v.Driver }).(pulumi.StringPtrOutput)
 }
 
-// Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+// limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 //
 // Default: 100 Minimum: 1 Maximum: 1000
 func (o ResourcePoolStatusRequestSpecPatchOutput) Limit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestSpecPatch) *int { return v.Limit }).(pulumi.IntPtrOutput)
 }
 
-// PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+// poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
 func (o ResourcePoolStatusRequestSpecPatchOutput) PoolName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestSpecPatch) *string { return v.PoolName }).(pulumi.StringPtrOutput)
 }
@@ -11104,7 +11158,7 @@ func (o ResourcePoolStatusRequestSpecPatchPtrOutput) Elem() ResourcePoolStatusRe
 	}).(ResourcePoolStatusRequestSpecPatchOutput)
 }
 
-// DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+// defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
 //
 // A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
 //
@@ -11118,7 +11172,7 @@ func (o ResourcePoolStatusRequestSpecPatchPtrOutput) DefaultPartitionTypeAttribu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+// driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
 func (o ResourcePoolStatusRequestSpecPatchPtrOutput) Driver() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestSpecPatch) *string {
 		if v == nil {
@@ -11128,7 +11182,7 @@ func (o ResourcePoolStatusRequestSpecPatchPtrOutput) Driver() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+// limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
 //
 // Default: 100 Minimum: 1 Maximum: 1000
 func (o ResourcePoolStatusRequestSpecPatchPtrOutput) Limit() pulumi.IntPtrOutput {
@@ -11140,7 +11194,7 @@ func (o ResourcePoolStatusRequestSpecPatchPtrOutput) Limit() pulumi.IntPtrOutput
 	}).(pulumi.IntPtrOutput)
 }
 
-// PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+// poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
 func (o ResourcePoolStatusRequestSpecPatchPtrOutput) PoolName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestSpecPatch) *string {
 		if v == nil {
@@ -11152,13 +11206,13 @@ func (o ResourcePoolStatusRequestSpecPatchPtrOutput) PoolName() pulumi.StringPtr
 
 // ResourcePoolStatusRequestStatus contains the calculated pool status information.
 type ResourcePoolStatusRequestStatus struct {
-	// Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+	// conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
 	//
-	// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+	// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
 	Conditions []metav1.Condition `pulumi:"conditions"`
-	// PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+	// poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
 	PoolCount int `pulumi:"poolCount"`
-	// Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+	// pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
 	Pools []PoolStatus `pulumi:"pools"`
 }
 
@@ -11175,13 +11229,13 @@ type ResourcePoolStatusRequestStatusInput interface {
 
 // ResourcePoolStatusRequestStatus contains the calculated pool status information.
 type ResourcePoolStatusRequestStatusArgs struct {
-	// Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+	// conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
 	//
-	// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+	// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
 	Conditions metav1.ConditionArrayInput `pulumi:"conditions"`
-	// PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+	// poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
 	PoolCount pulumi.IntInput `pulumi:"poolCount"`
-	// Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+	// pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
 	Pools PoolStatusArrayInput `pulumi:"pools"`
 }
 
@@ -11263,19 +11317,19 @@ func (o ResourcePoolStatusRequestStatusOutput) ToResourcePoolStatusRequestStatus
 	}).(ResourcePoolStatusRequestStatusPtrOutput)
 }
 
-// Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+// conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
 //
-// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
 func (o ResourcePoolStatusRequestStatusOutput) Conditions() metav1.ConditionArrayOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestStatus) []metav1.Condition { return v.Conditions }).(metav1.ConditionArrayOutput)
 }
 
-// PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+// poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
 func (o ResourcePoolStatusRequestStatusOutput) PoolCount() pulumi.IntOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestStatus) int { return v.PoolCount }).(pulumi.IntOutput)
 }
 
-// Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+// pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
 func (o ResourcePoolStatusRequestStatusOutput) Pools() PoolStatusArrayOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestStatus) []PoolStatus { return v.Pools }).(PoolStatusArrayOutput)
 }
@@ -11304,9 +11358,9 @@ func (o ResourcePoolStatusRequestStatusPtrOutput) Elem() ResourcePoolStatusReque
 	}).(ResourcePoolStatusRequestStatusOutput)
 }
 
-// Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+// conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
 //
-// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
 func (o ResourcePoolStatusRequestStatusPtrOutput) Conditions() metav1.ConditionArrayOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestStatus) []metav1.Condition {
 		if v == nil {
@@ -11316,7 +11370,7 @@ func (o ResourcePoolStatusRequestStatusPtrOutput) Conditions() metav1.ConditionA
 	}).(metav1.ConditionArrayOutput)
 }
 
-// PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+// poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
 func (o ResourcePoolStatusRequestStatusPtrOutput) PoolCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestStatus) *int {
 		if v == nil {
@@ -11326,7 +11380,7 @@ func (o ResourcePoolStatusRequestStatusPtrOutput) PoolCount() pulumi.IntPtrOutpu
 	}).(pulumi.IntPtrOutput)
 }
 
-// Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+// pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
 func (o ResourcePoolStatusRequestStatusPtrOutput) Pools() PoolStatusArrayOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestStatus) []PoolStatus {
 		if v == nil {
@@ -11338,13 +11392,13 @@ func (o ResourcePoolStatusRequestStatusPtrOutput) Pools() PoolStatusArrayOutput 
 
 // ResourcePoolStatusRequestStatus contains the calculated pool status information.
 type ResourcePoolStatusRequestStatusPatch struct {
-	// Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+	// conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
 	//
-	// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+	// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
 	Conditions []metav1.ConditionPatch `pulumi:"conditions"`
-	// PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+	// poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
 	PoolCount *int `pulumi:"poolCount"`
-	// Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+	// pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
 	Pools []PoolStatusPatch `pulumi:"pools"`
 }
 
@@ -11361,13 +11415,13 @@ type ResourcePoolStatusRequestStatusPatchInput interface {
 
 // ResourcePoolStatusRequestStatus contains the calculated pool status information.
 type ResourcePoolStatusRequestStatusPatchArgs struct {
-	// Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+	// conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
 	//
-	// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+	// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
 	Conditions metav1.ConditionPatchArrayInput `pulumi:"conditions"`
-	// PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+	// poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
 	PoolCount pulumi.IntPtrInput `pulumi:"poolCount"`
-	// Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+	// pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
 	Pools PoolStatusPatchArrayInput `pulumi:"pools"`
 }
 
@@ -11449,19 +11503,19 @@ func (o ResourcePoolStatusRequestStatusPatchOutput) ToResourcePoolStatusRequestS
 	}).(ResourcePoolStatusRequestStatusPatchPtrOutput)
 }
 
-// Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+// conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
 //
-// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
 func (o ResourcePoolStatusRequestStatusPatchOutput) Conditions() metav1.ConditionPatchArrayOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestStatusPatch) []metav1.ConditionPatch { return v.Conditions }).(metav1.ConditionPatchArrayOutput)
 }
 
-// PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+// poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
 func (o ResourcePoolStatusRequestStatusPatchOutput) PoolCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestStatusPatch) *int { return v.PoolCount }).(pulumi.IntPtrOutput)
 }
 
-// Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+// pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
 func (o ResourcePoolStatusRequestStatusPatchOutput) Pools() PoolStatusPatchArrayOutput {
 	return o.ApplyT(func(v ResourcePoolStatusRequestStatusPatch) []PoolStatusPatch { return v.Pools }).(PoolStatusPatchArrayOutput)
 }
@@ -11490,9 +11544,9 @@ func (o ResourcePoolStatusRequestStatusPatchPtrOutput) Elem() ResourcePoolStatus
 	}).(ResourcePoolStatusRequestStatusPatchOutput)
 }
 
-// Conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated.
+// conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty.
 //
-// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed
+// Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools
 func (o ResourcePoolStatusRequestStatusPatchPtrOutput) Conditions() metav1.ConditionPatchArrayOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestStatusPatch) []metav1.ConditionPatch {
 		if v == nil {
@@ -11502,7 +11556,7 @@ func (o ResourcePoolStatusRequestStatusPatchPtrOutput) Conditions() metav1.Condi
 	}).(metav1.ConditionPatchArrayOutput)
 }
 
-// PoolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
+// poolCount is the total number of pools that matched the filter criteria, regardless of truncation. This helps users understand how many pools exist even when the response is truncated. A value of 0 means no pools matched the filter criteria.
 func (o ResourcePoolStatusRequestStatusPatchPtrOutput) PoolCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestStatusPatch) *int {
 		if v == nil {
@@ -11512,7 +11566,7 @@ func (o ResourcePoolStatusRequestStatusPatchPtrOutput) PoolCount() pulumi.IntPtr
 	}).(pulumi.IntPtrOutput)
 }
 
-// Pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
+// pools contains the first `spec.limit` matching pools, sorted by driver then pool name. If `len(pools) < poolCount`, the list was truncated. When omitted, no pools matched the request filters.
 func (o ResourcePoolStatusRequestStatusPatchPtrOutput) Pools() PoolStatusPatchArrayOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestStatusPatch) []PoolStatusPatch {
 		if v == nil {
@@ -12320,13 +12374,13 @@ func (o ResourceSliceSpecPatchPtrOutput) Pool() ResourcePoolPatchPtrOutput {
 
 // ShareableCapacityStatus reports aggregate amounts for a single shareable capacity key.
 type ShareableCapacityStatus struct {
-	// Available is Total minus Consumed, never negative.
+	// available is Total minus Consumed, never negative.
 	Available string `pulumi:"available"`
-	// Consumed is the amount drawn by current allocations.
+	// consumed is the amount drawn by current allocations.
 	Consumed string `pulumi:"consumed"`
-	// Name is the capacity name.
+	// name is the capacity name.
 	Name string `pulumi:"name"`
-	// Total is the sum of this capacity across shareable devices in the pool.
+	// total is the sum of this capacity across shareable devices in the pool.
 	Total string `pulumi:"total"`
 }
 
@@ -12343,13 +12397,13 @@ type ShareableCapacityStatusInput interface {
 
 // ShareableCapacityStatus reports aggregate amounts for a single shareable capacity key.
 type ShareableCapacityStatusArgs struct {
-	// Available is Total minus Consumed, never negative.
+	// available is Total minus Consumed, never negative.
 	Available pulumi.StringInput `pulumi:"available"`
-	// Consumed is the amount drawn by current allocations.
+	// consumed is the amount drawn by current allocations.
 	Consumed pulumi.StringInput `pulumi:"consumed"`
-	// Name is the capacity name.
+	// name is the capacity name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Total is the sum of this capacity across shareable devices in the pool.
+	// total is the sum of this capacity across shareable devices in the pool.
 	Total pulumi.StringInput `pulumi:"total"`
 }
 
@@ -12405,22 +12459,22 @@ func (o ShareableCapacityStatusOutput) ToShareableCapacityStatusOutputWithContex
 	return o
 }
 
-// Available is Total minus Consumed, never negative.
+// available is Total minus Consumed, never negative.
 func (o ShareableCapacityStatusOutput) Available() pulumi.StringOutput {
 	return o.ApplyT(func(v ShareableCapacityStatus) string { return v.Available }).(pulumi.StringOutput)
 }
 
-// Consumed is the amount drawn by current allocations.
+// consumed is the amount drawn by current allocations.
 func (o ShareableCapacityStatusOutput) Consumed() pulumi.StringOutput {
 	return o.ApplyT(func(v ShareableCapacityStatus) string { return v.Consumed }).(pulumi.StringOutput)
 }
 
-// Name is the capacity name.
+// name is the capacity name.
 func (o ShareableCapacityStatusOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v ShareableCapacityStatus) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Total is the sum of this capacity across shareable devices in the pool.
+// total is the sum of this capacity across shareable devices in the pool.
 func (o ShareableCapacityStatusOutput) Total() pulumi.StringOutput {
 	return o.ApplyT(func(v ShareableCapacityStatus) string { return v.Total }).(pulumi.StringOutput)
 }
@@ -12447,13 +12501,13 @@ func (o ShareableCapacityStatusArrayOutput) Index(i pulumi.IntInput) ShareableCa
 
 // ShareableCapacityStatus reports aggregate amounts for a single shareable capacity key.
 type ShareableCapacityStatusPatch struct {
-	// Available is Total minus Consumed, never negative.
+	// available is Total minus Consumed, never negative.
 	Available *string `pulumi:"available"`
-	// Consumed is the amount drawn by current allocations.
+	// consumed is the amount drawn by current allocations.
 	Consumed *string `pulumi:"consumed"`
-	// Name is the capacity name.
+	// name is the capacity name.
 	Name *string `pulumi:"name"`
-	// Total is the sum of this capacity across shareable devices in the pool.
+	// total is the sum of this capacity across shareable devices in the pool.
 	Total *string `pulumi:"total"`
 }
 
@@ -12470,13 +12524,13 @@ type ShareableCapacityStatusPatchInput interface {
 
 // ShareableCapacityStatus reports aggregate amounts for a single shareable capacity key.
 type ShareableCapacityStatusPatchArgs struct {
-	// Available is Total minus Consumed, never negative.
+	// available is Total minus Consumed, never negative.
 	Available pulumi.StringPtrInput `pulumi:"available"`
-	// Consumed is the amount drawn by current allocations.
+	// consumed is the amount drawn by current allocations.
 	Consumed pulumi.StringPtrInput `pulumi:"consumed"`
-	// Name is the capacity name.
+	// name is the capacity name.
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// Total is the sum of this capacity across shareable devices in the pool.
+	// total is the sum of this capacity across shareable devices in the pool.
 	Total pulumi.StringPtrInput `pulumi:"total"`
 }
 
@@ -12532,22 +12586,22 @@ func (o ShareableCapacityStatusPatchOutput) ToShareableCapacityStatusPatchOutput
 	return o
 }
 
-// Available is Total minus Consumed, never negative.
+// available is Total minus Consumed, never negative.
 func (o ShareableCapacityStatusPatchOutput) Available() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShareableCapacityStatusPatch) *string { return v.Available }).(pulumi.StringPtrOutput)
 }
 
-// Consumed is the amount drawn by current allocations.
+// consumed is the amount drawn by current allocations.
 func (o ShareableCapacityStatusPatchOutput) Consumed() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShareableCapacityStatusPatch) *string { return v.Consumed }).(pulumi.StringPtrOutput)
 }
 
-// Name is the capacity name.
+// name is the capacity name.
 func (o ShareableCapacityStatusPatchOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShareableCapacityStatusPatch) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// Total is the sum of this capacity across shareable devices in the pool.
+// total is the sum of this capacity across shareable devices in the pool.
 func (o ShareableCapacityStatusPatchOutput) Total() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShareableCapacityStatusPatch) *string { return v.Total }).(pulumi.StringPtrOutput)
 }
@@ -12574,11 +12628,11 @@ func (o ShareableCapacityStatusPatchArrayOutput) Index(i pulumi.IntInput) Sharea
 
 // ShareableSummaryStatus reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations.
 type ShareableSummaryStatus struct {
-	// Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+	// capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
 	Capacity []ShareableCapacityStatus `pulumi:"capacity"`
-	// FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+	// fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
 	FullyAvailableDevices int `pulumi:"fullyAvailableDevices"`
-	// PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+	// partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
 	PartiallyAvailableDevices int `pulumi:"partiallyAvailableDevices"`
 }
 
@@ -12595,11 +12649,11 @@ type ShareableSummaryStatusInput interface {
 
 // ShareableSummaryStatus reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations.
 type ShareableSummaryStatusArgs struct {
-	// Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+	// capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
 	Capacity ShareableCapacityStatusArrayInput `pulumi:"capacity"`
-	// FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+	// fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
 	FullyAvailableDevices pulumi.IntInput `pulumi:"fullyAvailableDevices"`
-	// PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+	// partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
 	PartiallyAvailableDevices pulumi.IntInput `pulumi:"partiallyAvailableDevices"`
 }
 
@@ -12681,17 +12735,17 @@ func (o ShareableSummaryStatusOutput) ToShareableSummaryStatusPtrOutputWithConte
 	}).(ShareableSummaryStatusPtrOutput)
 }
 
-// Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+// capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
 func (o ShareableSummaryStatusOutput) Capacity() ShareableCapacityStatusArrayOutput {
 	return o.ApplyT(func(v ShareableSummaryStatus) []ShareableCapacityStatus { return v.Capacity }).(ShareableCapacityStatusArrayOutput)
 }
 
-// FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+// fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
 func (o ShareableSummaryStatusOutput) FullyAvailableDevices() pulumi.IntOutput {
 	return o.ApplyT(func(v ShareableSummaryStatus) int { return v.FullyAvailableDevices }).(pulumi.IntOutput)
 }
 
-// PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+// partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
 func (o ShareableSummaryStatusOutput) PartiallyAvailableDevices() pulumi.IntOutput {
 	return o.ApplyT(func(v ShareableSummaryStatus) int { return v.PartiallyAvailableDevices }).(pulumi.IntOutput)
 }
@@ -12720,7 +12774,7 @@ func (o ShareableSummaryStatusPtrOutput) Elem() ShareableSummaryStatusOutput {
 	}).(ShareableSummaryStatusOutput)
 }
 
-// Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+// capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
 func (o ShareableSummaryStatusPtrOutput) Capacity() ShareableCapacityStatusArrayOutput {
 	return o.ApplyT(func(v *ShareableSummaryStatus) []ShareableCapacityStatus {
 		if v == nil {
@@ -12730,7 +12784,7 @@ func (o ShareableSummaryStatusPtrOutput) Capacity() ShareableCapacityStatusArray
 	}).(ShareableCapacityStatusArrayOutput)
 }
 
-// FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+// fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
 func (o ShareableSummaryStatusPtrOutput) FullyAvailableDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ShareableSummaryStatus) *int {
 		if v == nil {
@@ -12740,7 +12794,7 @@ func (o ShareableSummaryStatusPtrOutput) FullyAvailableDevices() pulumi.IntPtrOu
 	}).(pulumi.IntPtrOutput)
 }
 
-// PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+// partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
 func (o ShareableSummaryStatusPtrOutput) PartiallyAvailableDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ShareableSummaryStatus) *int {
 		if v == nil {
@@ -12752,11 +12806,11 @@ func (o ShareableSummaryStatusPtrOutput) PartiallyAvailableDevices() pulumi.IntP
 
 // ShareableSummaryStatus reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations.
 type ShareableSummaryStatusPatch struct {
-	// Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+	// capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
 	Capacity []ShareableCapacityStatusPatch `pulumi:"capacity"`
-	// FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+	// fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
 	FullyAvailableDevices *int `pulumi:"fullyAvailableDevices"`
-	// PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+	// partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
 	PartiallyAvailableDevices *int `pulumi:"partiallyAvailableDevices"`
 }
 
@@ -12773,11 +12827,11 @@ type ShareableSummaryStatusPatchInput interface {
 
 // ShareableSummaryStatus reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations.
 type ShareableSummaryStatusPatchArgs struct {
-	// Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+	// capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
 	Capacity ShareableCapacityStatusPatchArrayInput `pulumi:"capacity"`
-	// FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+	// fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
 	FullyAvailableDevices pulumi.IntPtrInput `pulumi:"fullyAvailableDevices"`
-	// PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+	// partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
 	PartiallyAvailableDevices pulumi.IntPtrInput `pulumi:"partiallyAvailableDevices"`
 }
 
@@ -12859,17 +12913,17 @@ func (o ShareableSummaryStatusPatchOutput) ToShareableSummaryStatusPatchPtrOutpu
 	}).(ShareableSummaryStatusPatchPtrOutput)
 }
 
-// Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+// capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
 func (o ShareableSummaryStatusPatchOutput) Capacity() ShareableCapacityStatusPatchArrayOutput {
 	return o.ApplyT(func(v ShareableSummaryStatusPatch) []ShareableCapacityStatusPatch { return v.Capacity }).(ShareableCapacityStatusPatchArrayOutput)
 }
 
-// FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+// fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
 func (o ShareableSummaryStatusPatchOutput) FullyAvailableDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ShareableSummaryStatusPatch) *int { return v.FullyAvailableDevices }).(pulumi.IntPtrOutput)
 }
 
-// PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+// partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
 func (o ShareableSummaryStatusPatchOutput) PartiallyAvailableDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ShareableSummaryStatusPatch) *int { return v.PartiallyAvailableDevices }).(pulumi.IntPtrOutput)
 }
@@ -12898,7 +12952,7 @@ func (o ShareableSummaryStatusPatchPtrOutput) Elem() ShareableSummaryStatusPatch
 	}).(ShareableSummaryStatusPatchOutput)
 }
 
-// Capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
+// capacity reports aggregate total, consumed, and available amounts per shareable capacity key across the pool.
 func (o ShareableSummaryStatusPatchPtrOutput) Capacity() ShareableCapacityStatusPatchArrayOutput {
 	return o.ApplyT(func(v *ShareableSummaryStatusPatch) []ShareableCapacityStatusPatch {
 		if v == nil {
@@ -12908,7 +12962,7 @@ func (o ShareableSummaryStatusPatchPtrOutput) Capacity() ShareableCapacityStatus
 	}).(ShareableCapacityStatusPatchArrayOutput)
 }
 
-// FullyAvailableDevices is the number of shareable devices with no capacity consumed.
+// fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.
 func (o ShareableSummaryStatusPatchPtrOutput) FullyAvailableDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ShareableSummaryStatusPatch) *int {
 		if v == nil {
@@ -12918,7 +12972,7 @@ func (o ShareableSummaryStatusPatchPtrOutput) FullyAvailableDevices() pulumi.Int
 	}).(pulumi.IntPtrOutput)
 }
 
-// PartiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.
+// partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.
 func (o ShareableSummaryStatusPatchPtrOutput) PartiallyAvailableDevices() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ShareableSummaryStatusPatch) *int {
 		if v == nil {

@@ -3713,6 +3713,14 @@ class ParamRefArgsDict(TypedDict):
     """
     ParamRef describes how to locate the params to be used as input to expressions of rules applied by a policy binding.
     """
+    parameter_not_found_action: pulumi.Input[_builtins.str]
+    """
+    parameterNotFoundAction controls the behavior of the binding when the resource exists, and name or selector is valid, but there are no parameters matched by the binding. If the value is set to `Allow`, then no matched parameters will be treated as successful validation by the binding. If set to `Deny`, then no matched parameters will be subject to the `failurePolicy` of the policy.
+
+    Allowed values are `Allow` or `Deny`
+
+    Required
+    """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     name is the name of the resource being referenced.
@@ -3731,14 +3739,6 @@ class ParamRefArgsDict(TypedDict):
 
     - If `paramKind` is namespace-scoped, the namespace of the object being evaluated for admission will be used when this field is left unset. Take care that if this is left empty the binding must not match any cluster-scoped resources, which will result in an error.
     """
-    parameter_not_found_action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    parameterNotFoundAction controls the behavior of the binding when the resource exists, and name or selector is valid, but there are no parameters matched by the binding. If the value is set to `Allow`, then no matched parameters will be treated as successful validation by the binding. If set to `Deny`, then no matched parameters will be subject to the `failurePolicy` of the policy.
-
-    Allowed values are `Allow` or `Deny`
-
-    Required
-    """
     selector: NotRequired[pulumi.Input[Optional['_meta.v1.LabelSelectorArgsDict']]]
     """
     selector can be used to match multiple param objects based on their labels. Supply selector: {} to match all resources of the ParamKind.
@@ -3751,13 +3751,18 @@ class ParamRefArgsDict(TypedDict):
 @pulumi.input_type
 class ParamRefArgs:
     def __init__(__self__, *,
+                 parameter_not_found_action: pulumi.Input[_builtins.str],
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                 parameter_not_found_action: pulumi.Input[Optional[_builtins.str]] = None,
                  selector: pulumi.Input[Optional['_meta.v1.LabelSelectorArgs']] = None):
         """
         ParamRef describes how to locate the params to be used as input to expressions of rules applied by a policy binding.
 
+        :param pulumi.Input[_builtins.str] parameter_not_found_action: parameterNotFoundAction controls the behavior of the binding when the resource exists, and name or selector is valid, but there are no parameters matched by the binding. If the value is set to `Allow`, then no matched parameters will be treated as successful validation by the binding. If set to `Deny`, then no matched parameters will be subject to the `failurePolicy` of the policy.
+               
+               Allowed values are `Allow` or `Deny`
+               
+               Required
         :param pulumi.Input[_builtins.str] name: name is the name of the resource being referenced.
                
                One of `name` or `selector` must be set, but `name` and `selector` are mutually exclusive properties. If one is set, the other must be unset.
@@ -3770,25 +3775,35 @@ class ParamRefArgs:
                - If `paramKind` is cluster-scoped, this field MUST be unset. Setting this field results in a configuration error.
                
                - If `paramKind` is namespace-scoped, the namespace of the object being evaluated for admission will be used when this field is left unset. Take care that if this is left empty the binding must not match any cluster-scoped resources, which will result in an error.
-        :param pulumi.Input[_builtins.str] parameter_not_found_action: parameterNotFoundAction controls the behavior of the binding when the resource exists, and name or selector is valid, but there are no parameters matched by the binding. If the value is set to `Allow`, then no matched parameters will be treated as successful validation by the binding. If set to `Deny`, then no matched parameters will be subject to the `failurePolicy` of the policy.
-               
-               Allowed values are `Allow` or `Deny`
-               
-               Required
         :param pulumi.Input['_meta.v1.LabelSelectorArgs'] selector: selector can be used to match multiple param objects based on their labels. Supply selector: {} to match all resources of the ParamKind.
                
                If multiple params are found, they are all evaluated with the policy expressions and the results are ANDed together.
                
                One of `name` or `selector` must be set, but `name` and `selector` are mutually exclusive properties. If one is set, the other must be unset.
         """
+        pulumi.set(__self__, "parameter_not_found_action", parameter_not_found_action)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if namespace is not None:
             pulumi.set(__self__, "namespace", namespace)
-        if parameter_not_found_action is not None:
-            pulumi.set(__self__, "parameter_not_found_action", parameter_not_found_action)
         if selector is not None:
             pulumi.set(__self__, "selector", selector)
+
+    @_builtins.property
+    @pulumi.getter(name="parameterNotFoundAction")
+    def parameter_not_found_action(self) -> pulumi.Input[_builtins.str]:
+        """
+        parameterNotFoundAction controls the behavior of the binding when the resource exists, and name or selector is valid, but there are no parameters matched by the binding. If the value is set to `Allow`, then no matched parameters will be treated as successful validation by the binding. If set to `Deny`, then no matched parameters will be subject to the `failurePolicy` of the policy.
+
+        Allowed values are `Allow` or `Deny`
+
+        Required
+        """
+        return pulumi.get(self, "parameter_not_found_action")
+
+    @parameter_not_found_action.setter
+    def parameter_not_found_action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "parameter_not_found_action", value)
 
     @_builtins.property
     @pulumi.getter
@@ -3823,22 +3838,6 @@ class ParamRefArgs:
     @namespace.setter
     def namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "namespace", value)
-
-    @_builtins.property
-    @pulumi.getter(name="parameterNotFoundAction")
-    def parameter_not_found_action(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        parameterNotFoundAction controls the behavior of the binding when the resource exists, and name or selector is valid, but there are no parameters matched by the binding. If the value is set to `Allow`, then no matched parameters will be treated as successful validation by the binding. If set to `Deny`, then no matched parameters will be subject to the `failurePolicy` of the policy.
-
-        Allowed values are `Allow` or `Deny`
-
-        Required
-        """
-        return pulumi.get(self, "parameter_not_found_action")
-
-    @parameter_not_found_action.setter
-    def parameter_not_found_action(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "parameter_not_found_action", value)
 
     @_builtins.property
     @pulumi.getter

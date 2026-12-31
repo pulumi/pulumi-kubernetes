@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerStateRunning {
     /**
-     * @return Time at which the container was last (re-)started
+     * @return startedAt is the time at which the container was last (re-)started
      * 
      */
     private @Nullable String startedAt;
 
     private ContainerStateRunning() {}
     /**
-     * @return Time at which the container was last (re-)started
+     * @return startedAt is the time at which the container was last (re-)started
      * 
      */
     public Optional<String> startedAt() {

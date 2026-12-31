@@ -21,14 +21,14 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
     public static final ReplicationControllerConditionArgs Empty = new ReplicationControllerConditionArgs();
 
     /**
-     * The last time the condition transitioned from one status to another.
+     * lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     @Import(name="lastTransitionTime")
     private @Nullable Output<String> lastTransitionTime;
 
     /**
-     * @return The last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     public Optional<Output<String>> lastTransitionTime() {
@@ -36,14 +36,14 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
     }
 
     /**
-     * A human readable message indicating details about the transition.
+     * message is a human readable message indicating details about the transition.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return A human readable message indicating details about the transition.
+     * @return message is a human readable message indicating details about the transition.
      * 
      */
     public Optional<Output<String>> message() {
@@ -51,14 +51,14 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
     }
 
     /**
-     * The reason for the condition&#39;s last transition.
+     * reason is the reason for the condition&#39;s last transition.
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return The reason for the condition&#39;s last transition.
+     * @return reason is the reason for the condition&#39;s last transition.
      * 
      */
     public Optional<Output<String>> reason() {
@@ -66,14 +66,14 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      * 
      */
     @Import(name="status", required=true)
     private Output<String> status;
 
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status of the condition, one of True, False, Unknown.
      * 
      */
     public Output<String> status() {
@@ -81,14 +81,14 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
     }
 
     /**
-     * Type of replication controller condition.
+     * type is the type of replication controller condition.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Type of replication controller condition.
+     * @return type is the type of replication controller condition.
      * 
      */
     public Output<String> type() {
@@ -124,7 +124,7 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param lastTransitionTime The last time the condition transitioned from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transitioned from one status to another.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param lastTransitionTime The last time the condition transitioned from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transitioned from one status to another.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param message A human readable message indicating details about the transition.
+         * @param message message is a human readable message indicating details about the transition.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param message A human readable message indicating details about the transition.
+         * @param message message is a human readable message indicating details about the transition.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param reason The reason for the condition&#39;s last transition.
+         * @param reason reason is the reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param reason The reason for the condition&#39;s last transition.
+         * @param reason reason is the reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param status Status of the condition, one of True, False, Unknown.
+         * @param status status of the condition, one of True, False, Unknown.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param status Status of the condition, one of True, False, Unknown.
+         * @param status status of the condition, one of True, False, Unknown.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param type Type of replication controller condition.
+         * @param type type is the type of replication controller condition.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class ReplicationControllerConditionArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param type Type of replication controller condition.
+         * @param type type is the type of replication controller condition.
          * 
          * @return builder
          * 

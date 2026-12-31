@@ -17,23 +17,23 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class EnvVarSource
     {
         /// <summary>
-        /// Selects a key of a ConfigMap.
+        /// configMapKeyRef selects a key of a ConfigMap.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ConfigMapKeySelector ConfigMapKeyRef;
         /// <summary>
-        /// Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['&lt;KEY&gt;']`, `metadata.annotations['&lt;KEY&gt;']`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
+        /// fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['&lt;KEY&gt;']`, `metadata.annotations['&lt;KEY&gt;']`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ObjectFieldSelector FieldRef;
         /// <summary>
-        /// FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
+        /// fileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.FileKeySelector FileKeyRef;
         /// <summary>
-        /// Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
+        /// resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ResourceFieldSelector ResourceFieldRef;
         /// <summary>
-        /// Selects a key of a secret in the pod's namespace
+        /// secretKeyRef selects a key of a secret in the pod's namespace
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.SecretKeySelector SecretKeyRef;
 

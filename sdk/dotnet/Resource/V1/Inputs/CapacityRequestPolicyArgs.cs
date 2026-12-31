@@ -11,20 +11,22 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
 {
 
     /// <summary>
-    /// CapacityRequestPolicy defines how requests consume device capacity.
+    /// CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+    /// 
+    /// It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
     /// 
     /// Must not set more than one ValidRequestValues.
     /// </summary>
     public class CapacityRequestPolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+        /// default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
         /// </summary>
         [Input("default")]
         public Input<string>? Default { get; set; }
 
         /// <summary>
-        /// ValidRange defines an acceptable quantity value range in consuming requests.
+        /// validRange defines an acceptable quantity value range in consuming requests.
         /// 
         /// If this field is set, Default must be defined and it must fall within the defined ValidRange.
         /// 
@@ -39,7 +41,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1
         private InputList<string>? _validValues;
 
         /// <summary>
-        /// ValidValues defines a set of acceptable quantity values in consuming requests.
+        /// validValues defines a set of acceptable quantity values in consuming requests.
         /// 
         /// Must not contain more than 10 entries. Must be sorted in ascending order.
         /// 

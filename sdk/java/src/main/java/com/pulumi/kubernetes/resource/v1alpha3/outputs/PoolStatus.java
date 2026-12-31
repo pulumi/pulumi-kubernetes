@@ -17,146 +17,146 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PoolStatus {
     /**
-     * @return AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+     * @return allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
      * 
      */
     private @Nullable Integer allocatedDevices;
     /**
-     * @return AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+     * @return availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
      * 
      */
     private @Nullable Integer availableDevices;
     /**
-     * @return Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
+     * @return driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
      * 
      */
     private String driver;
     /**
-     * @return Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+     * @return generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
      * 
      */
     private Integer generation;
     /**
-     * @return NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+     * @return nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
      * 
      */
     private @Nullable String nodeName;
     /**
-     * @return PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+     * @return partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
      * 
      */
     private @Nullable List<PartitionTypeStatus> partitionSummary;
     /**
-     * @return PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
+     * @return poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
      * 
      */
     private String poolName;
     /**
-     * @return ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+     * @return resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
      * 
      */
     private @Nullable Integer resourceSliceCount;
     /**
-     * @return ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+     * @return shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
      * 
      */
     private @Nullable ShareableSummaryStatus shareableSummary;
     /**
-     * @return TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+     * @return totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
      * 
      */
     private @Nullable Integer totalDevices;
     /**
-     * @return UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+     * @return unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
      * 
      */
     private @Nullable Integer unavailableDevices;
     /**
-     * @return ValidationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+     * @return validationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
      * 
      */
     private @Nullable String validationError;
 
     private PoolStatus() {}
     /**
-     * @return AllocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
+     * @return allocatedDevices is the number of devices currently allocated to claims. A value of 0 means no devices are allocated. May be unset when validationError is set.
      * 
      */
     public Optional<Integer> allocatedDevices() {
         return Optional.ofNullable(this.allocatedDevices);
     }
     /**
-     * @return AvailableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
+     * @return availableDevices is the number of devices available for allocation. This equals TotalDevices - AllocatedDevices - UnavailableDevices. A value of 0 means no devices are currently available. May be unset when validationError is set.
      * 
      */
     public Optional<Integer> availableDevices() {
         return Optional.ofNullable(this.availableDevices);
     }
     /**
-     * @return Driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
+     * @return driver is the DRA driver name for this pool. Must be a DNS subdomain (e.g., &#34;gpu.example.com&#34;).
      * 
      */
     public String driver() {
         return this.driver;
     }
     /**
-     * @return Generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
+     * @return generation is the pool generation observed across all ResourceSlices in this pool. Only the latest generation is reported. During a generation rollout, if not all slices at the latest generation have been published, the pool is included with a validationError and device counts unset.
      * 
      */
     public Integer generation() {
         return this.generation;
     }
     /**
-     * @return NodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
+     * @return nodeName is the node this pool is associated with. When omitted, the pool is not associated with a specific node. Must be a valid DNS subdomain name (RFC1123).
      * 
      */
     public Optional<String> nodeName() {
         return Optional.ofNullable(this.nodeName);
     }
     /**
-     * @return PartitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
+     * @return partitionSummary reports allocatability per (attribute, partition type) for a partitionable pool that publishes SharedCounters. Each entry names the grouping attribute it was resolved from: the PartitionTypeAttribute declared by a device&#39;s own slice, or for devices whose slice declares none, the default named in the request. A pool that mixes partitions declared under different attributes reports each independently. When no slice declares an attribute and the request names no default, the pool reports no partition summary.
      * 
      */
     public List<PartitionTypeStatus> partitionSummary() {
         return this.partitionSummary == null ? List.of() : this.partitionSummary;
     }
     /**
-     * @return PoolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
+     * @return poolName is the name of the pool. Must be a valid resource pool name (DNS subdomains separated by &#34;/&#34;).
      * 
      */
     public String poolName() {
         return this.poolName;
     }
     /**
-     * @return ResourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
+     * @return resourceSliceCount is the number of ResourceSlices that make up this pool. May be unset when validationError is set.
      * 
      */
     public Optional<Integer> resourceSliceCount() {
         return Optional.ofNullable(this.resourceSliceCount);
     }
     /**
-     * @return ShareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
+     * @return shareableSummary reports aggregate capacity for a pool that contains devices with AllowMultipleAllocations. It is populated only when at least one device in the pool is shareable.
      * 
      */
     public Optional<ShareableSummaryStatus> shareableSummary() {
         return Optional.ofNullable(this.shareableSummary);
     }
     /**
-     * @return TotalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
+     * @return totalDevices is the total number of devices in the pool across all slices. A value of 0 means the pool has no devices. May be unset when validationError is set.
      * 
      */
     public Optional<Integer> totalDevices() {
         return Optional.ofNullable(this.totalDevices);
     }
     /**
-     * @return UnavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
+     * @return unavailableDevices is the number of devices that are not available due to taints or other conditions, but are not allocated. A value of 0 means all unallocated devices are available. May be unset when validationError is set.
      * 
      */
     public Optional<Integer> unavailableDevices() {
         return Optional.ofNullable(this.unavailableDevices);
     }
     /**
-     * @return ValidationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
+     * @return validationError is set when the pool&#39;s data could not be fully validated (e.g., incomplete slice publication). When set, device count fields and ResourceSliceCount may be unset.
      * 
      */
     public Optional<String> validationError() {

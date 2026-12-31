@@ -36,14 +36,14 @@ public class DeploymentList extends com.pulumi.resources.CustomResource {
         return this.apiVersion;
     }
     /**
-     * Items is the list of Deployments.
+     * items is the list of Deployments.
      * 
      */
     @Export(name="items", refs={List.class,Deployment.class}, tree="[0,1]")
     private Output<List<Deployment>> items;
 
     /**
-     * @return Items is the list of Deployments.
+     * @return items is the list of Deployments.
      * 
      */
     public Output<List<Deployment>> items() {
@@ -64,14 +64,14 @@ public class DeploymentList extends com.pulumi.resources.CustomResource {
         return this.kind;
     }
     /**
-     * Standard list metadata.
+     * metadata is the standard list metadata.
      * 
      */
     @Export(name="metadata", refs={ListMeta.class}, tree="[0]")
     private Output<ListMeta> metadata;
 
     /**
-     * @return Standard list metadata.
+     * @return metadata is the standard list metadata.
      * 
      */
     public Output<ListMeta> metadata() {

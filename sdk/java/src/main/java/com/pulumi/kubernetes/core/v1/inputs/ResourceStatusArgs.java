@@ -23,14 +23,14 @@ public final class ResourceStatusArgs extends com.pulumi.resources.ResourceArgs 
     public static final ResourceStatusArgs Empty = new ResourceStatusArgs();
 
     /**
-     * Name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
+     * name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
+     * @return name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
      * 
      */
     public Output<String> name() {
@@ -38,14 +38,14 @@ public final class ResourceStatusArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * List of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
+     * resources is the list of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
      * 
      */
     @Import(name="resources")
     private @Nullable Output<List<ResourceHealthArgs>> resources;
 
     /**
-     * @return List of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
+     * @return resources is the list of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
      * 
      */
     public Optional<Output<List<ResourceHealthArgs>>> resources() {
@@ -78,7 +78,7 @@ public final class ResourceStatusArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name Name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
+         * @param name name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
          * 
          * @return builder
          * 
@@ -89,7 +89,7 @@ public final class ResourceStatusArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param name Name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
+         * @param name name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec. For DRA resources, the value must be &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; when container.resources.claims[*].request is set or &#34;claim:&lt;claim_name&gt;&#34; when container.resources.claims[*].request is empty. For DRA-backed extended resources, &#34;claim:&lt;claim_name&gt;/&lt;request&gt;&#34; is used when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus. When this status is reported about a container, the &#34;claim_name&#34; and &#34;request&#34; must match one of the claims of this container.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class ResourceStatusArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resources List of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
+         * @param resources resources is the list of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class ResourceStatusArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resources List of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
+         * @param resources resources is the list of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class ResourceStatusArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param resources List of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
+         * @param resources resources is the list of unique resources health. Each element in the list contains an unique resource ID and its health. At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node. If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share. See ResourceID type definition for a specific format it has in various use cases.
          * 
          * @return builder
          * 

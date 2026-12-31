@@ -157,15 +157,15 @@ export class Deployment extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"Deployment">;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMeta>;
     /**
-     * Specification of the desired behavior of the Deployment.
+     * spec defines the desired behavior of the Deployment.
      */
     declare public readonly spec: pulumi.Output<outputs.apps.v1.DeploymentSpec>;
     /**
-     * Most recently observed status of the Deployment.
+     * status is the most recently observed status of the Deployment.
      */
     declare public /*out*/ readonly status: pulumi.Output<outputs.apps.v1.DeploymentStatus>;
 
@@ -215,11 +215,11 @@ export interface DeploymentArgs {
      */
     kind?: pulumi.Input<"Deployment" | undefined>;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMeta | undefined>;
     /**
-     * Specification of the desired behavior of the Deployment.
+     * spec defines the desired behavior of the Deployment.
      */
     spec: pulumi.Input<inputs.apps.v1.DeploymentSpec>;
 }

@@ -14,38 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceClaimPatch {
     /**
-     * @return This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+     * @return config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
      * 
      */
     private @Nullable List<DeviceClaimConfigurationPatch> config;
     /**
-     * @return These constraints must be satisfied by the set of devices that get allocated for the claim.
+     * @return constraints must be satisfied by the set of devices that get allocated for the claim.
      * 
      */
     private @Nullable List<DeviceConstraintPatch> constraints;
     /**
-     * @return Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+     * @return requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
      * 
      */
     private @Nullable List<DeviceRequestPatch> requests;
 
     private DeviceClaimPatch() {}
     /**
-     * @return This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+     * @return config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
      * 
      */
     public List<DeviceClaimConfigurationPatch> config() {
         return this.config == null ? List.of() : this.config;
     }
     /**
-     * @return These constraints must be satisfied by the set of devices that get allocated for the claim.
+     * @return constraints must be satisfied by the set of devices that get allocated for the claim.
      * 
      */
     public List<DeviceConstraintPatch> constraints() {
         return this.constraints == null ? List.of() : this.constraints;
     }
     /**
-     * @return Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+     * @return requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
      * 
      */
     public List<DeviceRequestPatch> requests() {

@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class PodExtendedResourceClaimStatus
     {
         /// <summary>
-        /// RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+        /// requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.ContainerExtendedResourceRequest> RequestMappings;
         /// <summary>
-        /// ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+        /// resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
         /// </summary>
         public readonly string ResourceClaimName;
 

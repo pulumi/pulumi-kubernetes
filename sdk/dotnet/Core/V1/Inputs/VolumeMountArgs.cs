@@ -28,7 +28,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         }
 
         /// <summary>
-        /// Path within the container at which the volume should be mounted.
+        /// mountPath is the path within the container at which the volume should be mounted.
         /// </summary>
         [Input("mountPath", required: true)]
         public Input<string> MountPath { get; set; } = null!;
@@ -40,19 +40,19 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<string>? MountPropagation { get; set; }
 
         /// <summary>
-        /// This must match the Name of a Volume.
+        /// name must match the Name of a Volume.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
+        /// readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
         /// </summary>
         [Input("readOnly")]
         public Input<bool>? ReadOnly { get; set; }
 
         /// <summary>
-        /// RecursiveReadOnly specifies whether read-only mounts should be handled recursively.
+        /// recursiveReadOnly specifies whether read-only mounts should be handled recursively.
         /// 
         /// If ReadOnly is false, this field has no meaning and must be unspecified.
         /// 
@@ -66,13 +66,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<string>? RecursiveReadOnly { get; set; }
 
         /// <summary>
-        /// Path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root).
+        /// subPath is the path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root).
         /// </summary>
         [Input("subPath")]
         public Input<string>? SubPath { get; set; }
 
         /// <summary>
-        /// Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive.
+        /// subPathExpr is the expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive.
         /// </summary>
         [Input("subPathExpr")]
         public Input<string>? SubPathExpr { get; set; }

@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class PartitionTypeStatus {
     /**
-     * @return Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+     * @return allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
      * 
      */
     private Integer allocatable;
     /**
-     * @return Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
+     * @return attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
      * 
      */
     private String attribute;
     /**
-     * @return Total is the number of devices of this partition type in the pool.
+     * @return total is the number of devices of this partition type in the pool.
      * 
      */
     private Integer total;
     /**
-     * @return Type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
+     * @return type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
      * 
      */
     private String type;
 
     private PartitionTypeStatus() {}
     /**
-     * @return Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+     * @return allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
      * 
      */
     public Integer allocatable() {
         return this.allocatable;
     }
     /**
-     * @return Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
+     * @return attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
      * 
      */
     public String attribute() {
         return this.attribute;
     }
     /**
-     * @return Total is the number of devices of this partition type in the pool.
+     * @return total is the number of devices of this partition type in the pool.
      * 
      */
     public Integer total() {
         return this.total;
     }
     /**
-     * @return Type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
+     * @return type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
      * 
      */
     public String type() {

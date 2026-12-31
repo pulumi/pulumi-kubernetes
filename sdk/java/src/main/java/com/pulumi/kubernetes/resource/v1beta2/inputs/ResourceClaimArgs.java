@@ -19,8 +19,6 @@ import javax.annotation.Nullable;
 /**
  * ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
  * 
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- * 
  */
 public final class ResourceClaimArgs extends com.pulumi.resources.ResourceArgs {
 
@@ -57,14 +55,14 @@ public final class ResourceClaimArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaArgs> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Optional<Output<ObjectMetaArgs>> metadata() {
@@ -72,14 +70,14 @@ public final class ResourceClaimArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Spec describes what is being requested and how to configure it. The spec is immutable.
+     * spec describes what is being requested and how to configure it. The spec is immutable.
      * 
      */
     @Import(name="spec", required=true)
     private Output<ResourceClaimSpecArgs> spec;
 
     /**
-     * @return Spec describes what is being requested and how to configure it. The spec is immutable.
+     * @return spec describes what is being requested and how to configure it. The spec is immutable.
      * 
      */
     public Output<ResourceClaimSpecArgs> spec() {
@@ -87,14 +85,14 @@ public final class ResourceClaimArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Status describes whether the claim is ready to use and what has been allocated.
+     * status describes whether the claim is ready to use and what has been allocated.
      * 
      */
     @Import(name="status")
     private @Nullable Output<ResourceClaimStatusArgs> status;
 
     /**
-     * @return Status describes whether the claim is ready to use and what has been allocated.
+     * @return status describes whether the claim is ready to use and what has been allocated.
      * 
      */
     public Optional<Output<ResourceClaimStatusArgs>> status() {
@@ -184,7 +182,7 @@ public final class ResourceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -195,7 +193,7 @@ public final class ResourceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -205,7 +203,7 @@ public final class ResourceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Spec describes what is being requested and how to configure it. The spec is immutable.
+         * @param spec spec describes what is being requested and how to configure it. The spec is immutable.
          * 
          * @return builder
          * 
@@ -216,7 +214,7 @@ public final class ResourceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Spec describes what is being requested and how to configure it. The spec is immutable.
+         * @param spec spec describes what is being requested and how to configure it. The spec is immutable.
          * 
          * @return builder
          * 
@@ -226,7 +224,7 @@ public final class ResourceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status describes whether the claim is ready to use and what has been allocated.
+         * @param status status describes whether the claim is ready to use and what has been allocated.
          * 
          * @return builder
          * 
@@ -237,7 +235,7 @@ public final class ResourceClaimArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status describes whether the claim is ready to use and what has been allocated.
+         * @param status status describes whether the claim is ready to use and what has been allocated.
          * 
          * @return builder
          * 

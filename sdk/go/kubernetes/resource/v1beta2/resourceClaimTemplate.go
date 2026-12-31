@@ -14,8 +14,6 @@ import (
 )
 
 // ResourceClaimTemplate is used to produce ResourceClaim objects.
-//
-// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 type ResourceClaimTemplate struct {
 	pulumi.CustomResourceState
 
@@ -23,9 +21,9 @@ type ResourceClaimTemplate struct {
 	ApiVersion pulumi.StringOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringOutput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaOutput `pulumi:"metadata"`
-	// Describes the ResourceClaim that is to be generated.
+	// spec describes the ResourceClaim that is to be generated.
 	//
 	// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 	Spec ResourceClaimTemplateSpecOutput `pulumi:"spec"`
@@ -104,9 +102,9 @@ type resourceClaimTemplateArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Describes the ResourceClaim that is to be generated.
+	// spec describes the ResourceClaim that is to be generated.
 	//
 	// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 	Spec ResourceClaimTemplateSpec `pulumi:"spec"`
@@ -118,9 +116,9 @@ type ResourceClaimTemplateArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPtrInput
-	// Describes the ResourceClaim that is to be generated.
+	// spec describes the ResourceClaim that is to be generated.
 	//
 	// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 	Spec ResourceClaimTemplateSpecInput
@@ -223,12 +221,12 @@ func (o ResourceClaimTemplateOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceClaimTemplate) pulumi.StringOutput { return v.Kind }).(pulumi.StringOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourceClaimTemplateOutput) Metadata() metav1.ObjectMetaOutput {
 	return o.ApplyT(func(v *ResourceClaimTemplate) metav1.ObjectMetaOutput { return v.Metadata }).(metav1.ObjectMetaOutput)
 }
 
-// Describes the ResourceClaim that is to be generated.
+// spec describes the ResourceClaim that is to be generated.
 //
 // This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
 func (o ResourceClaimTemplateOutput) Spec() ResourceClaimTemplateSpecOutput {

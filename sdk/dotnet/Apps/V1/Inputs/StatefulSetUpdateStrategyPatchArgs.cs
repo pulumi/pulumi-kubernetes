@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
     public class StatefulSetUpdateStrategyPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+        /// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
         /// </summary>
         [Input("rollingUpdate")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Apps.V1.RollingUpdateStatefulSetStrategyPatchArgs>? RollingUpdate { get; set; }
 
         /// <summary>
-        /// Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+        /// type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

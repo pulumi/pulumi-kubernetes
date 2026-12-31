@@ -38,14 +38,14 @@ public class ControllerRevision extends com.pulumi.resources.CustomResource {
         return this.apiVersion;
     }
     /**
-     * Data is the serialized representation of the state.
+     * data is the serialized representation of the state.
      * 
      */
     @Export(name="data", refs={JsonElement.class}, tree="[0]")
     private Output<JsonElement> data;
 
     /**
-     * @return Data is the serialized representation of the state.
+     * @return data is the serialized representation of the state.
      * 
      */
     public Output<JsonElement> data() {
@@ -66,28 +66,28 @@ public class ControllerRevision extends com.pulumi.resources.CustomResource {
         return this.kind;
     }
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * Revision indicates the revision of the state represented by Data.
+     * revision indicates the revision of the state represented by Data.
      * 
      */
     @Export(name="revision", refs={Integer.class}, tree="[0]")
     private Output<Integer> revision;
 
     /**
-     * @return Revision indicates the revision of the state represented by Data.
+     * @return revision indicates the revision of the state represented by Data.
      * 
      */
     public Output<Integer> revision() {

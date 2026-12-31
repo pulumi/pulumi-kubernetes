@@ -20,14 +20,14 @@ public final class UserSubjectPatchArgs extends com.pulumi.resources.ResourceArg
     public static final UserSubjectPatchArgs Empty = new UserSubjectPatchArgs();
 
     /**
-     * `name` is the username that matches, or &#34;*&#34; to match all usernames. Required.
+     * name is the username that matches, or &#34;*&#34; to match all usernames. Required.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return `name` is the username that matches, or &#34;*&#34; to match all usernames. Required.
+     * @return name is the username that matches, or &#34;*&#34; to match all usernames. Required.
      * 
      */
     public Optional<Output<String>> name() {
@@ -59,7 +59,7 @@ public final class UserSubjectPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name `name` is the username that matches, or &#34;*&#34; to match all usernames. Required.
+         * @param name name is the username that matches, or &#34;*&#34; to match all usernames. Required.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class UserSubjectPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param name `name` is the username that matches, or &#34;*&#34; to match all usernames. Required.
+         * @param name name is the username that matches, or &#34;*&#34; to match all usernames. Required.
          * 
          * @return builder
          * 

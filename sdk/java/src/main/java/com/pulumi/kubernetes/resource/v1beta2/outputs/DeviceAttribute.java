@@ -15,110 +15,114 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceAttribute {
     /**
-     * @return BoolValue is a true/false value.
+     * @return bool is a true/false value.
      * 
      */
     private @Nullable Boolean bool;
     /**
-     * @return BoolValues is a non-empty list of true/false values.
+     * @return bools is a non-empty list of true/false values.
+     * 
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     private @Nullable List<Boolean> bools;
     /**
-     * @return IntValue is a number.
+     * @return int is a number.
      * 
      */
     private @Nullable Integer int_;
     /**
-     * @return IntValues is a non-empty list of numbers.
+     * @return ints is a non-empty list of numbers.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     private @Nullable List<Integer> ints;
     /**
-     * @return StringValue is a string. Must not be longer than 64 characters.
+     * @return string is a string. Must not be longer than 64 characters.
      * 
      */
     private @Nullable String string;
     /**
-     * @return StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+     * @return strings is a non-empty list of strings. Each string must not be longer than 64 characters.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     private @Nullable List<String> strings;
     /**
-     * @return VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+     * @return version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
      * 
      */
     private @Nullable String version;
     /**
-     * @return VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+     * @return versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     private @Nullable List<String> versions;
 
     private DeviceAttribute() {}
     /**
-     * @return BoolValue is a true/false value.
+     * @return bool is a true/false value.
      * 
      */
     public Optional<Boolean> bool() {
         return Optional.ofNullable(this.bool);
     }
     /**
-     * @return BoolValues is a non-empty list of true/false values.
+     * @return bools is a non-empty list of true/false values.
+     * 
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     public List<Boolean> bools() {
         return this.bools == null ? List.of() : this.bools;
     }
     /**
-     * @return IntValue is a number.
+     * @return int is a number.
      * 
      */
     public Optional<Integer> int_() {
         return Optional.ofNullable(this.int_);
     }
     /**
-     * @return IntValues is a non-empty list of numbers.
+     * @return ints is a non-empty list of numbers.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     public List<Integer> ints() {
         return this.ints == null ? List.of() : this.ints;
     }
     /**
-     * @return StringValue is a string. Must not be longer than 64 characters.
+     * @return string is a string. Must not be longer than 64 characters.
      * 
      */
     public Optional<String> string() {
         return Optional.ofNullable(this.string);
     }
     /**
-     * @return StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+     * @return strings is a non-empty list of strings. Each string must not be longer than 64 characters.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     public List<String> strings() {
         return this.strings == null ? List.of() : this.strings;
     }
     /**
-     * @return VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+     * @return version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
      * 
      */
     public Optional<String> version() {
         return Optional.ofNullable(this.version);
     }
     /**
-     * @return VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+     * @return versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
      * 
-     * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+     * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
      * 
      */
     public List<String> versions() {

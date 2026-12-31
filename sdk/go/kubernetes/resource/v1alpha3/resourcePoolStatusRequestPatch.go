@@ -18,7 +18,7 @@ import (
 // Conflicts will result in an error by default, but can be forced using the "pulumi.com/patchForce" annotation. See the
 // [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
 // additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
-// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
 type ResourcePoolStatusRequestPatch struct {
 	pulumi.CustomResourceState
 
@@ -26,11 +26,11 @@ type ResourcePoolStatusRequestPatch struct {
 	ApiVersion pulumi.StringPtrOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrOutput `pulumi:"metadata"`
-	// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+	// spec defines the filters for which pools to include in the status. The spec is immutable once created.
 	Spec ResourcePoolStatusRequestSpecPatchPtrOutput `pulumi:"spec"`
-	// Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+	// status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
 	Status ResourcePoolStatusRequestStatusPatchPtrOutput `pulumi:"status"`
 }
 
@@ -86,9 +86,9 @@ type resourcePoolStatusRequestPatchArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+	// spec defines the filters for which pools to include in the status. The spec is immutable once created.
 	Spec *ResourcePoolStatusRequestSpecPatch `pulumi:"spec"`
 }
 
@@ -98,9 +98,9 @@ type ResourcePoolStatusRequestPatchArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput
-	// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+	// spec defines the filters for which pools to include in the status. The spec is immutable once created.
 	Spec ResourcePoolStatusRequestSpecPatchPtrInput
 }
 
@@ -201,17 +201,17 @@ func (o ResourcePoolStatusRequestPatchOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestPatch) pulumi.StringPtrOutput { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o ResourcePoolStatusRequestPatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestPatch) metav1.ObjectMetaPatchPtrOutput { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+// spec defines the filters for which pools to include in the status. The spec is immutable once created.
 func (o ResourcePoolStatusRequestPatchOutput) Spec() ResourcePoolStatusRequestSpecPatchPtrOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestPatch) ResourcePoolStatusRequestSpecPatchPtrOutput { return v.Spec }).(ResourcePoolStatusRequestSpecPatchPtrOutput)
 }
 
-// Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+// status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
 func (o ResourcePoolStatusRequestPatchOutput) Status() ResourcePoolStatusRequestStatusPatchPtrOutput {
 	return o.ApplyT(func(v *ResourcePoolStatusRequestPatch) ResourcePoolStatusRequestStatusPatchPtrOutput { return v.Status }).(ResourcePoolStatusRequestStatusPatchPtrOutput)
 }

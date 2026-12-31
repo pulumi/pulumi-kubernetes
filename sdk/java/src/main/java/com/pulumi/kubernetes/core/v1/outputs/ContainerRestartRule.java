@@ -14,26 +14,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerRestartRule {
     /**
-     * @return Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
+     * @return action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
      * 
      */
     private String action;
     /**
-     * @return Represents the exit codes to check on container exits.
+     * @return exitCodes represents the exit codes to check on container exits.
      * 
      */
     private @Nullable ContainerRestartRuleOnExitCodes exitCodes;
 
     private ContainerRestartRule() {}
     /**
-     * @return Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
+     * @return action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is &#34;Restart&#34; to restart the container.
      * 
      */
     public String action() {
         return this.action;
     }
     /**
-     * @return Represents the exit codes to check on container exits.
+     * @return exitCodes represents the exit codes to check on container exits.
      * 
      */
     public Optional<ContainerRestartRuleOnExitCodes> exitCodes() {

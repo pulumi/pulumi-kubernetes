@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class PodSchedulingGatePatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Name of the scheduling gate. Each scheduling gate must have a unique name field.
+        /// name of the scheduling gate. Each scheduling gate must have a unique name field.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

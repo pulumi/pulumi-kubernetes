@@ -49,14 +49,14 @@ public final class ResourceSlicePatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaPatchArgs> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Optional<Output<ObjectMetaPatchArgs>> metadata() {
@@ -64,7 +64,7 @@ public final class ResourceSlicePatchArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Contains the information published by the driver.
+     * spec contains the information published by the driver.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -73,7 +73,7 @@ public final class ResourceSlicePatchArgs extends com.pulumi.resources.ResourceA
     private @Nullable Output<ResourceSliceSpecPatchArgs> spec;
 
     /**
-     * @return Contains the information published by the driver.
+     * @return spec contains the information published by the driver.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -164,7 +164,7 @@ public final class ResourceSlicePatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class ResourceSlicePatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class ResourceSlicePatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param spec Contains the information published by the driver.
+         * @param spec spec contains the information published by the driver.
          * 
          * Changing the spec automatically increments the metadata.generation number.
          * 
@@ -198,7 +198,7 @@ public final class ResourceSlicePatchArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param spec Contains the information published by the driver.
+         * @param spec spec contains the information published by the driver.
          * 
          * Changing the spec automatically increments the metadata.generation number.
          * 

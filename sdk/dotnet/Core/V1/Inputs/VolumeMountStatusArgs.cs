@@ -16,25 +16,25 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class VolumeMountStatusArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// MountPath corresponds to the original VolumeMount.
+        /// mountPath corresponds to the original VolumeMount.
         /// </summary>
         [Input("mountPath", required: true)]
         public Input<string> MountPath { get; set; } = null!;
 
         /// <summary>
-        /// Name corresponds to the name of the original VolumeMount.
+        /// name corresponds to the name of the original VolumeMount.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// ReadOnly corresponds to the original VolumeMount.
+        /// readOnly corresponds to the original VolumeMount.
         /// </summary>
         [Input("readOnly")]
         public Input<bool>? ReadOnly { get; set; }
 
         /// <summary>
-        /// RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
+        /// recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
         /// </summary>
         [Input("recursiveReadOnly")]
         public Input<string>? RecursiveReadOnly { get; set; }

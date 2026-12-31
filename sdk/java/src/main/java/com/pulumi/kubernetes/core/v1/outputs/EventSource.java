@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class EventSource {
     /**
-     * @return Component from which the event is generated.
+     * @return component from which the event is generated.
      * 
      */
     private @Nullable String component;
     /**
-     * @return Node name on which the event is generated.
+     * @return host name on which the event is generated.
      * 
      */
     private @Nullable String host;
 
     private EventSource() {}
     /**
-     * @return Component from which the event is generated.
+     * @return component from which the event is generated.
      * 
      */
     public Optional<String> component() {
         return Optional.ofNullable(this.component);
     }
     /**
-     * @return Node name on which the event is generated.
+     * @return host name on which the event is generated.
      * 
      */
     public Optional<String> host() {

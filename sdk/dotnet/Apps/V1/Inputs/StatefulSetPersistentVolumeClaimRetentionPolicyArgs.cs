@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
     public class StatefulSetPersistentVolumeClaimRetentionPolicyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+        /// whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
         /// </summary>
         [Input("whenDeleted")]
         public Input<string>? WhenDeleted { get; set; }
 
         /// <summary>
-        /// WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+        /// whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
         /// </summary>
         [Input("whenScaled")]
         public Input<string>? WhenScaled { get; set; }

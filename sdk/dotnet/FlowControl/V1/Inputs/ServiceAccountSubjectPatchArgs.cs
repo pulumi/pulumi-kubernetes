@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.FlowControl.V1
     public class ServiceAccountSubjectPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+        /// name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// `namespace` is the namespace of matching ServiceAccount objects. Required.
+        /// namespace is the namespace of matching ServiceAccount objects. Required.
         /// </summary>
         [Input("namespace")]
         public Input<string>? Namespace { get; set; }

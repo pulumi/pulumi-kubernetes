@@ -17,19 +17,19 @@ namespace Pulumi.Kubernetes.Types.Outputs.FlowControl.V1
     public sealed class SubjectPatch
     {
         /// <summary>
-        /// `group` matches based on user group name.
+        /// group matches based on user group name.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.FlowControl.V1.GroupSubjectPatch Group;
         /// <summary>
-        /// `kind` indicates which one of the other fields is non-empty. Required
+        /// kind indicates which one of the other fields is non-empty. Required
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// `serviceAccount` matches ServiceAccounts.
+        /// serviceAccount matches ServiceAccounts.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.FlowControl.V1.ServiceAccountSubjectPatch ServiceAccount;
         /// <summary>
-        /// `user` matches based on username.
+        /// user matches based on username.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.FlowControl.V1.UserSubjectPatch User;
 

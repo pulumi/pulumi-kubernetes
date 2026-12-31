@@ -21,7 +21,7 @@ public final class DeviceTaintRuleStatusArgs extends com.pulumi.resources.Resour
     public static final DeviceTaintRuleStatusArgs Empty = new DeviceTaintRuleStatusArgs();
 
     /**
-     * Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+     * conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
      * 
      * The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
      *   (includes the effects which don&#39;t cause eviction).
@@ -37,7 +37,7 @@ public final class DeviceTaintRuleStatusArgs extends com.pulumi.resources.Resour
     private @Nullable Output<List<ConditionArgs>> conditions;
 
     /**
-     * @return Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+     * @return conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
      * 
      * The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
      *   (includes the effects which don&#39;t cause eviction).
@@ -78,7 +78,7 @@ public final class DeviceTaintRuleStatusArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param conditions Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+         * @param conditions conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
          * 
          * The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
          *   (includes the effects which don&#39;t cause eviction).
@@ -98,7 +98,7 @@ public final class DeviceTaintRuleStatusArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param conditions Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+         * @param conditions conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
          * 
          * The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
          *   (includes the effects which don&#39;t cause eviction).
@@ -117,7 +117,7 @@ public final class DeviceTaintRuleStatusArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param conditions Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+         * @param conditions conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
          * 
          * The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
          *   (includes the effects which don&#39;t cause eviction).

@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CELDeviceSelectorPatch {
     /**
-     * @return Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+     * @return expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
      * 
      * The expression&#39;s input is an object named &#34;device&#34;, which carries the following properties:
      *  - driver (string): the name of the driver which defines this device.
@@ -60,7 +60,7 @@ public final class CELDeviceSelectorPatch {
 
     private CELDeviceSelectorPatch() {}
     /**
-     * @return Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+     * @return expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
      * 
      * The expression&#39;s input is an object named &#34;device&#34;, which carries the following properties:
      *  - driver (string): the name of the driver which defines this device.

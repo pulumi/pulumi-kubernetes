@@ -54,8 +54,8 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         /// <summary>
         /// lun is iSCSI Target Lun number.
         /// </summary>
-        [Input("lun", required: true)]
-        public Input<int> Lun { get; set; } = null!;
+        [Input("lun")]
+        public Input<int>? Lun { get; set; }
 
         [Input("portals")]
         private InputList<string>? _portals;

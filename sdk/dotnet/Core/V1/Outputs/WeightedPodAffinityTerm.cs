@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class WeightedPodAffinityTerm
     {
         /// <summary>
-        /// Required. A pod affinity term, associated with the corresponding weight.
+        /// podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.PodAffinityTerm PodAffinityTerm;
         /// <summary>

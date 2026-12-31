@@ -28,7 +28,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Beta1
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+        /// preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
         /// </summary>
         [Input("preemptionPolicy")]
         public Input<string>? PreemptionPolicy { get; set; }

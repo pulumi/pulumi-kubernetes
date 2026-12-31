@@ -21,14 +21,14 @@ public final class TopologySelectorTermPatchArgs extends com.pulumi.resources.Re
     public static final TopologySelectorTermPatchArgs Empty = new TopologySelectorTermPatchArgs();
 
     /**
-     * A list of topology selector requirements by labels.
+     * matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
      * 
      */
     @Import(name="matchLabelExpressions")
     private @Nullable Output<List<TopologySelectorLabelRequirementPatchArgs>> matchLabelExpressions;
 
     /**
-     * @return A list of topology selector requirements by labels.
+     * @return matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
      * 
      */
     public Optional<Output<List<TopologySelectorLabelRequirementPatchArgs>>> matchLabelExpressions() {
@@ -60,7 +60,7 @@ public final class TopologySelectorTermPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param matchLabelExpressions A list of topology selector requirements by labels.
+         * @param matchLabelExpressions matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
          * 
          * @return builder
          * 
@@ -71,7 +71,7 @@ public final class TopologySelectorTermPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param matchLabelExpressions A list of topology selector requirements by labels.
+         * @param matchLabelExpressions matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class TopologySelectorTermPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param matchLabelExpressions A list of topology selector requirements by labels.
+         * @param matchLabelExpressions matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
          * 
          * @return builder
          * 

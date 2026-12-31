@@ -1028,6 +1028,9 @@ _utilities.register(
   "mod": "scheduling.k8s.io/v1beta1",
   "fqn": "pulumi_kubernetes.scheduling.v1beta1",
   "classes": {
+   "kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroup": "CompositePodGroup",
+   "kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroupList": "CompositePodGroupList",
+   "kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroupPatch": "CompositePodGroupPatch",
    "kubernetes:scheduling.k8s.io/v1beta1:PodGroup": "PodGroup",
    "kubernetes:scheduling.k8s.io/v1beta1:PodGroupList": "PodGroupList",
    "kubernetes:scheduling.k8s.io/v1beta1:PodGroupPatch": "PodGroupPatch",

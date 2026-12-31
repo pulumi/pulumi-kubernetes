@@ -16,73 +16,73 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class NodeSystemInfoArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Architecture reported by the node
+        /// architecture reported by the node.
         /// </summary>
         [Input("architecture", required: true)]
         public Input<string> Architecture { get; set; } = null!;
 
         /// <summary>
-        /// Boot ID reported by the node.
+        /// bootID reported by the node.
         /// </summary>
         [Input("bootID", required: true)]
         public Input<string> BootID { get; set; } = null!;
 
         /// <summary>
-        /// ContainerRuntime Version reported by the node through runtime remote API (e.g. containerd://1.4.2).
+        /// containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).
         /// </summary>
         [Input("containerRuntimeVersion", required: true)]
         public Input<string> ContainerRuntimeVersion { get; set; } = null!;
 
         /// <summary>
-        /// Kernel Version reported by the node from 'uname -r' (e.g. 3.16.0-0.bpo.4-amd64).
+        /// kernelVersion is kernel Version reported by the node from 'uname -r' (e.g. 3.16.0-0.bpo.4-amd64).
         /// </summary>
         [Input("kernelVersion", required: true)]
         public Input<string> KernelVersion { get; set; } = null!;
 
         /// <summary>
-        /// Deprecated: KubeProxy Version reported by the node.
+        /// kubeProxyVersion reported by the node, deprecated.
         /// </summary>
         [Input("kubeProxyVersion", required: true)]
         public Input<string> KubeProxyVersion { get; set; } = null!;
 
         /// <summary>
-        /// Kubelet Version reported by the node.
+        /// kubeletVersion reported by the node.
         /// </summary>
         [Input("kubeletVersion", required: true)]
         public Input<string> KubeletVersion { get; set; } = null!;
 
         /// <summary>
-        /// MachineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
+        /// machineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
         /// </summary>
         [Input("machineID", required: true)]
         public Input<string> MachineID { get; set; } = null!;
 
         /// <summary>
-        /// The Operating System reported by the node
+        /// operatingSystem reported by the node.
         /// </summary>
         [Input("operatingSystem", required: true)]
         public Input<string> OperatingSystem { get; set; } = null!;
 
         /// <summary>
-        /// OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
+        /// osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
         /// </summary>
         [Input("osImage", required: true)]
         public Input<string> OsImage { get; set; } = null!;
 
         /// <summary>
-        /// Whether the node is running in a user namespace.
+        /// runningInUserNamespace indicates whether the node is running in a user namespace.
         /// </summary>
         [Input("runningInUserNamespace")]
         public Input<bool>? RunningInUserNamespace { get; set; }
 
         /// <summary>
-        /// Swap Info reported by the node.
+        /// swap reported by the node.
         /// </summary>
         [Input("swap")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSwapStatusArgs>? Swap { get; set; }
 
         /// <summary>
-        /// SystemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
+        /// systemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
         /// </summary>
         [Input("systemUUID", required: true)]
         public Input<string> SystemUUID { get; set; } = null!;

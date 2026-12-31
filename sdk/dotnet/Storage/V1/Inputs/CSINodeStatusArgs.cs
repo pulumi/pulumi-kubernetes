@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Storage.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Storage.V1.StorageHealthArgs>? _storageHealth;
 
         /// <summary>
-        /// storageHealth contains backend health reports for CSI drivers registered on the node.
+        /// storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Storage.V1.StorageHealthArgs> StorageHealth
         {

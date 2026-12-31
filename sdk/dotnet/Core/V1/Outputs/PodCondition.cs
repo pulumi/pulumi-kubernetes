@@ -17,31 +17,31 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class PodCondition
     {
         /// <summary>
-        /// Last time we probed the condition.
+        /// lastProbeTime is the last time we probed the condition.
         /// </summary>
         public readonly string LastProbeTime;
         /// <summary>
-        /// Last time the condition transitioned from one status to another.
+        /// lastTransitionTime is the last time the condition transitioned from one status to another.
         /// </summary>
         public readonly string LastTransitionTime;
         /// <summary>
-        /// Human-readable message indicating details about last transition.
+        /// message is a human-readable message indicating details about last transition.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// If set, this represents the .metadata.generation that the pod condition was set based upon.
+        /// observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
         /// </summary>
         public readonly int ObservedGeneration;
         /// <summary>
-        /// Unique, one-word, CamelCase reason for the condition's last transition.
+        /// reason is the unique, one-word, CamelCase reason for the condition's last transition.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+        /// status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
+        /// type is the type of the condition. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
         /// </summary>
         public readonly string Type;
 

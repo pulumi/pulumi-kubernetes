@@ -35,14 +35,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     public static final EphemeralContainerPatchArgs Empty = new EphemeralContainerPatchArgs();
 
     /**
-     * Arguments to the entrypoint. The image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * args are the arguments to the entrypoint. The image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      * 
      */
     @Import(name="args")
     private @Nullable Output<List<String>> args;
 
     /**
-     * @return Arguments to the entrypoint. The image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * @return args are the arguments to the entrypoint. The image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      * 
      */
     public Optional<Output<List<String>>> args() {
@@ -50,14 +50,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Entrypoint array. Not executed within a shell. The image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * command is the entrypoint array. Not executed within a shell. The image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      * 
      */
     @Import(name="command")
     private @Nullable Output<List<String>> command;
 
     /**
-     * @return Entrypoint array. Not executed within a shell. The image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+     * @return command is the entrypoint array. Not executed within a shell. The image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
      * 
      */
     public Optional<Output<List<String>>> command() {
@@ -65,14 +65,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * List of environment variables to set in the container. Cannot be updated.
+     * env is the list of environment variables to set in the container. Cannot be updated.
      * 
      */
     @Import(name="env")
     private @Nullable Output<List<EnvVarPatchArgs>> env;
 
     /**
-     * @return List of environment variables to set in the container. Cannot be updated.
+     * @return env is the list of environment variables to set in the container. Cannot be updated.
      * 
      */
     public Optional<Output<List<EnvVarPatchArgs>>> env() {
@@ -80,14 +80,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+     * envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
      * 
      */
     @Import(name="envFrom")
     private @Nullable Output<List<EnvFromSourcePatchArgs>> envFrom;
 
     /**
-     * @return List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+     * @return envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
      * 
      */
     public Optional<Output<List<EnvFromSourcePatchArgs>>> envFrom() {
@@ -95,14 +95,29 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Container image name. More info: https://kubernetes.io/docs/concepts/containers/images
+     * hostCgroupNamespace is not allowed for ephemeral containers.
+     * 
+     */
+    @Import(name="hostCgroupNamespace")
+    private @Nullable Output<Boolean> hostCgroupNamespace;
+
+    /**
+     * @return hostCgroupNamespace is not allowed for ephemeral containers.
+     * 
+     */
+    public Optional<Output<Boolean>> hostCgroupNamespace() {
+        return Optional.ofNullable(this.hostCgroupNamespace);
+    }
+
+    /**
+     * image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images
      * 
      */
     @Import(name="image")
     private @Nullable Output<String> image;
 
     /**
-     * @return Container image name. More info: https://kubernetes.io/docs/concepts/containers/images
+     * @return image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images
      * 
      */
     public Optional<Output<String>> image() {
@@ -110,14 +125,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+     * imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
      * 
      */
     @Import(name="imagePullPolicy")
     private @Nullable Output<String> imagePullPolicy;
 
     /**
-     * @return Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+     * @return imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
      * 
      */
     public Optional<Output<String>> imagePullPolicy() {
@@ -125,14 +140,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Lifecycle is not allowed for ephemeral containers.
+     * lifecycle is not allowed for ephemeral containers.
      * 
      */
     @Import(name="lifecycle")
     private @Nullable Output<LifecyclePatchArgs> lifecycle;
 
     /**
-     * @return Lifecycle is not allowed for ephemeral containers.
+     * @return lifecycle is not allowed for ephemeral containers.
      * 
      */
     public Optional<Output<LifecyclePatchArgs>> lifecycle() {
@@ -140,14 +155,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Probes are not allowed for ephemeral containers.
+     * livenessProbe is not allowed for ephemeral containers.
      * 
      */
     @Import(name="livenessProbe")
     private @Nullable Output<ProbePatchArgs> livenessProbe;
 
     /**
-     * @return Probes are not allowed for ephemeral containers.
+     * @return livenessProbe is not allowed for ephemeral containers.
      * 
      */
     public Optional<Output<ProbePatchArgs>> livenessProbe() {
@@ -155,14 +170,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.
+     * name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.
+     * @return name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.
      * 
      */
     public Optional<Output<String>> name() {
@@ -170,14 +185,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Ports are not allowed for ephemeral containers.
+     * ports are not allowed for ephemeral containers.
      * 
      */
     @Import(name="ports")
     private @Nullable Output<List<ContainerPortPatchArgs>> ports;
 
     /**
-     * @return Ports are not allowed for ephemeral containers.
+     * @return ports are not allowed for ephemeral containers.
      * 
      */
     public Optional<Output<List<ContainerPortPatchArgs>>> ports() {
@@ -185,14 +200,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Probes are not allowed for ephemeral containers.
+     * readinessProbe is not allowed for ephemeral containers.
      * 
      */
     @Import(name="readinessProbe")
     private @Nullable Output<ProbePatchArgs> readinessProbe;
 
     /**
-     * @return Probes are not allowed for ephemeral containers.
+     * @return readinessProbe is not allowed for ephemeral containers.
      * 
      */
     public Optional<Output<ProbePatchArgs>> readinessProbe() {
@@ -200,14 +215,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Resources resize policy for the container.
+     * resizePolicy is the resources resize policy for the container.
      * 
      */
     @Import(name="resizePolicy")
     private @Nullable Output<List<ContainerResizePolicyPatchArgs>> resizePolicy;
 
     /**
-     * @return Resources resize policy for the container.
+     * @return resizePolicy is the resources resize policy for the container.
      * 
      */
     public Optional<Output<List<ContainerResizePolicyPatchArgs>>> resizePolicy() {
@@ -215,14 +230,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.
+     * resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.
      * 
      */
     @Import(name="resources")
     private @Nullable Output<ResourceRequirementsPatchArgs> resources;
 
     /**
-     * @return Resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.
+     * @return resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.
      * 
      */
     public Optional<Output<ResourceRequirementsPatchArgs>> resources() {
@@ -230,14 +245,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
+     * restartPolicy is the restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
      * 
      */
     @Import(name="restartPolicy")
     private @Nullable Output<String> restartPolicy;
 
     /**
-     * @return Restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
+     * @return restartPolicy is the restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
      * 
      */
     public Optional<Output<String>> restartPolicy() {
@@ -245,14 +260,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
+     * restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
      * 
      */
     @Import(name="restartPolicyRules")
     private @Nullable Output<List<ContainerRestartRulePatchArgs>> restartPolicyRules;
 
     /**
-     * @return Represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
+     * @return restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
      * 
      */
     public Optional<Output<List<ContainerRestartRulePatchArgs>>> restartPolicyRules() {
@@ -260,14 +275,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
+     * securityContext is optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
      * 
      */
     @Import(name="securityContext")
     private @Nullable Output<SecurityContextPatchArgs> securityContext;
 
     /**
-     * @return Optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
+     * @return securityContext is optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
      * 
      */
     public Optional<Output<SecurityContextPatchArgs>> securityContext() {
@@ -275,14 +290,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Probes are not allowed for ephemeral containers.
+     * startupProbe is not allowed for ephemeral containers.
      * 
      */
     @Import(name="startupProbe")
     private @Nullable Output<ProbePatchArgs> startupProbe;
 
     /**
-     * @return Probes are not allowed for ephemeral containers.
+     * @return startupProbe is not allowed for ephemeral containers.
      * 
      */
     public Optional<Output<ProbePatchArgs>> startupProbe() {
@@ -290,14 +305,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+     * stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
      * 
      */
     @Import(name="stdin")
     private @Nullable Output<Boolean> stdin;
 
     /**
-     * @return Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+     * @return stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
      * 
      */
     public Optional<Output<Boolean>> stdin() {
@@ -305,14 +320,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+     * stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
      * 
      */
     @Import(name="stdinOnce")
     private @Nullable Output<Boolean> stdinOnce;
 
     /**
-     * @return Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+     * @return stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
      * 
      */
     public Optional<Output<Boolean>> stdinOnce() {
@@ -320,7 +335,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * If set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.
+     * targetContainerName if set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.
      * 
      * The container runtime must implement support for this feature. If the runtime does not support namespace targeting then the result of setting this field is undefined.
      * 
@@ -329,7 +344,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     private @Nullable Output<String> targetContainerName;
 
     /**
-     * @return If set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.
+     * @return targetContainerName if set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.
      * 
      * The container runtime must implement support for this feature. If the runtime does not support namespace targeting then the result of setting this field is undefined.
      * 
@@ -339,14 +354,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Optional: Path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+     * terminationMessagePath is the optional path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
      * 
      */
     @Import(name="terminationMessagePath")
     private @Nullable Output<String> terminationMessagePath;
 
     /**
-     * @return Optional: Path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+     * @return terminationMessagePath is the optional path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
      * 
      */
     public Optional<Output<String>> terminationMessagePath() {
@@ -354,14 +369,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+     * terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
      * 
      */
     @Import(name="terminationMessagePolicy")
     private @Nullable Output<String> terminationMessagePolicy;
 
     /**
-     * @return Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+     * @return terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
      * 
      */
     public Optional<Output<String>> terminationMessagePolicy() {
@@ -369,14 +384,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
+     * tty indicates whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
      * 
      */
     @Import(name="tty")
     private @Nullable Output<Boolean> tty;
 
     /**
-     * @return Whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
+     * @return tty indicates whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
      * 
      */
     public Optional<Output<Boolean>> tty() {
@@ -399,14 +414,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Pod volumes to mount into the container&#39;s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
+     * volumeMounts are the pod volumes to mount into the container&#39;s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
      * 
      */
     @Import(name="volumeMounts")
     private @Nullable Output<List<VolumeMountPatchArgs>> volumeMounts;
 
     /**
-     * @return Pod volumes to mount into the container&#39;s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
+     * @return volumeMounts are the pod volumes to mount into the container&#39;s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
      * 
      */
     public Optional<Output<List<VolumeMountPatchArgs>>> volumeMounts() {
@@ -414,14 +429,14 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
+     * workingDir is the container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
      * 
      */
     @Import(name="workingDir")
     private @Nullable Output<String> workingDir;
 
     /**
-     * @return Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
+     * @return workingDir is the container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
      * 
      */
     public Optional<Output<String>> workingDir() {
@@ -435,6 +450,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         this.command = $.command;
         this.env = $.env;
         this.envFrom = $.envFrom;
+        this.hostCgroupNamespace = $.hostCgroupNamespace;
         this.image = $.image;
         this.imagePullPolicy = $.imagePullPolicy;
         this.lifecycle = $.lifecycle;
@@ -478,7 +494,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param args Arguments to the entrypoint. The image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param args args are the arguments to the entrypoint. The image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -489,7 +505,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param args Arguments to the entrypoint. The image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param args args are the arguments to the entrypoint. The image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -499,7 +515,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param args Arguments to the entrypoint. The image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param args args are the arguments to the entrypoint. The image&#39;s CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -509,7 +525,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param command Entrypoint array. Not executed within a shell. The image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param command command is the entrypoint array. Not executed within a shell. The image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -520,7 +536,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param command Entrypoint array. Not executed within a shell. The image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param command command is the entrypoint array. Not executed within a shell. The image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -530,7 +546,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param command Entrypoint array. Not executed within a shell. The image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+         * @param command command is the entrypoint array. Not executed within a shell. The image&#39;s ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container&#39;s environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. &#34;$$(VAR_NAME)&#34; will produce the string literal &#34;$(VAR_NAME)&#34;. Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
          * 
          * @return builder
          * 
@@ -540,7 +556,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param env List of environment variables to set in the container. Cannot be updated.
+         * @param env env is the list of environment variables to set in the container. Cannot be updated.
          * 
          * @return builder
          * 
@@ -551,7 +567,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param env List of environment variables to set in the container. Cannot be updated.
+         * @param env env is the list of environment variables to set in the container. Cannot be updated.
          * 
          * @return builder
          * 
@@ -561,7 +577,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param env List of environment variables to set in the container. Cannot be updated.
+         * @param env env is the list of environment variables to set in the container. Cannot be updated.
          * 
          * @return builder
          * 
@@ -571,7 +587,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param envFrom List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+         * @param envFrom envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
          * 
          * @return builder
          * 
@@ -582,7 +598,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param envFrom List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+         * @param envFrom envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
          * 
          * @return builder
          * 
@@ -592,7 +608,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param envFrom List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+         * @param envFrom envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except &#39;=&#39;. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
          * 
          * @return builder
          * 
@@ -602,7 +618,28 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param image Container image name. More info: https://kubernetes.io/docs/concepts/containers/images
+         * @param hostCgroupNamespace hostCgroupNamespace is not allowed for ephemeral containers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hostCgroupNamespace(@Nullable Output<Boolean> hostCgroupNamespace) {
+            $.hostCgroupNamespace = hostCgroupNamespace;
+            return this;
+        }
+
+        /**
+         * @param hostCgroupNamespace hostCgroupNamespace is not allowed for ephemeral containers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder hostCgroupNamespace(Boolean hostCgroupNamespace) {
+            return hostCgroupNamespace(Output.of(hostCgroupNamespace));
+        }
+
+        /**
+         * @param image image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images
          * 
          * @return builder
          * 
@@ -613,7 +650,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param image Container image name. More info: https://kubernetes.io/docs/concepts/containers/images
+         * @param image image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images
          * 
          * @return builder
          * 
@@ -623,7 +660,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param imagePullPolicy Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+         * @param imagePullPolicy imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
          * 
          * @return builder
          * 
@@ -634,7 +671,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param imagePullPolicy Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+         * @param imagePullPolicy imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
          * 
          * @return builder
          * 
@@ -644,7 +681,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param lifecycle Lifecycle is not allowed for ephemeral containers.
+         * @param lifecycle lifecycle is not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -655,7 +692,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param lifecycle Lifecycle is not allowed for ephemeral containers.
+         * @param lifecycle lifecycle is not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -665,7 +702,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param livenessProbe Probes are not allowed for ephemeral containers.
+         * @param livenessProbe livenessProbe is not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -676,7 +713,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param livenessProbe Probes are not allowed for ephemeral containers.
+         * @param livenessProbe livenessProbe is not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -686,7 +723,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name Name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.
+         * @param name name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.
          * 
          * @return builder
          * 
@@ -697,7 +734,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param name Name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.
+         * @param name name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.
          * 
          * @return builder
          * 
@@ -707,7 +744,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param ports Ports are not allowed for ephemeral containers.
+         * @param ports ports are not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -718,7 +755,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param ports Ports are not allowed for ephemeral containers.
+         * @param ports ports are not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -728,7 +765,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param ports Ports are not allowed for ephemeral containers.
+         * @param ports ports are not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -738,7 +775,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param readinessProbe Probes are not allowed for ephemeral containers.
+         * @param readinessProbe readinessProbe is not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -749,7 +786,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param readinessProbe Probes are not allowed for ephemeral containers.
+         * @param readinessProbe readinessProbe is not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -759,7 +796,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resizePolicy Resources resize policy for the container.
+         * @param resizePolicy resizePolicy is the resources resize policy for the container.
          * 
          * @return builder
          * 
@@ -770,7 +807,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resizePolicy Resources resize policy for the container.
+         * @param resizePolicy resizePolicy is the resources resize policy for the container.
          * 
          * @return builder
          * 
@@ -780,7 +817,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resizePolicy Resources resize policy for the container.
+         * @param resizePolicy resizePolicy is the resources resize policy for the container.
          * 
          * @return builder
          * 
@@ -790,7 +827,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resources Resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.
+         * @param resources resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.
          * 
          * @return builder
          * 
@@ -801,7 +838,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param resources Resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.
+         * @param resources resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.
          * 
          * @return builder
          * 
@@ -811,7 +848,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param restartPolicy Restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
+         * @param restartPolicy restartPolicy is the restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
          * 
          * @return builder
          * 
@@ -822,7 +859,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param restartPolicy Restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
+         * @param restartPolicy restartPolicy is the restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
          * 
          * @return builder
          * 
@@ -832,7 +869,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param restartPolicyRules Represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
+         * @param restartPolicyRules restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
          * 
          * @return builder
          * 
@@ -843,7 +880,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param restartPolicyRules Represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
+         * @param restartPolicyRules restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
          * 
          * @return builder
          * 
@@ -853,7 +890,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param restartPolicyRules Represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
+         * @param restartPolicyRules restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
          * 
          * @return builder
          * 
@@ -863,7 +900,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param securityContext Optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
+         * @param securityContext securityContext is optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
          * 
          * @return builder
          * 
@@ -874,7 +911,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param securityContext Optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
+         * @param securityContext securityContext is optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
          * 
          * @return builder
          * 
@@ -884,7 +921,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param startupProbe Probes are not allowed for ephemeral containers.
+         * @param startupProbe startupProbe is not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -895,7 +932,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param startupProbe Probes are not allowed for ephemeral containers.
+         * @param startupProbe startupProbe is not allowed for ephemeral containers.
          * 
          * @return builder
          * 
@@ -905,7 +942,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param stdin Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+         * @param stdin stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
          * 
          * @return builder
          * 
@@ -916,7 +953,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param stdin Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+         * @param stdin stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
          * 
          * @return builder
          * 
@@ -926,7 +963,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param stdinOnce Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+         * @param stdinOnce stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
          * 
          * @return builder
          * 
@@ -937,7 +974,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param stdinOnce Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+         * @param stdinOnce stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
          * 
          * @return builder
          * 
@@ -947,7 +984,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param targetContainerName If set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.
+         * @param targetContainerName targetContainerName if set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.
          * 
          * The container runtime must implement support for this feature. If the runtime does not support namespace targeting then the result of setting this field is undefined.
          * 
@@ -960,7 +997,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param targetContainerName If set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.
+         * @param targetContainerName targetContainerName if set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.
          * 
          * The container runtime must implement support for this feature. If the runtime does not support namespace targeting then the result of setting this field is undefined.
          * 
@@ -972,7 +1009,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param terminationMessagePath Optional: Path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+         * @param terminationMessagePath terminationMessagePath is the optional path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
          * 
          * @return builder
          * 
@@ -983,7 +1020,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param terminationMessagePath Optional: Path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+         * @param terminationMessagePath terminationMessagePath is the optional path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
          * 
          * @return builder
          * 
@@ -993,7 +1030,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param terminationMessagePolicy Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+         * @param terminationMessagePolicy terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
          * 
          * @return builder
          * 
@@ -1004,7 +1041,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param terminationMessagePolicy Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+         * @param terminationMessagePolicy terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
          * 
          * @return builder
          * 
@@ -1014,7 +1051,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param tty Whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
+         * @param tty tty indicates whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
          * 
          * @return builder
          * 
@@ -1025,7 +1062,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param tty Whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
+         * @param tty tty indicates whether this container should allocate a TTY for itself, also requires &#39;stdin&#39; to be true. Default is false.
          * 
          * @return builder
          * 
@@ -1066,7 +1103,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param volumeMounts Pod volumes to mount into the container&#39;s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
+         * @param volumeMounts volumeMounts are the pod volumes to mount into the container&#39;s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
          * 
          * @return builder
          * 
@@ -1077,7 +1114,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param volumeMounts Pod volumes to mount into the container&#39;s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
+         * @param volumeMounts volumeMounts are the pod volumes to mount into the container&#39;s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
          * 
          * @return builder
          * 
@@ -1087,7 +1124,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param volumeMounts Pod volumes to mount into the container&#39;s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
+         * @param volumeMounts volumeMounts are the pod volumes to mount into the container&#39;s filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
          * 
          * @return builder
          * 
@@ -1097,7 +1134,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param workingDir Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
+         * @param workingDir workingDir is the container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
          * 
          * @return builder
          * 
@@ -1108,7 +1145,7 @@ public final class EphemeralContainerPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param workingDir Container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
+         * @param workingDir workingDir is the container&#39;s working directory. If not specified, the container runtime&#39;s default will be used, which might be configured in the container image. Cannot be updated.
          * 
          * @return builder
          * 

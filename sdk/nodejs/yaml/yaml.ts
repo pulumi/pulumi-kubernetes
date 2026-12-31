@@ -709,6 +709,10 @@ export abstract class CollectionComponentResource extends pulumi.ComponentResour
     public getResource(groupVersionKind: "scheduling.k8s.io/v1alpha3/Workload", namespace: string, name: string): pulumi.Output<scheduling.v1alpha3.Workload>;
     public getResource(groupVersionKind: "scheduling.k8s.io/v1alpha3/WorkloadList", name: string): pulumi.Output<scheduling.v1alpha3.WorkloadList>;
     public getResource(groupVersionKind: "scheduling.k8s.io/v1alpha3/WorkloadList", namespace: string, name: string): pulumi.Output<scheduling.v1alpha3.WorkloadList>;
+    public getResource(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", name: string): pulumi.Output<scheduling.v1beta1.CompositePodGroup>;
+    public getResource(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", namespace: string, name: string): pulumi.Output<scheduling.v1beta1.CompositePodGroup>;
+    public getResource(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroupList", name: string): pulumi.Output<scheduling.v1beta1.CompositePodGroupList>;
+    public getResource(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroupList", namespace: string, name: string): pulumi.Output<scheduling.v1beta1.CompositePodGroupList>;
     public getResource(groupVersionKind: "scheduling.k8s.io/v1beta1/PodGroup", name: string): pulumi.Output<scheduling.v1beta1.PodGroup>;
     public getResource(groupVersionKind: "scheduling.k8s.io/v1beta1/PodGroup", namespace: string, name: string): pulumi.Output<scheduling.v1beta1.PodGroup>;
     public getResource(groupVersionKind: "scheduling.k8s.io/v1beta1/PodGroupList", name: string): pulumi.Output<scheduling.v1beta1.PodGroupList>;
@@ -3715,6 +3719,24 @@ export abstract class CollectionComponentResource extends pulumi.ComponentResour
     public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1alpha3/WorkloadList", namespace: string, name: string, property: "kind"): pulumi.Output<"WorkloadList">;
     public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1alpha3/WorkloadList", name: string, property: "metadata"): pulumi.Output<outputs.meta.v1.ListMeta>;
     public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1alpha3/WorkloadList", namespace: string, name: string, property: "metadata"): pulumi.Output<outputs.meta.v1.ListMeta>;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", name: string, property: "apiVersion"): pulumi.Output<"scheduling.k8s.io/v1beta1">;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", namespace: string, name: string, property: "apiVersion"): pulumi.Output<"scheduling.k8s.io/v1beta1">;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", name: string, property: "kind"): pulumi.Output<"CompositePodGroup">;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", namespace: string, name: string, property: "kind"): pulumi.Output<"CompositePodGroup">;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", name: string, property: "metadata"): pulumi.Output<outputs.meta.v1.ObjectMeta>;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", namespace: string, name: string, property: "metadata"): pulumi.Output<outputs.meta.v1.ObjectMeta>;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", name: string, property: "spec"): pulumi.Output<outputs.scheduling.v1beta1.CompositePodGroupSpec>;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", namespace: string, name: string, property: "spec"): pulumi.Output<outputs.scheduling.v1beta1.CompositePodGroupSpec>;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", name: string, property: "status"): pulumi.Output<outputs.scheduling.v1beta1.CompositePodGroupStatus>;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroup", namespace: string, name: string, property: "status"): pulumi.Output<outputs.scheduling.v1beta1.CompositePodGroupStatus>;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroupList", name: string, property: "apiVersion"): pulumi.Output<"scheduling.k8s.io/v1beta1">;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroupList", namespace: string, name: string, property: "apiVersion"): pulumi.Output<"scheduling.k8s.io/v1beta1">;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroupList", name: string, property: "items"): pulumi.Output<outputs.scheduling.v1beta1.CompositePodGroup[]>;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroupList", namespace: string, name: string, property: "items"): pulumi.Output<outputs.scheduling.v1beta1.CompositePodGroup[]>;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroupList", name: string, property: "kind"): pulumi.Output<"CompositePodGroupList">;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroupList", namespace: string, name: string, property: "kind"): pulumi.Output<"CompositePodGroupList">;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroupList", name: string, property: "metadata"): pulumi.Output<outputs.meta.v1.ListMeta>;
+    public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/CompositePodGroupList", namespace: string, name: string, property: "metadata"): pulumi.Output<outputs.meta.v1.ListMeta>;
     public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/PodGroup", name: string, property: "apiVersion"): pulumi.Output<"scheduling.k8s.io/v1beta1">;
     public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/PodGroup", namespace: string, name: string, property: "apiVersion"): pulumi.Output<"scheduling.k8s.io/v1beta1">;
     public getResourceProperty(groupVersionKind: "scheduling.k8s.io/v1beta1/PodGroup", name: string, property: "kind"): pulumi.Output<"PodGroup">;
@@ -4788,6 +4810,7 @@ export interface ConfigOpts {
         || (gvk === "scheduling.k8s.io/v1alpha3/CompositePodGroupList")
         || (gvk === "scheduling.k8s.io/v1alpha3/PodGroupList")
         || (gvk === "scheduling.k8s.io/v1alpha3/WorkloadList")
+        || (gvk === "scheduling.k8s.io/v1beta1/CompositePodGroupList")
         || (gvk === "scheduling.k8s.io/v1beta1/PodGroupList")
         || (gvk === "scheduling.k8s.io/v1beta1/PriorityClassList")
         || (gvk === "scheduling.k8s.io/v1beta1/WorkloadList")
@@ -5646,6 +5669,11 @@ export interface ConfigOpts {
             return [id.apply(id => ({
                 name: `scheduling.k8s.io/v1alpha3/Workload::${id}`,
                 resource: new scheduling.v1alpha3.Workload(id, obj, opts),
+            }))];
+        case "scheduling.k8s.io/v1beta1/CompositePodGroup":
+            return [id.apply(id => ({
+                name: `scheduling.k8s.io/v1beta1/CompositePodGroup::${id}`,
+                resource: new scheduling.v1beta1.CompositePodGroup(id, obj, opts),
             }))];
         case "scheduling.k8s.io/v1beta1/PodGroup":
             return [id.apply(id => ({

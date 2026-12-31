@@ -16,19 +16,19 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class EnvFromSourcePatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ConfigMap to select from
+        /// configMapRef is the ConfigMap to select from
         /// </summary>
         [Input("configMapRef")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ConfigMapEnvSourcePatchArgs>? ConfigMapRef { get; set; }
 
         /// <summary>
-        /// Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='.
+        /// prefix is the text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='.
         /// </summary>
         [Input("prefix")]
         public Input<string>? Prefix { get; set; }
 
         /// <summary>
-        /// The Secret to select from
+        /// secretRef is the Secret to select from
         /// </summary>
         [Input("secretRef")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.SecretEnvSourcePatchArgs>? SecretRef { get; set; }

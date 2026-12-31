@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class EventSeriesArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Number of occurrences in this series up to the last heartbeat time
+        /// count is the number of occurrences in this series up to the last heartbeat time
         /// </summary>
         [Input("count")]
         public Input<int>? Count { get; set; }
 
         /// <summary>
-        /// Time of the last occurrence observed
+        /// lastObservedTime is the time of the last occurrence observed
         /// </summary>
         [Input("lastObservedTime")]
         public Input<string>? LastObservedTime { get; set; }

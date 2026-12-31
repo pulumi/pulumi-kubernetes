@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CSINodeStatusPatch {
     /**
-     * @return storageHealth contains backend health reports for CSI drivers registered on the node.
+     * @return storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
      * 
      */
     private @Nullable List<StorageHealthPatch> storageHealth;
 
     private CSINodeStatusPatch() {}
     /**
-     * @return storageHealth contains backend health reports for CSI drivers registered on the node.
+     * @return storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
      * 
      */
     public List<StorageHealthPatch> storageHealth() {

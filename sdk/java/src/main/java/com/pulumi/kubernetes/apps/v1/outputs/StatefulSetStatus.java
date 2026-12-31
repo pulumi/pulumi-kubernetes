@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class StatefulSetStatus {
     /**
-     * @return Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+     * @return availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
      * 
      */
     private @Nullable Integer availableReplicas;
@@ -26,7 +26,7 @@ public final class StatefulSetStatus {
      */
     private @Nullable Integer collisionCount;
     /**
-     * @return Represents the latest available observations of a statefulset&#39;s current state.
+     * @return conditions lists the latest available observations of a StatefulSet&#39;s current state.
      * 
      */
     private @Nullable List<StatefulSetCondition> conditions;
@@ -56,7 +56,7 @@ public final class StatefulSetStatus {
      */
     private Integer replicas;
     /**
-     * @return updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+     * @return updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
      * 
      */
     private @Nullable String updateRevision;
@@ -68,7 +68,7 @@ public final class StatefulSetStatus {
 
     private StatefulSetStatus() {}
     /**
-     * @return Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+     * @return availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
      * 
      */
     public Optional<Integer> availableReplicas() {
@@ -82,7 +82,7 @@ public final class StatefulSetStatus {
         return Optional.ofNullable(this.collisionCount);
     }
     /**
-     * @return Represents the latest available observations of a statefulset&#39;s current state.
+     * @return conditions lists the latest available observations of a StatefulSet&#39;s current state.
      * 
      */
     public List<StatefulSetCondition> conditions() {
@@ -124,7 +124,7 @@ public final class StatefulSetStatus {
         return this.replicas;
     }
     /**
-     * @return updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+     * @return updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
      * 
      */
     public Optional<String> updateRevision() {

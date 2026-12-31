@@ -66,21 +66,21 @@ public class ResourceSlicePatch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object&#39;s metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Contains the information published by the driver.
+     * spec contains the information published by the driver.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -89,7 +89,7 @@ public class ResourceSlicePatch extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ ResourceSliceSpecPatch> spec;
 
     /**
-     * @return Contains the information published by the driver.
+     * @return spec contains the information published by the driver.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 

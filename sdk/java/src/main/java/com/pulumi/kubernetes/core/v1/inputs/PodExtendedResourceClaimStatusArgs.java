@@ -21,14 +21,14 @@ public final class PodExtendedResourceClaimStatusArgs extends com.pulumi.resourc
     public static final PodExtendedResourceClaimStatusArgs Empty = new PodExtendedResourceClaimStatusArgs();
 
     /**
-     * RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+     * requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
      * 
      */
     @Import(name="requestMappings", required=true)
     private Output<List<ContainerExtendedResourceRequestArgs>> requestMappings;
 
     /**
-     * @return RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+     * @return requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
      * 
      */
     public Output<List<ContainerExtendedResourceRequestArgs>> requestMappings() {
@@ -36,14 +36,14 @@ public final class PodExtendedResourceClaimStatusArgs extends com.pulumi.resourc
     }
 
     /**
-     * ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      * 
      */
     @Import(name="resourceClaimName", required=true)
     private Output<String> resourceClaimName;
 
     /**
-     * @return ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+     * @return resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
      * 
      */
     public Output<String> resourceClaimName() {
@@ -76,7 +76,7 @@ public final class PodExtendedResourceClaimStatusArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param requestMappings RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+         * @param requestMappings requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class PodExtendedResourceClaimStatusArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param requestMappings RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+         * @param requestMappings requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class PodExtendedResourceClaimStatusArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param requestMappings RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+         * @param requestMappings requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class PodExtendedResourceClaimStatusArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param resourceClaimName ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+         * @param resourceClaimName resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class PodExtendedResourceClaimStatusArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param resourceClaimName ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+         * @param resourceClaimName resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
          * 
          * @return builder
          * 

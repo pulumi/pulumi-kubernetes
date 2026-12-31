@@ -19,14 +19,14 @@ public final class NodeAddressArgs extends com.pulumi.resources.ResourceArgs {
     public static final NodeAddressArgs Empty = new NodeAddressArgs();
 
     /**
-     * The node address.
+     * address is the node address.
      * 
      */
     @Import(name="address", required=true)
     private Output<String> address;
 
     /**
-     * @return The node address.
+     * @return address is the node address.
      * 
      */
     public Output<String> address() {
@@ -34,14 +34,14 @@ public final class NodeAddressArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Node address type, one of Hostname, ExternalIP or InternalIP.
+     * type is the node address type, one of Hostname, ExternalIP or InternalIP.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Node address type, one of Hostname, ExternalIP or InternalIP.
+     * @return type is the node address type, one of Hostname, ExternalIP or InternalIP.
      * 
      */
     public Output<String> type() {
@@ -74,7 +74,7 @@ public final class NodeAddressArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param address The node address.
+         * @param address address is the node address.
          * 
          * @return builder
          * 
@@ -85,7 +85,7 @@ public final class NodeAddressArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param address The node address.
+         * @param address address is the node address.
          * 
          * @return builder
          * 
@@ -95,7 +95,7 @@ public final class NodeAddressArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Node address type, one of Hostname, ExternalIP or InternalIP.
+         * @param type type is the node address type, one of Hostname, ExternalIP or InternalIP.
          * 
          * @return builder
          * 
@@ -106,7 +106,7 @@ public final class NodeAddressArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type Node address type, one of Hostname, ExternalIP or InternalIP.
+         * @param type type is the node address type, one of Hostname, ExternalIP or InternalIP.
          * 
          * @return builder
          * 

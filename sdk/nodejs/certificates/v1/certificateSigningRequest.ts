@@ -61,6 +61,9 @@ export class CertificateSigningRequest extends pulumi.CustomResource {
      * Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
      */
     declare public readonly kind: pulumi.Output<"CertificateSigningRequest">;
+    /**
+     * metadata is the standard object's metadata.
+     */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMeta>;
     /**
      * spec contains the certificate request, and is immutable after creation. Only the request, signerName, expirationSeconds, and usages fields can be set on creation. Other fields are derived by Kubernetes and cannot be modified by users.
@@ -116,6 +119,9 @@ export interface CertificateSigningRequestArgs {
      * Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
      */
     kind?: pulumi.Input<"CertificateSigningRequest" | undefined>;
+    /**
+     * metadata is the standard object's metadata.
+     */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMeta | undefined>;
     /**
      * spec contains the certificate request, and is immutable after creation. Only the request, signerName, expirationSeconds, and usages fields can be set on creation. Other fields are derived by Kubernetes and cannot be modified by users.

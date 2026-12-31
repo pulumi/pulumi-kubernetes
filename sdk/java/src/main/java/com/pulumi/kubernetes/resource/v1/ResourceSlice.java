@@ -59,21 +59,21 @@ public class ResourceSlice extends com.pulumi.resources.CustomResource {
         return this.kind;
     }
     /**
-     * Standard object metadata
+     * metadata is the standard object&#39;s metadata.
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * Contains the information published by the driver.
+     * spec contains the information published by the driver.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -82,7 +82,7 @@ public class ResourceSlice extends com.pulumi.resources.CustomResource {
     private Output<ResourceSliceSpec> spec;
 
     /**
-     * @return Contains the information published by the driver.
+     * @return spec contains the information published by the driver.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 

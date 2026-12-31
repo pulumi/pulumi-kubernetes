@@ -23,14 +23,14 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
     public static final VolumeMountStatusArgs Empty = new VolumeMountStatusArgs();
 
     /**
-     * MountPath corresponds to the original VolumeMount.
+     * mountPath corresponds to the original VolumeMount.
      * 
      */
     @Import(name="mountPath", required=true)
     private Output<String> mountPath;
 
     /**
-     * @return MountPath corresponds to the original VolumeMount.
+     * @return mountPath corresponds to the original VolumeMount.
      * 
      */
     public Output<String> mountPath() {
@@ -38,14 +38,14 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Name corresponds to the name of the original VolumeMount.
+     * name corresponds to the name of the original VolumeMount.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Name corresponds to the name of the original VolumeMount.
+     * @return name corresponds to the name of the original VolumeMount.
      * 
      */
     public Output<String> name() {
@@ -53,14 +53,14 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * ReadOnly corresponds to the original VolumeMount.
+     * readOnly corresponds to the original VolumeMount.
      * 
      */
     @Import(name="readOnly")
     private @Nullable Output<Boolean> readOnly;
 
     /**
-     * @return ReadOnly corresponds to the original VolumeMount.
+     * @return readOnly corresponds to the original VolumeMount.
      * 
      */
     public Optional<Output<Boolean>> readOnly() {
@@ -68,14 +68,14 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
+     * recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
      * 
      */
     @Import(name="recursiveReadOnly")
     private @Nullable Output<String> recursiveReadOnly;
 
     /**
-     * @return RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
+     * @return recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
      * 
      */
     public Optional<Output<String>> recursiveReadOnly() {
@@ -126,7 +126,7 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param mountPath MountPath corresponds to the original VolumeMount.
+         * @param mountPath mountPath corresponds to the original VolumeMount.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param mountPath MountPath corresponds to the original VolumeMount.
+         * @param mountPath mountPath corresponds to the original VolumeMount.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name Name corresponds to the name of the original VolumeMount.
+         * @param name name corresponds to the name of the original VolumeMount.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param name Name corresponds to the name of the original VolumeMount.
+         * @param name name corresponds to the name of the original VolumeMount.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param readOnly ReadOnly corresponds to the original VolumeMount.
+         * @param readOnly readOnly corresponds to the original VolumeMount.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param readOnly ReadOnly corresponds to the original VolumeMount.
+         * @param readOnly readOnly corresponds to the original VolumeMount.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param recursiveReadOnly RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
+         * @param recursiveReadOnly recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
          * 
          * @return builder
          * 
@@ -200,7 +200,7 @@ public final class VolumeMountStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param recursiveReadOnly RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
+         * @param recursiveReadOnly recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts). An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled, depending on the mount result.
          * 
          * @return builder
          * 

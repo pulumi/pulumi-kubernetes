@@ -19,14 +19,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ResourceSliceSpec {
     /**
-     * @return AllNodes indicates that all nodes have access to the resources in the pool.
+     * @return allNodes indicates that all nodes have access to the resources in the pool.
      * 
      * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      * 
      */
     private @Nullable Boolean allNodes;
     /**
-     * @return Devices lists some or all of the devices in this pool.
+     * @return devices lists some or all of the devices in this pool.
      * 
      * Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
      * 
@@ -35,14 +35,14 @@ public final class ResourceSliceSpec {
      */
     private @Nullable List<Device> devices;
     /**
-     * @return Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+     * @return driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
      * 
      * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
      * 
      */
     private String driver;
     /**
-     * @return NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+     * @return nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
      * 
      * This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
      * 
@@ -51,7 +51,7 @@ public final class ResourceSliceSpec {
      */
     private @Nullable String nodeName;
     /**
-     * @return NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+     * @return nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
      * 
      * Must use exactly one term.
      * 
@@ -60,26 +60,26 @@ public final class ResourceSliceSpec {
      */
     private @Nullable NodeSelector nodeSelector;
     /**
-     * @return PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
+     * @return partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
      * 
      * When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
      * 
      */
     private @Nullable String partitionTypeAttribute;
     /**
-     * @return PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+     * @return perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
      * 
      * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      * 
      */
     private @Nullable Boolean perDeviceNodeSelection;
     /**
-     * @return Pool describes the pool that this ResourceSlice belongs to.
+     * @return pool describes the pool that this ResourceSlice belongs to.
      * 
      */
     private ResourcePool pool;
     /**
-     * @return SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+     * @return sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
      * 
      * The names of the counter sets must be unique in the ResourcePool.
      * 
@@ -90,7 +90,7 @@ public final class ResourceSliceSpec {
      */
     private @Nullable List<CounterSet> sharedCounters;
     /**
-     * @return SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+     * @return skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
      * 
      * - &#34;NodePrepareResources&#34;: NodePrepareResources gRPC calls are skipped. This
      *   value cannot be specified unless &#34;NodeUnprepareResources&#34; is also listed
@@ -104,7 +104,7 @@ public final class ResourceSliceSpec {
 
     private ResourceSliceSpec() {}
     /**
-     * @return AllNodes indicates that all nodes have access to the resources in the pool.
+     * @return allNodes indicates that all nodes have access to the resources in the pool.
      * 
      * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      * 
@@ -113,7 +113,7 @@ public final class ResourceSliceSpec {
         return Optional.ofNullable(this.allNodes);
     }
     /**
-     * @return Devices lists some or all of the devices in this pool.
+     * @return devices lists some or all of the devices in this pool.
      * 
      * Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
      * 
@@ -124,7 +124,7 @@ public final class ResourceSliceSpec {
         return this.devices == null ? List.of() : this.devices;
     }
     /**
-     * @return Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+     * @return driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
      * 
      * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
      * 
@@ -133,7 +133,7 @@ public final class ResourceSliceSpec {
         return this.driver;
     }
     /**
-     * @return NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+     * @return nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
      * 
      * This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
      * 
@@ -144,7 +144,7 @@ public final class ResourceSliceSpec {
         return Optional.ofNullable(this.nodeName);
     }
     /**
-     * @return NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+     * @return nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
      * 
      * Must use exactly one term.
      * 
@@ -155,7 +155,7 @@ public final class ResourceSliceSpec {
         return Optional.ofNullable(this.nodeSelector);
     }
     /**
-     * @return PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
+     * @return partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. &#34;gpu.example.com/profile&#34;) whose value labels each device with its partition type, such as &#34;Full&#34; or &#34;Half&#34; for a MIG-style GPU.
      * 
      * When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
      * 
@@ -164,7 +164,7 @@ public final class ResourceSliceSpec {
         return Optional.ofNullable(this.partitionTypeAttribute);
     }
     /**
-     * @return PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+     * @return perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
      * 
      * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
      * 
@@ -173,14 +173,14 @@ public final class ResourceSliceSpec {
         return Optional.ofNullable(this.perDeviceNodeSelection);
     }
     /**
-     * @return Pool describes the pool that this ResourceSlice belongs to.
+     * @return pool describes the pool that this ResourceSlice belongs to.
      * 
      */
     public ResourcePool pool() {
         return this.pool;
     }
     /**
-     * @return SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+     * @return sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
      * 
      * The names of the counter sets must be unique in the ResourcePool.
      * 
@@ -193,7 +193,7 @@ public final class ResourceSliceSpec {
         return this.sharedCounters == null ? List.of() : this.sharedCounters;
     }
     /**
-     * @return SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+     * @return skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
      * 
      * - &#34;NodePrepareResources&#34;: NodePrepareResources gRPC calls are skipped. This
      *   value cannot be specified unless &#34;NodeUnprepareResources&#34; is also listed

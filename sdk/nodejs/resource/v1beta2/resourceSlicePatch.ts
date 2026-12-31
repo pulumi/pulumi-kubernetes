@@ -23,8 +23,6 @@ import * as utilities from "../../utilities";
  * When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
  *
  * For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
- *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
  */
 export class ResourceSlicePatch extends pulumi.CustomResource {
     /**
@@ -72,11 +70,11 @@ export class ResourceSlicePatch extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"ResourceSlice">;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMetaPatch>;
     /**
-     * Contains the information published by the driver.
+     * spec contains the information published by the driver.
      *
      * Changing the spec automatically increments the metadata.generation number.
      */
@@ -123,11 +121,11 @@ export interface ResourceSlicePatchArgs {
      */
     kind?: pulumi.Input<"ResourceSlice" | undefined>;
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMetaPatch | undefined>;
     /**
-     * Contains the information published by the driver.
+     * spec contains the information published by the driver.
      *
      * Changing the spec automatically increments the metadata.generation number.
      */

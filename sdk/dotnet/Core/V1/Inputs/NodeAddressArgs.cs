@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class NodeAddressArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The node address.
+        /// address is the node address.
         /// </summary>
         [Input("address", required: true)]
         public Input<string> Address { get; set; } = null!;
 
         /// <summary>
-        /// Node address type, one of Hostname, ExternalIP or InternalIP.
+        /// type is the node address type, one of Hostname, ExternalIP or InternalIP.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

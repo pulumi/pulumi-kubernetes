@@ -24,14 +24,14 @@ public final class StatefulSetStatusArgs extends com.pulumi.resources.ResourceAr
     public static final StatefulSetStatusArgs Empty = new StatefulSetStatusArgs();
 
     /**
-     * Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+     * availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
      * 
      */
     @Import(name="availableReplicas")
     private @Nullable Output<Integer> availableReplicas;
 
     /**
-     * @return Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+     * @return availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
      * 
      */
     public Optional<Output<Integer>> availableReplicas() {
@@ -54,14 +54,14 @@ public final class StatefulSetStatusArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Represents the latest available observations of a statefulset&#39;s current state.
+     * conditions lists the latest available observations of a StatefulSet&#39;s current state.
      * 
      */
     @Import(name="conditions")
     private @Nullable Output<List<StatefulSetConditionArgs>> conditions;
 
     /**
-     * @return Represents the latest available observations of a statefulset&#39;s current state.
+     * @return conditions lists the latest available observations of a StatefulSet&#39;s current state.
      * 
      */
     public Optional<Output<List<StatefulSetConditionArgs>>> conditions() {
@@ -144,14 +144,14 @@ public final class StatefulSetStatusArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+     * updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
      * 
      */
     @Import(name="updateRevision")
     private @Nullable Output<String> updateRevision;
 
     /**
-     * @return updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+     * @return updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
      * 
      */
     public Optional<Output<String>> updateRevision() {
@@ -207,7 +207,7 @@ public final class StatefulSetStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param availableReplicas Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+         * @param availableReplicas availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class StatefulSetStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param availableReplicas Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+         * @param availableReplicas availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class StatefulSetStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param conditions Represents the latest available observations of a statefulset&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a StatefulSet&#39;s current state.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class StatefulSetStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param conditions Represents the latest available observations of a statefulset&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a StatefulSet&#39;s current state.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class StatefulSetStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param conditions Represents the latest available observations of a statefulset&#39;s current state.
+         * @param conditions conditions lists the latest available observations of a StatefulSet&#39;s current state.
          * 
          * @return builder
          * 
@@ -385,7 +385,7 @@ public final class StatefulSetStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param updateRevision updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+         * @param updateRevision updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class StatefulSetStatusArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param updateRevision updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+         * @param updateRevision updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
          * 
          * @return builder
          * 

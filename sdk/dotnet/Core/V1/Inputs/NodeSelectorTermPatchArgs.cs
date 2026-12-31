@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSelectorRequirementPatchArgs>? _matchExpressions;
 
         /// <summary>
-        /// A list of node selector requirements by node's labels.
+        /// matchExpressions is a list of node selector requirements by node's labels.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSelectorRequirementPatchArgs> MatchExpressions
         {
@@ -31,7 +31,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSelectorRequirementPatchArgs>? _matchFields;
 
         /// <summary>
-        /// A list of node selector requirements by node's fields.
+        /// matchFields is a list of node selector requirements by node's fields.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeSelectorRequirementPatchArgs> MatchFields
         {

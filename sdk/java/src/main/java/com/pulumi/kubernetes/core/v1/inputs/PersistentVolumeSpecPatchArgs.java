@@ -61,14 +61,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
+     * awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod.
+     * 
+     * Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
      * 
      */
     @Import(name="awsElasticBlockStore")
     private @Nullable Output<AWSElasticBlockStoreVolumeSourcePatchArgs> awsElasticBlockStore;
 
     /**
-     * @return awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
+     * @return awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod.
+     * 
+     * Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
      * 
      */
     public Optional<Output<AWSElasticBlockStoreVolumeSourcePatchArgs>> awsElasticBlockStore() {
@@ -76,14 +80,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod. Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
+     * azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+     * 
+     * Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
      * 
      */
     @Import(name="azureDisk")
     private @Nullable Output<AzureDiskVolumeSourcePatchArgs> azureDisk;
 
     /**
-     * @return azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod. Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
+     * @return azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+     * 
+     * Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
      * 
      */
     public Optional<Output<AzureDiskVolumeSourcePatchArgs>> azureDisk() {
@@ -91,14 +99,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * azureFile represents an Azure File Service mount on the host and bind mount to the pod. Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
+     * azureFile represents an Azure File Service mount on the host and bind mount to the pod.
+     * 
+     * Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
      * 
      */
     @Import(name="azureFile")
     private @Nullable Output<AzureFilePersistentVolumeSourcePatchArgs> azureFile;
 
     /**
-     * @return azureFile represents an Azure File Service mount on the host and bind mount to the pod. Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
+     * @return azureFile represents an Azure File Service mount on the host and bind mount to the pod.
+     * 
+     * Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
      * 
      */
     public Optional<Output<AzureFilePersistentVolumeSourcePatchArgs>> azureFile() {
@@ -121,14 +133,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * cephFS represents a Ceph FS mount on the host that shares a pod&#39;s lifetime. Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
+     * cephfs represents a Ceph FS mount on the host that shares a pod&#39;s lifetime.
+     * 
+     * Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
      * 
      */
     @Import(name="cephfs")
     private @Nullable Output<CephFSPersistentVolumeSourcePatchArgs> cephfs;
 
     /**
-     * @return cephFS represents a Ceph FS mount on the host that shares a pod&#39;s lifetime. Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
+     * @return cephfs represents a Ceph FS mount on the host that shares a pod&#39;s lifetime.
+     * 
+     * Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
      * 
      */
     public Optional<Output<CephFSPersistentVolumeSourcePatchArgs>> cephfs() {
@@ -136,14 +152,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * cinder represents a cinder volume attached and mounted on kubelets host machine. Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
+     * cinder represents a cinder volume attached and mounted on kubelets host machine.
+     * 
+     * Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
      * 
      */
     @Import(name="cinder")
     private @Nullable Output<CinderPersistentVolumeSourcePatchArgs> cinder;
 
     /**
-     * @return cinder represents a cinder volume attached and mounted on kubelets host machine. Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
+     * @return cinder represents a cinder volume attached and mounted on kubelets host machine.
+     * 
+     * Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
      * 
      */
     public Optional<Output<CinderPersistentVolumeSourcePatchArgs>> cinder() {
@@ -196,14 +216,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin. Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
+     * flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.
+     * 
+     * Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
      * 
      */
     @Import(name="flexVolume")
     private @Nullable Output<FlexPersistentVolumeSourcePatchArgs> flexVolume;
 
     /**
-     * @return flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin. Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
+     * @return flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.
+     * 
+     * Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
      * 
      */
     public Optional<Output<FlexPersistentVolumeSourcePatchArgs>> flexVolume() {
@@ -211,14 +235,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * flocker represents a Flocker volume attached to a kubelet&#39;s host machine and exposed to the pod for its usage. This depends on the Flocker control service being running. Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
+     * flocker represents a Flocker volume attached to a kubelet&#39;s host machine and exposed to the pod for its usage. This depends on the Flocker control service being running.
+     * 
+     * Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
      * 
      */
     @Import(name="flocker")
     private @Nullable Output<FlockerVolumeSourcePatchArgs> flocker;
 
     /**
-     * @return flocker represents a Flocker volume attached to a kubelet&#39;s host machine and exposed to the pod for its usage. This depends on the Flocker control service being running. Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
+     * @return flocker represents a Flocker volume attached to a kubelet&#39;s host machine and exposed to the pod for its usage. This depends on the Flocker control service being running.
+     * 
+     * Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
      * 
      */
     public Optional<Output<FlockerVolumeSourcePatchArgs>> flocker() {
@@ -226,14 +254,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Provisioned by an admin. Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
+     * gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Provisioned by an admin.
+     * 
+     * Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
      * 
      */
     @Import(name="gcePersistentDisk")
     private @Nullable Output<GCEPersistentDiskVolumeSourcePatchArgs> gcePersistentDisk;
 
     /**
-     * @return gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Provisioned by an admin. Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
+     * @return gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Provisioned by an admin.
+     * 
+     * Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
      * 
      */
     public Optional<Output<GCEPersistentDiskVolumeSourcePatchArgs>> gcePersistentDisk() {
@@ -241,14 +273,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin. Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. More info: https://examples.k8s.io/volumes/glusterfs/README.md
+     * glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin.
+     * 
+     * Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. More info: https://examples.k8s.io/volumes/glusterfs/README.md
      * 
      */
     @Import(name="glusterfs")
     private @Nullable Output<GlusterfsPersistentVolumeSourcePatchArgs> glusterfs;
 
     /**
-     * @return glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin. Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. More info: https://examples.k8s.io/volumes/glusterfs/README.md
+     * @return glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin.
+     * 
+     * Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. More info: https://examples.k8s.io/volumes/glusterfs/README.md
      * 
      */
     public Optional<Output<GlusterfsPersistentVolumeSourcePatchArgs>> glusterfs() {
@@ -361,14 +397,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine. Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
+     * photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
+     * 
+     * Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
      * 
      */
     @Import(name="photonPersistentDisk")
     private @Nullable Output<PhotonPersistentDiskVolumeSourcePatchArgs> photonPersistentDisk;
 
     /**
-     * @return photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine. Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
+     * @return photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
+     * 
+     * Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
      * 
      */
     public Optional<Output<PhotonPersistentDiskVolumeSourcePatchArgs>> photonPersistentDisk() {
@@ -376,14 +416,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
+     * portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
+     * 
+     * Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
      * 
      */
     @Import(name="portworxVolume")
     private @Nullable Output<PortworxVolumeSourcePatchArgs> portworxVolume;
 
     /**
-     * @return portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
+     * @return portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
+     * 
+     * Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
      * 
      */
     public Optional<Output<PortworxVolumeSourcePatchArgs>> portworxVolume() {
@@ -391,14 +435,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * quobyte represents a Quobyte mount on the host that shares a pod&#39;s lifetime. Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
+     * quobyte represents a Quobyte mount on the host that shares a pod&#39;s lifetime.
+     * 
+     * Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
      * 
      */
     @Import(name="quobyte")
     private @Nullable Output<QuobyteVolumeSourcePatchArgs> quobyte;
 
     /**
-     * @return quobyte represents a Quobyte mount on the host that shares a pod&#39;s lifetime. Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
+     * @return quobyte represents a Quobyte mount on the host that shares a pod&#39;s lifetime.
+     * 
+     * Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
      * 
      */
     public Optional<Output<QuobyteVolumeSourcePatchArgs>> quobyte() {
@@ -406,14 +454,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * rbd represents a Rados Block Device mount on the host that shares a pod&#39;s lifetime. Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. More info: https://examples.k8s.io/volumes/rbd/README.md
+     * rbd represents a Rados Block Device mount on the host that shares a pod&#39;s lifetime.
+     * 
+     * Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. More info: https://examples.k8s.io/volumes/rbd/README.md
      * 
      */
     @Import(name="rbd")
     private @Nullable Output<RBDPersistentVolumeSourcePatchArgs> rbd;
 
     /**
-     * @return rbd represents a Rados Block Device mount on the host that shares a pod&#39;s lifetime. Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. More info: https://examples.k8s.io/volumes/rbd/README.md
+     * @return rbd represents a Rados Block Device mount on the host that shares a pod&#39;s lifetime.
+     * 
+     * Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. More info: https://examples.k8s.io/volumes/rbd/README.md
      * 
      */
     public Optional<Output<RBDPersistentVolumeSourcePatchArgs>> rbd() {
@@ -421,14 +473,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes. Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
+     * scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
+     * 
+     * Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
      * 
      */
     @Import(name="scaleIO")
     private @Nullable Output<ScaleIOPersistentVolumeSourcePatchArgs> scaleIO;
 
     /**
-     * @return scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes. Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
+     * @return scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
+     * 
+     * Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
      * 
      */
     public Optional<Output<ScaleIOPersistentVolumeSourcePatchArgs>> scaleIO() {
@@ -451,14 +507,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * storageOS represents a StorageOS volume that is attached to the kubelet&#39;s host machine and mounted into the pod. Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. More info: https://examples.k8s.io/volumes/storageos/README.md
+     * storageos represents a StorageOS volume that is attached to the kubelet&#39;s host machine and mounted into the pod.
+     * 
+     * Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. More info: https://examples.k8s.io/volumes/storageos/README.md
      * 
      */
     @Import(name="storageos")
     private @Nullable Output<StorageOSPersistentVolumeSourcePatchArgs> storageos;
 
     /**
-     * @return storageOS represents a StorageOS volume that is attached to the kubelet&#39;s host machine and mounted into the pod. Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. More info: https://examples.k8s.io/volumes/storageos/README.md
+     * @return storageos represents a StorageOS volume that is attached to the kubelet&#39;s host machine and mounted into the pod.
+     * 
+     * Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. More info: https://examples.k8s.io/volumes/storageos/README.md
      * 
      */
     public Optional<Output<StorageOSPersistentVolumeSourcePatchArgs>> storageos() {
@@ -466,14 +526,14 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process.
+     * volumeAttributesClassName is the name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process.
      * 
      */
     @Import(name="volumeAttributesClassName")
     private @Nullable Output<String> volumeAttributesClassName;
 
     /**
-     * @return Name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process.
+     * @return volumeAttributesClassName is the name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process.
      * 
      */
     public Optional<Output<String>> volumeAttributesClassName() {
@@ -496,14 +556,18 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine. Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
+     * vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
+     * 
+     * Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
      * 
      */
     @Import(name="vsphereVolume")
     private @Nullable Output<VsphereVirtualDiskVolumeSourcePatchArgs> vsphereVolume;
 
     /**
-     * @return vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine. Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
+     * @return vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
+     * 
+     * Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
      * 
      */
     public Optional<Output<VsphereVirtualDiskVolumeSourcePatchArgs>> vsphereVolume() {
@@ -596,7 +660,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param awsElasticBlockStore awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
+         * @param awsElasticBlockStore awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod.
+         * 
+         * Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
          * 
          * @return builder
          * 
@@ -607,7 +673,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param awsElasticBlockStore awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
+         * @param awsElasticBlockStore awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod.
+         * 
+         * Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
          * 
          * @return builder
          * 
@@ -617,7 +685,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param azureDisk azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod. Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
+         * @param azureDisk azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+         * 
+         * Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
          * 
          * @return builder
          * 
@@ -628,7 +698,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param azureDisk azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod. Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
+         * @param azureDisk azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+         * 
+         * Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
          * 
          * @return builder
          * 
@@ -638,7 +710,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param azureFile azureFile represents an Azure File Service mount on the host and bind mount to the pod. Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
+         * @param azureFile azureFile represents an Azure File Service mount on the host and bind mount to the pod.
+         * 
+         * Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
          * 
          * @return builder
          * 
@@ -649,7 +723,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param azureFile azureFile represents an Azure File Service mount on the host and bind mount to the pod. Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
+         * @param azureFile azureFile represents an Azure File Service mount on the host and bind mount to the pod.
+         * 
+         * Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
          * 
          * @return builder
          * 
@@ -680,7 +756,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param cephfs cephFS represents a Ceph FS mount on the host that shares a pod&#39;s lifetime. Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
+         * @param cephfs cephfs represents a Ceph FS mount on the host that shares a pod&#39;s lifetime.
+         * 
+         * Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
          * 
          * @return builder
          * 
@@ -691,7 +769,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param cephfs cephFS represents a Ceph FS mount on the host that shares a pod&#39;s lifetime. Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
+         * @param cephfs cephfs represents a Ceph FS mount on the host that shares a pod&#39;s lifetime.
+         * 
+         * Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
          * 
          * @return builder
          * 
@@ -701,7 +781,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param cinder cinder represents a cinder volume attached and mounted on kubelets host machine. Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
+         * @param cinder cinder represents a cinder volume attached and mounted on kubelets host machine.
+         * 
+         * Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
          * 
          * @return builder
          * 
@@ -712,7 +794,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param cinder cinder represents a cinder volume attached and mounted on kubelets host machine. Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
+         * @param cinder cinder represents a cinder volume attached and mounted on kubelets host machine.
+         * 
+         * Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
          * 
          * @return builder
          * 
@@ -785,7 +869,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param flexVolume flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin. Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
+         * @param flexVolume flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.
+         * 
+         * Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
          * 
          * @return builder
          * 
@@ -796,7 +882,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param flexVolume flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin. Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
+         * @param flexVolume flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.
+         * 
+         * Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
          * 
          * @return builder
          * 
@@ -806,7 +894,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param flocker flocker represents a Flocker volume attached to a kubelet&#39;s host machine and exposed to the pod for its usage. This depends on the Flocker control service being running. Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
+         * @param flocker flocker represents a Flocker volume attached to a kubelet&#39;s host machine and exposed to the pod for its usage. This depends on the Flocker control service being running.
+         * 
+         * Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
          * 
          * @return builder
          * 
@@ -817,7 +907,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param flocker flocker represents a Flocker volume attached to a kubelet&#39;s host machine and exposed to the pod for its usage. This depends on the Flocker control service being running. Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
+         * @param flocker flocker represents a Flocker volume attached to a kubelet&#39;s host machine and exposed to the pod for its usage. This depends on the Flocker control service being running.
+         * 
+         * Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
          * 
          * @return builder
          * 
@@ -827,7 +919,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param gcePersistentDisk gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Provisioned by an admin. Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
+         * @param gcePersistentDisk gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Provisioned by an admin.
+         * 
+         * Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
          * 
          * @return builder
          * 
@@ -838,7 +932,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param gcePersistentDisk gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Provisioned by an admin. Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
+         * @param gcePersistentDisk gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet&#39;s host machine and then exposed to the pod. Provisioned by an admin.
+         * 
+         * Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
          * 
          * @return builder
          * 
@@ -848,7 +944,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param glusterfs glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin. Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. More info: https://examples.k8s.io/volumes/glusterfs/README.md
+         * @param glusterfs glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin.
+         * 
+         * Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. More info: https://examples.k8s.io/volumes/glusterfs/README.md
          * 
          * @return builder
          * 
@@ -859,7 +957,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param glusterfs glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin. Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. More info: https://examples.k8s.io/volumes/glusterfs/README.md
+         * @param glusterfs glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin.
+         * 
+         * Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. More info: https://examples.k8s.io/volumes/glusterfs/README.md
          * 
          * @return builder
          * 
@@ -1026,7 +1126,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param photonPersistentDisk photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine. Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
+         * @param photonPersistentDisk photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
+         * 
+         * Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
          * 
          * @return builder
          * 
@@ -1037,7 +1139,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param photonPersistentDisk photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine. Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
+         * @param photonPersistentDisk photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
+         * 
+         * Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
          * 
          * @return builder
          * 
@@ -1047,7 +1151,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param portworxVolume portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
+         * @param portworxVolume portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
+         * 
+         * Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
          * 
          * @return builder
          * 
@@ -1058,7 +1164,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param portworxVolume portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
+         * @param portworxVolume portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
+         * 
+         * Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
          * 
          * @return builder
          * 
@@ -1068,7 +1176,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param quobyte quobyte represents a Quobyte mount on the host that shares a pod&#39;s lifetime. Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
+         * @param quobyte quobyte represents a Quobyte mount on the host that shares a pod&#39;s lifetime.
+         * 
+         * Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
          * 
          * @return builder
          * 
@@ -1079,7 +1189,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param quobyte quobyte represents a Quobyte mount on the host that shares a pod&#39;s lifetime. Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
+         * @param quobyte quobyte represents a Quobyte mount on the host that shares a pod&#39;s lifetime.
+         * 
+         * Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
          * 
          * @return builder
          * 
@@ -1089,7 +1201,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param rbd rbd represents a Rados Block Device mount on the host that shares a pod&#39;s lifetime. Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. More info: https://examples.k8s.io/volumes/rbd/README.md
+         * @param rbd rbd represents a Rados Block Device mount on the host that shares a pod&#39;s lifetime.
+         * 
+         * Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. More info: https://examples.k8s.io/volumes/rbd/README.md
          * 
          * @return builder
          * 
@@ -1100,7 +1214,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param rbd rbd represents a Rados Block Device mount on the host that shares a pod&#39;s lifetime. Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. More info: https://examples.k8s.io/volumes/rbd/README.md
+         * @param rbd rbd represents a Rados Block Device mount on the host that shares a pod&#39;s lifetime.
+         * 
+         * Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. More info: https://examples.k8s.io/volumes/rbd/README.md
          * 
          * @return builder
          * 
@@ -1110,7 +1226,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param scaleIO scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes. Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
+         * @param scaleIO scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
+         * 
+         * Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
          * 
          * @return builder
          * 
@@ -1121,7 +1239,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param scaleIO scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes. Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
+         * @param scaleIO scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
+         * 
+         * Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
          * 
          * @return builder
          * 
@@ -1152,7 +1272,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param storageos storageOS represents a StorageOS volume that is attached to the kubelet&#39;s host machine and mounted into the pod. Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. More info: https://examples.k8s.io/volumes/storageos/README.md
+         * @param storageos storageos represents a StorageOS volume that is attached to the kubelet&#39;s host machine and mounted into the pod.
+         * 
+         * Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. More info: https://examples.k8s.io/volumes/storageos/README.md
          * 
          * @return builder
          * 
@@ -1163,7 +1285,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param storageos storageOS represents a StorageOS volume that is attached to the kubelet&#39;s host machine and mounted into the pod. Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. More info: https://examples.k8s.io/volumes/storageos/README.md
+         * @param storageos storageos represents a StorageOS volume that is attached to the kubelet&#39;s host machine and mounted into the pod.
+         * 
+         * Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. More info: https://examples.k8s.io/volumes/storageos/README.md
          * 
          * @return builder
          * 
@@ -1173,7 +1297,7 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param volumeAttributesClassName Name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process.
+         * @param volumeAttributesClassName volumeAttributesClassName is the name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process.
          * 
          * @return builder
          * 
@@ -1184,7 +1308,7 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param volumeAttributesClassName Name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process.
+         * @param volumeAttributesClassName volumeAttributesClassName is the name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process.
          * 
          * @return builder
          * 
@@ -1215,7 +1339,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param vsphereVolume vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine. Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
+         * @param vsphereVolume vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
+         * 
+         * Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
          * 
          * @return builder
          * 
@@ -1226,7 +1352,9 @@ public final class PersistentVolumeSpecPatchArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param vsphereVolume vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine. Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
+         * @param vsphereVolume vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
+         * 
+         * Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
          * 
          * @return builder
          * 

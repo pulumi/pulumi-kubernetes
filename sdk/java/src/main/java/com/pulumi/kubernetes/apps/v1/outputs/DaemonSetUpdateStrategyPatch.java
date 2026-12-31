@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DaemonSetUpdateStrategyPatch {
     /**
-     * @return Rolling update config params. Present only if type = &#34;RollingUpdate&#34;.
+     * @return rollingUpdate config params. Present only if type = &#34;RollingUpdate&#34;.
      * 
      */
     private @Nullable RollingUpdateDaemonSetPatch rollingUpdate;
     /**
-     * @return Type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
+     * @return type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
      * 
      */
     private @Nullable String type;
 
     private DaemonSetUpdateStrategyPatch() {}
     /**
-     * @return Rolling update config params. Present only if type = &#34;RollingUpdate&#34;.
+     * @return rollingUpdate config params. Present only if type = &#34;RollingUpdate&#34;.
      * 
      */
     public Optional<RollingUpdateDaemonSetPatch> rollingUpdate() {
         return Optional.ofNullable(this.rollingUpdate);
     }
     /**
-     * @return Type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
+     * @return type of daemon set update. Can be &#34;RollingUpdate&#34; or &#34;OnDelete&#34;. Default is RollingUpdate.
      * 
      */
     public Optional<String> type() {

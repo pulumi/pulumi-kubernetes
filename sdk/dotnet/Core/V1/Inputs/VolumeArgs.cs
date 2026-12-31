@@ -16,31 +16,41 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class VolumeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
+        /// awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet's host machine and then exposed to the pod.
+        /// 
+        /// Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
         /// </summary>
         [Input("awsElasticBlockStore")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.AWSElasticBlockStoreVolumeSourceArgs>? AwsElasticBlockStore { get; set; }
 
         /// <summary>
-        /// azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod. Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
+        /// azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+        /// 
+        /// Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
         /// </summary>
         [Input("azureDisk")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.AzureDiskVolumeSourceArgs>? AzureDisk { get; set; }
 
         /// <summary>
-        /// azureFile represents an Azure File Service mount on the host and bind mount to the pod. Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
+        /// azureFile represents an Azure File Service mount on the host and bind mount to the pod.
+        /// 
+        /// Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
         /// </summary>
         [Input("azureFile")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.AzureFileVolumeSourceArgs>? AzureFile { get; set; }
 
         /// <summary>
-        /// cephFS represents a Ceph FS mount on the host that shares a pod's lifetime. Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
+        /// cephfs represents a Ceph FS mount on the host that shares a pod's lifetime.
+        /// 
+        /// Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
         /// </summary>
         [Input("cephfs")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.CephFSVolumeSourceArgs>? Cephfs { get; set; }
 
         /// <summary>
-        /// cinder represents a cinder volume attached and mounted on kubelets host machine. Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
+        /// cinder represents a cinder volume attached and mounted on kubelets host machine.
+        /// 
+        /// Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
         /// </summary>
         [Input("cinder")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.CinderVolumeSourceArgs>? Cinder { get; set; }
@@ -95,31 +105,41 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.FCVolumeSourceArgs>? Fc { get; set; }
 
         /// <summary>
-        /// flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin. Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
+        /// flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.
+        /// 
+        /// Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
         /// </summary>
         [Input("flexVolume")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.FlexVolumeSourceArgs>? FlexVolume { get; set; }
 
         /// <summary>
-        /// flocker represents a Flocker volume attached to a kubelet's host machine. This depends on the Flocker control service being running. Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
+        /// flocker represents a Flocker volume attached to a kubelet's host machine. This depends on the Flocker control service being running.
+        /// 
+        /// Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
         /// </summary>
         [Input("flocker")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.FlockerVolumeSourceArgs>? Flocker { get; set; }
 
         /// <summary>
-        /// gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
+        /// gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet's host machine and then exposed to the pod.
+        /// 
+        /// Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
         /// </summary>
         [Input("gcePersistentDisk")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.GCEPersistentDiskVolumeSourceArgs>? GcePersistentDisk { get; set; }
 
         /// <summary>
-        /// gitRepo represents a git repository at a particular revision. Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir into the Pod's container.
+        /// gitRepo represents a git repository at a particular revision.
+        /// 
+        /// Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir into the Pod's container.
         /// </summary>
         [Input("gitRepo")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.GitRepoVolumeSourceArgs>? GitRepo { get; set; }
 
         /// <summary>
-        /// glusterfs represents a Glusterfs mount on the host that shares a pod's lifetime. Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported.
+        /// glusterfs represents a Glusterfs mount on the host that shares a pod's lifetime.
+        /// 
+        /// Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported.
         /// </summary>
         [Input("glusterfs")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.GlusterfsVolumeSourceArgs>? Glusterfs { get; set; }
@@ -159,19 +179,23 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.NFSVolumeSourceArgs>? Nfs { get; set; }
 
         /// <summary>
-        /// persistentVolumeClaimVolumeSource represents a reference to a PersistentVolumeClaim in the same namespace. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
+        /// persistentVolumeClaim represents a reference to a PersistentVolumeClaim in the same namespace. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
         /// </summary>
         [Input("persistentVolumeClaim")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.PersistentVolumeClaimVolumeSourceArgs>? PersistentVolumeClaim { get; set; }
 
         /// <summary>
-        /// photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine. Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
+        /// photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
+        /// 
+        /// Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
         /// </summary>
         [Input("photonPersistentDisk")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.PhotonPersistentDiskVolumeSourceArgs>? PhotonPersistentDisk { get; set; }
 
         /// <summary>
-        /// portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
+        /// portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
+        /// 
+        /// Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
         /// </summary>
         [Input("portworxVolume")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.PortworxVolumeSourceArgs>? PortworxVolume { get; set; }
@@ -183,19 +207,25 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ProjectedVolumeSourceArgs>? Projected { get; set; }
 
         /// <summary>
-        /// quobyte represents a Quobyte mount on the host that shares a pod's lifetime. Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
+        /// quobyte represents a Quobyte mount on the host that shares a pod's lifetime.
+        /// 
+        /// Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
         /// </summary>
         [Input("quobyte")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.QuobyteVolumeSourceArgs>? Quobyte { get; set; }
 
         /// <summary>
-        /// rbd represents a Rados Block Device mount on the host that shares a pod's lifetime. Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported.
+        /// rbd represents a Rados Block Device mount on the host that shares a pod's lifetime.
+        /// 
+        /// Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported.
         /// </summary>
         [Input("rbd")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.RBDVolumeSourceArgs>? Rbd { get; set; }
 
         /// <summary>
-        /// scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes. Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
+        /// scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
+        /// 
+        /// Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
         /// </summary>
         [Input("scaleIO")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ScaleIOVolumeSourceArgs>? ScaleIO { get; set; }
@@ -207,13 +237,17 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.SecretVolumeSourceArgs>? Secret { get; set; }
 
         /// <summary>
-        /// storageOS represents a StorageOS volume attached and mounted on Kubernetes nodes. Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported.
+        /// storageos represents a StorageOS volume attached and mounted on Kubernetes nodes.
+        /// 
+        /// Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported.
         /// </summary>
         [Input("storageos")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.StorageOSVolumeSourceArgs>? Storageos { get; set; }
 
         /// <summary>
-        /// vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine. Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
+        /// vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
+        /// 
+        /// Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
         /// </summary>
         [Input("vsphereVolume")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.VsphereVirtualDiskVolumeSourceArgs>? VsphereVolume { get; set; }

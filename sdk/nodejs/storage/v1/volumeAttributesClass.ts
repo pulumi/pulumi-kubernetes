@@ -84,6 +84,9 @@ export class VolumeAttributesClass extends pulumi.CustomResource {
             if (args?.driverName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'driverName'");
             }
+            if (args?.parameters === undefined && !opts.urn) {
+                throw new Error("Missing required property 'parameters'");
+            }
             resourceInputs["apiVersion"] = "storage.k8s.io/v1";
             resourceInputs["driverName"] = args?.driverName;
             resourceInputs["kind"] = "VolumeAttributesClass";
@@ -128,5 +131,5 @@ export interface VolumeAttributesClassArgs {
      *
      * This field is required and must contain at least one key/value pair. The keys cannot be empty, and the maximum number of parameters is 512, with a cumulative max size of 256K. If the CSI driver rejects invalid parameters, the target PersistentVolumeClaim will be set to an "Infeasible" state in the modifyVolumeStatus field.
      */
-    parameters?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    parameters: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
 }

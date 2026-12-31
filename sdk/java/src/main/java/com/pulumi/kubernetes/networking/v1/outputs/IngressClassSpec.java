@@ -4,6 +4,7 @@
 package com.pulumi.kubernetes.networking.v1.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.networking.v1.outputs.IngressClassParametersReference;
 import java.lang.String;
 import java.util.Objects;
@@ -16,7 +17,7 @@ public final class IngressClassSpec {
      * @return controller refers to the name of the controller that should handle this class. This allows for different &#34;flavors&#34; that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. &#34;acme.io/ingress-controller&#34;. This field is immutable.
      * 
      */
-    private @Nullable String controller;
+    private String controller;
     /**
      * @return parameters is a link to a custom resource containing additional configuration for the controller. This is optional if the controller does not require extra parameters.
      * 
@@ -28,8 +29,8 @@ public final class IngressClassSpec {
      * @return controller refers to the name of the controller that should handle this class. This allows for different &#34;flavors&#34; that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. &#34;acme.io/ingress-controller&#34;. This field is immutable.
      * 
      */
-    public Optional<String> controller() {
-        return Optional.ofNullable(this.controller);
+    public String controller() {
+        return this.controller;
     }
     /**
      * @return parameters is a link to a custom resource containing additional configuration for the controller. This is optional if the controller does not require extra parameters.
@@ -48,7 +49,7 @@ public final class IngressClassSpec {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String controller;
+        private String controller;
         private @Nullable IngressClassParametersReference parameters;
         public Builder() {}
         public Builder(IngressClassSpec defaults) {
@@ -58,8 +59,10 @@ public final class IngressClassSpec {
         }
 
         @CustomType.Setter
-        public Builder controller(@Nullable String controller) {
-
+        public Builder controller(String controller) {
+            if (controller == null) {
+              throw new MissingRequiredPropertyException("IngressClassSpec", "controller");
+            }
             this.controller = controller;
             return this;
         }

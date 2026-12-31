@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class StatefulSetUpdateStrategyPatch {
     /**
-     * @return RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+     * @return rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
      * 
      */
     private @Nullable RollingUpdateStatefulSetStrategyPatch rollingUpdate;
     /**
-     * @return Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+     * @return type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
      * 
      */
     private @Nullable String type;
 
     private StatefulSetUpdateStrategyPatch() {}
     /**
-     * @return RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+     * @return rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
      * 
      */
     public Optional<RollingUpdateStatefulSetStrategyPatch> rollingUpdate() {
         return Optional.ofNullable(this.rollingUpdate);
     }
     /**
-     * @return Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+     * @return type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
      * 
      */
     public Optional<String> type() {

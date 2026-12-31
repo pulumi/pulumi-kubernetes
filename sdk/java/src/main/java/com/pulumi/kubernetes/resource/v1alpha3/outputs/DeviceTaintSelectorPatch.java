@@ -4,6 +4,7 @@
 package com.pulumi.kubernetes.resource.v1alpha3.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -12,19 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceTaintSelectorPatch {
     /**
-     * @return If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+     * @return all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+     * 
+     * Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+     * 
+     */
+    private @Nullable Boolean all;
+    /**
+     * @return device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
      * 
      * Setting also driver and pool may be required to avoid ambiguity, but is not required.
      * 
      */
     private @Nullable String device;
     /**
-     * @return If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+     * @return driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
      * 
      */
     private @Nullable String driver;
     /**
-     * @return If pool is set, only devices in that pool are selected.
+     * @return pool is the pool name. If pool is set, only devices in that pool are selected.
      * 
      * Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
      * 
@@ -33,7 +41,16 @@ public final class DeviceTaintSelectorPatch {
 
     private DeviceTaintSelectorPatch() {}
     /**
-     * @return If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+     * @return all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+     * 
+     * Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+     * 
+     */
+    public Optional<Boolean> all() {
+        return Optional.ofNullable(this.all);
+    }
+    /**
+     * @return device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
      * 
      * Setting also driver and pool may be required to avoid ambiguity, but is not required.
      * 
@@ -42,14 +59,14 @@ public final class DeviceTaintSelectorPatch {
         return Optional.ofNullable(this.device);
     }
     /**
-     * @return If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+     * @return driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
      * 
      */
     public Optional<String> driver() {
         return Optional.ofNullable(this.driver);
     }
     /**
-     * @return If pool is set, only devices in that pool are selected.
+     * @return pool is the pool name. If pool is set, only devices in that pool are selected.
      * 
      * Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
      * 
@@ -67,17 +84,25 @@ public final class DeviceTaintSelectorPatch {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean all;
         private @Nullable String device;
         private @Nullable String driver;
         private @Nullable String pool;
         public Builder() {}
         public Builder(DeviceTaintSelectorPatch defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.all = defaults.all;
     	      this.device = defaults.device;
     	      this.driver = defaults.driver;
     	      this.pool = defaults.pool;
         }
 
+        @CustomType.Setter
+        public Builder all(@Nullable Boolean all) {
+
+            this.all = all;
+            return this;
+        }
         @CustomType.Setter
         public Builder device(@Nullable String device) {
 
@@ -98,6 +123,7 @@ public final class DeviceTaintSelectorPatch {
         }
         public DeviceTaintSelectorPatch build() {
             final var _resultValue = new DeviceTaintSelectorPatch();
+            _resultValue.all = all;
             _resultValue.device = device;
             _resultValue.driver = driver;
             _resultValue.pool = pool;

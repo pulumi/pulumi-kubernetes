@@ -124,8 +124,8 @@ namespace Pulumi.Kubernetes.Types.Inputs.Networking.V1
         /// <summary>
         /// spec is the desired state of the IngressClass. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         /// </summary>
-        [Input("spec")]
-        public Input<Pulumi.Kubernetes.Types.Inputs.Networking.V1.IngressClassSpecArgs>? Spec { get; set; }
+        [Input("spec", required: true)]
+        public Input<Pulumi.Kubernetes.Types.Inputs.Networking.V1.IngressClassSpecArgs> Spec { get; set; } = null!;
 
         public IngressClassArgs()
         {

@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.FlowControl.V1
     public sealed class PriorityLevelConfigurationReference
     {
         /// <summary>
-        /// `name` is the name of the priority level configuration being referenced Required.
+        /// name is the name of the priority level configuration being referenced Required.
         /// </summary>
         public readonly string Name;
 

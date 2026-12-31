@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 
 
 /**
- * VolumeHealthStatus contains health information for a volume reported by the CSI controller plugin.
+ * VolumeHealthStatus contains health information for a volume reported by a CSI controller or node plugin.
  * 
  */
 public final class VolumeHealthStatusArgs extends com.pulumi.resources.ResourceArgs {
@@ -22,14 +22,14 @@ public final class VolumeHealthStatusArgs extends com.pulumi.resources.ResourceA
     public static final VolumeHealthStatusArgs Empty = new VolumeHealthStatusArgs();
 
     /**
-     * conditions is the set of adverse conditions reported by the CSI controller plugin. An empty list means no adverse condition. At most 16 conditions may be reported.
+     * healthConditions is the set of health conditions reported by a CSI plugin. At most 16 conditions may be reported. An empty list means the CSI driver either does not support volume health or has not reported it yet. If the driver supports volume health and the volume is healthy, a Healthy condition is reported.
      * 
      */
     @Import(name="healthConditions")
     private @Nullable Output<List<VolumeHealthConditionArgs>> healthConditions;
 
     /**
-     * @return conditions is the set of adverse conditions reported by the CSI controller plugin. An empty list means no adverse condition. At most 16 conditions may be reported.
+     * @return healthConditions is the set of health conditions reported by a CSI plugin. At most 16 conditions may be reported. An empty list means the CSI driver either does not support volume health or has not reported it yet. If the driver supports volume health and the volume is healthy, a Healthy condition is reported.
      * 
      */
     public Optional<Output<List<VolumeHealthConditionArgs>>> healthConditions() {
@@ -37,14 +37,14 @@ public final class VolumeHealthStatusArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * lastTransitionTime is when the current set of conditions first appeared.
+     * lastTransitionTime is when the current set of (status, reason) pairs first appeared. lastTransitionTime remains unchanged when only message associated with healthConditions change.
      * 
      */
     @Import(name="lastTransitionTime")
     private @Nullable Output<String> lastTransitionTime;
 
     /**
-     * @return lastTransitionTime is when the current set of conditions first appeared.
+     * @return lastTransitionTime is when the current set of (status, reason) pairs first appeared. lastTransitionTime remains unchanged when only message associated with healthConditions change.
      * 
      */
     public Optional<Output<String>> lastTransitionTime() {
@@ -77,7 +77,7 @@ public final class VolumeHealthStatusArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param healthConditions conditions is the set of adverse conditions reported by the CSI controller plugin. An empty list means no adverse condition. At most 16 conditions may be reported.
+         * @param healthConditions healthConditions is the set of health conditions reported by a CSI plugin. At most 16 conditions may be reported. An empty list means the CSI driver either does not support volume health or has not reported it yet. If the driver supports volume health and the volume is healthy, a Healthy condition is reported.
          * 
          * @return builder
          * 
@@ -88,7 +88,7 @@ public final class VolumeHealthStatusArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param healthConditions conditions is the set of adverse conditions reported by the CSI controller plugin. An empty list means no adverse condition. At most 16 conditions may be reported.
+         * @param healthConditions healthConditions is the set of health conditions reported by a CSI plugin. At most 16 conditions may be reported. An empty list means the CSI driver either does not support volume health or has not reported it yet. If the driver supports volume health and the volume is healthy, a Healthy condition is reported.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class VolumeHealthStatusArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param healthConditions conditions is the set of adverse conditions reported by the CSI controller plugin. An empty list means no adverse condition. At most 16 conditions may be reported.
+         * @param healthConditions healthConditions is the set of health conditions reported by a CSI plugin. At most 16 conditions may be reported. An empty list means the CSI driver either does not support volume health or has not reported it yet. If the driver supports volume health and the volume is healthy, a Healthy condition is reported.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class VolumeHealthStatusArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param lastTransitionTime lastTransitionTime is when the current set of conditions first appeared.
+         * @param lastTransitionTime lastTransitionTime is when the current set of (status, reason) pairs first appeared. lastTransitionTime remains unchanged when only message associated with healthConditions change.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class VolumeHealthStatusArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param lastTransitionTime lastTransitionTime is when the current set of conditions first appeared.
+         * @param lastTransitionTime lastTransitionTime is when the current set of (status, reason) pairs first appeared. lastTransitionTime remains unchanged when only message associated with healthConditions change.
          * 
          * @return builder
          * 

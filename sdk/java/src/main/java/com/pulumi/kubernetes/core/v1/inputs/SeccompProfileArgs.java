@@ -6,6 +6,7 @@ package com.pulumi.kubernetes.core.v1.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.kubernetes.core.v1.inputs.SecurityProfileOCIArgs;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -36,9 +37,24 @@ public final class SeccompProfileArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
+     * oci specifies a seccomp profile stored as an artifact in an OCI registry. The container runtime merges the profile with a base profile, so the effective profile permits an operation only if both permit it. Must be set if type is &#34;OCI&#34;. Must NOT be set for any other type. This is an alpha field and requires enabling the SecurityProfileOCI feature gate.
+     * 
+     */
+    @Import(name="oci")
+    private @Nullable Output<SecurityProfileOCIArgs> oci;
+
+    /**
+     * @return oci specifies a seccomp profile stored as an artifact in an OCI registry. The container runtime merges the profile with a base profile, so the effective profile permits an operation only if both permit it. Must be set if type is &#34;OCI&#34;. Must NOT be set for any other type. This is an alpha field and requires enabling the SecurityProfileOCI feature gate.
+     * 
+     */
+    public Optional<Output<SecurityProfileOCIArgs>> oci() {
+        return Optional.ofNullable(this.oci);
+    }
+
+    /**
      * type indicates which kind of seccomp profile will be applied. Valid options are:
      * 
-     * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.
+     * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.
      * 
      */
     @Import(name="type", required=true)
@@ -47,7 +63,7 @@ public final class SeccompProfileArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * @return type indicates which kind of seccomp profile will be applied. Valid options are:
      * 
-     * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.
+     * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.
      * 
      */
     public Output<String> type() {
@@ -58,6 +74,7 @@ public final class SeccompProfileArgs extends com.pulumi.resources.ResourceArgs 
 
     private SeccompProfileArgs(SeccompProfileArgs $) {
         this.localhostProfile = $.localhostProfile;
+        this.oci = $.oci;
         this.type = $.type;
     }
 
@@ -101,9 +118,30 @@ public final class SeccompProfileArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
+         * @param oci oci specifies a seccomp profile stored as an artifact in an OCI registry. The container runtime merges the profile with a base profile, so the effective profile permits an operation only if both permit it. Must be set if type is &#34;OCI&#34;. Must NOT be set for any other type. This is an alpha field and requires enabling the SecurityProfileOCI feature gate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oci(@Nullable Output<SecurityProfileOCIArgs> oci) {
+            $.oci = oci;
+            return this;
+        }
+
+        /**
+         * @param oci oci specifies a seccomp profile stored as an artifact in an OCI registry. The container runtime merges the profile with a base profile, so the effective profile permits an operation only if both permit it. Must be set if type is &#34;OCI&#34;. Must NOT be set for any other type. This is an alpha field and requires enabling the SecurityProfileOCI feature gate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oci(SecurityProfileOCIArgs oci) {
+            return oci(Output.of(oci));
+        }
+
+        /**
          * @param type type indicates which kind of seccomp profile will be applied. Valid options are:
          * 
-         * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.
+         * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.
          * 
          * @return builder
          * 
@@ -116,7 +154,7 @@ public final class SeccompProfileArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param type type indicates which kind of seccomp profile will be applied. Valid options are:
          * 
-         * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.
+         * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.
          * 
          * @return builder
          * 

@@ -21,14 +21,14 @@ public final class LoadBalancerStatusArgs extends com.pulumi.resources.ResourceA
     public static final LoadBalancerStatusArgs Empty = new LoadBalancerStatusArgs();
 
     /**
-     * Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+     * ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
      * 
      */
     @Import(name="ingress")
     private @Nullable Output<List<LoadBalancerIngressArgs>> ingress;
 
     /**
-     * @return Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+     * @return ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
      * 
      */
     public Optional<Output<List<LoadBalancerIngressArgs>>> ingress() {
@@ -60,7 +60,7 @@ public final class LoadBalancerStatusArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ingress Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+         * @param ingress ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
          * 
          * @return builder
          * 
@@ -71,7 +71,7 @@ public final class LoadBalancerStatusArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ingress Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+         * @param ingress ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class LoadBalancerStatusArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param ingress Ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
+         * @param ingress ingress is a list containing ingress points for the load-balancer. Traffic intended for the service should be sent to these ingress points.
          * 
          * @return builder
          * 

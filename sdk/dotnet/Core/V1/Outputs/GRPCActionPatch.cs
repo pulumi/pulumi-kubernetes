@@ -21,11 +21,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly string Mode;
         /// <summary>
-        /// Port number of the gRPC service. Number must be in the range 1 to 65535.
+        /// port is the number of the gRPC service. Number must be in the range 1 to 65535.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
+        /// service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
         /// 
         /// If this is not specified, the default behavior is defined by gRPC.
         /// </summary>

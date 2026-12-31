@@ -13,19 +13,19 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodResourceClaimPatch {
     /**
-     * @return Name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
+     * @return name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
      * 
      */
     private @Nullable String name;
     /**
-     * @return ResourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
+     * @return resourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
      * 
      * Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
      * 
      */
     private @Nullable String resourceClaimName;
     /**
-     * @return ResourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
+     * @return resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
      * 
      * The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.
      * 
@@ -45,14 +45,14 @@ public final class PodResourceClaimPatch {
 
     private PodResourceClaimPatch() {}
     /**
-     * @return Name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
+     * @return name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return ResourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
+     * @return resourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
      * 
      * Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
      * 
@@ -61,7 +61,7 @@ public final class PodResourceClaimPatch {
         return Optional.ofNullable(this.resourceClaimName);
     }
     /**
-     * @return ResourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
+     * @return resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
      * 
      * The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.
      * 

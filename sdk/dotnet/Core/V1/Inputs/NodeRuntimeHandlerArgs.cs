@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class NodeRuntimeHandlerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Supported features.
+        /// features is the set of supported features.
         /// </summary>
         [Input("features")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeRuntimeHandlerFeaturesArgs>? Features { get; set; }
 
         /// <summary>
-        /// Runtime handler name. Empty for the default runtime handler.
+        /// name is the runtime handler name. Empty for the default runtime handler.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

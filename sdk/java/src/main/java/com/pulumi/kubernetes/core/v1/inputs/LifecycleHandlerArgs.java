@@ -23,14 +23,14 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
     public static final LifecycleHandlerArgs Empty = new LifecycleHandlerArgs();
 
     /**
-     * Exec specifies a command to execute in the container.
+     * exec specifies a command to execute in the container.
      * 
      */
     @Import(name="exec")
     private @Nullable Output<ExecActionArgs> exec;
 
     /**
-     * @return Exec specifies a command to execute in the container.
+     * @return exec specifies a command to execute in the container.
      * 
      */
     public Optional<Output<ExecActionArgs>> exec() {
@@ -38,14 +38,14 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * HTTPGet specifies an HTTP GET request to perform.
+     * httpGet specifies an HTTP GET request to perform.
      * 
      */
     @Import(name="httpGet")
     private @Nullable Output<HTTPGetActionArgs> httpGet;
 
     /**
-     * @return HTTPGet specifies an HTTP GET request to perform.
+     * @return httpGet specifies an HTTP GET request to perform.
      * 
      */
     public Optional<Output<HTTPGetActionArgs>> httpGet() {
@@ -53,14 +53,14 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Sleep represents a duration that the container should sleep.
+     * sleep represents a duration that the container should sleep.
      * 
      */
     @Import(name="sleep")
     private @Nullable Output<SleepActionArgs> sleep;
 
     /**
-     * @return Sleep represents a duration that the container should sleep.
+     * @return sleep represents a duration that the container should sleep.
      * 
      */
     public Optional<Output<SleepActionArgs>> sleep() {
@@ -68,14 +68,14 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified.
+     * tcpSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified. Deprecated.
      * 
      */
     @Import(name="tcpSocket")
     private @Nullable Output<TCPSocketActionArgs> tcpSocket;
 
     /**
-     * @return Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified.
+     * @return tcpSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified. Deprecated.
      * 
      */
     public Optional<Output<TCPSocketActionArgs>> tcpSocket() {
@@ -110,7 +110,7 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param exec Exec specifies a command to execute in the container.
+         * @param exec exec specifies a command to execute in the container.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param exec Exec specifies a command to execute in the container.
+         * @param exec exec specifies a command to execute in the container.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param httpGet HTTPGet specifies an HTTP GET request to perform.
+         * @param httpGet httpGet specifies an HTTP GET request to perform.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param httpGet HTTPGet specifies an HTTP GET request to perform.
+         * @param httpGet httpGet specifies an HTTP GET request to perform.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sleep Sleep represents a duration that the container should sleep.
+         * @param sleep sleep represents a duration that the container should sleep.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param sleep Sleep represents a duration that the container should sleep.
+         * @param sleep sleep represents a duration that the container should sleep.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tcpSocket Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified.
+         * @param tcpSocket tcpSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified. Deprecated.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class LifecycleHandlerArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tcpSocket Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified.
+         * @param tcpSocket tcpSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified. Deprecated.
          * 
          * @return builder
          * 

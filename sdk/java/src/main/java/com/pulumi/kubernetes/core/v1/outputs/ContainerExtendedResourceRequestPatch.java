@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerExtendedResourceRequestPatch {
     /**
-     * @return The name of the container requesting resources.
+     * @return containerName is the name of the container requesting resources.
      * 
      */
     private @Nullable String containerName;
     /**
-     * @return The name of the request in the special ResourceClaim which corresponds to the extended resource.
+     * @return requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
      * 
      */
     private @Nullable String requestName;
     /**
-     * @return The name of the extended resource in that container which gets backed by DRA.
+     * @return resourceName is the name of the extended resource in that container which gets backed by DRA.
      * 
      */
     private @Nullable String resourceName;
 
     private ContainerExtendedResourceRequestPatch() {}
     /**
-     * @return The name of the container requesting resources.
+     * @return containerName is the name of the container requesting resources.
      * 
      */
     public Optional<String> containerName() {
         return Optional.ofNullable(this.containerName);
     }
     /**
-     * @return The name of the request in the special ResourceClaim which corresponds to the extended resource.
+     * @return requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
      * 
      */
     public Optional<String> requestName() {
         return Optional.ofNullable(this.requestName);
     }
     /**
-     * @return The name of the extended resource in that container which gets backed by DRA.
+     * @return resourceName is the name of the extended resource in that container which gets backed by DRA.
      * 
      */
     public Optional<String> resourceName() {

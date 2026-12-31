@@ -26,13 +26,13 @@ type DeviceTaintRulePatch struct {
 	ApiVersion pulumi.StringPtrOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrOutput `pulumi:"metadata"`
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec DeviceTaintRuleSpecPatchPtrOutput `pulumi:"spec"`
-	// Status provides information about what was requested in the spec.
+	// status provides information about what was requested in the spec.
 	Status DeviceTaintRuleStatusPatchPtrOutput `pulumi:"status"`
 }
 
@@ -97,9 +97,9 @@ type deviceTaintRulePatchArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata *metav1.ObjectMetaPatch `pulumi:"metadata"`
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec *DeviceTaintRuleSpecPatch `pulumi:"spec"`
@@ -111,9 +111,9 @@ type DeviceTaintRulePatchArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata
+	// metadata is the standard object metadata.
 	Metadata metav1.ObjectMetaPatchPtrInput
-	// Spec specifies the selector and one taint.
+	// spec specifies the selector and one taint.
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	Spec DeviceTaintRuleSpecPatchPtrInput
@@ -216,19 +216,19 @@ func (o DeviceTaintRulePatchOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintRulePatch) pulumi.StringPtrOutput { return v.Kind }).(pulumi.StringPtrOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object metadata.
 func (o DeviceTaintRulePatchOutput) Metadata() metav1.ObjectMetaPatchPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintRulePatch) metav1.ObjectMetaPatchPtrOutput { return v.Metadata }).(metav1.ObjectMetaPatchPtrOutput)
 }
 
-// Spec specifies the selector and one taint.
+// spec specifies the selector and one taint.
 //
 // Changing the spec automatically increments the metadata.generation number.
 func (o DeviceTaintRulePatchOutput) Spec() DeviceTaintRuleSpecPatchPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintRulePatch) DeviceTaintRuleSpecPatchPtrOutput { return v.Spec }).(DeviceTaintRuleSpecPatchPtrOutput)
 }
 
-// Status provides information about what was requested in the spec.
+// status provides information about what was requested in the spec.
 func (o DeviceTaintRulePatchOutput) Status() DeviceTaintRuleStatusPatchPtrOutput {
 	return o.ApplyT(func(v *DeviceTaintRulePatch) DeviceTaintRuleStatusPatchPtrOutput { return v.Status }).(DeviceTaintRuleStatusPatchPtrOutput)
 }

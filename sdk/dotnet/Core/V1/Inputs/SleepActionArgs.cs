@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class SleepActionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Seconds is the number of seconds to sleep.
+        /// seconds is the number of seconds to sleep.
         /// </summary>
         [Input("seconds", required: true)]
         public Input<int> Seconds { get; set; } = null!;

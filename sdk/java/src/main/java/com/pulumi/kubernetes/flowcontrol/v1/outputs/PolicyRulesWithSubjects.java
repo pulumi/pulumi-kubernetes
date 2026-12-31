@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PolicyRulesWithSubjects {
     /**
-     * @return `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+     * @return nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
      * 
      */
     private @Nullable List<NonResourcePolicyRule> nonResourceRules;
     /**
-     * @return `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+     * @return resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
      * 
      */
     private @Nullable List<ResourcePolicyRule> resourceRules;
@@ -32,14 +32,14 @@ public final class PolicyRulesWithSubjects {
 
     private PolicyRulesWithSubjects() {}
     /**
-     * @return `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+     * @return nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
      * 
      */
     public List<NonResourcePolicyRule> nonResourceRules() {
         return this.nonResourceRules == null ? List.of() : this.nonResourceRules;
     }
     /**
-     * @return `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+     * @return resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
      * 
      */
     public List<ResourcePolicyRule> resourceRules() {

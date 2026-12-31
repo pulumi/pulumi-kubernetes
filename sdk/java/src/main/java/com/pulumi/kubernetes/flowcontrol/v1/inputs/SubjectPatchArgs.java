@@ -23,14 +23,14 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
     public static final SubjectPatchArgs Empty = new SubjectPatchArgs();
 
     /**
-     * `group` matches based on user group name.
+     * group matches based on user group name.
      * 
      */
     @Import(name="group")
     private @Nullable Output<GroupSubjectPatchArgs> group;
 
     /**
-     * @return `group` matches based on user group name.
+     * @return group matches based on user group name.
      * 
      */
     public Optional<Output<GroupSubjectPatchArgs>> group() {
@@ -38,14 +38,14 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `kind` indicates which one of the other fields is non-empty. Required
+     * kind indicates which one of the other fields is non-empty. Required
      * 
      */
     @Import(name="kind")
     private @Nullable Output<String> kind;
 
     /**
-     * @return `kind` indicates which one of the other fields is non-empty. Required
+     * @return kind indicates which one of the other fields is non-empty. Required
      * 
      */
     public Optional<Output<String>> kind() {
@@ -53,14 +53,14 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `serviceAccount` matches ServiceAccounts.
+     * serviceAccount matches ServiceAccounts.
      * 
      */
     @Import(name="serviceAccount")
     private @Nullable Output<ServiceAccountSubjectPatchArgs> serviceAccount;
 
     /**
-     * @return `serviceAccount` matches ServiceAccounts.
+     * @return serviceAccount matches ServiceAccounts.
      * 
      */
     public Optional<Output<ServiceAccountSubjectPatchArgs>> serviceAccount() {
@@ -68,14 +68,14 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `user` matches based on username.
+     * user matches based on username.
      * 
      */
     @Import(name="user")
     private @Nullable Output<UserSubjectPatchArgs> user;
 
     /**
-     * @return `user` matches based on username.
+     * @return user matches based on username.
      * 
      */
     public Optional<Output<UserSubjectPatchArgs>> user() {
@@ -110,7 +110,7 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param group `group` matches based on user group name.
+         * @param group group matches based on user group name.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param group `group` matches based on user group name.
+         * @param group group matches based on user group name.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kind `kind` indicates which one of the other fields is non-empty. Required
+         * @param kind kind indicates which one of the other fields is non-empty. Required
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kind `kind` indicates which one of the other fields is non-empty. Required
+         * @param kind kind indicates which one of the other fields is non-empty. Required
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceAccount `serviceAccount` matches ServiceAccounts.
+         * @param serviceAccount serviceAccount matches ServiceAccounts.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceAccount `serviceAccount` matches ServiceAccounts.
+         * @param serviceAccount serviceAccount matches ServiceAccounts.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param user `user` matches based on username.
+         * @param user user matches based on username.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class SubjectPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param user `user` matches based on username.
+         * @param user user matches based on username.
          * 
          * @return builder
          * 

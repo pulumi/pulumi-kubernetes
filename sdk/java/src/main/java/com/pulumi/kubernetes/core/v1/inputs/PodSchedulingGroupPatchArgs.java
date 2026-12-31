@@ -20,14 +20,14 @@ public final class PodSchedulingGroupPatchArgs extends com.pulumi.resources.Reso
     public static final PodSchedulingGroupPatchArgs Empty = new PodSchedulingGroupPatchArgs();
 
     /**
-     * PodGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
+     * podGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
      * 
      */
     @Import(name="podGroupName")
     private @Nullable Output<String> podGroupName;
 
     /**
-     * @return PodGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
+     * @return podGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
      * 
      */
     public Optional<Output<String>> podGroupName() {
@@ -59,7 +59,7 @@ public final class PodSchedulingGroupPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param podGroupName PodGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
+         * @param podGroupName podGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class PodSchedulingGroupPatchArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param podGroupName PodGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
+         * @param podGroupName podGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
          * 
          * @return builder
          * 

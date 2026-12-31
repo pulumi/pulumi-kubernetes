@@ -29,8 +29,12 @@ __all__ = [
     'CapacityRequirements',
     'CapacityRequirementsPatch',
     'Counter',
+    'CounterRequirement',
     'CounterSet',
+    'CounterSetConsumption',
+    'CounterSetConsumptionPatch',
     'CounterSetPatch',
+    'CounterValueFrom',
     'Device',
     'DeviceAllocationConfiguration',
     'DeviceAllocationConfigurationPatch',
@@ -75,6 +79,8 @@ __all__ = [
     'DeviceTolerationPatch',
     'ExactDeviceRequest',
     'ExactDeviceRequestPatch',
+    'ExtendedResourceRequest',
+    'ExtendedResourceRequestPatch',
     'NetworkDeviceData',
     'NetworkDeviceDataPatch',
     'NodeAllocatableMapping',
@@ -398,11 +404,9 @@ class AllocationResult(dict):
         """
         AllocationResult contains attributes of an allocated resource.
 
-        :param _builtins.str allocation_timestamp: AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
-        :param 'DeviceAllocationResultArgs' devices: Devices is the result of allocating devices.
-        :param '_core.v1.NodeSelectorArgs' node_selector: NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+        :param _builtins.str allocation_timestamp: allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
+        :param 'DeviceAllocationResultArgs' devices: devices is the result of allocating devices.
+        :param '_core.v1.NodeSelectorArgs' node_selector: nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
         """
         if allocation_timestamp is not None:
             pulumi.set(__self__, "allocation_timestamp", allocation_timestamp)
@@ -415,9 +419,7 @@ class AllocationResult(dict):
     @pulumi.getter(name="allocationTimestamp")
     def allocation_timestamp(self) -> Optional[_builtins.str]:
         """
-        AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+        allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
         """
         return pulumi.get(self, "allocation_timestamp")
 
@@ -425,7 +427,7 @@ class AllocationResult(dict):
     @pulumi.getter
     def devices(self) -> Optional['outputs.DeviceAllocationResult']:
         """
-        Devices is the result of allocating devices.
+        devices is the result of allocating devices.
         """
         return pulumi.get(self, "devices")
 
@@ -433,7 +435,7 @@ class AllocationResult(dict):
     @pulumi.getter(name="nodeSelector")
     def node_selector(self) -> Optional['_core.v1.outputs.NodeSelector']:
         """
-        NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+        nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
         """
         return pulumi.get(self, "node_selector")
 
@@ -469,11 +471,9 @@ class AllocationResultPatch(dict):
         """
         AllocationResult contains attributes of an allocated resource.
 
-        :param _builtins.str allocation_timestamp: AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
-        :param 'DeviceAllocationResultPatchArgs' devices: Devices is the result of allocating devices.
-        :param '_core.v1.NodeSelectorPatchArgs' node_selector: NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+        :param _builtins.str allocation_timestamp: allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
+        :param 'DeviceAllocationResultPatchArgs' devices: devices is the result of allocating devices.
+        :param '_core.v1.NodeSelectorPatchArgs' node_selector: nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
         """
         if allocation_timestamp is not None:
             pulumi.set(__self__, "allocation_timestamp", allocation_timestamp)
@@ -486,9 +486,7 @@ class AllocationResultPatch(dict):
     @pulumi.getter(name="allocationTimestamp")
     def allocation_timestamp(self) -> Optional[_builtins.str]:
         """
-        AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+        allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
         """
         return pulumi.get(self, "allocation_timestamp")
 
@@ -496,7 +494,7 @@ class AllocationResultPatch(dict):
     @pulumi.getter
     def devices(self) -> Optional['outputs.DeviceAllocationResultPatch']:
         """
-        Devices is the result of allocating devices.
+        devices is the result of allocating devices.
         """
         return pulumi.get(self, "devices")
 
@@ -504,7 +502,7 @@ class AllocationResultPatch(dict):
     @pulumi.getter(name="nodeSelector")
     def node_selector(self) -> Optional['_core.v1.outputs.NodeSelectorPatch']:
         """
-        NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+        nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
         """
         return pulumi.get(self, "node_selector")
 
@@ -519,7 +517,7 @@ class CELDeviceSelector(dict):
         """
         CELDeviceSelector contains a CEL expression for selecting a device.
 
-        :param _builtins.str expression: Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+        :param _builtins.str expression: expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
                
                The expression's input is an object named "device", which carries the following properties:
                 - driver (string): the name of the driver which defines this device.
@@ -568,7 +566,7 @@ class CELDeviceSelector(dict):
     @pulumi.getter
     def expression(self) -> _builtins.str:
         """
-        Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+        expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
 
         The expression's input is an object named "device", which carries the following properties:
          - driver (string): the name of the driver which defines this device.
@@ -624,7 +622,7 @@ class CELDeviceSelectorPatch(dict):
         """
         CELDeviceSelector contains a CEL expression for selecting a device.
 
-        :param _builtins.str expression: Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+        :param _builtins.str expression: expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
                
                The expression's input is an object named "device", which carries the following properties:
                 - driver (string): the name of the driver which defines this device.
@@ -674,7 +672,7 @@ class CELDeviceSelectorPatch(dict):
     @pulumi.getter
     def expression(self) -> Optional[_builtins.str]:
         """
-        Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+        expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
 
         The expression's input is an object named "device", which carries the following properties:
          - driver (string): the name of the driver which defines this device.
@@ -723,7 +721,9 @@ class CELDeviceSelectorPatch(dict):
 @pulumi.output_type
 class CapacityRequestPolicy(dict):
     """
-    CapacityRequestPolicy defines how requests consume device capacity.
+    CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+
+    It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
 
     Must not set more than one ValidRequestValues.
     """
@@ -751,19 +751,21 @@ class CapacityRequestPolicy(dict):
                  valid_range: Optional['outputs.CapacityRequestPolicyRange'] = None,
                  valid_values: Optional[Sequence[_builtins.str]] = None):
         """
-        CapacityRequestPolicy defines how requests consume device capacity.
+        CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+
+        It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
 
         Must not set more than one ValidRequestValues.
 
-        :param _builtins.str default: Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
-        :param 'CapacityRequestPolicyRangeArgs' valid_range: ValidRange defines an acceptable quantity value range in consuming requests.
+        :param _builtins.str default: default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+        :param 'CapacityRequestPolicyRangeArgs' valid_range: validRange defines an acceptable quantity value range in consuming requests.
                
                If this field is set, Default must be defined and it must fall within the defined ValidRange.
                
                If the requested amount does not fall within the defined range, the request violates the policy, and this device cannot be allocated.
                
                If the request doesn't contain this capacity entry, Default value is used.
-        :param Sequence[_builtins.str] valid_values: ValidValues defines a set of acceptable quantity values in consuming requests.
+        :param Sequence[_builtins.str] valid_values: validValues defines a set of acceptable quantity values in consuming requests.
                
                Must not contain more than 10 entries. Must be sorted in ascending order.
                
@@ -784,7 +786,7 @@ class CapacityRequestPolicy(dict):
     @pulumi.getter
     def default(self) -> Optional[_builtins.str]:
         """
-        Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+        default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
         """
         return pulumi.get(self, "default")
 
@@ -792,7 +794,7 @@ class CapacityRequestPolicy(dict):
     @pulumi.getter(name="validRange")
     def valid_range(self) -> Optional['outputs.CapacityRequestPolicyRange']:
         """
-        ValidRange defines an acceptable quantity value range in consuming requests.
+        validRange defines an acceptable quantity value range in consuming requests.
 
         If this field is set, Default must be defined and it must fall within the defined ValidRange.
 
@@ -806,7 +808,7 @@ class CapacityRequestPolicy(dict):
     @pulumi.getter(name="validValues")
     def valid_values(self) -> Optional[Sequence[_builtins.str]]:
         """
-        ValidValues defines a set of acceptable quantity values in consuming requests.
+        validValues defines a set of acceptable quantity values in consuming requests.
 
         Must not contain more than 10 entries. Must be sorted in ascending order.
 
@@ -849,13 +851,13 @@ class CapacityRequestPolicyRange(dict):
           - If the requested or rounded amount exceeds Max (if set), the request does not satisfy the policy,
             and the device cannot be allocated.
 
-        :param _builtins.str min: Min specifies the minimum capacity allowed for a consumption request.
+        :param _builtins.str min: min specifies the minimum capacity allowed for a consumption request.
                
                Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
-        :param _builtins.str max: Max defines the upper limit for capacity that can be requested.
+        :param _builtins.str max: max defines the upper limit for capacity that can be requested.
                
                Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
-        :param _builtins.str step: Step defines the step size between valid capacity amounts within the range.
+        :param _builtins.str step: step defines the step size between valid capacity amounts within the range.
                
                Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
         """
@@ -869,7 +871,7 @@ class CapacityRequestPolicyRange(dict):
     @pulumi.getter
     def min(self) -> _builtins.str:
         """
-        Min specifies the minimum capacity allowed for a consumption request.
+        min specifies the minimum capacity allowed for a consumption request.
 
         Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
         """
@@ -879,7 +881,7 @@ class CapacityRequestPolicyRange(dict):
     @pulumi.getter
     def max(self) -> Optional[_builtins.str]:
         """
-        Max defines the upper limit for capacity that can be requested.
+        max defines the upper limit for capacity that can be requested.
 
         Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
         """
@@ -889,7 +891,7 @@ class CapacityRequestPolicyRange(dict):
     @pulumi.getter
     def step(self) -> Optional[_builtins.str]:
         """
-        Step defines the step size between valid capacity amounts within the range.
+        step defines the step size between valid capacity amounts within the range.
 
         Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
         """
@@ -906,9 +908,13 @@ class CapacityRequirements(dict):
         """
         CapacityRequirements defines the capacity requirements for a specific device request.
 
-        :param Mapping[str, _builtins.str] requests: Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+        :param Mapping[str, _builtins.str] requests: requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
                
-               This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+               For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+               
+               With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+               
+               The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
                
                When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
                
@@ -917,6 +923,8 @@ class CapacityRequirements(dict):
                - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
                
                If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+               
+               Requests may have at most 32 entries. The values must not be negative.
         """
         if requests is not None:
             pulumi.set(__self__, "requests", requests)
@@ -925,9 +933,13 @@ class CapacityRequirements(dict):
     @pulumi.getter
     def requests(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+        requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
 
-        This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+        For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+
+        With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+
+        The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
 
         When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
 
@@ -936,6 +948,8 @@ class CapacityRequirements(dict):
         - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
 
         If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+
+        Requests may have at most 32 entries. The values must not be negative.
         """
         return pulumi.get(self, "requests")
 
@@ -950,9 +964,13 @@ class CapacityRequirementsPatch(dict):
         """
         CapacityRequirements defines the capacity requirements for a specific device request.
 
-        :param Mapping[str, _builtins.str] requests: Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+        :param Mapping[str, _builtins.str] requests: requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
                
-               This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+               For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+               
+               With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+               
+               The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
                
                When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
                
@@ -961,6 +979,8 @@ class CapacityRequirementsPatch(dict):
                - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
                
                If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+               
+               Requests may have at most 32 entries. The values must not be negative.
         """
         if requests is not None:
             pulumi.set(__self__, "requests", requests)
@@ -969,9 +989,13 @@ class CapacityRequirementsPatch(dict):
     @pulumi.getter
     def requests(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
+        requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
 
-        This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+        For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+
+        With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+
+        The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
 
         When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
 
@@ -980,6 +1004,8 @@ class CapacityRequirementsPatch(dict):
         - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
 
         If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+
+        Requests may have at most 32 entries. The values must not be negative.
         """
         return pulumi.get(self, "requests")
 
@@ -987,24 +1013,122 @@ class CapacityRequirementsPatch(dict):
 @pulumi.output_type
 class Counter(dict):
     """
-    Counter describes a quantity associated with a device.
+    Counter describes a quantity that is available in a counter set.
     """
-    def __init__(__self__, *,
-                 value: _builtins.str):
-        """
-        Counter describes a quantity associated with a device.
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "consumptionPolicy":
+            suggest = "consumption_policy"
 
-        :param _builtins.str value: Value defines how much of a certain device counter is available.
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in Counter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        Counter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        Counter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 value: _builtins.str,
+                 consumption_policy: Optional['outputs.CapacityRequestPolicy'] = None):
+        """
+        Counter describes a quantity that is available in a counter set.
+
+        :param _builtins.str value: value defines how much of a certain device counter is available.
+        :param 'CapacityRequestPolicyArgs' consumption_policy: consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+               
+               If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+               
+               Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
         """
         pulumi.set(__self__, "value", value)
+        if consumption_policy is not None:
+            pulumi.set(__self__, "consumption_policy", consumption_policy)
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Value defines how much of a certain device counter is available.
+        value defines how much of a certain device counter is available.
         """
         return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter(name="consumptionPolicy")
+    def consumption_policy(self) -> Optional['outputs.CapacityRequestPolicy']:
+        """
+        consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+
+        If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+
+        Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
+        """
+        return pulumi.get(self, "consumption_policy")
+
+
+@pulumi.output_type
+class CounterRequirement(dict):
+    """
+    CounterRequirement describes how much of a counter a device consumes.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "valueFrom":
+            suggest = "value_from"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CounterRequirement. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CounterRequirement.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CounterRequirement.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 value: Optional[_builtins.str] = None,
+                 value_from: Optional['outputs.CounterValueFrom'] = None):
+        """
+        CounterRequirement describes how much of a counter a device consumes.
+
+        :param _builtins.str value: value defines the statically consumed amount.
+               
+               Exactly one of value or valueFrom must be specified.
+        :param 'CounterValueFromArgs' value_from: valueFrom looks up the requested capacity value in a ResourceClaim via the capacity name. That value is then consumed from the counter instead of using a static value defined by the driver.
+               
+               Exactly one of value or valueFrom must be specified.
+        """
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+        if value_from is not None:
+            pulumi.set(__self__, "value_from", value_from)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        value defines the statically consumed amount.
+
+        Exactly one of value or valueFrom must be specified.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter(name="valueFrom")
+    def value_from(self) -> Optional['outputs.CounterValueFrom']:
+        """
+        valueFrom looks up the requested capacity value in a ResourceClaim via the capacity name. That value is then consumed from the counter instead of using a static value defined by the driver.
+
+        Exactly one of value or valueFrom must be specified.
+        """
+        return pulumi.get(self, "value_from")
 
 
 @pulumi.output_type
@@ -1022,10 +1146,10 @@ class CounterSet(dict):
 
         The counters are not allocatable by themselves, but can be referenced by devices. When a device is allocated, the portion of counters it uses will no longer be available for use by other devices.
 
-        :param Mapping[str, 'CounterArgs'] counters: Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+        :param Mapping[str, 'CounterArgs'] counters: counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
                
                The maximum number of counters is 32.
-        :param _builtins.str name: Name defines the name of the counter set. It must be a DNS label.
+        :param _builtins.str name: name defines the name of the counter set. It must be a DNS label.
         """
         pulumi.set(__self__, "counters", counters)
         pulumi.set(__self__, "name", name)
@@ -1034,7 +1158,7 @@ class CounterSet(dict):
     @pulumi.getter
     def counters(self) -> Mapping[str, 'outputs.Counter']:
         """
-        Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+        counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
 
         The maximum number of counters is 32.
         """
@@ -1044,9 +1168,121 @@ class CounterSet(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name defines the name of the counter set. It must be a DNS label.
+        name defines the name of the counter set. It must be a DNS label.
         """
         return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class CounterSetConsumption(dict):
+    """
+    CounterSetConsumption records one allocation's resolved valueFrom consumption from one counter set. The containing DeviceRequestAllocationResult identifies the allocated device and its pool.
+
+    For example, two allocations sharing a device may consume 2Gi and 3Gi from a "memory" counter. Each result records only its own amount; together they consume 5Gi. Releasing the first allocation leaves 3Gi charged. If the device also consumes one fixed "slots" counter, that charge is accounted for separately from current ResourceSlices. With unchanged slice definitions, the fixed charge remains until the last non-admin allocation is released.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "counterSet":
+            suggest = "counter_set"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CounterSetConsumption. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CounterSetConsumption.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CounterSetConsumption.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 counter_set: _builtins.str,
+                 counters: Mapping[str, _builtins.str]):
+        """
+        CounterSetConsumption records one allocation's resolved valueFrom consumption from one counter set. The containing DeviceRequestAllocationResult identifies the allocated device and its pool.
+
+        For example, two allocations sharing a device may consume 2Gi and 3Gi from a "memory" counter. Each result records only its own amount; together they consume 5Gi. Releasing the first allocation leaves 3Gi charged. If the device also consumes one fixed "slots" counter, that charge is accounted for separately from current ResourceSlices. With unchanged slice definitions, the fixed charge remains until the last non-admin allocation is released.
+
+        :param _builtins.str counter_set: counterSet identifies a counter set in the pool named by the containing allocation result.
+        :param Mapping[str, _builtins.str] counters: counters records this allocation's resolved quantity for each counter in the set. The map contains at most 32 counters; each quantity must be non-negative.
+        """
+        pulumi.set(__self__, "counter_set", counter_set)
+        pulumi.set(__self__, "counters", counters)
+
+    @_builtins.property
+    @pulumi.getter(name="counterSet")
+    def counter_set(self) -> _builtins.str:
+        """
+        counterSet identifies a counter set in the pool named by the containing allocation result.
+        """
+        return pulumi.get(self, "counter_set")
+
+    @_builtins.property
+    @pulumi.getter
+    def counters(self) -> Mapping[str, _builtins.str]:
+        """
+        counters records this allocation's resolved quantity for each counter in the set. The map contains at most 32 counters; each quantity must be non-negative.
+        """
+        return pulumi.get(self, "counters")
+
+
+@pulumi.output_type
+class CounterSetConsumptionPatch(dict):
+    """
+    CounterSetConsumption records one allocation's resolved valueFrom consumption from one counter set. The containing DeviceRequestAllocationResult identifies the allocated device and its pool.
+
+    For example, two allocations sharing a device may consume 2Gi and 3Gi from a "memory" counter. Each result records only its own amount; together they consume 5Gi. Releasing the first allocation leaves 3Gi charged. If the device also consumes one fixed "slots" counter, that charge is accounted for separately from current ResourceSlices. With unchanged slice definitions, the fixed charge remains until the last non-admin allocation is released.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "counterSet":
+            suggest = "counter_set"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CounterSetConsumptionPatch. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CounterSetConsumptionPatch.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CounterSetConsumptionPatch.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 counter_set: Optional[_builtins.str] = None,
+                 counters: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        CounterSetConsumption records one allocation's resolved valueFrom consumption from one counter set. The containing DeviceRequestAllocationResult identifies the allocated device and its pool.
+
+        For example, two allocations sharing a device may consume 2Gi and 3Gi from a "memory" counter. Each result records only its own amount; together they consume 5Gi. Releasing the first allocation leaves 3Gi charged. If the device also consumes one fixed "slots" counter, that charge is accounted for separately from current ResourceSlices. With unchanged slice definitions, the fixed charge remains until the last non-admin allocation is released.
+
+        :param _builtins.str counter_set: counterSet identifies a counter set in the pool named by the containing allocation result.
+        :param Mapping[str, _builtins.str] counters: counters records this allocation's resolved quantity for each counter in the set. The map contains at most 32 counters; each quantity must be non-negative.
+        """
+        if counter_set is not None:
+            pulumi.set(__self__, "counter_set", counter_set)
+        if counters is not None:
+            pulumi.set(__self__, "counters", counters)
+
+    @_builtins.property
+    @pulumi.getter(name="counterSet")
+    def counter_set(self) -> Optional[_builtins.str]:
+        """
+        counterSet identifies a counter set in the pool named by the containing allocation result.
+        """
+        return pulumi.get(self, "counter_set")
+
+    @_builtins.property
+    @pulumi.getter
+    def counters(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        counters records this allocation's resolved quantity for each counter in the set. The map contains at most 32 counters; each quantity must be non-negative.
+        """
+        return pulumi.get(self, "counters")
 
 
 @pulumi.output_type
@@ -1064,10 +1300,10 @@ class CounterSetPatch(dict):
 
         The counters are not allocatable by themselves, but can be referenced by devices. When a device is allocated, the portion of counters it uses will no longer be available for use by other devices.
 
-        :param Mapping[str, 'CounterArgs'] counters: Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+        :param Mapping[str, 'CounterArgs'] counters: counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
                
                The maximum number of counters is 32.
-        :param _builtins.str name: Name defines the name of the counter set. It must be a DNS label.
+        :param _builtins.str name: name defines the name of the counter set. It must be a DNS label.
         """
         if counters is not None:
             pulumi.set(__self__, "counters", counters)
@@ -1078,7 +1314,7 @@ class CounterSetPatch(dict):
     @pulumi.getter
     def counters(self) -> Optional[Mapping[str, 'outputs.Counter']]:
         """
-        Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+        counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
 
         The maximum number of counters is 32.
         """
@@ -1088,9 +1324,53 @@ class CounterSetPatch(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name defines the name of the counter set. It must be a DNS label.
+        name defines the name of the counter set. It must be a DNS label.
         """
         return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class CounterValueFrom(dict):
+    """
+    CounterValueFrom looks up the requested capacity value in a ResourceClaim via the capacity name.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "capacityName":
+            suggest = "capacity_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CounterValueFrom. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CounterValueFrom.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CounterValueFrom.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 capacity_name: _builtins.str):
+        """
+        CounterValueFrom looks up the requested capacity value in a ResourceClaim via the capacity name.
+
+        :param _builtins.str capacity_name: capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+               
+               If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+        """
+        pulumi.set(__self__, "capacity_name", capacity_name)
+
+    @_builtins.property
+    @pulumi.getter(name="capacityName")
+    def capacity_name(self) -> _builtins.str:
+        """
+        capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+
+        If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+        """
+        return pulumi.get(self, "capacity_name")
 
 
 @pulumi.output_type
@@ -1151,52 +1431,46 @@ class Device(dict):
         """
         Device represents one individual hardware instance that can be selected based on its attributes. Besides the name, exactly one field must be set.
 
-        :param _builtins.str name: Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
-        :param _builtins.bool all_nodes: AllNodes indicates that all nodes have access to the device.
+        :param _builtins.str name: name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+        :param _builtins.bool all_nodes: allNodes indicates that all nodes have access to the device.
                
                Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
-        :param _builtins.bool allow_multiple_allocations: AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+        :param _builtins.bool allow_multiple_allocations: allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
                
                If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
-        :param Mapping[str, 'DeviceAttributeArgs'] attributes: Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+        :param Mapping[str, 'DeviceAttributeArgs'] attributes: attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
                
                The maximum number of attributes and capacities combined is 32.
-        :param Sequence[_builtins.str] binding_conditions: BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+        :param Sequence[_builtins.str] binding_conditions: bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
                
                The maximum number of binding conditions is 4.
                
                The conditions must be a valid condition type string.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-        :param Sequence[_builtins.str] binding_failure_conditions: BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+        :param Sequence[_builtins.str] binding_failure_conditions: bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
                
                The maximum number of binding failure conditions is 4.
                
                The conditions must be a valid condition type string.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-        :param _builtins.bool binds_to_node: BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-        :param Mapping[str, 'DeviceCapacityArgs'] capacity: Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+        :param _builtins.bool binds_to_node: bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
+        :param Mapping[str, 'DeviceCapacityArgs'] capacity: capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
                
                The maximum number of attributes and capacities combined is 32.
-        :param Sequence['DeviceCounterConsumptionArgs'] consumes_counters: ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+        :param Sequence['DeviceCounterConsumptionArgs'] consumes_counters: consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
                
                There can only be a single entry per counterSet.
                
                The maximum number of device counter consumptions per device is 2.
         :param Mapping[str, 'NodeAllocatableResourceMappingArgs'] node_allocatable_resource_mappings: NodeAllocatableResourceMappings defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
-        :param Mapping[str, 'NodeAllocatableResourceArgs'] node_allocatable_resources: NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
-        :param _builtins.str node_name: NodeName identifies the node where the device is available.
+        :param Mapping[str, 'NodeAllocatableResourceArgs'] node_allocatable_resources: nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+        :param _builtins.str node_name: nodeName identifies the node where the device is available.
                
                Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
-        :param '_core.v1.NodeSelectorArgs' node_selector: NodeSelector defines the nodes where the device is available.
+        :param '_core.v1.NodeSelectorArgs' node_selector: nodeSelector defines the nodes where the device is available.
                
                Must use exactly one term.
                
                Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
-        :param Sequence['DeviceTaintArgs'] taints: If specified, these are the driver-defined taints.
+        :param Sequence['DeviceTaintArgs'] taints: taints if specified, these are the driver-defined taints.
                
                The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
                
@@ -1234,7 +1508,7 @@ class Device(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+        name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
         """
         return pulumi.get(self, "name")
 
@@ -1242,7 +1516,7 @@ class Device(dict):
     @pulumi.getter(name="allNodes")
     def all_nodes(self) -> Optional[_builtins.bool]:
         """
-        AllNodes indicates that all nodes have access to the device.
+        allNodes indicates that all nodes have access to the device.
 
         Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
         """
@@ -1252,7 +1526,7 @@ class Device(dict):
     @pulumi.getter(name="allowMultipleAllocations")
     def allow_multiple_allocations(self) -> Optional[_builtins.bool]:
         """
-        AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+        allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
 
         If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
         """
@@ -1262,7 +1536,7 @@ class Device(dict):
     @pulumi.getter
     def attributes(self) -> Optional[Mapping[str, 'outputs.DeviceAttribute']]:
         """
-        Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+        attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
 
         The maximum number of attributes and capacities combined is 32.
         """
@@ -1272,13 +1546,11 @@ class Device(dict):
     @pulumi.getter(name="bindingConditions")
     def binding_conditions(self) -> Optional[Sequence[_builtins.str]]:
         """
-        BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+        bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
 
         The maximum number of binding conditions is 4.
 
         The conditions must be a valid condition type string.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
         """
         return pulumi.get(self, "binding_conditions")
 
@@ -1286,13 +1558,11 @@ class Device(dict):
     @pulumi.getter(name="bindingFailureConditions")
     def binding_failure_conditions(self) -> Optional[Sequence[_builtins.str]]:
         """
-        BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+        bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
 
         The maximum number of binding failure conditions is 4.
 
         The conditions must be a valid condition type string.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
         """
         return pulumi.get(self, "binding_failure_conditions")
 
@@ -1300,9 +1570,7 @@ class Device(dict):
     @pulumi.getter(name="bindsToNode")
     def binds_to_node(self) -> Optional[_builtins.bool]:
         """
-        BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+        bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
         """
         return pulumi.get(self, "binds_to_node")
 
@@ -1310,7 +1578,7 @@ class Device(dict):
     @pulumi.getter
     def capacity(self) -> Optional[Mapping[str, 'outputs.DeviceCapacity']]:
         """
-        Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+        capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
 
         The maximum number of attributes and capacities combined is 32.
         """
@@ -1320,7 +1588,7 @@ class Device(dict):
     @pulumi.getter(name="consumesCounters")
     def consumes_counters(self) -> Optional[Sequence['outputs.DeviceCounterConsumption']]:
         """
-        ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+        consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
 
         There can only be a single entry per counterSet.
 
@@ -1340,7 +1608,7 @@ class Device(dict):
     @pulumi.getter(name="nodeAllocatableResources")
     def node_allocatable_resources(self) -> Optional[Mapping[str, 'outputs.NodeAllocatableResource']]:
         """
-        NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+        nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
         """
         return pulumi.get(self, "node_allocatable_resources")
 
@@ -1348,7 +1616,7 @@ class Device(dict):
     @pulumi.getter(name="nodeName")
     def node_name(self) -> Optional[_builtins.str]:
         """
-        NodeName identifies the node where the device is available.
+        nodeName identifies the node where the device is available.
 
         Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
         """
@@ -1358,7 +1626,7 @@ class Device(dict):
     @pulumi.getter(name="nodeSelector")
     def node_selector(self) -> Optional['_core.v1.outputs.NodeSelector']:
         """
-        NodeSelector defines the nodes where the device is available.
+        nodeSelector defines the nodes where the device is available.
 
         Must use exactly one term.
 
@@ -1370,7 +1638,7 @@ class Device(dict):
     @pulumi.getter
     def taints(self) -> Optional[Sequence['outputs.DeviceTaint']]:
         """
-        If specified, these are the driver-defined taints.
+        taints if specified, these are the driver-defined taints.
 
         The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
 
@@ -1391,9 +1659,9 @@ class DeviceAllocationConfiguration(dict):
         """
         DeviceAllocationConfiguration gets embedded in an AllocationResult.
 
-        :param _builtins.str source: Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
-        :param 'OpaqueDeviceConfigurationArgs' opaque: Opaque provides driver-specific configuration parameters.
-        :param Sequence[_builtins.str] requests: Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+        :param _builtins.str source: source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+        :param 'OpaqueDeviceConfigurationArgs' opaque: opaque provides driver-specific configuration parameters.
+        :param Sequence[_builtins.str] requests: requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
                
                References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
         """
@@ -1407,7 +1675,7 @@ class DeviceAllocationConfiguration(dict):
     @pulumi.getter
     def source(self) -> _builtins.str:
         """
-        Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+        source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
         """
         return pulumi.get(self, "source")
 
@@ -1415,7 +1683,7 @@ class DeviceAllocationConfiguration(dict):
     @pulumi.getter
     def opaque(self) -> Optional['outputs.OpaqueDeviceConfiguration']:
         """
-        Opaque provides driver-specific configuration parameters.
+        opaque provides driver-specific configuration parameters.
         """
         return pulumi.get(self, "opaque")
 
@@ -1423,7 +1691,7 @@ class DeviceAllocationConfiguration(dict):
     @pulumi.getter
     def requests(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+        requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
 
         References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
         """
@@ -1442,11 +1710,11 @@ class DeviceAllocationConfigurationPatch(dict):
         """
         DeviceAllocationConfiguration gets embedded in an AllocationResult.
 
-        :param 'OpaqueDeviceConfigurationPatchArgs' opaque: Opaque provides driver-specific configuration parameters.
-        :param Sequence[_builtins.str] requests: Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+        :param 'OpaqueDeviceConfigurationPatchArgs' opaque: opaque provides driver-specific configuration parameters.
+        :param Sequence[_builtins.str] requests: requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
                
                References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
-        :param _builtins.str source: Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+        :param _builtins.str source: source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
         """
         if opaque is not None:
             pulumi.set(__self__, "opaque", opaque)
@@ -1459,7 +1727,7 @@ class DeviceAllocationConfigurationPatch(dict):
     @pulumi.getter
     def opaque(self) -> Optional['outputs.OpaqueDeviceConfigurationPatch']:
         """
-        Opaque provides driver-specific configuration parameters.
+        opaque provides driver-specific configuration parameters.
         """
         return pulumi.get(self, "opaque")
 
@@ -1467,7 +1735,7 @@ class DeviceAllocationConfigurationPatch(dict):
     @pulumi.getter
     def requests(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
+        requests lists the names of requests where the configuration applies. If empty, its applies to all requests.
 
         References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
         """
@@ -1477,7 +1745,7 @@ class DeviceAllocationConfigurationPatch(dict):
     @pulumi.getter
     def source(self) -> Optional[_builtins.str]:
         """
-        Source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
+        source records whether the configuration comes from a class and thus is not something that a normal user would have been able to set or from a claim.
         """
         return pulumi.get(self, "source")
 
@@ -1493,10 +1761,10 @@ class DeviceAllocationResult(dict):
         """
         DeviceAllocationResult is the result of allocating devices.
 
-        :param Sequence['DeviceAllocationConfigurationArgs'] config: This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+        :param Sequence['DeviceAllocationConfigurationArgs'] config: config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
                
                This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
-        :param Sequence['DeviceRequestAllocationResultArgs'] results: Results lists all allocated devices.
+        :param Sequence['DeviceRequestAllocationResultArgs'] results: results lists all allocated devices.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
@@ -1507,7 +1775,7 @@ class DeviceAllocationResult(dict):
     @pulumi.getter
     def config(self) -> Optional[Sequence['outputs.DeviceAllocationConfiguration']]:
         """
-        This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+        config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
 
         This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
         """
@@ -1517,7 +1785,7 @@ class DeviceAllocationResult(dict):
     @pulumi.getter
     def results(self) -> Optional[Sequence['outputs.DeviceRequestAllocationResult']]:
         """
-        Results lists all allocated devices.
+        results lists all allocated devices.
         """
         return pulumi.get(self, "results")
 
@@ -1533,10 +1801,10 @@ class DeviceAllocationResultPatch(dict):
         """
         DeviceAllocationResult is the result of allocating devices.
 
-        :param Sequence['DeviceAllocationConfigurationPatchArgs'] config: This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+        :param Sequence['DeviceAllocationConfigurationPatchArgs'] config: config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
                
                This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
-        :param Sequence['DeviceRequestAllocationResultPatchArgs'] results: Results lists all allocated devices.
+        :param Sequence['DeviceRequestAllocationResultPatchArgs'] results: results lists all allocated devices.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
@@ -1547,7 +1815,7 @@ class DeviceAllocationResultPatch(dict):
     @pulumi.getter
     def config(self) -> Optional[Sequence['outputs.DeviceAllocationConfigurationPatch']]:
         """
-        This field is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
+        config is a combination of all the claim and class configuration parameters. Drivers can distinguish between those based on a flag.
 
         This includes configuration parameters for drivers which have no allocated devices in the result because it is up to the drivers which configuration parameters they support. They can silently ignore unknown configuration parameters.
         """
@@ -1557,7 +1825,7 @@ class DeviceAllocationResultPatch(dict):
     @pulumi.getter
     def results(self) -> Optional[Sequence['outputs.DeviceRequestAllocationResultPatch']]:
         """
-        Results lists all allocated devices.
+        results lists all allocated devices.
         """
         return pulumi.get(self, "results")
 
@@ -1579,20 +1847,22 @@ class DeviceAttribute(dict):
         """
         DeviceAttribute must have exactly one field set.
 
-        :param _builtins.bool bool: BoolValue is a true/false value.
-        :param Sequence[_builtins.bool] bools: BoolValues is a non-empty list of true/false values.
-        :param _builtins.int int: IntValue is a number.
-        :param Sequence[_builtins.int] ints: IntValues is a non-empty list of numbers.
+        :param _builtins.bool bool: bool is a true/false value.
+        :param Sequence[_builtins.bool] bools: bools is a non-empty list of true/false values.
                
-               This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
-        :param _builtins.str string: StringValue is a string. Must not be longer than 64 characters.
-        :param Sequence[_builtins.str] strings: StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+               This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
+        :param _builtins.int int: int is a number.
+        :param Sequence[_builtins.int] ints: ints is a non-empty list of numbers.
                
-               This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
-        :param _builtins.str version: VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
-        :param Sequence[_builtins.str] versions: VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+               This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
+        :param _builtins.str string: string is a string. Must not be longer than 64 characters.
+        :param Sequence[_builtins.str] strings: strings is a non-empty list of strings. Each string must not be longer than 64 characters.
                
-               This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+               This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
+        :param _builtins.str version: version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+        :param Sequence[_builtins.str] versions: versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+               
+               This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         """
         if bool is not None:
             pulumi.set(__self__, "bool", bool)
@@ -1615,7 +1885,7 @@ class DeviceAttribute(dict):
     @pulumi.getter
     def bool(self) -> Optional[_builtins.bool]:
         """
-        BoolValue is a true/false value.
+        bool is a true/false value.
         """
         return pulumi.get(self, "bool")
 
@@ -1623,7 +1893,9 @@ class DeviceAttribute(dict):
     @pulumi.getter
     def bools(self) -> Optional[Sequence[_builtins.bool]]:
         """
-        BoolValues is a non-empty list of true/false values.
+        bools is a non-empty list of true/false values.
+
+        This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         """
         return pulumi.get(self, "bools")
 
@@ -1631,7 +1903,7 @@ class DeviceAttribute(dict):
     @pulumi.getter
     def int(self) -> Optional[_builtins.int]:
         """
-        IntValue is a number.
+        int is a number.
         """
         return pulumi.get(self, "int")
 
@@ -1639,9 +1911,9 @@ class DeviceAttribute(dict):
     @pulumi.getter
     def ints(self) -> Optional[Sequence[_builtins.int]]:
         """
-        IntValues is a non-empty list of numbers.
+        ints is a non-empty list of numbers.
 
-        This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+        This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         """
         return pulumi.get(self, "ints")
 
@@ -1649,7 +1921,7 @@ class DeviceAttribute(dict):
     @pulumi.getter
     def string(self) -> Optional[_builtins.str]:
         """
-        StringValue is a string. Must not be longer than 64 characters.
+        string is a string. Must not be longer than 64 characters.
         """
         return pulumi.get(self, "string")
 
@@ -1657,9 +1929,9 @@ class DeviceAttribute(dict):
     @pulumi.getter
     def strings(self) -> Optional[Sequence[_builtins.str]]:
         """
-        StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+        strings is a non-empty list of strings. Each string must not be longer than 64 characters.
 
-        This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+        This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         """
         return pulumi.get(self, "strings")
 
@@ -1667,7 +1939,7 @@ class DeviceAttribute(dict):
     @pulumi.getter
     def version(self) -> Optional[_builtins.str]:
         """
-        VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+        version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
         """
         return pulumi.get(self, "version")
 
@@ -1675,9 +1947,9 @@ class DeviceAttribute(dict):
     @pulumi.getter
     def versions(self) -> Optional[Sequence[_builtins.str]]:
         """
-        VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+        versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
 
-        This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+        This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
         """
         return pulumi.get(self, "versions")
 
@@ -1710,10 +1982,10 @@ class DeviceCapacity(dict):
         """
         DeviceCapacity describes a quantity associated with a device.
 
-        :param _builtins.str value: Value defines how much of a certain capacity that device has.
+        :param _builtins.str value: value defines how much of a certain capacity that device has.
                
                This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
-        :param 'CapacityRequestPolicyArgs' request_policy: RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+        :param 'CapacityRequestPolicyArgs' request_policy: requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
                
                The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
                
@@ -1727,7 +1999,7 @@ class DeviceCapacity(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Value defines how much of a certain capacity that device has.
+        value defines how much of a certain capacity that device has.
 
         This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
         """
@@ -1737,7 +2009,7 @@ class DeviceCapacity(dict):
     @pulumi.getter(name="requestPolicy")
     def request_policy(self) -> Optional['outputs.CapacityRequestPolicy']:
         """
-        RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+        requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
 
         The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
 
@@ -1758,9 +2030,9 @@ class DeviceClaim(dict):
         """
         DeviceClaim defines how to request devices with a ResourceClaim.
 
-        :param Sequence['DeviceClaimConfigurationArgs'] config: This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
-        :param Sequence['DeviceConstraintArgs'] constraints: These constraints must be satisfied by the set of devices that get allocated for the claim.
-        :param Sequence['DeviceRequestArgs'] requests: Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+        :param Sequence['DeviceClaimConfigurationArgs'] config: config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+        :param Sequence['DeviceConstraintArgs'] constraints: constraints must be satisfied by the set of devices that get allocated for the claim.
+        :param Sequence['DeviceRequestArgs'] requests: requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
@@ -1773,7 +2045,7 @@ class DeviceClaim(dict):
     @pulumi.getter
     def config(self) -> Optional[Sequence['outputs.DeviceClaimConfiguration']]:
         """
-        This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+        config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
         """
         return pulumi.get(self, "config")
 
@@ -1781,7 +2053,7 @@ class DeviceClaim(dict):
     @pulumi.getter
     def constraints(self) -> Optional[Sequence['outputs.DeviceConstraint']]:
         """
-        These constraints must be satisfied by the set of devices that get allocated for the claim.
+        constraints must be satisfied by the set of devices that get allocated for the claim.
         """
         return pulumi.get(self, "constraints")
 
@@ -1789,7 +2061,7 @@ class DeviceClaim(dict):
     @pulumi.getter
     def requests(self) -> Optional[Sequence['outputs.DeviceRequest']]:
         """
-        Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+        requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
         """
         return pulumi.get(self, "requests")
 
@@ -1805,8 +2077,8 @@ class DeviceClaimConfiguration(dict):
         """
         DeviceClaimConfiguration is used for configuration parameters in DeviceClaim.
 
-        :param 'OpaqueDeviceConfigurationArgs' opaque: Opaque provides driver-specific configuration parameters.
-        :param Sequence[_builtins.str] requests: Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+        :param 'OpaqueDeviceConfigurationArgs' opaque: opaque provides driver-specific configuration parameters.
+        :param Sequence[_builtins.str] requests: requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
                
                References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
         """
@@ -1819,7 +2091,7 @@ class DeviceClaimConfiguration(dict):
     @pulumi.getter
     def opaque(self) -> Optional['outputs.OpaqueDeviceConfiguration']:
         """
-        Opaque provides driver-specific configuration parameters.
+        opaque provides driver-specific configuration parameters.
         """
         return pulumi.get(self, "opaque")
 
@@ -1827,7 +2099,7 @@ class DeviceClaimConfiguration(dict):
     @pulumi.getter
     def requests(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+        requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
 
         References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
         """
@@ -1845,8 +2117,8 @@ class DeviceClaimConfigurationPatch(dict):
         """
         DeviceClaimConfiguration is used for configuration parameters in DeviceClaim.
 
-        :param 'OpaqueDeviceConfigurationPatchArgs' opaque: Opaque provides driver-specific configuration parameters.
-        :param Sequence[_builtins.str] requests: Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+        :param 'OpaqueDeviceConfigurationPatchArgs' opaque: opaque provides driver-specific configuration parameters.
+        :param Sequence[_builtins.str] requests: requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
                
                References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
         """
@@ -1859,7 +2131,7 @@ class DeviceClaimConfigurationPatch(dict):
     @pulumi.getter
     def opaque(self) -> Optional['outputs.OpaqueDeviceConfigurationPatch']:
         """
-        Opaque provides driver-specific configuration parameters.
+        opaque provides driver-specific configuration parameters.
         """
         return pulumi.get(self, "opaque")
 
@@ -1867,7 +2139,7 @@ class DeviceClaimConfigurationPatch(dict):
     @pulumi.getter
     def requests(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+        requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
 
         References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
         """
@@ -1886,9 +2158,9 @@ class DeviceClaimPatch(dict):
         """
         DeviceClaim defines how to request devices with a ResourceClaim.
 
-        :param Sequence['DeviceClaimConfigurationPatchArgs'] config: This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
-        :param Sequence['DeviceConstraintPatchArgs'] constraints: These constraints must be satisfied by the set of devices that get allocated for the claim.
-        :param Sequence['DeviceRequestPatchArgs'] requests: Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+        :param Sequence['DeviceClaimConfigurationPatchArgs'] config: config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+        :param Sequence['DeviceConstraintPatchArgs'] constraints: constraints must be satisfied by the set of devices that get allocated for the claim.
+        :param Sequence['DeviceRequestPatchArgs'] requests: requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
@@ -1901,7 +2173,7 @@ class DeviceClaimPatch(dict):
     @pulumi.getter
     def config(self) -> Optional[Sequence['outputs.DeviceClaimConfigurationPatch']]:
         """
-        This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+        config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
         """
         return pulumi.get(self, "config")
 
@@ -1909,7 +2181,7 @@ class DeviceClaimPatch(dict):
     @pulumi.getter
     def constraints(self) -> Optional[Sequence['outputs.DeviceConstraintPatch']]:
         """
-        These constraints must be satisfied by the set of devices that get allocated for the claim.
+        constraints must be satisfied by the set of devices that get allocated for the claim.
         """
         return pulumi.get(self, "constraints")
 
@@ -1917,7 +2189,7 @@ class DeviceClaimPatch(dict):
     @pulumi.getter
     def requests(self) -> Optional[Sequence['outputs.DeviceRequestPatch']]:
         """
-        Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+        requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
         """
         return pulumi.get(self, "requests")
 
@@ -1926,8 +2198,6 @@ class DeviceClaimPatch(dict):
 class DeviceClass(dict):
     """
     DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-
-    This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -1954,16 +2224,14 @@ class DeviceClass(dict):
         """
         DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
 
-        This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
-
-        :param 'DeviceClassSpecArgs' spec: Spec defines what can be allocated and how to configure it.
+        :param 'DeviceClassSpecArgs' spec: spec defines what can be allocated and how to configure it.
                
                This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
                
                Changing the spec automatically increments the metadata.generation number.
         :param Literal['resource.k8s.io/v1beta2'] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param Literal['DeviceClass'] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param '_meta.v1.ObjectMetaArgs' metadata: Standard object metadata
+        :param '_meta.v1.ObjectMetaArgs' metadata: metadata is the standard object metadata.
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -1977,7 +2245,7 @@ class DeviceClass(dict):
     @pulumi.getter
     def spec(self) -> 'outputs.DeviceClassSpec':
         """
-        Spec defines what can be allocated and how to configure it.
+        spec defines what can be allocated and how to configure it.
 
         This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 
@@ -2005,7 +2273,7 @@ class DeviceClass(dict):
     @pulumi.getter
     def metadata(self) -> Optional['_meta.v1.outputs.ObjectMeta']:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -2020,7 +2288,7 @@ class DeviceClassConfiguration(dict):
         """
         DeviceClassConfiguration is used in DeviceClass.
 
-        :param 'OpaqueDeviceConfigurationArgs' opaque: Opaque provides driver-specific configuration parameters.
+        :param 'OpaqueDeviceConfigurationArgs' opaque: opaque provides driver-specific configuration parameters.
         """
         if opaque is not None:
             pulumi.set(__self__, "opaque", opaque)
@@ -2029,7 +2297,7 @@ class DeviceClassConfiguration(dict):
     @pulumi.getter
     def opaque(self) -> Optional['outputs.OpaqueDeviceConfiguration']:
         """
-        Opaque provides driver-specific configuration parameters.
+        opaque provides driver-specific configuration parameters.
         """
         return pulumi.get(self, "opaque")
 
@@ -2044,7 +2312,7 @@ class DeviceClassConfigurationPatch(dict):
         """
         DeviceClassConfiguration is used in DeviceClass.
 
-        :param 'OpaqueDeviceConfigurationPatchArgs' opaque: Opaque provides driver-specific configuration parameters.
+        :param 'OpaqueDeviceConfigurationPatchArgs' opaque: opaque provides driver-specific configuration parameters.
         """
         if opaque is not None:
             pulumi.set(__self__, "opaque", opaque)
@@ -2053,7 +2321,7 @@ class DeviceClassConfigurationPatch(dict):
     @pulumi.getter
     def opaque(self) -> Optional['outputs.OpaqueDeviceConfigurationPatch']:
         """
-        Opaque provides driver-specific configuration parameters.
+        opaque provides driver-specific configuration parameters.
         """
         return pulumi.get(self, "opaque")
 
@@ -2068,6 +2336,8 @@ class DeviceClassSpec(dict):
         suggest = None
         if key == "extendedResourceName":
             suggest = "extended_resource_name"
+        elif key == "extendedResourceRequest":
+            suggest = "extended_resource_request"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in DeviceClassSpec. Access the value via the '{suggest}' property getter instead.")
@@ -2083,20 +2353,26 @@ class DeviceClassSpec(dict):
     def __init__(__self__, *,
                  config: Optional[Sequence['outputs.DeviceClassConfiguration']] = None,
                  extended_resource_name: Optional[_builtins.str] = None,
+                 extended_resource_request: Optional['outputs.ExtendedResourceRequest'] = None,
                  selectors: Optional[Sequence['outputs.DeviceSelector']] = None):
         """
         DeviceClassSpec is used in a [DeviceClass] to define what can be allocated and how to configure it.
 
-        :param Sequence['DeviceClassConfigurationArgs'] config: Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+        :param Sequence['DeviceClassConfigurationArgs'] config: config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
                
                They are passed to the driver, but are not considered while allocating the claim.
-        :param _builtins.str extended_resource_name: ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
-        :param Sequence['DeviceSelectorArgs'] selectors: Each selector must be satisfied by a device which is claimed via this class.
+        :param _builtins.str extended_resource_name: extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+        :param 'ExtendedResourceRequestArgs' extended_resource_request: extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+               
+               This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+        :param Sequence['DeviceSelectorArgs'] selectors: selectors must be satisfied by a device which is claimed via this class.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
         if extended_resource_name is not None:
             pulumi.set(__self__, "extended_resource_name", extended_resource_name)
+        if extended_resource_request is not None:
+            pulumi.set(__self__, "extended_resource_request", extended_resource_request)
         if selectors is not None:
             pulumi.set(__self__, "selectors", selectors)
 
@@ -2104,7 +2380,7 @@ class DeviceClassSpec(dict):
     @pulumi.getter
     def config(self) -> Optional[Sequence['outputs.DeviceClassConfiguration']]:
         """
-        Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+        config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
 
         They are passed to the driver, but are not considered while allocating the claim.
         """
@@ -2114,15 +2390,25 @@ class DeviceClassSpec(dict):
     @pulumi.getter(name="extendedResourceName")
     def extended_resource_name(self) -> Optional[_builtins.str]:
         """
-        ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+        extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
         """
         return pulumi.get(self, "extended_resource_name")
+
+    @_builtins.property
+    @pulumi.getter(name="extendedResourceRequest")
+    def extended_resource_request(self) -> Optional['outputs.ExtendedResourceRequest']:
+        """
+        extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+
+        This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+        """
+        return pulumi.get(self, "extended_resource_request")
 
     @_builtins.property
     @pulumi.getter
     def selectors(self) -> Optional[Sequence['outputs.DeviceSelector']]:
         """
-        Each selector must be satisfied by a device which is claimed via this class.
+        selectors must be satisfied by a device which is claimed via this class.
         """
         return pulumi.get(self, "selectors")
 
@@ -2137,6 +2423,8 @@ class DeviceClassSpecPatch(dict):
         suggest = None
         if key == "extendedResourceName":
             suggest = "extended_resource_name"
+        elif key == "extendedResourceRequest":
+            suggest = "extended_resource_request"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in DeviceClassSpecPatch. Access the value via the '{suggest}' property getter instead.")
@@ -2152,20 +2440,26 @@ class DeviceClassSpecPatch(dict):
     def __init__(__self__, *,
                  config: Optional[Sequence['outputs.DeviceClassConfigurationPatch']] = None,
                  extended_resource_name: Optional[_builtins.str] = None,
+                 extended_resource_request: Optional['outputs.ExtendedResourceRequestPatch'] = None,
                  selectors: Optional[Sequence['outputs.DeviceSelectorPatch']] = None):
         """
         DeviceClassSpec is used in a [DeviceClass] to define what can be allocated and how to configure it.
 
-        :param Sequence['DeviceClassConfigurationPatchArgs'] config: Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+        :param Sequence['DeviceClassConfigurationPatchArgs'] config: config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
                
                They are passed to the driver, but are not considered while allocating the claim.
-        :param _builtins.str extended_resource_name: ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
-        :param Sequence['DeviceSelectorPatchArgs'] selectors: Each selector must be satisfied by a device which is claimed via this class.
+        :param _builtins.str extended_resource_name: extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+        :param 'ExtendedResourceRequestPatchArgs' extended_resource_request: extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+               
+               This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+        :param Sequence['DeviceSelectorPatchArgs'] selectors: selectors must be satisfied by a device which is claimed via this class.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
         if extended_resource_name is not None:
             pulumi.set(__self__, "extended_resource_name", extended_resource_name)
+        if extended_resource_request is not None:
+            pulumi.set(__self__, "extended_resource_request", extended_resource_request)
         if selectors is not None:
             pulumi.set(__self__, "selectors", selectors)
 
@@ -2173,7 +2467,7 @@ class DeviceClassSpecPatch(dict):
     @pulumi.getter
     def config(self) -> Optional[Sequence['outputs.DeviceClassConfigurationPatch']]:
         """
-        Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+        config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
 
         They are passed to the driver, but are not considered while allocating the claim.
         """
@@ -2183,15 +2477,25 @@ class DeviceClassSpecPatch(dict):
     @pulumi.getter(name="extendedResourceName")
     def extended_resource_name(self) -> Optional[_builtins.str]:
         """
-        ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+        extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
         """
         return pulumi.get(self, "extended_resource_name")
+
+    @_builtins.property
+    @pulumi.getter(name="extendedResourceRequest")
+    def extended_resource_request(self) -> Optional['outputs.ExtendedResourceRequestPatch']:
+        """
+        extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+
+        This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+        """
+        return pulumi.get(self, "extended_resource_request")
 
     @_builtins.property
     @pulumi.getter
     def selectors(self) -> Optional[Sequence['outputs.DeviceSelectorPatch']]:
         """
-        Each selector must be satisfied by a device which is claimed via this class.
+        selectors must be satisfied by a device which is claimed via this class.
         """
         return pulumi.get(self, "selectors")
 
@@ -2227,7 +2531,7 @@ class DeviceConstraint(dict):
         """
         DeviceConstraint must have exactly one field set besides Requests.
 
-        :param _builtins.str distinct_attribute: DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+        :param _builtins.str distinct_attribute: distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
                
                When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
                
@@ -2236,14 +2540,14 @@ class DeviceConstraint(dict):
                This constraint is used to avoid allocating multiple requests to the same device by ensuring attribute-level differentiation.
                
                This is useful for scenarios where resource requests must be fulfilled by separate physical devices. For example, a container requests two network interfaces that must be allocated from two different physical NICs.
-        :param _builtins.str match_attribute: MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+        :param _builtins.str match_attribute: matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
                
                For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
                
                When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics(i.e., element order and duplicates are ignored): list-valued attributes match when the intersection across all devices is non-empty. Scalar values are treated as singleton sets for backward compatibility.
                
                Must include the domain qualifier.
-        :param Sequence[_builtins.str] requests: Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+        :param Sequence[_builtins.str] requests: requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
                
                References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
         """
@@ -2258,7 +2562,7 @@ class DeviceConstraint(dict):
     @pulumi.getter(name="distinctAttribute")
     def distinct_attribute(self) -> Optional[_builtins.str]:
         """
-        DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+        distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
 
         When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
 
@@ -2274,7 +2578,7 @@ class DeviceConstraint(dict):
     @pulumi.getter(name="matchAttribute")
     def match_attribute(self) -> Optional[_builtins.str]:
         """
-        MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+        matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
 
         For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
 
@@ -2288,7 +2592,7 @@ class DeviceConstraint(dict):
     @pulumi.getter
     def requests(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+        requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
 
         References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
         """
@@ -2326,7 +2630,7 @@ class DeviceConstraintPatch(dict):
         """
         DeviceConstraint must have exactly one field set besides Requests.
 
-        :param _builtins.str distinct_attribute: DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+        :param _builtins.str distinct_attribute: distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
                
                When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
                
@@ -2335,14 +2639,14 @@ class DeviceConstraintPatch(dict):
                This constraint is used to avoid allocating multiple requests to the same device by ensuring attribute-level differentiation.
                
                This is useful for scenarios where resource requests must be fulfilled by separate physical devices. For example, a container requests two network interfaces that must be allocated from two different physical NICs.
-        :param _builtins.str match_attribute: MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+        :param _builtins.str match_attribute: matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
                
                For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
                
                When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics(i.e., element order and duplicates are ignored): list-valued attributes match when the intersection across all devices is non-empty. Scalar values are treated as singleton sets for backward compatibility.
                
                Must include the domain qualifier.
-        :param Sequence[_builtins.str] requests: Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+        :param Sequence[_builtins.str] requests: requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
                
                References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
         """
@@ -2357,7 +2661,7 @@ class DeviceConstraintPatch(dict):
     @pulumi.getter(name="distinctAttribute")
     def distinct_attribute(self) -> Optional[_builtins.str]:
         """
-        DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+        distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
 
         When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
 
@@ -2373,7 +2677,7 @@ class DeviceConstraintPatch(dict):
     @pulumi.getter(name="matchAttribute")
     def match_attribute(self) -> Optional[_builtins.str]:
         """
-        MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+        matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
 
         For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
 
@@ -2387,7 +2691,7 @@ class DeviceConstraintPatch(dict):
     @pulumi.getter
     def requests(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+        requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
 
         References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
         """
@@ -2420,16 +2724,16 @@ class DeviceCounterConsumption(dict):
 
     def __init__(__self__, *,
                  counter_set: _builtins.str,
-                 counters: Mapping[str, 'outputs.Counter'],
+                 counters: Mapping[str, 'outputs.CounterRequirement'],
                  compatibility_groups: Optional[Sequence[_builtins.str]] = None):
         """
         DeviceCounterConsumption defines a set of counters that a device will consume from a CounterSet.
 
-        :param _builtins.str counter_set: CounterSet is the name of the set from which the counters defined will be consumed.
-        :param Mapping[str, 'CounterArgs'] counters: Counters defines the counters that will be consumed by the device.
+        :param _builtins.str counter_set: counterSet is the name of the set from which the counters defined will be consumed.
+        :param Mapping[str, 'CounterRequirementArgs'] counters: counters defines the counters that will be consumed by the device.
                
                The maximum number of counters is 32.
-        :param Sequence[_builtins.str] compatibility_groups: CompatibilityGroups is a list of opaque group names for this counter set consumption.
+        :param Sequence[_builtins.str] compatibility_groups: compatibilityGroups is a list of opaque group names for this counter set consumption.
                
                Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
                
@@ -2448,15 +2752,15 @@ class DeviceCounterConsumption(dict):
     @pulumi.getter(name="counterSet")
     def counter_set(self) -> _builtins.str:
         """
-        CounterSet is the name of the set from which the counters defined will be consumed.
+        counterSet is the name of the set from which the counters defined will be consumed.
         """
         return pulumi.get(self, "counter_set")
 
     @_builtins.property
     @pulumi.getter
-    def counters(self) -> Mapping[str, 'outputs.Counter']:
+    def counters(self) -> Mapping[str, 'outputs.CounterRequirement']:
         """
-        Counters defines the counters that will be consumed by the device.
+        counters defines the counters that will be consumed by the device.
 
         The maximum number of counters is 32.
         """
@@ -2466,7 +2770,7 @@ class DeviceCounterConsumption(dict):
     @pulumi.getter(name="compatibilityGroups")
     def compatibility_groups(self) -> Optional[Sequence[_builtins.str]]:
         """
-        CompatibilityGroups is a list of opaque group names for this counter set consumption.
+        compatibilityGroups is a list of opaque group names for this counter set consumption.
 
         Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
 
@@ -2506,11 +2810,11 @@ class DeviceCounterConsumptionPatch(dict):
     def __init__(__self__, *,
                  compatibility_groups: Optional[Sequence[_builtins.str]] = None,
                  counter_set: Optional[_builtins.str] = None,
-                 counters: Optional[Mapping[str, 'outputs.Counter']] = None):
+                 counters: Optional[Mapping[str, 'outputs.CounterRequirement']] = None):
         """
         DeviceCounterConsumption defines a set of counters that a device will consume from a CounterSet.
 
-        :param Sequence[_builtins.str] compatibility_groups: CompatibilityGroups is a list of opaque group names for this counter set consumption.
+        :param Sequence[_builtins.str] compatibility_groups: compatibilityGroups is a list of opaque group names for this counter set consumption.
                
                Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
                
@@ -2519,8 +2823,8 @@ class DeviceCounterConsumptionPatch(dict):
                Group names are opaque and meaningful only within the publishing driver's pool.
                
                The maximum number of groups is 2, and the names must be unique.
-        :param _builtins.str counter_set: CounterSet is the name of the set from which the counters defined will be consumed.
-        :param Mapping[str, 'CounterArgs'] counters: Counters defines the counters that will be consumed by the device.
+        :param _builtins.str counter_set: counterSet is the name of the set from which the counters defined will be consumed.
+        :param Mapping[str, 'CounterRequirementArgs'] counters: counters defines the counters that will be consumed by the device.
                
                The maximum number of counters is 32.
         """
@@ -2535,7 +2839,7 @@ class DeviceCounterConsumptionPatch(dict):
     @pulumi.getter(name="compatibilityGroups")
     def compatibility_groups(self) -> Optional[Sequence[_builtins.str]]:
         """
-        CompatibilityGroups is a list of opaque group names for this counter set consumption.
+        compatibilityGroups is a list of opaque group names for this counter set consumption.
 
         Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
 
@@ -2551,15 +2855,15 @@ class DeviceCounterConsumptionPatch(dict):
     @pulumi.getter(name="counterSet")
     def counter_set(self) -> Optional[_builtins.str]:
         """
-        CounterSet is the name of the set from which the counters defined will be consumed.
+        counterSet is the name of the set from which the counters defined will be consumed.
         """
         return pulumi.get(self, "counter_set")
 
     @_builtins.property
     @pulumi.getter
-    def counters(self) -> Optional[Mapping[str, 'outputs.Counter']]:
+    def counters(self) -> Optional[Mapping[str, 'outputs.CounterRequirement']]:
         """
-        Counters defines the counters that will be consumed by the device.
+        counters defines the counters that will be consumed by the device.
 
         The maximum number of counters is 32.
         """
@@ -2577,7 +2881,7 @@ class DeviceDerivedAttribute(dict):
         """
         DeviceDerivedAttribute defines a derived attribute computed via CEL.
 
-        :param _builtins.str expression: Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+        :param _builtins.str expression: expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
                
                The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
                
@@ -2586,7 +2890,7 @@ class DeviceDerivedAttribute(dict):
                The expression gets evaluated after a device has passed the other selector expressions for the request in which this expression is used. This allows writing expressions that are tailored towards the specific devices being requested (for example, by assuming the device is from a certain vendor and skipping those checks).
                
                The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps; the combined cost of all derived attributes in a claim is capped by a shared CEL cost budget.
-        :param _builtins.str name: Name is the identifier for this derived attribute, used in constraints.
+        :param _builtins.str name: name is the identifier for this derived attribute, used in constraints.
                
                It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
                
@@ -2601,7 +2905,7 @@ class DeviceDerivedAttribute(dict):
     @pulumi.getter
     def expression(self) -> _builtins.str:
         """
-        Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+        expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
 
         The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
 
@@ -2617,7 +2921,7 @@ class DeviceDerivedAttribute(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name is the identifier for this derived attribute, used in constraints.
+        name is the identifier for this derived attribute, used in constraints.
 
         It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
 
@@ -2639,7 +2943,7 @@ class DeviceDerivedAttributePatch(dict):
         """
         DeviceDerivedAttribute defines a derived attribute computed via CEL.
 
-        :param _builtins.str expression: Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+        :param _builtins.str expression: expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
                
                The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
                
@@ -2648,7 +2952,7 @@ class DeviceDerivedAttributePatch(dict):
                The expression gets evaluated after a device has passed the other selector expressions for the request in which this expression is used. This allows writing expressions that are tailored towards the specific devices being requested (for example, by assuming the device is from a certain vendor and skipping those checks).
                
                The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps; the combined cost of all derived attributes in a claim is capped by a shared CEL cost budget.
-        :param _builtins.str name: Name is the identifier for this derived attribute, used in constraints.
+        :param _builtins.str name: name is the identifier for this derived attribute, used in constraints.
                
                It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
                
@@ -2665,7 +2969,7 @@ class DeviceDerivedAttributePatch(dict):
     @pulumi.getter
     def expression(self) -> Optional[_builtins.str]:
         """
-        Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+        expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
 
         The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
 
@@ -2681,7 +2985,7 @@ class DeviceDerivedAttributePatch(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name is the identifier for this derived attribute, used in constraints.
+        name is the identifier for this derived attribute, used in constraints.
 
         It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
 
@@ -2750,52 +3054,46 @@ class DevicePatch(dict):
         """
         Device represents one individual hardware instance that can be selected based on its attributes. Besides the name, exactly one field must be set.
 
-        :param _builtins.bool all_nodes: AllNodes indicates that all nodes have access to the device.
+        :param _builtins.bool all_nodes: allNodes indicates that all nodes have access to the device.
                
                Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
-        :param _builtins.bool allow_multiple_allocations: AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+        :param _builtins.bool allow_multiple_allocations: allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
                
                If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
-        :param Mapping[str, 'DeviceAttributeArgs'] attributes: Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+        :param Mapping[str, 'DeviceAttributeArgs'] attributes: attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
                
                The maximum number of attributes and capacities combined is 32.
-        :param Sequence[_builtins.str] binding_conditions: BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+        :param Sequence[_builtins.str] binding_conditions: bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
                
                The maximum number of binding conditions is 4.
                
                The conditions must be a valid condition type string.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-        :param Sequence[_builtins.str] binding_failure_conditions: BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+        :param Sequence[_builtins.str] binding_failure_conditions: bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
                
                The maximum number of binding failure conditions is 4.
                
                The conditions must be a valid condition type string.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-        :param _builtins.bool binds_to_node: BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-        :param Mapping[str, 'DeviceCapacityArgs'] capacity: Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+        :param _builtins.bool binds_to_node: bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
+        :param Mapping[str, 'DeviceCapacityArgs'] capacity: capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
                
                The maximum number of attributes and capacities combined is 32.
-        :param Sequence['DeviceCounterConsumptionPatchArgs'] consumes_counters: ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+        :param Sequence['DeviceCounterConsumptionPatchArgs'] consumes_counters: consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
                
                There can only be a single entry per counterSet.
                
                The maximum number of device counter consumptions per device is 2.
-        :param _builtins.str name: Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+        :param _builtins.str name: name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
         :param Mapping[str, 'NodeAllocatableResourceMappingArgs'] node_allocatable_resource_mappings: NodeAllocatableResourceMappings defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
-        :param Mapping[str, 'NodeAllocatableResourceArgs'] node_allocatable_resources: NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
-        :param _builtins.str node_name: NodeName identifies the node where the device is available.
+        :param Mapping[str, 'NodeAllocatableResourceArgs'] node_allocatable_resources: nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+        :param _builtins.str node_name: nodeName identifies the node where the device is available.
                
                Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
-        :param '_core.v1.NodeSelectorPatchArgs' node_selector: NodeSelector defines the nodes where the device is available.
+        :param '_core.v1.NodeSelectorPatchArgs' node_selector: nodeSelector defines the nodes where the device is available.
                
                Must use exactly one term.
                
                Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
-        :param Sequence['DeviceTaintPatchArgs'] taints: If specified, these are the driver-defined taints.
+        :param Sequence['DeviceTaintPatchArgs'] taints: taints if specified, these are the driver-defined taints.
                
                The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
                
@@ -2834,7 +3132,7 @@ class DevicePatch(dict):
     @pulumi.getter(name="allNodes")
     def all_nodes(self) -> Optional[_builtins.bool]:
         """
-        AllNodes indicates that all nodes have access to the device.
+        allNodes indicates that all nodes have access to the device.
 
         Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
         """
@@ -2844,7 +3142,7 @@ class DevicePatch(dict):
     @pulumi.getter(name="allowMultipleAllocations")
     def allow_multiple_allocations(self) -> Optional[_builtins.bool]:
         """
-        AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+        allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
 
         If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
         """
@@ -2854,7 +3152,7 @@ class DevicePatch(dict):
     @pulumi.getter
     def attributes(self) -> Optional[Mapping[str, 'outputs.DeviceAttribute']]:
         """
-        Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+        attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
 
         The maximum number of attributes and capacities combined is 32.
         """
@@ -2864,13 +3162,11 @@ class DevicePatch(dict):
     @pulumi.getter(name="bindingConditions")
     def binding_conditions(self) -> Optional[Sequence[_builtins.str]]:
         """
-        BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+        bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
 
         The maximum number of binding conditions is 4.
 
         The conditions must be a valid condition type string.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
         """
         return pulumi.get(self, "binding_conditions")
 
@@ -2878,13 +3174,11 @@ class DevicePatch(dict):
     @pulumi.getter(name="bindingFailureConditions")
     def binding_failure_conditions(self) -> Optional[Sequence[_builtins.str]]:
         """
-        BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+        bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
 
         The maximum number of binding failure conditions is 4.
 
         The conditions must be a valid condition type string.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
         """
         return pulumi.get(self, "binding_failure_conditions")
 
@@ -2892,9 +3186,7 @@ class DevicePatch(dict):
     @pulumi.getter(name="bindsToNode")
     def binds_to_node(self) -> Optional[_builtins.bool]:
         """
-        BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+        bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
         """
         return pulumi.get(self, "binds_to_node")
 
@@ -2902,7 +3194,7 @@ class DevicePatch(dict):
     @pulumi.getter
     def capacity(self) -> Optional[Mapping[str, 'outputs.DeviceCapacity']]:
         """
-        Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+        capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
 
         The maximum number of attributes and capacities combined is 32.
         """
@@ -2912,7 +3204,7 @@ class DevicePatch(dict):
     @pulumi.getter(name="consumesCounters")
     def consumes_counters(self) -> Optional[Sequence['outputs.DeviceCounterConsumptionPatch']]:
         """
-        ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+        consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
 
         There can only be a single entry per counterSet.
 
@@ -2924,7 +3216,7 @@ class DevicePatch(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+        name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
         """
         return pulumi.get(self, "name")
 
@@ -2940,7 +3232,7 @@ class DevicePatch(dict):
     @pulumi.getter(name="nodeAllocatableResources")
     def node_allocatable_resources(self) -> Optional[Mapping[str, 'outputs.NodeAllocatableResource']]:
         """
-        NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+        nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
         """
         return pulumi.get(self, "node_allocatable_resources")
 
@@ -2948,7 +3240,7 @@ class DevicePatch(dict):
     @pulumi.getter(name="nodeName")
     def node_name(self) -> Optional[_builtins.str]:
         """
-        NodeName identifies the node where the device is available.
+        nodeName identifies the node where the device is available.
 
         Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
         """
@@ -2958,7 +3250,7 @@ class DevicePatch(dict):
     @pulumi.getter(name="nodeSelector")
     def node_selector(self) -> Optional['_core.v1.outputs.NodeSelectorPatch']:
         """
-        NodeSelector defines the nodes where the device is available.
+        nodeSelector defines the nodes where the device is available.
 
         Must use exactly one term.
 
@@ -2970,7 +3262,7 @@ class DevicePatch(dict):
     @pulumi.getter
     def taints(self) -> Optional[Sequence['outputs.DeviceTaintPatch']]:
         """
-        If specified, these are the driver-defined taints.
+        taints if specified, these are the driver-defined taints.
 
         The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
 
@@ -3008,15 +3300,15 @@ class DeviceRequest(dict):
         """
         DeviceRequest is a request for devices required for a claim. This is typically a request for a single resource like a device, but can also ask for several identical devices. With FirstAvailable it is also possible to provide a prioritized list of requests.
 
-        :param _builtins.str name: Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+        :param _builtins.str name: name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
                
                References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
                
                Must be a DNS label.
-        :param 'ExactDeviceRequestArgs' exactly: Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+        :param 'ExactDeviceRequestArgs' exactly: exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
                
                One of Exactly or FirstAvailable must be set.
-        :param Sequence['DeviceSubRequestArgs'] first_available: FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+        :param Sequence['DeviceSubRequestArgs'] first_available: firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
                
                DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
         """
@@ -3030,7 +3322,7 @@ class DeviceRequest(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+        name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
 
         References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
 
@@ -3042,7 +3334,7 @@ class DeviceRequest(dict):
     @pulumi.getter
     def exactly(self) -> Optional['outputs.ExactDeviceRequest']:
         """
-        Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+        exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
 
         One of Exactly or FirstAvailable must be set.
         """
@@ -3052,7 +3344,7 @@ class DeviceRequest(dict):
     @pulumi.getter(name="firstAvailable")
     def first_available(self) -> Optional[Sequence['outputs.DeviceSubRequest']]:
         """
-        FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+        firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
 
         DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
         """
@@ -3075,6 +3367,8 @@ class DeviceRequestAllocationResult(dict):
             suggest = "binding_failure_conditions"
         elif key == "consumedCapacity":
             suggest = "consumed_capacity"
+        elif key == "consumedCounters":
+            suggest = "consumed_counters"
         elif key == "shareID":
             suggest = "share_id"
         elif key == "skipNodeOperations":
@@ -3100,39 +3394,53 @@ class DeviceRequestAllocationResult(dict):
                  binding_conditions: Optional[Sequence[_builtins.str]] = None,
                  binding_failure_conditions: Optional[Sequence[_builtins.str]] = None,
                  consumed_capacity: Optional[Mapping[str, _builtins.str]] = None,
+                 consumed_counters: Optional[Sequence['outputs.CounterSetConsumption']] = None,
                  share_id: Optional[_builtins.str] = None,
                  skip_node_operations: Optional[Sequence[_builtins.str]] = None,
                  tolerations: Optional[Sequence['outputs.DeviceToleration']] = None):
         """
         DeviceRequestAllocationResult contains the allocation result for one request.
 
-        :param _builtins.str device: Device references one device instance via its name in the driver's resource pool. It must be a DNS label.
-        :param _builtins.str driver: Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+        :param _builtins.str device: device references one device instance via its name in the driver's resource pool. It must be a DNS label.
+        :param _builtins.str driver: driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
                
                Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
-        :param _builtins.str pool: This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
+        :param _builtins.str pool: pool together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
                
                Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
-        :param _builtins.str request: Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
+        :param _builtins.str request: request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
                
                Multiple devices may have been allocated per request.
-        :param _builtins.bool admin_access: AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+        :param _builtins.bool admin_access: adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
                
                This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
-        :param Sequence[_builtins.str] binding_conditions: BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-        :param Sequence[_builtins.str] binding_failure_conditions: BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-        :param Mapping[str, _builtins.str] consumed_capacity: ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+        :param Sequence[_builtins.str] binding_conditions: bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
+        :param Sequence[_builtins.str] binding_failure_conditions: bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
+        :param Mapping[str, _builtins.str] consumed_capacity: consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
                
                The total consumed capacity for each device must not exceed the DeviceCapacity's Value.
                
-               This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
-        :param _builtins.str share_id: ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
-        :param Sequence[_builtins.str] skip_node_operations: SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
-        :param Sequence['DeviceTolerationArgs'] tolerations: A copy of all tolerations specified in the request at the time when the device got allocated.
+               This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+               
+               ConsumedCapacity may have at most 32 entries. The values must not be negative.
+        :param Sequence['CounterSetConsumptionArgs'] consumed_counters: consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device's pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+               
+               Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter's policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+               
+               The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation's consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+               
+               Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+               
+               Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+               
+               ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+               
+               This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation's request-dependent counter consumption as zero. It does not reconstruct that consumption from the device's current valueFrom mappings.
+               
+               The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+        :param _builtins.str share_id: shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+        :param Sequence[_builtins.str] skip_node_operations: skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+        :param Sequence['DeviceTolerationArgs'] tolerations: tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
                
                The maximum number of tolerations is 16.
                
@@ -3150,6 +3458,8 @@ class DeviceRequestAllocationResult(dict):
             pulumi.set(__self__, "binding_failure_conditions", binding_failure_conditions)
         if consumed_capacity is not None:
             pulumi.set(__self__, "consumed_capacity", consumed_capacity)
+        if consumed_counters is not None:
+            pulumi.set(__self__, "consumed_counters", consumed_counters)
         if share_id is not None:
             pulumi.set(__self__, "share_id", share_id)
         if skip_node_operations is not None:
@@ -3161,7 +3471,7 @@ class DeviceRequestAllocationResult(dict):
     @pulumi.getter
     def device(self) -> _builtins.str:
         """
-        Device references one device instance via its name in the driver's resource pool. It must be a DNS label.
+        device references one device instance via its name in the driver's resource pool. It must be a DNS label.
         """
         return pulumi.get(self, "device")
 
@@ -3169,7 +3479,7 @@ class DeviceRequestAllocationResult(dict):
     @pulumi.getter
     def driver(self) -> _builtins.str:
         """
-        Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+        driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
 
         Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
         """
@@ -3179,7 +3489,7 @@ class DeviceRequestAllocationResult(dict):
     @pulumi.getter
     def pool(self) -> _builtins.str:
         """
-        This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
+        pool together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
 
         Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
         """
@@ -3189,7 +3499,7 @@ class DeviceRequestAllocationResult(dict):
     @pulumi.getter
     def request(self) -> _builtins.str:
         """
-        Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
+        request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
 
         Multiple devices may have been allocated per request.
         """
@@ -3199,7 +3509,7 @@ class DeviceRequestAllocationResult(dict):
     @pulumi.getter(name="adminAccess")
     def admin_access(self) -> Optional[_builtins.bool]:
         """
-        AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+        adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
 
         This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
         """
@@ -3209,9 +3519,7 @@ class DeviceRequestAllocationResult(dict):
     @pulumi.getter(name="bindingConditions")
     def binding_conditions(self) -> Optional[Sequence[_builtins.str]]:
         """
-        BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+        bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
         """
         return pulumi.get(self, "binding_conditions")
 
@@ -3219,9 +3527,7 @@ class DeviceRequestAllocationResult(dict):
     @pulumi.getter(name="bindingFailureConditions")
     def binding_failure_conditions(self) -> Optional[Sequence[_builtins.str]]:
         """
-        BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+        bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
         """
         return pulumi.get(self, "binding_failure_conditions")
 
@@ -3229,19 +3535,43 @@ class DeviceRequestAllocationResult(dict):
     @pulumi.getter(name="consumedCapacity")
     def consumed_capacity(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+        consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
 
         The total consumed capacity for each device must not exceed the DeviceCapacity's Value.
 
-        This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+        This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+
+        ConsumedCapacity may have at most 32 entries. The values must not be negative.
         """
         return pulumi.get(self, "consumed_capacity")
+
+    @_builtins.property
+    @pulumi.getter(name="consumedCounters")
+    def consumed_counters(self) -> Optional[Sequence['outputs.CounterSetConsumption']]:
+        """
+        consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device's pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+
+        Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter's policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+
+        The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation's consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+
+        Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+
+        Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+
+        ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+
+        This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation's request-dependent counter consumption as zero. It does not reconstruct that consumption from the device's current valueFrom mappings.
+
+        The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+        """
+        return pulumi.get(self, "consumed_counters")
 
     @_builtins.property
     @pulumi.getter(name="shareID")
     def share_id(self) -> Optional[_builtins.str]:
         """
-        ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+        shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
         """
         return pulumi.get(self, "share_id")
 
@@ -3249,7 +3579,7 @@ class DeviceRequestAllocationResult(dict):
     @pulumi.getter(name="skipNodeOperations")
     def skip_node_operations(self) -> Optional[Sequence[_builtins.str]]:
         """
-        SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+        skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
         """
         return pulumi.get(self, "skip_node_operations")
 
@@ -3257,7 +3587,7 @@ class DeviceRequestAllocationResult(dict):
     @pulumi.getter
     def tolerations(self) -> Optional[Sequence['outputs.DeviceToleration']]:
         """
-        A copy of all tolerations specified in the request at the time when the device got allocated.
+        tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
 
         The maximum number of tolerations is 16.
 
@@ -3282,6 +3612,8 @@ class DeviceRequestAllocationResultPatch(dict):
             suggest = "binding_failure_conditions"
         elif key == "consumedCapacity":
             suggest = "consumed_capacity"
+        elif key == "consumedCounters":
+            suggest = "consumed_counters"
         elif key == "shareID":
             suggest = "share_id"
         elif key == "skipNodeOperations":
@@ -3303,6 +3635,7 @@ class DeviceRequestAllocationResultPatch(dict):
                  binding_conditions: Optional[Sequence[_builtins.str]] = None,
                  binding_failure_conditions: Optional[Sequence[_builtins.str]] = None,
                  consumed_capacity: Optional[Mapping[str, _builtins.str]] = None,
+                 consumed_counters: Optional[Sequence['outputs.CounterSetConsumptionPatch']] = None,
                  device: Optional[_builtins.str] = None,
                  driver: Optional[_builtins.str] = None,
                  pool: Optional[_builtins.str] = None,
@@ -3313,33 +3646,46 @@ class DeviceRequestAllocationResultPatch(dict):
         """
         DeviceRequestAllocationResult contains the allocation result for one request.
 
-        :param _builtins.bool admin_access: AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+        :param _builtins.bool admin_access: adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
                
                This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
-        :param Sequence[_builtins.str] binding_conditions: BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-        :param Sequence[_builtins.str] binding_failure_conditions: BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-               
-               This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-        :param Mapping[str, _builtins.str] consumed_capacity: ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+        :param Sequence[_builtins.str] binding_conditions: bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
+        :param Sequence[_builtins.str] binding_failure_conditions: bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
+        :param Mapping[str, _builtins.str] consumed_capacity: consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
                
                The total consumed capacity for each device must not exceed the DeviceCapacity's Value.
                
-               This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
-        :param _builtins.str device: Device references one device instance via its name in the driver's resource pool. It must be a DNS label.
-        :param _builtins.str driver: Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+               This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+               
+               ConsumedCapacity may have at most 32 entries. The values must not be negative.
+        :param Sequence['CounterSetConsumptionPatchArgs'] consumed_counters: consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device's pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+               
+               Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter's policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+               
+               The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation's consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+               
+               Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+               
+               Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+               
+               ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+               
+               This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation's request-dependent counter consumption as zero. It does not reconstruct that consumption from the device's current valueFrom mappings.
+               
+               The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+        :param _builtins.str device: device references one device instance via its name in the driver's resource pool. It must be a DNS label.
+        :param _builtins.str driver: driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
                
                Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
-        :param _builtins.str pool: This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
+        :param _builtins.str pool: pool together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
                
                Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
-        :param _builtins.str request: Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
+        :param _builtins.str request: request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
                
                Multiple devices may have been allocated per request.
-        :param _builtins.str share_id: ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
-        :param Sequence[_builtins.str] skip_node_operations: SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
-        :param Sequence['DeviceTolerationPatchArgs'] tolerations: A copy of all tolerations specified in the request at the time when the device got allocated.
+        :param _builtins.str share_id: shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+        :param Sequence[_builtins.str] skip_node_operations: skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+        :param Sequence['DeviceTolerationPatchArgs'] tolerations: tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
                
                The maximum number of tolerations is 16.
                
@@ -3353,6 +3699,8 @@ class DeviceRequestAllocationResultPatch(dict):
             pulumi.set(__self__, "binding_failure_conditions", binding_failure_conditions)
         if consumed_capacity is not None:
             pulumi.set(__self__, "consumed_capacity", consumed_capacity)
+        if consumed_counters is not None:
+            pulumi.set(__self__, "consumed_counters", consumed_counters)
         if device is not None:
             pulumi.set(__self__, "device", device)
         if driver is not None:
@@ -3372,7 +3720,7 @@ class DeviceRequestAllocationResultPatch(dict):
     @pulumi.getter(name="adminAccess")
     def admin_access(self) -> Optional[_builtins.bool]:
         """
-        AdminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
+        adminAccess indicates that this device was allocated for administrative access. See the corresponding request field for a definition of mode.
 
         This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
         """
@@ -3382,9 +3730,7 @@ class DeviceRequestAllocationResultPatch(dict):
     @pulumi.getter(name="bindingConditions")
     def binding_conditions(self) -> Optional[Sequence[_builtins.str]]:
         """
-        BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+        bindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
         """
         return pulumi.get(self, "binding_conditions")
 
@@ -3392,9 +3738,7 @@ class DeviceRequestAllocationResultPatch(dict):
     @pulumi.getter(name="bindingFailureConditions")
     def binding_failure_conditions(self) -> Optional[Sequence[_builtins.str]]:
         """
-        BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
-
-        This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+        bindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
         """
         return pulumi.get(self, "binding_failure_conditions")
 
@@ -3402,19 +3746,43 @@ class DeviceRequestAllocationResultPatch(dict):
     @pulumi.getter(name="consumedCapacity")
     def consumed_capacity(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        ConsumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
+        consumedCapacity tracks the amount of capacity consumed per device as part of the claim request. The consumed amount may differ from the requested amount: it is rounded up to the nearest valid value based on the device’s requestPolicy if applicable (i.e., may not be less than the requested amount).
 
         The total consumed capacity for each device must not exceed the DeviceCapacity's Value.
 
-        This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero.
+        This field is populated only for devices that allow multiple allocations. All capacity entries are included, even if the consumed amount is zero. The domain prefix in the capacity name may be omitted if it is the same as the driver name.
+
+        ConsumedCapacity may have at most 32 entries. The values must not be negative.
         """
         return pulumi.get(self, "consumed_capacity")
+
+    @_builtins.property
+    @pulumi.getter(name="consumedCounters")
+    def consumed_counters(self) -> Optional[Sequence['outputs.CounterSetConsumptionPatch']]:
+        """
+        consumedCounters records resolved valueFrom consumption for the single device identified by this allocation result, grouped by counter set in that device's pool. Each result records only its own request-dependent amounts. The scheduler sums these amounts across non-admin allocation results, including multiple shares of the same device. Releasing one allocation releases its recorded amounts without changing those of other allocations.
+
+        Quantities are resolved at allocation time from the matching claim capacity requests, including consumptionPolicy rounding. They may therefore be greater than the requested amounts. If the claim omits a mapped capacity request, consumption uses the shared counter's policy default, or its full value when no default is defined. All resolved valueFrom counters are included, even when their quantity is zero.
+
+        The recorded amounts and counter set references remain authoritative if ResourceSlice mappings, defaults, or policies change. A mapping change does not move an existing allocation's consumption to a different counter set. DRA drivers can use these amounts without access to ResourceSlices.
+
+        Fixed counter consumption is not recorded here. The scheduler determines fixed consumption from current ResourceSlices, including consumptionPolicy rounding, and counts it once per (driver, pool, device) with at least one non-admin allocation. If the device definition is missing, its fixed consumption is not counted. Current fixed consumption is added to the recorded request-dependent consumption; changing a counter from valueFrom to value does not replace the recorded amounts.
+
+        Current counter values still define the total budget. Reducing a counter below its recorded consumption prevents further counter consumption; existing allocation results are not changed. Recorded amounts are still counted if the allocated device is no longer present in current ResourceSlices. Amounts that refer to a missing counter set or counter are ignored.
+
+        ResourceSlice updates do not resize or revoke existing allocations. Drivers must ensure that updates remain compatible with existing allocations, or arrange for affected allocations to be released first.
+
+        This field is populated only for non-admin allocations when DRASharedConsumableCapacity is enabled. An absent field means that no request-dependent consumption was recorded, including for allocations made before the feature was enabled. If this field is absent, the scheduler counts this allocation's request-dependent counter consumption as zero. It does not reconstruct that consumption from the device's current valueFrom mappings.
+
+        The list contains at most 2 counter sets (the maximum a device may consume in a ResourceSlice), keyed by counter set name. Its order has no correspondence to the order of counter sets or devices in ResourceSlices.
+        """
+        return pulumi.get(self, "consumed_counters")
 
     @_builtins.property
     @pulumi.getter
     def device(self) -> Optional[_builtins.str]:
         """
-        Device references one device instance via its name in the driver's resource pool. It must be a DNS label.
+        device references one device instance via its name in the driver's resource pool. It must be a DNS label.
         """
         return pulumi.get(self, "device")
 
@@ -3422,7 +3790,7 @@ class DeviceRequestAllocationResultPatch(dict):
     @pulumi.getter
     def driver(self) -> Optional[_builtins.str]:
         """
-        Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
+        driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
 
         Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
         """
@@ -3432,7 +3800,7 @@ class DeviceRequestAllocationResultPatch(dict):
     @pulumi.getter
     def pool(self) -> Optional[_builtins.str]:
         """
-        This name together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
+        pool together with the driver name and the device name field identify which device was allocated (`<driver name>/<pool name>/<device name>`).
 
         Must not be longer than 253 characters and may contain one or more DNS sub-domains separated by slashes.
         """
@@ -3442,7 +3810,7 @@ class DeviceRequestAllocationResultPatch(dict):
     @pulumi.getter
     def request(self) -> Optional[_builtins.str]:
         """
-        Request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
+        request is the name of the request in the claim which caused this device to be allocated. If it references a subrequest in the firstAvailable list on a DeviceRequest, this field must include both the name of the main request and the subrequest using the format <main request>/<subrequest>.
 
         Multiple devices may have been allocated per request.
         """
@@ -3452,7 +3820,7 @@ class DeviceRequestAllocationResultPatch(dict):
     @pulumi.getter(name="shareID")
     def share_id(self) -> Optional[_builtins.str]:
         """
-        ShareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
+        shareID uniquely identifies an individual allocation share of the device, used when the device supports multiple simultaneous allocations. It serves as an additional map key to differentiate concurrent shares of the same device.
         """
         return pulumi.get(self, "share_id")
 
@@ -3460,7 +3828,7 @@ class DeviceRequestAllocationResultPatch(dict):
     @pulumi.getter(name="skipNodeOperations")
     def skip_node_operations(self) -> Optional[Sequence[_builtins.str]]:
         """
-        SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
+        skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
         """
         return pulumi.get(self, "skip_node_operations")
 
@@ -3468,7 +3836,7 @@ class DeviceRequestAllocationResultPatch(dict):
     @pulumi.getter
     def tolerations(self) -> Optional[Sequence['outputs.DeviceTolerationPatch']]:
         """
-        A copy of all tolerations specified in the request at the time when the device got allocated.
+        tolerations is a copy of all tolerations specified in the request at the time when the device got allocated.
 
         The maximum number of tolerations is 16.
 
@@ -3506,13 +3874,13 @@ class DeviceRequestPatch(dict):
         """
         DeviceRequest is a request for devices required for a claim. This is typically a request for a single resource like a device, but can also ask for several identical devices. With FirstAvailable it is also possible to provide a prioritized list of requests.
 
-        :param 'ExactDeviceRequestPatchArgs' exactly: Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+        :param 'ExactDeviceRequestPatchArgs' exactly: exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
                
                One of Exactly or FirstAvailable must be set.
-        :param Sequence['DeviceSubRequestPatchArgs'] first_available: FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+        :param Sequence['DeviceSubRequestPatchArgs'] first_available: firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
                
                DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
-        :param _builtins.str name: Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+        :param _builtins.str name: name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
                
                References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
                
@@ -3529,7 +3897,7 @@ class DeviceRequestPatch(dict):
     @pulumi.getter
     def exactly(self) -> Optional['outputs.ExactDeviceRequestPatch']:
         """
-        Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+        exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
 
         One of Exactly or FirstAvailable must be set.
         """
@@ -3539,7 +3907,7 @@ class DeviceRequestPatch(dict):
     @pulumi.getter(name="firstAvailable")
     def first_available(self) -> Optional[Sequence['outputs.DeviceSubRequestPatch']]:
         """
-        FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+        firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
 
         DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
         """
@@ -3549,7 +3917,7 @@ class DeviceRequestPatch(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+        name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
 
         References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
 
@@ -3568,7 +3936,7 @@ class DeviceSelector(dict):
         """
         DeviceSelector must have exactly one field set.
 
-        :param 'CELDeviceSelectorArgs' cel: CEL contains a CEL expression for selecting a device.
+        :param 'CELDeviceSelectorArgs' cel: cel contains a CEL expression for selecting a device.
         """
         if cel is not None:
             pulumi.set(__self__, "cel", cel)
@@ -3577,7 +3945,7 @@ class DeviceSelector(dict):
     @pulumi.getter
     def cel(self) -> Optional['outputs.CELDeviceSelector']:
         """
-        CEL contains a CEL expression for selecting a device.
+        cel contains a CEL expression for selecting a device.
         """
         return pulumi.get(self, "cel")
 
@@ -3592,7 +3960,7 @@ class DeviceSelectorPatch(dict):
         """
         DeviceSelector must have exactly one field set.
 
-        :param 'CELDeviceSelectorPatchArgs' cel: CEL contains a CEL expression for selecting a device.
+        :param 'CELDeviceSelectorPatchArgs' cel: cel contains a CEL expression for selecting a device.
         """
         if cel is not None:
             pulumi.set(__self__, "cel", cel)
@@ -3601,7 +3969,7 @@ class DeviceSelectorPatch(dict):
     @pulumi.getter
     def cel(self) -> Optional['outputs.CELDeviceSelectorPatch']:
         """
-        CEL contains a CEL expression for selecting a device.
+        cel contains a CEL expression for selecting a device.
         """
         return pulumi.get(self, "cel")
 
@@ -3648,15 +4016,15 @@ class DeviceSubRequest(dict):
 
         DeviceSubRequest is similar to ExactDeviceRequest, but doesn't expose the AdminAccess field as that one is only supported when requesting a specific device.
 
-        :param _builtins.str device_class_name: DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+        :param _builtins.str device_class_name: deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
                
                A class is required. Which classes are available depends on the cluster.
                
                Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
-        :param _builtins.str name: Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+        :param _builtins.str name: name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
                
                Must be a DNS label.
-        :param _builtins.str allocation_mode: AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+        :param _builtins.str allocation_mode: allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
                
                - ExactCount: This request is for a specific number of devices.
                This is the default. The exact number is provided in the
@@ -3669,13 +4037,13 @@ class DeviceSubRequest(dict):
                If AllocationMode is not specified, the default mode is ExactCount. If the mode is ExactCount and count is not specified, the default count is one. Any other subrequests must specify this field.
                
                More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
-        :param 'CapacityRequirementsArgs' capacity: Capacity define resource requirements against each capacity.
+        :param 'CapacityRequirementsArgs' capacity: capacity define resource requirements against each capacity.
                
                If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
                
                Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
-        :param _builtins.int count: Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
-        :param Sequence['DeviceDerivedAttributeArgs'] derived_attributes: DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+        :param _builtins.int count: count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+        :param Sequence['DeviceDerivedAttributeArgs'] derived_attributes: derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
                
                Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
                
@@ -3684,8 +4052,8 @@ class DeviceSubRequest(dict):
                The maximum number of derived attributes is 32.
                
                This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-        :param Sequence['DeviceSelectorArgs'] selectors: Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
-        :param Sequence['DeviceTolerationArgs'] tolerations: If specified, the request's tolerations.
+        :param Sequence['DeviceSelectorArgs'] selectors: selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+        :param Sequence['DeviceTolerationArgs'] tolerations: tolerations if specified, the request's tolerations.
                
                Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
                
@@ -3714,7 +4082,7 @@ class DeviceSubRequest(dict):
     @pulumi.getter(name="deviceClassName")
     def device_class_name(self) -> _builtins.str:
         """
-        DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+        deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
 
         A class is required. Which classes are available depends on the cluster.
 
@@ -3726,7 +4094,7 @@ class DeviceSubRequest(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+        name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
 
         Must be a DNS label.
         """
@@ -3736,7 +4104,7 @@ class DeviceSubRequest(dict):
     @pulumi.getter(name="allocationMode")
     def allocation_mode(self) -> Optional[_builtins.str]:
         """
-        AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+        allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
 
         - ExactCount: This request is for a specific number of devices.
         This is the default. The exact number is provided in the
@@ -3756,7 +4124,7 @@ class DeviceSubRequest(dict):
     @pulumi.getter
     def capacity(self) -> Optional['outputs.CapacityRequirements']:
         """
-        Capacity define resource requirements against each capacity.
+        capacity define resource requirements against each capacity.
 
         If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 
@@ -3768,7 +4136,7 @@ class DeviceSubRequest(dict):
     @pulumi.getter
     def count(self) -> Optional[_builtins.int]:
         """
-        Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+        count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
         """
         return pulumi.get(self, "count")
 
@@ -3776,7 +4144,7 @@ class DeviceSubRequest(dict):
     @pulumi.getter(name="derivedAttributes")
     def derived_attributes(self) -> Optional[Sequence['outputs.DeviceDerivedAttribute']]:
         """
-        DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+        derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 
         Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 
@@ -3792,7 +4160,7 @@ class DeviceSubRequest(dict):
     @pulumi.getter
     def selectors(self) -> Optional[Sequence['outputs.DeviceSelector']]:
         """
-        Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+        selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
         """
         return pulumi.get(self, "selectors")
 
@@ -3800,7 +4168,7 @@ class DeviceSubRequest(dict):
     @pulumi.getter
     def tolerations(self) -> Optional[Sequence['outputs.DeviceToleration']]:
         """
-        If specified, the request's tolerations.
+        tolerations if specified, the request's tolerations.
 
         Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 
@@ -3855,7 +4223,7 @@ class DeviceSubRequestPatch(dict):
 
         DeviceSubRequest is similar to ExactDeviceRequest, but doesn't expose the AdminAccess field as that one is only supported when requesting a specific device.
 
-        :param _builtins.str allocation_mode: AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+        :param _builtins.str allocation_mode: allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
                
                - ExactCount: This request is for a specific number of devices.
                This is the default. The exact number is provided in the
@@ -3868,13 +4236,13 @@ class DeviceSubRequestPatch(dict):
                If AllocationMode is not specified, the default mode is ExactCount. If the mode is ExactCount and count is not specified, the default count is one. Any other subrequests must specify this field.
                
                More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
-        :param 'CapacityRequirementsPatchArgs' capacity: Capacity define resource requirements against each capacity.
+        :param 'CapacityRequirementsPatchArgs' capacity: capacity define resource requirements against each capacity.
                
                If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
                
                Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
-        :param _builtins.int count: Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
-        :param Sequence['DeviceDerivedAttributePatchArgs'] derived_attributes: DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+        :param _builtins.int count: count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+        :param Sequence['DeviceDerivedAttributePatchArgs'] derived_attributes: derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
                
                Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
                
@@ -3883,16 +4251,16 @@ class DeviceSubRequestPatch(dict):
                The maximum number of derived attributes is 32.
                
                This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-        :param _builtins.str device_class_name: DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+        :param _builtins.str device_class_name: deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
                
                A class is required. Which classes are available depends on the cluster.
                
                Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
-        :param _builtins.str name: Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+        :param _builtins.str name: name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
                
                Must be a DNS label.
-        :param Sequence['DeviceSelectorPatchArgs'] selectors: Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
-        :param Sequence['DeviceTolerationPatchArgs'] tolerations: If specified, the request's tolerations.
+        :param Sequence['DeviceSelectorPatchArgs'] selectors: selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+        :param Sequence['DeviceTolerationPatchArgs'] tolerations: tolerations if specified, the request's tolerations.
                
                Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
                
@@ -3923,7 +4291,7 @@ class DeviceSubRequestPatch(dict):
     @pulumi.getter(name="allocationMode")
     def allocation_mode(self) -> Optional[_builtins.str]:
         """
-        AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+        allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
 
         - ExactCount: This request is for a specific number of devices.
         This is the default. The exact number is provided in the
@@ -3943,7 +4311,7 @@ class DeviceSubRequestPatch(dict):
     @pulumi.getter
     def capacity(self) -> Optional['outputs.CapacityRequirementsPatch']:
         """
-        Capacity define resource requirements against each capacity.
+        capacity define resource requirements against each capacity.
 
         If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 
@@ -3955,7 +4323,7 @@ class DeviceSubRequestPatch(dict):
     @pulumi.getter
     def count(self) -> Optional[_builtins.int]:
         """
-        Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+        count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
         """
         return pulumi.get(self, "count")
 
@@ -3963,7 +4331,7 @@ class DeviceSubRequestPatch(dict):
     @pulumi.getter(name="derivedAttributes")
     def derived_attributes(self) -> Optional[Sequence['outputs.DeviceDerivedAttributePatch']]:
         """
-        DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+        derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 
         Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 
@@ -3979,7 +4347,7 @@ class DeviceSubRequestPatch(dict):
     @pulumi.getter(name="deviceClassName")
     def device_class_name(self) -> Optional[_builtins.str]:
         """
-        DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+        deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
 
         A class is required. Which classes are available depends on the cluster.
 
@@ -3991,7 +4359,7 @@ class DeviceSubRequestPatch(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+        name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
 
         Must be a DNS label.
         """
@@ -4001,7 +4369,7 @@ class DeviceSubRequestPatch(dict):
     @pulumi.getter
     def selectors(self) -> Optional[Sequence['outputs.DeviceSelectorPatch']]:
         """
-        Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+        selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
         """
         return pulumi.get(self, "selectors")
 
@@ -4009,7 +4377,7 @@ class DeviceSubRequestPatch(dict):
     @pulumi.getter
     def tolerations(self) -> Optional[Sequence['outputs.DeviceTolerationPatch']]:
         """
-        If specified, the request's tolerations.
+        tolerations if specified, the request's tolerations.
 
         Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 
@@ -4052,14 +4420,14 @@ class DeviceTaint(dict):
         """
         The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 
-        :param _builtins.str effect: The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+        :param _builtins.str effect: effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
                
                Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
-        :param _builtins.str key: The taint key to be applied to a device. Must be a label name.
-        :param _builtins.str time_added: TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+        :param _builtins.str key: key is the taint key to be applied to a device. Must be a label name.
+        :param _builtins.str time_added: timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
                
                In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
-        :param _builtins.str value: The taint value corresponding to the taint key. Must be a label value.
+        :param _builtins.str value: value is the taint value corresponding to the taint key. Must be a label value.
         """
         pulumi.set(__self__, "effect", effect)
         pulumi.set(__self__, "key", key)
@@ -4072,7 +4440,7 @@ class DeviceTaint(dict):
     @pulumi.getter
     def effect(self) -> _builtins.str:
         """
-        The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+        effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 
         Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
         """
@@ -4082,7 +4450,7 @@ class DeviceTaint(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The taint key to be applied to a device. Must be a label name.
+        key is the taint key to be applied to a device. Must be a label name.
         """
         return pulumi.get(self, "key")
 
@@ -4090,7 +4458,7 @@ class DeviceTaint(dict):
     @pulumi.getter(name="timeAdded")
     def time_added(self) -> Optional[_builtins.str]:
         """
-        TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+        timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 
         In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
         """
@@ -4100,7 +4468,7 @@ class DeviceTaint(dict):
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
         """
-        The taint value corresponding to the taint key. Must be a label value.
+        value is the taint value corresponding to the taint key. Must be a label value.
         """
         return pulumi.get(self, "value")
 
@@ -4135,14 +4503,14 @@ class DeviceTaintPatch(dict):
         """
         The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
 
-        :param _builtins.str effect: The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+        :param _builtins.str effect: effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
                
                Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
-        :param _builtins.str key: The taint key to be applied to a device. Must be a label name.
-        :param _builtins.str time_added: TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+        :param _builtins.str key: key is the taint key to be applied to a device. Must be a label name.
+        :param _builtins.str time_added: timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
                
                In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
-        :param _builtins.str value: The taint value corresponding to the taint key. Must be a label value.
+        :param _builtins.str value: value is the taint value corresponding to the taint key. Must be a label value.
         """
         if effect is not None:
             pulumi.set(__self__, "effect", effect)
@@ -4157,7 +4525,7 @@ class DeviceTaintPatch(dict):
     @pulumi.getter
     def effect(self) -> Optional[_builtins.str]:
         """
-        The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+        effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
 
         Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
         """
@@ -4167,7 +4535,7 @@ class DeviceTaintPatch(dict):
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
-        The taint key to be applied to a device. Must be a label name.
+        key is the taint key to be applied to a device. Must be a label name.
         """
         return pulumi.get(self, "key")
 
@@ -4175,7 +4543,7 @@ class DeviceTaintPatch(dict):
     @pulumi.getter(name="timeAdded")
     def time_added(self) -> Optional[_builtins.str]:
         """
-        TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+        timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
 
         In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
         """
@@ -4185,7 +4553,7 @@ class DeviceTaintPatch(dict):
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
         """
-        The taint value corresponding to the taint key. Must be a label value.
+        value is the taint value corresponding to the taint key. Must be a label value.
         """
         return pulumi.get(self, "value")
 
@@ -4221,13 +4589,13 @@ class DeviceTaintRule(dict):
         """
         DeviceTaintRule adds one taint to all devices which match the selector. This has the same effect as if the taint was specified directly in the ResourceSlice by the DRA driver.
 
-        :param 'DeviceTaintRuleSpecArgs' spec: Spec specifies the selector and one taint.
+        :param 'DeviceTaintRuleSpecArgs' spec: spec specifies the selector and one taint.
                
                Changing the spec automatically increments the metadata.generation number.
         :param Literal['resource.k8s.io/v1beta2'] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param Literal['DeviceTaintRule'] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param '_meta.v1.ObjectMetaArgs' metadata: Standard object metadata
-        :param 'DeviceTaintRuleStatusArgs' status: Status provides information about what was requested in the spec.
+        :param '_meta.v1.ObjectMetaArgs' metadata: metadata is the standard object metadata.
+        :param 'DeviceTaintRuleStatusArgs' status: status provides information about what was requested in the spec.
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -4243,7 +4611,7 @@ class DeviceTaintRule(dict):
     @pulumi.getter
     def spec(self) -> 'outputs.DeviceTaintRuleSpec':
         """
-        Spec specifies the selector and one taint.
+        spec specifies the selector and one taint.
 
         Changing the spec automatically increments the metadata.generation number.
         """
@@ -4269,7 +4637,7 @@ class DeviceTaintRule(dict):
     @pulumi.getter
     def metadata(self) -> Optional['_meta.v1.outputs.ObjectMeta']:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -4277,7 +4645,7 @@ class DeviceTaintRule(dict):
     @pulumi.getter
     def status(self) -> Optional['outputs.DeviceTaintRuleStatus']:
         """
-        Status provides information about what was requested in the spec.
+        status provides information about what was requested in the spec.
         """
         return pulumi.get(self, "status")
 
@@ -4310,8 +4678,8 @@ class DeviceTaintRuleSpec(dict):
         """
         DeviceTaintRuleSpec specifies the selector and one taint.
 
-        :param 'DeviceTaintArgs' taint: The taint that gets applied to matching devices.
-        :param 'DeviceTaintSelectorArgs' device_selector: DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+        :param 'DeviceTaintArgs' taint: taint is the taint that gets applied to matching devices.
+        :param 'DeviceTaintSelectorArgs' device_selector: deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
         """
         pulumi.set(__self__, "taint", taint)
         if device_selector is not None:
@@ -4321,7 +4689,7 @@ class DeviceTaintRuleSpec(dict):
     @pulumi.getter
     def taint(self) -> 'outputs.DeviceTaint':
         """
-        The taint that gets applied to matching devices.
+        taint is the taint that gets applied to matching devices.
         """
         return pulumi.get(self, "taint")
 
@@ -4329,7 +4697,7 @@ class DeviceTaintRuleSpec(dict):
     @pulumi.getter(name="deviceSelector")
     def device_selector(self) -> Optional['outputs.DeviceTaintSelector']:
         """
-        DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+        deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
         """
         return pulumi.get(self, "device_selector")
 
@@ -4362,8 +4730,8 @@ class DeviceTaintRuleSpecPatch(dict):
         """
         DeviceTaintRuleSpec specifies the selector and one taint.
 
-        :param 'DeviceTaintSelectorPatchArgs' device_selector: DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
-        :param 'DeviceTaintPatchArgs' taint: The taint that gets applied to matching devices.
+        :param 'DeviceTaintSelectorPatchArgs' device_selector: deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+        :param 'DeviceTaintPatchArgs' taint: taint is the taint that gets applied to matching devices.
         """
         if device_selector is not None:
             pulumi.set(__self__, "device_selector", device_selector)
@@ -4374,7 +4742,7 @@ class DeviceTaintRuleSpecPatch(dict):
     @pulumi.getter(name="deviceSelector")
     def device_selector(self) -> Optional['outputs.DeviceTaintSelectorPatch']:
         """
-        DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+        deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
         """
         return pulumi.get(self, "device_selector")
 
@@ -4382,7 +4750,7 @@ class DeviceTaintRuleSpecPatch(dict):
     @pulumi.getter
     def taint(self) -> Optional['outputs.DeviceTaintPatch']:
         """
-        The taint that gets applied to matching devices.
+        taint is the taint that gets applied to matching devices.
         """
         return pulumi.get(self, "taint")
 
@@ -4397,7 +4765,7 @@ class DeviceTaintRuleStatus(dict):
         """
         DeviceTaintRuleStatus provides information about an on-going pod eviction.
 
-        :param Sequence['_meta.v1.ConditionArgs'] conditions: Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+        :param Sequence['_meta.v1.ConditionArgs'] conditions: conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
                
                The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
                  (includes the effects which don't cause eviction).
@@ -4415,7 +4783,7 @@ class DeviceTaintRuleStatus(dict):
     @pulumi.getter
     def conditions(self) -> Optional[Sequence['_meta.v1.outputs.Condition']]:
         """
-        Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+        conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 
         The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
           (includes the effects which don't cause eviction).
@@ -4439,7 +4807,7 @@ class DeviceTaintRuleStatusPatch(dict):
         """
         DeviceTaintRuleStatus provides information about an on-going pod eviction.
 
-        :param Sequence['_meta.v1.ConditionPatchArgs'] conditions: Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+        :param Sequence['_meta.v1.ConditionPatchArgs'] conditions: conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
                
                The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
                  (includes the effects which don't cause eviction).
@@ -4457,7 +4825,7 @@ class DeviceTaintRuleStatusPatch(dict):
     @pulumi.getter
     def conditions(self) -> Optional[Sequence['_meta.v1.outputs.ConditionPatch']]:
         """
-        Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+        conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
 
         The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
           (includes the effects which don't cause eviction).
@@ -4477,20 +4845,26 @@ class DeviceTaintSelector(dict):
     DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
     """
     def __init__(__self__, *,
+                 all: Optional[_builtins.bool] = None,
                  device: Optional[_builtins.str] = None,
                  driver: Optional[_builtins.str] = None,
                  pool: Optional[_builtins.str] = None):
         """
         DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 
-        :param _builtins.str device: If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+        :param _builtins.bool all: all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+               
+               Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+        :param _builtins.str device: device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
                
                Setting also driver and pool may be required to avoid ambiguity, but is not required.
-        :param _builtins.str driver: If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
-        :param _builtins.str pool: If pool is set, only devices in that pool are selected.
+        :param _builtins.str driver: driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+        :param _builtins.str pool: pool is the pool name. If pool is set, only devices in that pool are selected.
                
                Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
         """
+        if all is not None:
+            pulumi.set(__self__, "all", all)
         if device is not None:
             pulumi.set(__self__, "device", device)
         if driver is not None:
@@ -4500,9 +4874,19 @@ class DeviceTaintSelector(dict):
 
     @_builtins.property
     @pulumi.getter
+    def all(self) -> Optional[_builtins.bool]:
+        """
+        all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+
+        Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+        """
+        return pulumi.get(self, "all")
+
+    @_builtins.property
+    @pulumi.getter
     def device(self) -> Optional[_builtins.str]:
         """
-        If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+        device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 
         Setting also driver and pool may be required to avoid ambiguity, but is not required.
         """
@@ -4512,7 +4896,7 @@ class DeviceTaintSelector(dict):
     @pulumi.getter
     def driver(self) -> Optional[_builtins.str]:
         """
-        If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+        driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
         """
         return pulumi.get(self, "driver")
 
@@ -4520,7 +4904,7 @@ class DeviceTaintSelector(dict):
     @pulumi.getter
     def pool(self) -> Optional[_builtins.str]:
         """
-        If pool is set, only devices in that pool are selected.
+        pool is the pool name. If pool is set, only devices in that pool are selected.
 
         Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
         """
@@ -4533,20 +4917,26 @@ class DeviceTaintSelectorPatch(dict):
     DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
     """
     def __init__(__self__, *,
+                 all: Optional[_builtins.bool] = None,
                  device: Optional[_builtins.str] = None,
                  driver: Optional[_builtins.str] = None,
                  pool: Optional[_builtins.str] = None):
         """
         DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched.
 
-        :param _builtins.str device: If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+        :param _builtins.bool all: all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+               
+               Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+        :param _builtins.str device: device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
                
                Setting also driver and pool may be required to avoid ambiguity, but is not required.
-        :param _builtins.str driver: If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
-        :param _builtins.str pool: If pool is set, only devices in that pool are selected.
+        :param _builtins.str driver: driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+        :param _builtins.str pool: pool is the pool name. If pool is set, only devices in that pool are selected.
                
                Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
         """
+        if all is not None:
+            pulumi.set(__self__, "all", all)
         if device is not None:
             pulumi.set(__self__, "device", device)
         if driver is not None:
@@ -4556,9 +4946,19 @@ class DeviceTaintSelectorPatch(dict):
 
     @_builtins.property
     @pulumi.getter
+    def all(self) -> Optional[_builtins.bool]:
+        """
+        all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+
+        Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+        """
+        return pulumi.get(self, "all")
+
+    @_builtins.property
+    @pulumi.getter
     def device(self) -> Optional[_builtins.str]:
         """
-        If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+        device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
 
         Setting also driver and pool may be required to avoid ambiguity, but is not required.
         """
@@ -4568,7 +4968,7 @@ class DeviceTaintSelectorPatch(dict):
     @pulumi.getter
     def driver(self) -> Optional[_builtins.str]:
         """
-        If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+        driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
         """
         return pulumi.get(self, "driver")
 
@@ -4576,7 +4976,7 @@ class DeviceTaintSelectorPatch(dict):
     @pulumi.getter
     def pool(self) -> Optional[_builtins.str]:
         """
-        If pool is set, only devices in that pool are selected.
+        pool is the pool name. If pool is set, only devices in that pool are selected.
 
         Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
         """
@@ -4614,11 +5014,11 @@ class DeviceToleration(dict):
         """
         The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple <key,value,effect> using the matching operator <operator>.
 
-        :param _builtins.str effect: Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
-        :param _builtins.str key: Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
-        :param _builtins.str operator: Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
-        :param _builtins.int toleration_seconds: TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
-        :param _builtins.str value: Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+        :param _builtins.str effect: effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+        :param _builtins.str key: key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+        :param _builtins.str operator: operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+        :param _builtins.int toleration_seconds: tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+        :param _builtins.str value: value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
         """
         if effect is not None:
             pulumi.set(__self__, "effect", effect)
@@ -4635,7 +5035,7 @@ class DeviceToleration(dict):
     @pulumi.getter
     def effect(self) -> Optional[_builtins.str]:
         """
-        Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+        effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
         """
         return pulumi.get(self, "effect")
 
@@ -4643,7 +5043,7 @@ class DeviceToleration(dict):
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
-        Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+        key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
         """
         return pulumi.get(self, "key")
 
@@ -4651,7 +5051,7 @@ class DeviceToleration(dict):
     @pulumi.getter
     def operator(self) -> Optional[_builtins.str]:
         """
-        Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+        operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
         """
         return pulumi.get(self, "operator")
 
@@ -4659,7 +5059,7 @@ class DeviceToleration(dict):
     @pulumi.getter(name="tolerationSeconds")
     def toleration_seconds(self) -> Optional[_builtins.int]:
         """
-        TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+        tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
         """
         return pulumi.get(self, "toleration_seconds")
 
@@ -4667,7 +5067,7 @@ class DeviceToleration(dict):
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
         """
-        Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+        value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
         """
         return pulumi.get(self, "value")
 
@@ -4703,11 +5103,11 @@ class DeviceTolerationPatch(dict):
         """
         The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple <key,value,effect> using the matching operator <operator>.
 
-        :param _builtins.str effect: Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
-        :param _builtins.str key: Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
-        :param _builtins.str operator: Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
-        :param _builtins.int toleration_seconds: TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
-        :param _builtins.str value: Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+        :param _builtins.str effect: effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+        :param _builtins.str key: key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+        :param _builtins.str operator: operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+        :param _builtins.int toleration_seconds: tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+        :param _builtins.str value: value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
         """
         if effect is not None:
             pulumi.set(__self__, "effect", effect)
@@ -4724,7 +5124,7 @@ class DeviceTolerationPatch(dict):
     @pulumi.getter
     def effect(self) -> Optional[_builtins.str]:
         """
-        Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+        effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
         """
         return pulumi.get(self, "effect")
 
@@ -4732,7 +5132,7 @@ class DeviceTolerationPatch(dict):
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
-        Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+        key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
         """
         return pulumi.get(self, "key")
 
@@ -4740,7 +5140,7 @@ class DeviceTolerationPatch(dict):
     @pulumi.getter
     def operator(self) -> Optional[_builtins.str]:
         """
-        Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+        operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
         """
         return pulumi.get(self, "operator")
 
@@ -4748,7 +5148,7 @@ class DeviceTolerationPatch(dict):
     @pulumi.getter(name="tolerationSeconds")
     def toleration_seconds(self) -> Optional[_builtins.int]:
         """
-        TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+        tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
         """
         return pulumi.get(self, "toleration_seconds")
 
@@ -4756,7 +5156,7 @@ class DeviceTolerationPatch(dict):
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
         """
-        Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+        value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
         """
         return pulumi.get(self, "value")
 
@@ -4801,15 +5201,15 @@ class ExactDeviceRequest(dict):
         """
         ExactDeviceRequest is a request for one or more identical devices.
 
-        :param _builtins.str device_class_name: DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+        :param _builtins.str device_class_name: deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
                
                A DeviceClassName is required.
                
                Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
-        :param _builtins.bool admin_access: AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+        :param _builtins.bool admin_access: adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
                
                This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
-        :param _builtins.str allocation_mode: AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+        :param _builtins.str allocation_mode: allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
                
                - ExactCount: This request is for a specific number of devices.
                This is the default. The exact number is provided in the
@@ -4823,13 +5223,13 @@ class ExactDeviceRequest(dict):
                If AllocationMode is not specified, the default mode is ExactCount. If the mode is ExactCount and count is not specified, the default count is one. Any other requests must specify this field.
                
                More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
-        :param 'CapacityRequirementsArgs' capacity: Capacity define resource requirements against each capacity.
+        :param 'CapacityRequirementsArgs' capacity: capacity define resource requirements against each capacity.
                
                If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
                
                Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
-        :param _builtins.int count: Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
-        :param Sequence['DeviceDerivedAttributeArgs'] derived_attributes: DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+        :param _builtins.int count: count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+        :param Sequence['DeviceDerivedAttributeArgs'] derived_attributes: derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
                
                Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
                
@@ -4838,8 +5238,8 @@ class ExactDeviceRequest(dict):
                The maximum number of derived attributes is 32.
                
                This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-        :param Sequence['DeviceSelectorArgs'] selectors: Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
-        :param Sequence['DeviceTolerationArgs'] tolerations: If specified, the request's tolerations.
+        :param Sequence['DeviceSelectorArgs'] selectors: selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+        :param Sequence['DeviceTolerationArgs'] tolerations: tolerations if specified, the request's tolerations.
                
                Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
                
@@ -4869,7 +5269,7 @@ class ExactDeviceRequest(dict):
     @pulumi.getter(name="deviceClassName")
     def device_class_name(self) -> _builtins.str:
         """
-        DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+        deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
 
         A DeviceClassName is required.
 
@@ -4881,7 +5281,7 @@ class ExactDeviceRequest(dict):
     @pulumi.getter(name="adminAccess")
     def admin_access(self) -> Optional[_builtins.bool]:
         """
-        AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+        adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
 
         This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
         """
@@ -4891,7 +5291,7 @@ class ExactDeviceRequest(dict):
     @pulumi.getter(name="allocationMode")
     def allocation_mode(self) -> Optional[_builtins.str]:
         """
-        AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+        allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
 
         - ExactCount: This request is for a specific number of devices.
         This is the default. The exact number is provided in the
@@ -4912,7 +5312,7 @@ class ExactDeviceRequest(dict):
     @pulumi.getter
     def capacity(self) -> Optional['outputs.CapacityRequirements']:
         """
-        Capacity define resource requirements against each capacity.
+        capacity define resource requirements against each capacity.
 
         If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 
@@ -4924,7 +5324,7 @@ class ExactDeviceRequest(dict):
     @pulumi.getter
     def count(self) -> Optional[_builtins.int]:
         """
-        Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+        count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
         """
         return pulumi.get(self, "count")
 
@@ -4932,7 +5332,7 @@ class ExactDeviceRequest(dict):
     @pulumi.getter(name="derivedAttributes")
     def derived_attributes(self) -> Optional[Sequence['outputs.DeviceDerivedAttribute']]:
         """
-        DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+        derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 
         Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 
@@ -4948,7 +5348,7 @@ class ExactDeviceRequest(dict):
     @pulumi.getter
     def selectors(self) -> Optional[Sequence['outputs.DeviceSelector']]:
         """
-        Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+        selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
         """
         return pulumi.get(self, "selectors")
 
@@ -4956,7 +5356,7 @@ class ExactDeviceRequest(dict):
     @pulumi.getter
     def tolerations(self) -> Optional[Sequence['outputs.DeviceToleration']]:
         """
-        If specified, the request's tolerations.
+        tolerations if specified, the request's tolerations.
 
         Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 
@@ -5009,10 +5409,10 @@ class ExactDeviceRequestPatch(dict):
         """
         ExactDeviceRequest is a request for one or more identical devices.
 
-        :param _builtins.bool admin_access: AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+        :param _builtins.bool admin_access: adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
                
                This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
-        :param _builtins.str allocation_mode: AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+        :param _builtins.str allocation_mode: allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
                
                - ExactCount: This request is for a specific number of devices.
                This is the default. The exact number is provided in the
@@ -5026,13 +5426,13 @@ class ExactDeviceRequestPatch(dict):
                If AllocationMode is not specified, the default mode is ExactCount. If the mode is ExactCount and count is not specified, the default count is one. Any other requests must specify this field.
                
                More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
-        :param 'CapacityRequirementsPatchArgs' capacity: Capacity define resource requirements against each capacity.
+        :param 'CapacityRequirementsPatchArgs' capacity: capacity define resource requirements against each capacity.
                
                If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
                
                Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
-        :param _builtins.int count: Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
-        :param Sequence['DeviceDerivedAttributePatchArgs'] derived_attributes: DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+        :param _builtins.int count: count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+        :param Sequence['DeviceDerivedAttributePatchArgs'] derived_attributes: derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
                
                Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
                
@@ -5041,13 +5441,13 @@ class ExactDeviceRequestPatch(dict):
                The maximum number of derived attributes is 32.
                
                This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-        :param _builtins.str device_class_name: DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+        :param _builtins.str device_class_name: deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
                
                A DeviceClassName is required.
                
                Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
-        :param Sequence['DeviceSelectorPatchArgs'] selectors: Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
-        :param Sequence['DeviceTolerationPatchArgs'] tolerations: If specified, the request's tolerations.
+        :param Sequence['DeviceSelectorPatchArgs'] selectors: selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+        :param Sequence['DeviceTolerationPatchArgs'] tolerations: tolerations if specified, the request's tolerations.
                
                Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
                
@@ -5078,7 +5478,7 @@ class ExactDeviceRequestPatch(dict):
     @pulumi.getter(name="adminAccess")
     def admin_access(self) -> Optional[_builtins.bool]:
         """
-        AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+        adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
 
         This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
         """
@@ -5088,7 +5488,7 @@ class ExactDeviceRequestPatch(dict):
     @pulumi.getter(name="allocationMode")
     def allocation_mode(self) -> Optional[_builtins.str]:
         """
-        AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+        allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
 
         - ExactCount: This request is for a specific number of devices.
         This is the default. The exact number is provided in the
@@ -5109,7 +5509,7 @@ class ExactDeviceRequestPatch(dict):
     @pulumi.getter
     def capacity(self) -> Optional['outputs.CapacityRequirementsPatch']:
         """
-        Capacity define resource requirements against each capacity.
+        capacity define resource requirements against each capacity.
 
         If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
 
@@ -5121,7 +5521,7 @@ class ExactDeviceRequestPatch(dict):
     @pulumi.getter
     def count(self) -> Optional[_builtins.int]:
         """
-        Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+        count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
         """
         return pulumi.get(self, "count")
 
@@ -5129,7 +5529,7 @@ class ExactDeviceRequestPatch(dict):
     @pulumi.getter(name="derivedAttributes")
     def derived_attributes(self) -> Optional[Sequence['outputs.DeviceDerivedAttributePatch']]:
         """
-        DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+        derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
 
         Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
 
@@ -5145,7 +5545,7 @@ class ExactDeviceRequestPatch(dict):
     @pulumi.getter(name="deviceClassName")
     def device_class_name(self) -> Optional[_builtins.str]:
         """
-        DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+        deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
 
         A DeviceClassName is required.
 
@@ -5157,7 +5557,7 @@ class ExactDeviceRequestPatch(dict):
     @pulumi.getter
     def selectors(self) -> Optional[Sequence['outputs.DeviceSelectorPatch']]:
         """
-        Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+        selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
         """
         return pulumi.get(self, "selectors")
 
@@ -5165,7 +5565,7 @@ class ExactDeviceRequestPatch(dict):
     @pulumi.getter
     def tolerations(self) -> Optional[Sequence['outputs.DeviceTolerationPatch']]:
         """
-        If specified, the request's tolerations.
+        tolerations if specified, the request's tolerations.
 
         Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
 
@@ -5176,6 +5576,70 @@ class ExactDeviceRequestPatch(dict):
         This is a beta field and requires enabling the DRADeviceTaints feature gate.
         """
         return pulumi.get(self, "tolerations")
+
+
+@pulumi.output_type
+class ExtendedResourceRequest(dict):
+    """
+    ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+    """
+    def __init__(__self__, *,
+                 capacity: Optional['outputs.CapacityRequirements'] = None):
+        """
+        ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+
+        :param 'CapacityRequirementsArgs' capacity: capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+               
+               The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+               
+               The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+        """
+        if capacity is not None:
+            pulumi.set(__self__, "capacity", capacity)
+
+    @_builtins.property
+    @pulumi.getter
+    def capacity(self) -> Optional['outputs.CapacityRequirements']:
+        """
+        capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+
+        The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+
+        The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+        """
+        return pulumi.get(self, "capacity")
+
+
+@pulumi.output_type
+class ExtendedResourceRequestPatch(dict):
+    """
+    ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+    """
+    def __init__(__self__, *,
+                 capacity: Optional['outputs.CapacityRequirementsPatch'] = None):
+        """
+        ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+
+        :param 'CapacityRequirementsPatchArgs' capacity: capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+               
+               The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+               
+               The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+        """
+        if capacity is not None:
+            pulumi.set(__self__, "capacity", capacity)
+
+    @_builtins.property
+    @pulumi.getter
+    def capacity(self) -> Optional['outputs.CapacityRequirementsPatch']:
+        """
+        capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+
+        The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+
+        The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+        """
+        return pulumi.get(self, "capacity")
 
 
 @pulumi.output_type
@@ -5209,13 +5673,13 @@ class NetworkDeviceData(dict):
         """
         NetworkDeviceData provides network-related details for the allocated device. This information may be filled by drivers or other components to configure or identify the device within a network context.
 
-        :param _builtins.str hardware_address: HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+        :param _builtins.str hardware_address: hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
                
                Must not be longer than 128 bytes.
-        :param _builtins.str interface_name: InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+        :param _builtins.str interface_name: interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
                
                Must not be longer than 256 bytes.
-        :param Sequence[_builtins.str] ips: IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+        :param Sequence[_builtins.str] ips: ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
         """
         if hardware_address is not None:
             pulumi.set(__self__, "hardware_address", hardware_address)
@@ -5228,7 +5692,7 @@ class NetworkDeviceData(dict):
     @pulumi.getter(name="hardwareAddress")
     def hardware_address(self) -> Optional[_builtins.str]:
         """
-        HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+        hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 
         Must not be longer than 128 bytes.
         """
@@ -5238,7 +5702,7 @@ class NetworkDeviceData(dict):
     @pulumi.getter(name="interfaceName")
     def interface_name(self) -> Optional[_builtins.str]:
         """
-        InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+        interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 
         Must not be longer than 256 bytes.
         """
@@ -5248,7 +5712,7 @@ class NetworkDeviceData(dict):
     @pulumi.getter
     def ips(self) -> Optional[Sequence[_builtins.str]]:
         """
-        IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+        ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
         """
         return pulumi.get(self, "ips")
 
@@ -5284,13 +5748,13 @@ class NetworkDeviceDataPatch(dict):
         """
         NetworkDeviceData provides network-related details for the allocated device. This information may be filled by drivers or other components to configure or identify the device within a network context.
 
-        :param _builtins.str hardware_address: HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+        :param _builtins.str hardware_address: hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
                
                Must not be longer than 128 bytes.
-        :param _builtins.str interface_name: InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+        :param _builtins.str interface_name: interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
                
                Must not be longer than 256 bytes.
-        :param Sequence[_builtins.str] ips: IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+        :param Sequence[_builtins.str] ips: ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
         """
         if hardware_address is not None:
             pulumi.set(__self__, "hardware_address", hardware_address)
@@ -5303,7 +5767,7 @@ class NetworkDeviceDataPatch(dict):
     @pulumi.getter(name="hardwareAddress")
     def hardware_address(self) -> Optional[_builtins.str]:
         """
-        HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
+        hardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 
         Must not be longer than 128 bytes.
         """
@@ -5313,7 +5777,7 @@ class NetworkDeviceDataPatch(dict):
     @pulumi.getter(name="interfaceName")
     def interface_name(self) -> Optional[_builtins.str]:
         """
-        InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
+        interfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 
         Must not be longer than 256 bytes.
         """
@@ -5323,7 +5787,7 @@ class NetworkDeviceDataPatch(dict):
     @pulumi.getter
     def ips(self) -> Optional[Sequence[_builtins.str]]:
         """
-        IPs lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
+        ips lists the network addresses assigned to the device's network interface. This can include both IPv4 and IPv6 addresses. The IPs are in the CIDR notation, which includes both the address and the associated subnet mask. e.g.: "192.0.2.5/24" for IPv4 and "2001:db8::5/64" for IPv6.
         """
         return pulumi.get(self, "ips")
 
@@ -5331,7 +5795,7 @@ class NetworkDeviceDataPatch(dict):
 @pulumi.output_type
 class NodeAllocatableMapping(dict):
     """
-    NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+    NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod's `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -5359,11 +5823,15 @@ class NodeAllocatableMapping(dict):
                  capacity_multiplier: Optional[_builtins.str] = None,
                  device_multiplier: Optional[_builtins.str] = None):
         """
-        NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+        NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod's `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
 
-        :param _builtins.str capacity_key: CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
-        :param _builtins.str capacity_multiplier: CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
-        :param _builtins.str device_multiplier: DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+        :param _builtins.str capacity_key: capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+               
+               For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+               
+               In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
+        :param _builtins.str capacity_multiplier: capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+        :param _builtins.str device_multiplier: deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
         """
         if capacity_key is not None:
             pulumi.set(__self__, "capacity_key", capacity_key)
@@ -5376,7 +5844,11 @@ class NodeAllocatableMapping(dict):
     @pulumi.getter(name="capacityKey")
     def capacity_key(self) -> Optional[_builtins.str]:
         """
-        CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+        capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+
+        For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+
+        In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
         """
         return pulumi.get(self, "capacity_key")
 
@@ -5384,7 +5856,7 @@ class NodeAllocatableMapping(dict):
     @pulumi.getter(name="capacityMultiplier")
     def capacity_multiplier(self) -> Optional[_builtins.str]:
         """
-        CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+        capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
         """
         return pulumi.get(self, "capacity_multiplier")
 
@@ -5392,7 +5864,7 @@ class NodeAllocatableMapping(dict):
     @pulumi.getter(name="deviceMultiplier")
     def device_multiplier(self) -> Optional[_builtins.str]:
         """
-        DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+        deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
         """
         return pulumi.get(self, "device_multiplier")
 
@@ -5400,7 +5872,7 @@ class NodeAllocatableMapping(dict):
 @pulumi.output_type
 class NodeAllocatableOverhead(dict):
     """
-    NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
+    NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. The scheduler records the overhead in the pod's `status.extraNodeAllocatableResources`, as described for perContainer.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -5425,10 +5897,15 @@ class NodeAllocatableOverhead(dict):
                  per_container: Optional[_builtins.str] = None,
                  per_pod: Optional[_builtins.str] = None):
         """
-        NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
+        NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. The scheduler records the overhead in the pod's `status.extraNodeAllocatableResources`, as described for perContainer.
 
-        :param _builtins.str per_container: PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
-        :param _builtins.str per_pod: PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+        :param _builtins.str per_container: perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+                 PerContainer of a non-restartable init container counts towards the pod's peak resource
+                 calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+               - The container entry of each referencing container gets PerContainer in its requests,
+                 and PerPod + PerContainer in its limits.
+                 This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
+        :param _builtins.str per_pod: perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
         """
         if per_container is not None:
             pulumi.set(__self__, "per_container", per_container)
@@ -5439,7 +5916,12 @@ class NodeAllocatableOverhead(dict):
     @pulumi.getter(name="perContainer")
     def per_container(self) -> Optional[_builtins.str]:
         """
-        PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+        perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+          PerContainer of a non-restartable init container counts towards the pod's peak resource
+          calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+        - The container entry of each referencing container gets PerContainer in its requests,
+          and PerPod + PerContainer in its limits.
+          This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
         """
         return pulumi.get(self, "per_container")
 
@@ -5447,7 +5929,7 @@ class NodeAllocatableOverhead(dict):
     @pulumi.getter(name="perPod")
     def per_pod(self) -> Optional[_builtins.str]:
         """
-        PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+        perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
         """
         return pulumi.get(self, "per_pod")
 
@@ -5463,8 +5945,8 @@ class NodeAllocatableResource(dict):
         """
         NodeAllocatableResource defines the translation between the DRA device/capacity units requested to the corresponding quantity of the node allocatable resource. At least one of Mapping or Overhead must be specified. Not specifying either is an invalid configuration.
 
-        :param 'NodeAllocatableMappingArgs' mapping: Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
-        :param 'NodeAllocatableOverheadArgs' overhead: Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
+        :param 'NodeAllocatableMappingArgs' mapping: mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
+        :param 'NodeAllocatableOverheadArgs' overhead: overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
         """
         if mapping is not None:
             pulumi.set(__self__, "mapping", mapping)
@@ -5475,7 +5957,7 @@ class NodeAllocatableResource(dict):
     @pulumi.getter
     def mapping(self) -> Optional['outputs.NodeAllocatableMapping']:
         """
-        Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
+        mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
         """
         return pulumi.get(self, "mapping")
 
@@ -5483,7 +5965,7 @@ class NodeAllocatableResource(dict):
     @pulumi.getter
     def overhead(self) -> Optional['outputs.NodeAllocatableOverhead']:
         """
-        Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
+        overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
         """
         return pulumi.get(self, "overhead")
 
@@ -5582,12 +6064,12 @@ class OpaqueDeviceConfiguration(dict):
         """
         OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor.
 
-        :param _builtins.str driver: Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+        :param _builtins.str driver: driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
                
                An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
                
                Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
-        :param Any parameters: Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+        :param Any parameters: parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
                
                The length of the raw data must be smaller or equal to 10 Ki.
         """
@@ -5598,7 +6080,7 @@ class OpaqueDeviceConfiguration(dict):
     @pulumi.getter
     def driver(self) -> _builtins.str:
         """
-        Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+        driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
 
         An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
 
@@ -5610,7 +6092,7 @@ class OpaqueDeviceConfiguration(dict):
     @pulumi.getter
     def parameters(self) -> Any:
         """
-        Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+        parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
 
         The length of the raw data must be smaller or equal to 10 Ki.
         """
@@ -5628,12 +6110,12 @@ class OpaqueDeviceConfigurationPatch(dict):
         """
         OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor.
 
-        :param _builtins.str driver: Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+        :param _builtins.str driver: driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
                
                An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
                
                Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
-        :param Any parameters: Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+        :param Any parameters: parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
                
                The length of the raw data must be smaller or equal to 10 Ki.
         """
@@ -5646,7 +6128,7 @@ class OpaqueDeviceConfigurationPatch(dict):
     @pulumi.getter
     def driver(self) -> Optional[_builtins.str]:
         """
-        Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+        driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
 
         An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
 
@@ -5658,7 +6140,7 @@ class OpaqueDeviceConfigurationPatch(dict):
     @pulumi.getter
     def parameters(self) -> Optional[Any]:
         """
-        Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+        parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
 
         The length of the raw data must be smaller or equal to 10 Ki.
         """
@@ -5669,8 +6151,6 @@ class OpaqueDeviceConfigurationPatch(dict):
 class ResourceClaim(dict):
     """
     ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-
-    This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -5698,13 +6178,11 @@ class ResourceClaim(dict):
         """
         ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
 
-        This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
-
-        :param 'ResourceClaimSpecArgs' spec: Spec describes what is being requested and how to configure it. The spec is immutable.
+        :param 'ResourceClaimSpecArgs' spec: spec describes what is being requested and how to configure it. The spec is immutable.
         :param Literal['resource.k8s.io/v1beta2'] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param Literal['ResourceClaim'] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param '_meta.v1.ObjectMetaArgs' metadata: Standard object metadata
-        :param 'ResourceClaimStatusArgs' status: Status describes whether the claim is ready to use and what has been allocated.
+        :param '_meta.v1.ObjectMetaArgs' metadata: metadata is the standard object metadata.
+        :param 'ResourceClaimStatusArgs' status: status describes whether the claim is ready to use and what has been allocated.
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -5720,7 +6198,7 @@ class ResourceClaim(dict):
     @pulumi.getter
     def spec(self) -> 'outputs.ResourceClaimSpec':
         """
-        Spec describes what is being requested and how to configure it. The spec is immutable.
+        spec describes what is being requested and how to configure it. The spec is immutable.
         """
         return pulumi.get(self, "spec")
 
@@ -5744,7 +6222,7 @@ class ResourceClaim(dict):
     @pulumi.getter
     def metadata(self) -> Optional['_meta.v1.outputs.ObjectMeta']:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -5752,7 +6230,7 @@ class ResourceClaim(dict):
     @pulumi.getter
     def status(self) -> Optional['outputs.ResourceClaimStatus']:
         """
-        Status describes whether the claim is ready to use and what has been allocated.
+        status describes whether the claim is ready to use and what has been allocated.
         """
         return pulumi.get(self, "status")
 
@@ -5787,10 +6265,10 @@ class ResourceClaimConsumerReference(dict):
         """
         ResourceClaimConsumerReference contains enough information to let you locate the consumer of a ResourceClaim. The user must be a resource in the same namespace as the ResourceClaim.
 
-        :param _builtins.str name: Name is the name of resource being referenced.
-        :param _builtins.str resource: Resource is the type of resource being referenced, for example "pods".
-        :param _builtins.str uid: UID identifies exactly one incarnation of the resource.
-        :param _builtins.str api_group: APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+        :param _builtins.str name: name is the name of resource being referenced.
+        :param _builtins.str resource: resource is the type of resource being referenced, for example "pods".
+        :param _builtins.str uid: uid identifies exactly one incarnation of the resource.
+        :param _builtins.str api_group: apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "resource", resource)
@@ -5802,7 +6280,7 @@ class ResourceClaimConsumerReference(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name is the name of resource being referenced.
+        name is the name of resource being referenced.
         """
         return pulumi.get(self, "name")
 
@@ -5810,7 +6288,7 @@ class ResourceClaimConsumerReference(dict):
     @pulumi.getter
     def resource(self) -> _builtins.str:
         """
-        Resource is the type of resource being referenced, for example "pods".
+        resource is the type of resource being referenced, for example "pods".
         """
         return pulumi.get(self, "resource")
 
@@ -5818,7 +6296,7 @@ class ResourceClaimConsumerReference(dict):
     @pulumi.getter
     def uid(self) -> _builtins.str:
         """
-        UID identifies exactly one incarnation of the resource.
+        uid identifies exactly one incarnation of the resource.
         """
         return pulumi.get(self, "uid")
 
@@ -5826,7 +6304,7 @@ class ResourceClaimConsumerReference(dict):
     @pulumi.getter(name="apiGroup")
     def api_group(self) -> Optional[_builtins.str]:
         """
-        APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+        apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
         """
         return pulumi.get(self, "api_group")
 
@@ -5861,10 +6339,10 @@ class ResourceClaimConsumerReferencePatch(dict):
         """
         ResourceClaimConsumerReference contains enough information to let you locate the consumer of a ResourceClaim. The user must be a resource in the same namespace as the ResourceClaim.
 
-        :param _builtins.str api_group: APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
-        :param _builtins.str name: Name is the name of resource being referenced.
-        :param _builtins.str resource: Resource is the type of resource being referenced, for example "pods".
-        :param _builtins.str uid: UID identifies exactly one incarnation of the resource.
+        :param _builtins.str api_group: apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+        :param _builtins.str name: name is the name of resource being referenced.
+        :param _builtins.str resource: resource is the type of resource being referenced, for example "pods".
+        :param _builtins.str uid: uid identifies exactly one incarnation of the resource.
         """
         if api_group is not None:
             pulumi.set(__self__, "api_group", api_group)
@@ -5879,7 +6357,7 @@ class ResourceClaimConsumerReferencePatch(dict):
     @pulumi.getter(name="apiGroup")
     def api_group(self) -> Optional[_builtins.str]:
         """
-        APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+        apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
         """
         return pulumi.get(self, "api_group")
 
@@ -5887,7 +6365,7 @@ class ResourceClaimConsumerReferencePatch(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name is the name of resource being referenced.
+        name is the name of resource being referenced.
         """
         return pulumi.get(self, "name")
 
@@ -5895,7 +6373,7 @@ class ResourceClaimConsumerReferencePatch(dict):
     @pulumi.getter
     def resource(self) -> Optional[_builtins.str]:
         """
-        Resource is the type of resource being referenced, for example "pods".
+        resource is the type of resource being referenced, for example "pods".
         """
         return pulumi.get(self, "resource")
 
@@ -5903,7 +6381,7 @@ class ResourceClaimConsumerReferencePatch(dict):
     @pulumi.getter
     def uid(self) -> Optional[_builtins.str]:
         """
-        UID identifies exactly one incarnation of the resource.
+        uid identifies exactly one incarnation of the resource.
         """
         return pulumi.get(self, "uid")
 
@@ -5918,7 +6396,7 @@ class ResourceClaimSpec(dict):
         """
         ResourceClaimSpec defines what is being requested in a ResourceClaim and how to configure it.
 
-        :param 'DeviceClaimArgs' devices: Devices defines how to request devices.
+        :param 'DeviceClaimArgs' devices: devices defines how to request devices.
         """
         if devices is not None:
             pulumi.set(__self__, "devices", devices)
@@ -5927,7 +6405,7 @@ class ResourceClaimSpec(dict):
     @pulumi.getter
     def devices(self) -> Optional['outputs.DeviceClaim']:
         """
-        Devices defines how to request devices.
+        devices defines how to request devices.
         """
         return pulumi.get(self, "devices")
 
@@ -5942,7 +6420,7 @@ class ResourceClaimSpecPatch(dict):
         """
         ResourceClaimSpec defines what is being requested in a ResourceClaim and how to configure it.
 
-        :param 'DeviceClaimPatchArgs' devices: Devices defines how to request devices.
+        :param 'DeviceClaimPatchArgs' devices: devices defines how to request devices.
         """
         if devices is not None:
             pulumi.set(__self__, "devices", devices)
@@ -5951,7 +6429,7 @@ class ResourceClaimSpecPatch(dict):
     @pulumi.getter
     def devices(self) -> Optional['outputs.DeviceClaimPatch']:
         """
-        Devices defines how to request devices.
+        devices defines how to request devices.
         """
         return pulumi.get(self, "devices")
 
@@ -5985,9 +6463,9 @@ class ResourceClaimStatus(dict):
         """
         ResourceClaimStatus tracks whether the resource has been allocated and what the result of that was.
 
-        :param 'AllocationResultArgs' allocation: Allocation is set once the claim has been allocated successfully.
-        :param Sequence['AllocatedDeviceStatusArgs'] devices: Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
-        :param Sequence['ResourceClaimConsumerReferenceArgs'] reserved_for: ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+        :param 'AllocationResultArgs' allocation: allocation is set once the claim has been allocated successfully.
+        :param Sequence['AllocatedDeviceStatusArgs'] devices: devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+        :param Sequence['ResourceClaimConsumerReferenceArgs'] reserved_for: reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
                
                In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
                
@@ -6006,7 +6484,7 @@ class ResourceClaimStatus(dict):
     @pulumi.getter
     def allocation(self) -> Optional['outputs.AllocationResult']:
         """
-        Allocation is set once the claim has been allocated successfully.
+        allocation is set once the claim has been allocated successfully.
         """
         return pulumi.get(self, "allocation")
 
@@ -6014,7 +6492,7 @@ class ResourceClaimStatus(dict):
     @pulumi.getter
     def devices(self) -> Optional[Sequence['outputs.AllocatedDeviceStatus']]:
         """
-        Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+        devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
         """
         return pulumi.get(self, "devices")
 
@@ -6022,7 +6500,7 @@ class ResourceClaimStatus(dict):
     @pulumi.getter(name="reservedFor")
     def reserved_for(self) -> Optional[Sequence['outputs.ResourceClaimConsumerReference']]:
         """
-        ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+        reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
 
         In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
 
@@ -6062,9 +6540,9 @@ class ResourceClaimStatusPatch(dict):
         """
         ResourceClaimStatus tracks whether the resource has been allocated and what the result of that was.
 
-        :param 'AllocationResultPatchArgs' allocation: Allocation is set once the claim has been allocated successfully.
-        :param Sequence['AllocatedDeviceStatusPatchArgs'] devices: Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
-        :param Sequence['ResourceClaimConsumerReferencePatchArgs'] reserved_for: ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+        :param 'AllocationResultPatchArgs' allocation: allocation is set once the claim has been allocated successfully.
+        :param Sequence['AllocatedDeviceStatusPatchArgs'] devices: devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+        :param Sequence['ResourceClaimConsumerReferencePatchArgs'] reserved_for: reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
                
                In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
                
@@ -6083,7 +6561,7 @@ class ResourceClaimStatusPatch(dict):
     @pulumi.getter
     def allocation(self) -> Optional['outputs.AllocationResultPatch']:
         """
-        Allocation is set once the claim has been allocated successfully.
+        allocation is set once the claim has been allocated successfully.
         """
         return pulumi.get(self, "allocation")
 
@@ -6091,7 +6569,7 @@ class ResourceClaimStatusPatch(dict):
     @pulumi.getter
     def devices(self) -> Optional[Sequence['outputs.AllocatedDeviceStatusPatch']]:
         """
-        Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+        devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
         """
         return pulumi.get(self, "devices")
 
@@ -6099,7 +6577,7 @@ class ResourceClaimStatusPatch(dict):
     @pulumi.getter(name="reservedFor")
     def reserved_for(self) -> Optional[Sequence['outputs.ResourceClaimConsumerReferencePatch']]:
         """
-        ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+        reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
 
         In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
 
@@ -6114,8 +6592,6 @@ class ResourceClaimStatusPatch(dict):
 class ResourceClaimTemplate(dict):
     """
     ResourceClaimTemplate is used to produce ResourceClaim objects.
-
-    This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -6142,14 +6618,12 @@ class ResourceClaimTemplate(dict):
         """
         ResourceClaimTemplate is used to produce ResourceClaim objects.
 
-        This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
-
-        :param 'ResourceClaimTemplateSpecArgs' spec: Describes the ResourceClaim that is to be generated.
+        :param 'ResourceClaimTemplateSpecArgs' spec: spec describes the ResourceClaim that is to be generated.
                
                This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
         :param Literal['resource.k8s.io/v1beta2'] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param Literal['ResourceClaimTemplate'] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param '_meta.v1.ObjectMetaArgs' metadata: Standard object metadata
+        :param '_meta.v1.ObjectMetaArgs' metadata: metadata is the standard object metadata.
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -6163,7 +6637,7 @@ class ResourceClaimTemplate(dict):
     @pulumi.getter
     def spec(self) -> 'outputs.ResourceClaimTemplateSpec':
         """
-        Describes the ResourceClaim that is to be generated.
+        spec describes the ResourceClaim that is to be generated.
 
         This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
         """
@@ -6189,7 +6663,7 @@ class ResourceClaimTemplate(dict):
     @pulumi.getter
     def metadata(self) -> Optional['_meta.v1.outputs.ObjectMeta']:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -6205,8 +6679,8 @@ class ResourceClaimTemplateSpec(dict):
         """
         ResourceClaimTemplateSpec contains the metadata and fields for a ResourceClaim.
 
-        :param 'ResourceClaimSpecArgs' spec: Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
-        :param '_meta.v1.ObjectMetaArgs' metadata: ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+        :param 'ResourceClaimSpecArgs' spec: spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+        :param '_meta.v1.ObjectMetaArgs' metadata: metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
         """
         pulumi.set(__self__, "spec", spec)
         if metadata is not None:
@@ -6216,7 +6690,7 @@ class ResourceClaimTemplateSpec(dict):
     @pulumi.getter
     def spec(self) -> 'outputs.ResourceClaimSpec':
         """
-        Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+        spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
         """
         return pulumi.get(self, "spec")
 
@@ -6224,7 +6698,7 @@ class ResourceClaimTemplateSpec(dict):
     @pulumi.getter
     def metadata(self) -> Optional['_meta.v1.outputs.ObjectMeta']:
         """
-        ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+        metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
         """
         return pulumi.get(self, "metadata")
 
@@ -6240,8 +6714,8 @@ class ResourceClaimTemplateSpecPatch(dict):
         """
         ResourceClaimTemplateSpec contains the metadata and fields for a ResourceClaim.
 
-        :param '_meta.v1.ObjectMetaPatchArgs' metadata: ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
-        :param 'ResourceClaimSpecPatchArgs' spec: Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+        :param '_meta.v1.ObjectMetaPatchArgs' metadata: metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+        :param 'ResourceClaimSpecPatchArgs' spec: spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
         """
         if metadata is not None:
             pulumi.set(__self__, "metadata", metadata)
@@ -6252,7 +6726,7 @@ class ResourceClaimTemplateSpecPatch(dict):
     @pulumi.getter
     def metadata(self) -> Optional['_meta.v1.outputs.ObjectMetaPatch']:
         """
-        ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+        metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
         """
         return pulumi.get(self, "metadata")
 
@@ -6260,7 +6734,7 @@ class ResourceClaimTemplateSpecPatch(dict):
     @pulumi.getter
     def spec(self) -> Optional['outputs.ResourceClaimSpecPatch']:
         """
-        Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+        spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
         """
         return pulumi.get(self, "spec")
 
@@ -6294,13 +6768,13 @@ class ResourcePool(dict):
         """
         ResourcePool describes the pool that ResourceSlices belong to.
 
-        :param _builtins.int generation: Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+        :param _builtins.int generation: generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
                
                Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
-        :param _builtins.str name: Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+        :param _builtins.str name: name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
                
                It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
-        :param _builtins.int resource_slice_count: ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+        :param _builtins.int resource_slice_count: resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
                
                Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
         """
@@ -6312,7 +6786,7 @@ class ResourcePool(dict):
     @pulumi.getter
     def generation(self) -> _builtins.int:
         """
-        Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+        generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
 
         Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
         """
@@ -6322,7 +6796,7 @@ class ResourcePool(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+        name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
 
         It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
         """
@@ -6332,7 +6806,7 @@ class ResourcePool(dict):
     @pulumi.getter(name="resourceSliceCount")
     def resource_slice_count(self) -> _builtins.int:
         """
-        ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+        resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
 
         Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
         """
@@ -6368,13 +6842,13 @@ class ResourcePoolPatch(dict):
         """
         ResourcePool describes the pool that ResourceSlices belong to.
 
-        :param _builtins.int generation: Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+        :param _builtins.int generation: generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
                
                Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
-        :param _builtins.str name: Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+        :param _builtins.str name: name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
                
                It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
-        :param _builtins.int resource_slice_count: ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+        :param _builtins.int resource_slice_count: resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
                
                Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
         """
@@ -6389,7 +6863,7 @@ class ResourcePoolPatch(dict):
     @pulumi.getter
     def generation(self) -> Optional[_builtins.int]:
         """
-        Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+        generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
 
         Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
         """
@@ -6399,7 +6873,7 @@ class ResourcePoolPatch(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+        name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
 
         It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
         """
@@ -6409,7 +6883,7 @@ class ResourcePoolPatch(dict):
     @pulumi.getter(name="resourceSliceCount")
     def resource_slice_count(self) -> Optional[_builtins.int]:
         """
-        ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+        resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
 
         Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
         """
@@ -6428,8 +6902,6 @@ class ResourceSlice(dict):
     When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
 
     For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-
-    This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -6464,14 +6936,12 @@ class ResourceSlice(dict):
 
         For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
 
-        This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
-
-        :param 'ResourceSliceSpecArgs' spec: Contains the information published by the driver.
+        :param 'ResourceSliceSpecArgs' spec: spec contains the information published by the driver.
                
                Changing the spec automatically increments the metadata.generation number.
         :param Literal['resource.k8s.io/v1beta2'] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param Literal['ResourceSlice'] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param '_meta.v1.ObjectMetaArgs' metadata: Standard object metadata
+        :param '_meta.v1.ObjectMetaArgs' metadata: metadata is the standard object metadata.
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -6485,7 +6955,7 @@ class ResourceSlice(dict):
     @pulumi.getter
     def spec(self) -> 'outputs.ResourceSliceSpec':
         """
-        Contains the information published by the driver.
+        spec contains the information published by the driver.
 
         Changing the spec automatically increments the metadata.generation number.
         """
@@ -6511,7 +6981,7 @@ class ResourceSlice(dict):
     @pulumi.getter
     def metadata(self) -> Optional['_meta.v1.outputs.ObjectMeta']:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -6564,42 +7034,42 @@ class ResourceSliceSpec(dict):
         """
         ResourceSliceSpec contains the information published by the driver in one ResourceSlice.
 
-        :param _builtins.str driver: Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+        :param _builtins.str driver: driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
                
                Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
-        :param 'ResourcePoolArgs' pool: Pool describes the pool that this ResourceSlice belongs to.
-        :param _builtins.bool all_nodes: AllNodes indicates that all nodes have access to the resources in the pool.
+        :param 'ResourcePoolArgs' pool: pool describes the pool that this ResourceSlice belongs to.
+        :param _builtins.bool all_nodes: allNodes indicates that all nodes have access to the resources in the pool.
                
                Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
-        :param Sequence['DeviceArgs'] devices: Devices lists some or all of the devices in this pool.
+        :param Sequence['DeviceArgs'] devices: devices lists some or all of the devices in this pool.
                
                Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
                
                Only one of Devices and SharedCounters can be set in a ResourceSlice.
-        :param _builtins.str node_name: NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+        :param _builtins.str node_name: nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
                
                This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
                
                Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
-        :param '_core.v1.NodeSelectorArgs' node_selector: NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+        :param '_core.v1.NodeSelectorArgs' node_selector: nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
                
                Must use exactly one term.
                
                Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
-        :param _builtins.str partition_type_attribute: PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+        :param _builtins.str partition_type_attribute: partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
                
                When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
-        :param _builtins.bool per_device_node_selection: PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+        :param _builtins.bool per_device_node_selection: perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
                
                Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
-        :param Sequence['CounterSetArgs'] shared_counters: SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+        :param Sequence['CounterSetArgs'] shared_counters: sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
                
                The names of the counter sets must be unique in the ResourcePool.
                
                Only one of Devices and SharedCounters can be set in a ResourceSlice.
                
                The maximum number of counter sets is 8.
-        :param Sequence[_builtins.str] skip_node_operations: SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+        :param Sequence[_builtins.str] skip_node_operations: skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
                
                - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
                  value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -6631,7 +7101,7 @@ class ResourceSliceSpec(dict):
     @pulumi.getter
     def driver(self) -> _builtins.str:
         """
-        Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+        driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
 
         Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
         """
@@ -6641,7 +7111,7 @@ class ResourceSliceSpec(dict):
     @pulumi.getter
     def pool(self) -> 'outputs.ResourcePool':
         """
-        Pool describes the pool that this ResourceSlice belongs to.
+        pool describes the pool that this ResourceSlice belongs to.
         """
         return pulumi.get(self, "pool")
 
@@ -6649,7 +7119,7 @@ class ResourceSliceSpec(dict):
     @pulumi.getter(name="allNodes")
     def all_nodes(self) -> Optional[_builtins.bool]:
         """
-        AllNodes indicates that all nodes have access to the resources in the pool.
+        allNodes indicates that all nodes have access to the resources in the pool.
 
         Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
         """
@@ -6659,7 +7129,7 @@ class ResourceSliceSpec(dict):
     @pulumi.getter
     def devices(self) -> Optional[Sequence['outputs.Device']]:
         """
-        Devices lists some or all of the devices in this pool.
+        devices lists some or all of the devices in this pool.
 
         Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
 
@@ -6671,7 +7141,7 @@ class ResourceSliceSpec(dict):
     @pulumi.getter(name="nodeName")
     def node_name(self) -> Optional[_builtins.str]:
         """
-        NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+        nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
 
         This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
 
@@ -6683,7 +7153,7 @@ class ResourceSliceSpec(dict):
     @pulumi.getter(name="nodeSelector")
     def node_selector(self) -> Optional['_core.v1.outputs.NodeSelector']:
         """
-        NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+        nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
 
         Must use exactly one term.
 
@@ -6695,7 +7165,7 @@ class ResourceSliceSpec(dict):
     @pulumi.getter(name="partitionTypeAttribute")
     def partition_type_attribute(self) -> Optional[_builtins.str]:
         """
-        PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+        partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
 
         When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
         """
@@ -6705,7 +7175,7 @@ class ResourceSliceSpec(dict):
     @pulumi.getter(name="perDeviceNodeSelection")
     def per_device_node_selection(self) -> Optional[_builtins.bool]:
         """
-        PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+        perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
 
         Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
         """
@@ -6715,7 +7185,7 @@ class ResourceSliceSpec(dict):
     @pulumi.getter(name="sharedCounters")
     def shared_counters(self) -> Optional[Sequence['outputs.CounterSet']]:
         """
-        SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+        sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
 
         The names of the counter sets must be unique in the ResourcePool.
 
@@ -6729,7 +7199,7 @@ class ResourceSliceSpec(dict):
     @pulumi.getter(name="skipNodeOperations")
     def skip_node_operations(self) -> Optional[Sequence[_builtins.str]]:
         """
-        SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+        skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
 
         - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
           value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -6789,42 +7259,42 @@ class ResourceSliceSpecPatch(dict):
         """
         ResourceSliceSpec contains the information published by the driver in one ResourceSlice.
 
-        :param _builtins.bool all_nodes: AllNodes indicates that all nodes have access to the resources in the pool.
+        :param _builtins.bool all_nodes: allNodes indicates that all nodes have access to the resources in the pool.
                
                Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
-        :param Sequence['DevicePatchArgs'] devices: Devices lists some or all of the devices in this pool.
+        :param Sequence['DevicePatchArgs'] devices: devices lists some or all of the devices in this pool.
                
                Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
                
                Only one of Devices and SharedCounters can be set in a ResourceSlice.
-        :param _builtins.str driver: Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+        :param _builtins.str driver: driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
                
                Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
-        :param _builtins.str node_name: NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+        :param _builtins.str node_name: nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
                
                This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
                
                Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
-        :param '_core.v1.NodeSelectorPatchArgs' node_selector: NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+        :param '_core.v1.NodeSelectorPatchArgs' node_selector: nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
                
                Must use exactly one term.
                
                Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
-        :param _builtins.str partition_type_attribute: PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+        :param _builtins.str partition_type_attribute: partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
                
                When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
-        :param _builtins.bool per_device_node_selection: PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+        :param _builtins.bool per_device_node_selection: perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
                
                Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
-        :param 'ResourcePoolPatchArgs' pool: Pool describes the pool that this ResourceSlice belongs to.
-        :param Sequence['CounterSetPatchArgs'] shared_counters: SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+        :param 'ResourcePoolPatchArgs' pool: pool describes the pool that this ResourceSlice belongs to.
+        :param Sequence['CounterSetPatchArgs'] shared_counters: sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
                
                The names of the counter sets must be unique in the ResourcePool.
                
                Only one of Devices and SharedCounters can be set in a ResourceSlice.
                
                The maximum number of counter sets is 8.
-        :param Sequence[_builtins.str] skip_node_operations: SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+        :param Sequence[_builtins.str] skip_node_operations: skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
                
                - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
                  value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -6858,7 +7328,7 @@ class ResourceSliceSpecPatch(dict):
     @pulumi.getter(name="allNodes")
     def all_nodes(self) -> Optional[_builtins.bool]:
         """
-        AllNodes indicates that all nodes have access to the resources in the pool.
+        allNodes indicates that all nodes have access to the resources in the pool.
 
         Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
         """
@@ -6868,7 +7338,7 @@ class ResourceSliceSpecPatch(dict):
     @pulumi.getter
     def devices(self) -> Optional[Sequence['outputs.DevicePatch']]:
         """
-        Devices lists some or all of the devices in this pool.
+        devices lists some or all of the devices in this pool.
 
         Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
 
@@ -6880,7 +7350,7 @@ class ResourceSliceSpecPatch(dict):
     @pulumi.getter
     def driver(self) -> Optional[_builtins.str]:
         """
-        Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+        driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
 
         Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
         """
@@ -6890,7 +7360,7 @@ class ResourceSliceSpecPatch(dict):
     @pulumi.getter(name="nodeName")
     def node_name(self) -> Optional[_builtins.str]:
         """
-        NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+        nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
 
         This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
 
@@ -6902,7 +7372,7 @@ class ResourceSliceSpecPatch(dict):
     @pulumi.getter(name="nodeSelector")
     def node_selector(self) -> Optional['_core.v1.outputs.NodeSelectorPatch']:
         """
-        NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+        nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
 
         Must use exactly one term.
 
@@ -6914,7 +7384,7 @@ class ResourceSliceSpecPatch(dict):
     @pulumi.getter(name="partitionTypeAttribute")
     def partition_type_attribute(self) -> Optional[_builtins.str]:
         """
-        PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+        partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
 
         When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
         """
@@ -6924,7 +7394,7 @@ class ResourceSliceSpecPatch(dict):
     @pulumi.getter(name="perDeviceNodeSelection")
     def per_device_node_selection(self) -> Optional[_builtins.bool]:
         """
-        PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+        perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
 
         Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
         """
@@ -6934,7 +7404,7 @@ class ResourceSliceSpecPatch(dict):
     @pulumi.getter
     def pool(self) -> Optional['outputs.ResourcePoolPatch']:
         """
-        Pool describes the pool that this ResourceSlice belongs to.
+        pool describes the pool that this ResourceSlice belongs to.
         """
         return pulumi.get(self, "pool")
 
@@ -6942,7 +7412,7 @@ class ResourceSliceSpecPatch(dict):
     @pulumi.getter(name="sharedCounters")
     def shared_counters(self) -> Optional[Sequence['outputs.CounterSetPatch']]:
         """
-        SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+        sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
 
         The names of the counter sets must be unique in the ResourcePool.
 
@@ -6956,7 +7426,7 @@ class ResourceSliceSpecPatch(dict):
     @pulumi.getter(name="skipNodeOperations")
     def skip_node_operations(self) -> Optional[Sequence[_builtins.str]]:
         """
-        SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+        skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
 
         - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
           value cannot be specified unless "NodeUnprepareResources" is also listed

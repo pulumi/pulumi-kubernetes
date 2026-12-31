@@ -31,8 +31,8 @@ class ResourcePoolStatusRequestPatchArgs:
 
         :param pulumi.Input[Literal['resource.k8s.io/v1alpha3']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ResourcePoolStatusRequest']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: Standard object metadata
-        :param pulumi.Input['ResourcePoolStatusRequestSpecPatchArgs'] spec: Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: metadata is the standard object metadata.
+        :param pulumi.Input['ResourcePoolStatusRequestSpecPatchArgs'] spec: spec defines the filters for which pools to include in the status. The spec is immutable once created.
         """
         if api_version is not None:
             pulumi.set(__self__, "api_version", 'resource.k8s.io/v1alpha3')
@@ -71,7 +71,7 @@ class ResourcePoolStatusRequestPatchArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaPatchArgs']]:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -83,7 +83,7 @@ class ResourcePoolStatusRequestPatchArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional['ResourcePoolStatusRequestSpecPatchArgs']]:
         """
-        Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+        spec defines the filters for which pools to include in the status. The spec is immutable once created.
         """
         return pulumi.get(self, "spec")
 
@@ -110,14 +110,14 @@ class ResourcePoolStatusRequestPatch(pulumi.CustomResource):
         Conflicts will result in an error by default, but can be forced using the "pulumi.com/patchForce" annotation. See the
         [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
         additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
-        ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+        ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['resource.k8s.io/v1alpha3']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ResourcePoolStatusRequest']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: Standard object metadata
-        :param pulumi.Input[Union['ResourcePoolStatusRequestSpecPatchArgs', 'ResourcePoolStatusRequestSpecPatchArgsDict', 'outputs.ResourcePoolStatusRequestSpecPatch']] spec: Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: metadata is the standard object metadata.
+        :param pulumi.Input[Union['ResourcePoolStatusRequestSpecPatchArgs', 'ResourcePoolStatusRequestSpecPatchArgsDict', 'outputs.ResourcePoolStatusRequestSpecPatch']] spec: spec defines the filters for which pools to include in the status. The spec is immutable once created.
         """
         ...
     @overload
@@ -132,7 +132,7 @@ class ResourcePoolStatusRequestPatch(pulumi.CustomResource):
         Conflicts will result in an error by default, but can be forced using the "pulumi.com/patchForce" annotation. See the
         [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
         additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
-        ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+        ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
 
         :param str resource_name: The name of the resource.
         :param ResourcePoolStatusRequestPatchArgs args: The arguments to use to populate this resource's properties.
@@ -222,7 +222,7 @@ class ResourcePoolStatusRequestPatch(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Optional['_meta.v1.outputs.ObjectMetaPatch']]:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -230,7 +230,7 @@ class ResourcePoolStatusRequestPatch(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output[Optional['outputs.ResourcePoolStatusRequestSpecPatch']]:
         """
-        Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+        spec defines the filters for which pools to include in the status. The spec is immutable once created.
         """
         return pulumi.get(self, "spec")
 
@@ -238,7 +238,7 @@ class ResourcePoolStatusRequestPatch(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[Optional['outputs.ResourcePoolStatusRequestStatusPatch']]:
         """
-        Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+        status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
         """
         return pulumi.get(self, "status")
 

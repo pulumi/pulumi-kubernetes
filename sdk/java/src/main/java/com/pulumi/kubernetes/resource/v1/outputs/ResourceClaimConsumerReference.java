@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ResourceClaimConsumerReference {
     /**
-     * @return APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+     * @return apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
      * 
      */
     private @Nullable String apiGroup;
     /**
-     * @return Name is the name of resource being referenced.
+     * @return name is the name of resource being referenced.
      * 
      */
     private String name;
     /**
-     * @return Resource is the type of resource being referenced, for example &#34;pods&#34;.
+     * @return resource is the type of resource being referenced, for example &#34;pods&#34;.
      * 
      */
     private String resource;
     /**
-     * @return UID identifies exactly one incarnation of the resource.
+     * @return uid identifies exactly one incarnation of the resource.
      * 
      */
     private String uid;
 
     private ResourceClaimConsumerReference() {}
     /**
-     * @return APIGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
+     * @return apiGroup is the group for the resource being referenced. It is empty for the core API. This matches the group in the APIVersion that is used when creating the resources.
      * 
      */
     public Optional<String> apiGroup() {
         return Optional.ofNullable(this.apiGroup);
     }
     /**
-     * @return Name is the name of resource being referenced.
+     * @return name is the name of resource being referenced.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Resource is the type of resource being referenced, for example &#34;pods&#34;.
+     * @return resource is the type of resource being referenced, for example &#34;pods&#34;.
      * 
      */
     public String resource() {
         return this.resource;
     }
     /**
-     * @return UID identifies exactly one incarnation of the resource.
+     * @return uid identifies exactly one incarnation of the resource.
      * 
      */
     public String uid() {

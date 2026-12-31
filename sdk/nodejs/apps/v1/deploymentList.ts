@@ -52,7 +52,7 @@ export class DeploymentList extends pulumi.CustomResource {
      */
     declare public readonly apiVersion: pulumi.Output<"apps/v1">;
     /**
-     * Items is the list of Deployments.
+     * items is the list of Deployments.
      */
     declare public readonly items: pulumi.Output<outputs.apps.v1.Deployment[]>;
     /**
@@ -60,7 +60,7 @@ export class DeploymentList extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"DeploymentList">;
     /**
-     * Standard list metadata.
+     * metadata is the standard list metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ListMeta>;
 
@@ -102,7 +102,7 @@ export interface DeploymentListArgs {
      */
     apiVersion?: pulumi.Input<"apps/v1" | undefined>;
     /**
-     * Items is the list of Deployments.
+     * items is the list of Deployments.
      */
     items: pulumi.Input<pulumi.Input<inputs.apps.v1.Deployment>[]>;
     /**
@@ -110,7 +110,7 @@ export interface DeploymentListArgs {
      */
     kind?: pulumi.Input<"DeploymentList" | undefined>;
     /**
-     * Standard list metadata.
+     * metadata is the standard list metadata.
      */
     metadata?: pulumi.Input<inputs.meta.v1.ListMeta | undefined>;
 }

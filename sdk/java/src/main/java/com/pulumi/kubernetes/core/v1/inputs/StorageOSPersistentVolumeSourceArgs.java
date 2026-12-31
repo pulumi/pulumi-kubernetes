@@ -5,6 +5,7 @@ package com.pulumi.kubernetes.core.v1.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.core.v1.inputs.ObjectReferenceArgs;
 import java.lang.Boolean;
 import java.lang.String;
@@ -70,15 +71,15 @@ public final class StorageOSPersistentVolumeSourceArgs extends com.pulumi.resour
      * volumeName is the human-readable name of the StorageOS volume.  Volume names are only unique within a namespace.
      * 
      */
-    @Import(name="volumeName")
-    private @Nullable Output<String> volumeName;
+    @Import(name="volumeName", required=true)
+    private Output<String> volumeName;
 
     /**
      * @return volumeName is the human-readable name of the StorageOS volume.  Volume names are only unique within a namespace.
      * 
      */
-    public Optional<Output<String>> volumeName() {
-        return Optional.ofNullable(this.volumeName);
+    public Output<String> volumeName() {
+        return this.volumeName;
     }
 
     /**
@@ -193,7 +194,7 @@ public final class StorageOSPersistentVolumeSourceArgs extends com.pulumi.resour
          * @return builder
          * 
          */
-        public Builder volumeName(@Nullable Output<String> volumeName) {
+        public Builder volumeName(Output<String> volumeName) {
             $.volumeName = volumeName;
             return this;
         }
@@ -230,6 +231,9 @@ public final class StorageOSPersistentVolumeSourceArgs extends com.pulumi.resour
         }
 
         public StorageOSPersistentVolumeSourceArgs build() {
+            if ($.volumeName == null) {
+                throw new MissingRequiredPropertyException("StorageOSPersistentVolumeSourceArgs", "volumeName");
+            }
             return $;
         }
     }

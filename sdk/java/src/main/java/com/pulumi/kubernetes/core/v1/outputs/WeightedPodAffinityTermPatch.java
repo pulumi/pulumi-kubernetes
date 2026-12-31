@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class WeightedPodAffinityTermPatch {
     /**
-     * @return Required. A pod affinity term, associated with the corresponding weight.
+     * @return podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
      * 
      */
     private @Nullable PodAffinityTermPatch podAffinityTerm;
@@ -25,7 +25,7 @@ public final class WeightedPodAffinityTermPatch {
 
     private WeightedPodAffinityTermPatch() {}
     /**
-     * @return Required. A pod affinity term, associated with the corresponding weight.
+     * @return podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
      * 
      */
     public Optional<PodAffinityTermPatch> podAffinityTerm() {

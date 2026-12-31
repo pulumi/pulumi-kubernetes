@@ -6,6 +6,7 @@ package com.pulumi.kubernetes.storagemigration.v1;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.core.internal.Codegen;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.meta.v1.inputs.ObjectMetaArgs;
 import com.pulumi.kubernetes.storagemigration.v1.inputs.StorageVersionMigrationSpecArgs;
 import java.lang.String;
@@ -49,14 +50,14 @@ public final class StorageVersionMigrationArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaArgs> metadata;
 
     /**
-     * @return Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<Output<ObjectMetaArgs>> metadata() {
@@ -64,18 +65,18 @@ public final class StorageVersionMigrationArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Specification of the migration.
+     * spec is the specification of the migration.
      * 
      */
-    @Import(name="spec")
-    private @Nullable Output<StorageVersionMigrationSpecArgs> spec;
+    @Import(name="spec", required=true)
+    private Output<StorageVersionMigrationSpecArgs> spec;
 
     /**
-     * @return Specification of the migration.
+     * @return spec is the specification of the migration.
      * 
      */
-    public Optional<Output<StorageVersionMigrationSpecArgs>> spec() {
-        return Optional.ofNullable(this.spec);
+    public Output<StorageVersionMigrationSpecArgs> spec() {
+        return this.spec;
     }
 
     private StorageVersionMigrationArgs() {}
@@ -160,7 +161,7 @@ public final class StorageVersionMigrationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param metadata Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -171,7 +172,7 @@ public final class StorageVersionMigrationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param metadata Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -181,18 +182,18 @@ public final class StorageVersionMigrationArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param spec Specification of the migration.
+         * @param spec spec is the specification of the migration.
          * 
          * @return builder
          * 
          */
-        public Builder spec(@Nullable Output<StorageVersionMigrationSpecArgs> spec) {
+        public Builder spec(Output<StorageVersionMigrationSpecArgs> spec) {
             $.spec = spec;
             return this;
         }
 
         /**
-         * @param spec Specification of the migration.
+         * @param spec spec is the specification of the migration.
          * 
          * @return builder
          * 
@@ -204,6 +205,9 @@ public final class StorageVersionMigrationArgs extends com.pulumi.resources.Reso
         public StorageVersionMigrationArgs build() {
             $.apiVersion = Codegen.stringProp("apiVersion").output().arg($.apiVersion).def("storagemigration.k8s.io/v1").getNullable();
             $.kind = Codegen.stringProp("kind").output().arg($.kind).def("StorageVersionMigration").getNullable();
+            if ($.spec == null) {
+                throw new MissingRequiredPropertyException("StorageVersionMigrationArgs", "spec");
+            }
             return $;
         }
     }

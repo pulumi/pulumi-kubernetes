@@ -17,15 +17,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ConfigMapKeySelector
     {
         /// <summary>
-        /// The key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
+        /// key is the key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+        /// name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Specify whether the ConfigMap or its key must be defined
+        /// optional specifies whether the ConfigMap or its key must be defined
         /// </summary>
         public readonly bool Optional;
 

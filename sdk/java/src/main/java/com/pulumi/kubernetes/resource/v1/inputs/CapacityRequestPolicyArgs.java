@@ -14,7 +14,9 @@ import javax.annotation.Nullable;
 
 
 /**
- * CapacityRequestPolicy defines how requests consume device capacity.
+ * CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+ * 
+ * It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device&#39;s required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
  * 
  * Must not set more than one ValidRequestValues.
  * 
@@ -24,14 +26,14 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
     public static final CapacityRequestPolicyArgs Empty = new CapacityRequestPolicyArgs();
 
     /**
-     * Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
+     * default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
      * 
      */
     @Import(name="default")
     private @Nullable Output<String> default_;
 
     /**
-     * @return Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
+     * @return default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
      * 
      */
     public Optional<Output<String>> default_() {
@@ -39,7 +41,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * ValidRange defines an acceptable quantity value range in consuming requests.
+     * validRange defines an acceptable quantity value range in consuming requests.
      * 
      * If this field is set, Default must be defined and it must fall within the defined ValidRange.
      * 
@@ -52,7 +54,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
     private @Nullable Output<CapacityRequestPolicyRangeArgs> validRange;
 
     /**
-     * @return ValidRange defines an acceptable quantity value range in consuming requests.
+     * @return validRange defines an acceptable quantity value range in consuming requests.
      * 
      * If this field is set, Default must be defined and it must fall within the defined ValidRange.
      * 
@@ -66,7 +68,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * ValidValues defines a set of acceptable quantity values in consuming requests.
+     * validValues defines a set of acceptable quantity values in consuming requests.
      * 
      * Must not contain more than 10 entries. Must be sorted in ascending order.
      * 
@@ -81,7 +83,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
     private @Nullable Output<List<String>> validValues;
 
     /**
-     * @return ValidValues defines a set of acceptable quantity values in consuming requests.
+     * @return validValues defines a set of acceptable quantity values in consuming requests.
      * 
      * Must not contain more than 10 entries. Must be sorted in ascending order.
      * 
@@ -123,7 +125,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param default_ Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
+         * @param default_ default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
          * 
          * @return builder
          * 
@@ -134,7 +136,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param default_ Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
+         * @param default_ default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest&#39;s Capacity.
          * 
          * @return builder
          * 
@@ -144,7 +146,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param validRange ValidRange defines an acceptable quantity value range in consuming requests.
+         * @param validRange validRange defines an acceptable quantity value range in consuming requests.
          * 
          * If this field is set, Default must be defined and it must fall within the defined ValidRange.
          * 
@@ -161,7 +163,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param validRange ValidRange defines an acceptable quantity value range in consuming requests.
+         * @param validRange validRange defines an acceptable quantity value range in consuming requests.
          * 
          * If this field is set, Default must be defined and it must fall within the defined ValidRange.
          * 
@@ -177,7 +179,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param validValues ValidValues defines a set of acceptable quantity values in consuming requests.
+         * @param validValues validValues defines a set of acceptable quantity values in consuming requests.
          * 
          * Must not contain more than 10 entries. Must be sorted in ascending order.
          * 
@@ -196,7 +198,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param validValues ValidValues defines a set of acceptable quantity values in consuming requests.
+         * @param validValues validValues defines a set of acceptable quantity values in consuming requests.
          * 
          * Must not contain more than 10 entries. Must be sorted in ascending order.
          * 
@@ -214,7 +216,7 @@ public final class CapacityRequestPolicyArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param validValues ValidValues defines a set of acceptable quantity values in consuming requests.
+         * @param validValues validValues defines a set of acceptable quantity values in consuming requests.
          * 
          * Must not contain more than 10 entries. Must be sorted in ascending order.
          * 

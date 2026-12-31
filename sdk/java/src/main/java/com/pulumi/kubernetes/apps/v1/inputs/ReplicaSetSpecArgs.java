@@ -23,14 +23,14 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
     public static final ReplicaSetSpecArgs Empty = new ReplicaSetSpecArgs();
 
     /**
-     * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
      * 
      */
     @Import(name="minReadySeconds")
     private @Nullable Output<Integer> minReadySeconds;
 
     /**
-     * @return Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+     * @return minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
      * 
      */
     public Optional<Output<Integer>> minReadySeconds() {
@@ -38,14 +38,14 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+     * replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
      * 
      */
     @Import(name="replicas")
     private @Nullable Output<Integer> replicas;
 
     /**
-     * @return Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+     * @return replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
      * 
      */
     public Optional<Output<Integer>> replicas() {
@@ -53,14 +53,14 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template&#39;s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+     * selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template&#39;s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
      * 
      */
     @Import(name="selector", required=true)
     private Output<LabelSelectorArgs> selector;
 
     /**
-     * @return Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template&#39;s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+     * @return selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template&#39;s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
      * 
      */
     public Output<LabelSelectorArgs> selector() {
@@ -68,14 +68,14 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+     * template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
      * 
      */
     @Import(name="template")
     private @Nullable Output<PodTemplateSpecArgs> template;
 
     /**
-     * @return Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+     * @return template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
      * 
      */
     public Optional<Output<PodTemplateSpecArgs>> template() {
@@ -110,7 +110,7 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param minReadySeconds Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+         * @param minReadySeconds minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param minReadySeconds Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+         * @param minReadySeconds minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param replicas Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+         * @param replicas replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param replicas Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+         * @param replicas replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param selector Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template&#39;s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+         * @param selector selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template&#39;s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param selector Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template&#39;s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+         * @param selector selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template&#39;s labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param template Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+         * @param template template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class ReplicaSetSpecArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param template Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+         * @param template template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
          * 
          * @return builder
          * 

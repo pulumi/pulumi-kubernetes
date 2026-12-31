@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodSchedulingGroupPatch {
     /**
-     * @return PodGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
+     * @return podGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
      * 
      */
     private @Nullable String podGroupName;
 
     private PodSchedulingGroupPatch() {}
     /**
-     * @return PodGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
+     * @return podGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
      * 
      */
     public Optional<String> podGroupName() {

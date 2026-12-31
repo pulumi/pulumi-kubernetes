@@ -19,11 +19,11 @@ type DeploymentList struct {
 
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringOutput `pulumi:"apiVersion"`
-	// Items is the list of Deployments.
+	// items is the list of Deployments.
 	Items DeploymentTypeArrayOutput `pulumi:"items"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringOutput `pulumi:"kind"`
-	// Standard list metadata.
+	// metadata is the standard list metadata.
 	Metadata metav1.ListMetaOutput `pulumi:"metadata"`
 }
 
@@ -80,11 +80,11 @@ func DeploymentListExists(ctx *pulumi.Context,
 type deploymentListArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion *string `pulumi:"apiVersion"`
-	// Items is the list of Deployments.
+	// items is the list of Deployments.
 	Items []DeploymentType `pulumi:"items"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard list metadata.
+	// metadata is the standard list metadata.
 	Metadata *metav1.ListMeta `pulumi:"metadata"`
 }
 
@@ -92,11 +92,11 @@ type deploymentListArgs struct {
 type DeploymentListArgs struct {
 	// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	ApiVersion pulumi.StringPtrInput
-	// Items is the list of Deployments.
+	// items is the list of Deployments.
 	Items DeploymentTypeArrayInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard list metadata.
+	// metadata is the standard list metadata.
 	Metadata metav1.ListMetaPtrInput
 }
 
@@ -192,7 +192,7 @@ func (o DeploymentListOutput) ApiVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeploymentList) pulumi.StringOutput { return v.ApiVersion }).(pulumi.StringOutput)
 }
 
-// Items is the list of Deployments.
+// items is the list of Deployments.
 func (o DeploymentListOutput) Items() DeploymentTypeArrayOutput {
 	return o.ApplyT(func(v *DeploymentList) DeploymentTypeArrayOutput { return v.Items }).(DeploymentTypeArrayOutput)
 }
@@ -202,7 +202,7 @@ func (o DeploymentListOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeploymentList) pulumi.StringOutput { return v.Kind }).(pulumi.StringOutput)
 }
 
-// Standard list metadata.
+// metadata is the standard list metadata.
 func (o DeploymentListOutput) Metadata() metav1.ListMetaOutput {
 	return o.ApplyT(func(v *DeploymentList) metav1.ListMetaOutput { return v.Metadata }).(metav1.ListMetaOutput)
 }

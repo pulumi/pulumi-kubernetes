@@ -21,7 +21,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
     public static final DeviceTaintArgs Empty = new DeviceTaintArgs();
 
     /**
-     * The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+     * effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
      * 
      * Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
      * 
@@ -30,7 +30,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
     private Output<String> effect;
 
     /**
-     * @return The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+     * @return effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
      * 
      * Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
      * 
@@ -40,14 +40,14 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The taint key to be applied to a device. Must be a label name.
+     * key is the taint key to be applied to a device. Must be a label name.
      * 
      */
     @Import(name="key", required=true)
     private Output<String> key;
 
     /**
-     * @return The taint key to be applied to a device. Must be a label name.
+     * @return key is the taint key to be applied to a device. Must be a label name.
      * 
      */
     public Output<String> key() {
@@ -55,7 +55,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+     * timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
      * 
      * In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
      * 
@@ -64,7 +64,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> timeAdded;
 
     /**
-     * @return TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+     * @return timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
      * 
      * In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
      * 
@@ -74,14 +74,14 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The taint value corresponding to the taint key. Must be a label value.
+     * value is the taint value corresponding to the taint key. Must be a label value.
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return The taint value corresponding to the taint key. Must be a label value.
+     * @return value is the taint value corresponding to the taint key. Must be a label value.
      * 
      */
     public Optional<Output<String>> value() {
@@ -116,7 +116,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param effect The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+         * @param effect effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
          * 
          * Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
          * 
@@ -129,7 +129,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param effect The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+         * @param effect effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
          * 
          * Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
          * 
@@ -141,7 +141,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param key The taint key to be applied to a device. Must be a label name.
+         * @param key key is the taint key to be applied to a device. Must be a label name.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param key The taint key to be applied to a device. Must be a label name.
+         * @param key key is the taint key to be applied to a device. Must be a label name.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeAdded TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+         * @param timeAdded timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
          * 
          * In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
          * 
@@ -175,7 +175,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeAdded TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+         * @param timeAdded timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
          * 
          * In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
          * 
@@ -187,7 +187,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The taint value corresponding to the taint key. Must be a label value.
+         * @param value value is the taint value corresponding to the taint key. Must be a label value.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class DeviceTaintArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The taint value corresponding to the taint key. Must be a label value.
+         * @param value value is the taint value corresponding to the taint key. Must be a label value.
          * 
          * @return builder
          * 

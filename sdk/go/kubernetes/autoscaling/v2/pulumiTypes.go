@@ -2876,7 +2876,7 @@ type HorizontalPodAutoscalerCondition struct {
 	ObservedGeneration *int `pulumi:"observedGeneration"`
 	// reason is the reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// status is the status of the condition (True, False, Unknown)
+	// status is the status of the condition, should be one of True, False, Unknown
 	Status string `pulumi:"status"`
 	// type describes the current condition
 	Type string `pulumi:"type"`
@@ -2903,7 +2903,7 @@ type HorizontalPodAutoscalerConditionArgs struct {
 	ObservedGeneration pulumi.IntPtrInput `pulumi:"observedGeneration"`
 	// reason is the reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// status is the status of the condition (True, False, Unknown)
+	// status is the status of the condition, should be one of True, False, Unknown
 	Status pulumi.StringInput `pulumi:"status"`
 	// type describes the current condition
 	Type pulumi.StringInput `pulumi:"type"`
@@ -2981,7 +2981,7 @@ func (o HorizontalPodAutoscalerConditionOutput) Reason() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v HorizontalPodAutoscalerCondition) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// status is the status of the condition (True, False, Unknown)
+// status is the status of the condition, should be one of True, False, Unknown
 func (o HorizontalPodAutoscalerConditionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v HorizontalPodAutoscalerCondition) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -3021,7 +3021,7 @@ type HorizontalPodAutoscalerConditionPatch struct {
 	ObservedGeneration *int `pulumi:"observedGeneration"`
 	// reason is the reason for the condition's last transition.
 	Reason *string `pulumi:"reason"`
-	// status is the status of the condition (True, False, Unknown)
+	// status is the status of the condition, should be one of True, False, Unknown
 	Status *string `pulumi:"status"`
 	// type describes the current condition
 	Type *string `pulumi:"type"`
@@ -3048,7 +3048,7 @@ type HorizontalPodAutoscalerConditionPatchArgs struct {
 	ObservedGeneration pulumi.IntPtrInput `pulumi:"observedGeneration"`
 	// reason is the reason for the condition's last transition.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// status is the status of the condition (True, False, Unknown)
+	// status is the status of the condition, should be one of True, False, Unknown
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// type describes the current condition
 	Type pulumi.StringPtrInput `pulumi:"type"`
@@ -3126,7 +3126,7 @@ func (o HorizontalPodAutoscalerConditionPatchOutput) Reason() pulumi.StringPtrOu
 	return o.ApplyT(func(v HorizontalPodAutoscalerConditionPatch) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// status is the status of the condition (True, False, Unknown)
+// status is the status of the condition, should be one of True, False, Unknown
 func (o HorizontalPodAutoscalerConditionPatchOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HorizontalPodAutoscalerConditionPatch) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

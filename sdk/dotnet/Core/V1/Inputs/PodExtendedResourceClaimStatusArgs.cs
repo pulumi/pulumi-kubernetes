@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.ContainerExtendedResourceRequestArgs>? _requestMappings;
 
         /// <summary>
-        /// RequestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
+        /// requestMappings identifies the mapping of &lt;container, extended resource backed by DRA&gt; to  device request in the generated ResourceClaim.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.ContainerExtendedResourceRequestArgs> RequestMappings
         {
@@ -28,7 +28,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         }
 
         /// <summary>
-        /// ResourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
+        /// resourceClaimName is the name of the ResourceClaim that was generated for the Pod in the namespace of the Pod.
         /// </summary>
         [Input("resourceClaimName", required: true)]
         public Input<string> ResourceClaimName { get; set; } = null!;

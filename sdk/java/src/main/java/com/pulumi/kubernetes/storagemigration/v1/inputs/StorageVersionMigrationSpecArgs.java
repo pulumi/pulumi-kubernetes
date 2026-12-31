@@ -19,14 +19,14 @@ public final class StorageVersionMigrationSpecArgs extends com.pulumi.resources.
     public static final StorageVersionMigrationSpecArgs Empty = new StorageVersionMigrationSpecArgs();
 
     /**
-     * The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+     * resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
      * 
      */
     @Import(name="resource", required=true)
     private Output<GroupResourceArgs> resource;
 
     /**
-     * @return The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+     * @return resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
      * 
      */
     public Output<GroupResourceArgs> resource() {
@@ -58,7 +58,7 @@ public final class StorageVersionMigrationSpecArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param resource The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+         * @param resource resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
          * 
          * @return builder
          * 
@@ -69,7 +69,7 @@ public final class StorageVersionMigrationSpecArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param resource The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+         * @param resource resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
          * 
          * @return builder
          * 

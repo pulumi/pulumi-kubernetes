@@ -24,14 +24,14 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
     public static final SubjectArgs Empty = new SubjectArgs();
 
     /**
-     * `group` matches based on user group name.
+     * group matches based on user group name.
      * 
      */
     @Import(name="group")
     private @Nullable Output<GroupSubjectArgs> group;
 
     /**
-     * @return `group` matches based on user group name.
+     * @return group matches based on user group name.
      * 
      */
     public Optional<Output<GroupSubjectArgs>> group() {
@@ -39,14 +39,14 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `kind` indicates which one of the other fields is non-empty. Required
+     * kind indicates which one of the other fields is non-empty. Required
      * 
      */
     @Import(name="kind", required=true)
     private Output<String> kind;
 
     /**
-     * @return `kind` indicates which one of the other fields is non-empty. Required
+     * @return kind indicates which one of the other fields is non-empty. Required
      * 
      */
     public Output<String> kind() {
@@ -54,14 +54,14 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `serviceAccount` matches ServiceAccounts.
+     * serviceAccount matches ServiceAccounts.
      * 
      */
     @Import(name="serviceAccount")
     private @Nullable Output<ServiceAccountSubjectArgs> serviceAccount;
 
     /**
-     * @return `serviceAccount` matches ServiceAccounts.
+     * @return serviceAccount matches ServiceAccounts.
      * 
      */
     public Optional<Output<ServiceAccountSubjectArgs>> serviceAccount() {
@@ -69,14 +69,14 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `user` matches based on username.
+     * user matches based on username.
      * 
      */
     @Import(name="user")
     private @Nullable Output<UserSubjectArgs> user;
 
     /**
-     * @return `user` matches based on username.
+     * @return user matches based on username.
      * 
      */
     public Optional<Output<UserSubjectArgs>> user() {
@@ -111,7 +111,7 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param group `group` matches based on user group name.
+         * @param group group matches based on user group name.
          * 
          * @return builder
          * 
@@ -122,7 +122,7 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param group `group` matches based on user group name.
+         * @param group group matches based on user group name.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kind `kind` indicates which one of the other fields is non-empty. Required
+         * @param kind kind indicates which one of the other fields is non-empty. Required
          * 
          * @return builder
          * 
@@ -143,7 +143,7 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kind `kind` indicates which one of the other fields is non-empty. Required
+         * @param kind kind indicates which one of the other fields is non-empty. Required
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceAccount `serviceAccount` matches ServiceAccounts.
+         * @param serviceAccount serviceAccount matches ServiceAccounts.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceAccount `serviceAccount` matches ServiceAccounts.
+         * @param serviceAccount serviceAccount matches ServiceAccounts.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param user `user` matches based on username.
+         * @param user user matches based on username.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class SubjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param user `user` matches based on username.
+         * @param user user matches based on username.
          * 
          * @return builder
          * 

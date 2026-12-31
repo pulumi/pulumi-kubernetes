@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class CompositePodGroupSchedulingPolicyPatch {
     /**
-     * @return basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+     * @return basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
      * 
      */
     private @Nullable CompositeBasicSchedulingPolicyPatch basic;
     /**
-     * @return gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+     * @return gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
      * 
      */
     private @Nullable CompositeGangSchedulingPolicyPatch gang;
 
     private CompositePodGroupSchedulingPolicyPatch() {}
     /**
-     * @return basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+     * @return basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
      * 
      */
     public Optional<CompositeBasicSchedulingPolicyPatch> basic() {
         return Optional.ofNullable(this.basic);
     }
     /**
-     * @return gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+     * @return gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
      * 
      */
     public Optional<CompositeGangSchedulingPolicyPatch> gang() {

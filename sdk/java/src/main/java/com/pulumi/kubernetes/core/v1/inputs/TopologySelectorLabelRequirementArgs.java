@@ -20,14 +20,14 @@ public final class TopologySelectorLabelRequirementArgs extends com.pulumi.resou
     public static final TopologySelectorLabelRequirementArgs Empty = new TopologySelectorLabelRequirementArgs();
 
     /**
-     * The label key that the selector applies to.
+     * key is the label key that the selector applies to.
      * 
      */
     @Import(name="key", required=true)
     private Output<String> key;
 
     /**
-     * @return The label key that the selector applies to.
+     * @return key is the label key that the selector applies to.
      * 
      */
     public Output<String> key() {
@@ -35,14 +35,14 @@ public final class TopologySelectorLabelRequirementArgs extends com.pulumi.resou
     }
 
     /**
-     * An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+     * values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
      * 
      */
     @Import(name="values", required=true)
     private Output<List<String>> values;
 
     /**
-     * @return An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+     * @return values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
      * 
      */
     public Output<List<String>> values() {
@@ -75,7 +75,7 @@ public final class TopologySelectorLabelRequirementArgs extends com.pulumi.resou
         }
 
         /**
-         * @param key The label key that the selector applies to.
+         * @param key key is the label key that the selector applies to.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class TopologySelectorLabelRequirementArgs extends com.pulumi.resou
         }
 
         /**
-         * @param key The label key that the selector applies to.
+         * @param key key is the label key that the selector applies to.
          * 
          * @return builder
          * 
@@ -96,7 +96,7 @@ public final class TopologySelectorLabelRequirementArgs extends com.pulumi.resou
         }
 
         /**
-         * @param values An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+         * @param values values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class TopologySelectorLabelRequirementArgs extends com.pulumi.resou
         }
 
         /**
-         * @param values An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+         * @param values values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
          * 
          * @return builder
          * 
@@ -117,7 +117,7 @@ public final class TopologySelectorLabelRequirementArgs extends com.pulumi.resou
         }
 
         /**
-         * @param values An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+         * @param values values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
          * 
          * @return builder
          * 

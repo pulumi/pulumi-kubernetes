@@ -20,14 +20,14 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
     public static final PartitionTypeStatusArgs Empty = new PartitionTypeStatusArgs();
 
     /**
-     * Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+     * allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
      * 
      */
     @Import(name="allocatable", required=true)
     private Output<Integer> allocatable;
 
     /**
-     * @return Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+     * @return allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
      * 
      */
     public Output<Integer> allocatable() {
@@ -35,14 +35,14 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
+     * attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
      * 
      */
     @Import(name="attribute", required=true)
     private Output<String> attribute;
 
     /**
-     * @return Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
+     * @return attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
      * 
      */
     public Output<String> attribute() {
@@ -50,14 +50,14 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Total is the number of devices of this partition type in the pool.
+     * total is the number of devices of this partition type in the pool.
      * 
      */
     @Import(name="total", required=true)
     private Output<Integer> total;
 
     /**
-     * @return Total is the number of devices of this partition type in the pool.
+     * @return total is the number of devices of this partition type in the pool.
      * 
      */
     public Output<Integer> total() {
@@ -65,14 +65,14 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
+     * type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
+     * @return type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
      * 
      */
     public Output<String> type() {
@@ -107,7 +107,7 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param allocatable Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+         * @param allocatable allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param allocatable Allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
+         * @param allocatable allocatable is the number of additional devices of this partition type that could still be allocated given current shared-counter consumption.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param attribute Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
+         * @param attribute attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param attribute Attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
+         * @param attribute attribute is the fully qualified name of the device attribute whose value groups this entry. It is the PartitionTypeAttribute declared by the devices&#39; own slice, or the default named in the request when their slice declares none.
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param total Total is the number of devices of this partition type in the pool.
+         * @param total total is the number of devices of this partition type in the pool.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param total Total is the number of devices of this partition type in the pool.
+         * @param total total is the number of devices of this partition type in the pool.
          * 
          * @return builder
          * 
@@ -170,7 +170,7 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
+         * @param type type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class PartitionTypeStatusArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
+         * @param type type is the partition type value (e.g. &#34;Full&#34; or &#34;Half&#34;).
          * 
          * @return builder
          * 

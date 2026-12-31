@@ -14,26 +14,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class StorageVersionMigrationStatus {
     /**
-     * @return The latest available observations of the migration&#39;s current state.
+     * @return conditions is the latest available observations of the migration&#39;s current state.
      * 
      */
     private @Nullable List<Condition> conditions;
     /**
-     * @return ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+     * @return resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
      * 
      */
     private @Nullable String resourceVersion;
 
     private StorageVersionMigrationStatus() {}
     /**
-     * @return The latest available observations of the migration&#39;s current state.
+     * @return conditions is the latest available observations of the migration&#39;s current state.
      * 
      */
     public List<Condition> conditions() {
         return this.conditions == null ? List.of() : this.conditions;
     }
     /**
-     * @return ResourceVersion to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
+     * @return resourceVersion is the resource version to compare with the GC cache for performing the migration. This is the current resource version of given group, version and resource when kube-controller-manager first observes this StorageVersionMigration resource.
      * 
      */
     public Optional<String> resourceVersion() {

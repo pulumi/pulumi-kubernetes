@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class Sysctl {
     /**
-     * @return Name of a property to set
+     * @return name of a property to set
      * 
      */
     private String name;
     /**
-     * @return Value of a property to set
+     * @return value of a property to set
      * 
      */
     private String value;
 
     private Sysctl() {}
     /**
-     * @return Name of a property to set
+     * @return name of a property to set
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Value of a property to set
+     * @return value of a property to set
      * 
      */
     public String value() {

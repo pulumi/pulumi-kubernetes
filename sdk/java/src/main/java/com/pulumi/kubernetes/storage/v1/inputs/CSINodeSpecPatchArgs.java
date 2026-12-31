@@ -6,6 +6,7 @@ package com.pulumi.kubernetes.storage.v1.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.kubernetes.storage.v1.inputs.CSINodeDriverPatchArgs;
+import com.pulumi.kubernetes.storage.v1.inputs.CSINodeDriverRegistrationPatchArgs;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -21,14 +22,29 @@ public final class CSINodeSpecPatchArgs extends com.pulumi.resources.ResourceArg
     public static final CSINodeSpecPatchArgs Empty = new CSINodeSpecPatchArgs();
 
     /**
-     * drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+     * driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver&#39;s NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry&#39;s nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+     * 
+     */
+    @Import(name="driverRegistrations")
+    private @Nullable Output<List<CSINodeDriverRegistrationPatchArgs>> driverRegistrations;
+
+    /**
+     * @return driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver&#39;s NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry&#39;s nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+     * 
+     */
+    public Optional<Output<List<CSINodeDriverRegistrationPatchArgs>>> driverRegistrations() {
+        return Optional.ofNullable(this.driverRegistrations);
+    }
+
+    /**
+     * drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
      * 
      */
     @Import(name="drivers")
     private @Nullable Output<List<CSINodeDriverPatchArgs>> drivers;
 
     /**
-     * @return drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+     * @return drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
      * 
      */
     public Optional<Output<List<CSINodeDriverPatchArgs>>> drivers() {
@@ -38,6 +54,7 @@ public final class CSINodeSpecPatchArgs extends com.pulumi.resources.ResourceArg
     private CSINodeSpecPatchArgs() {}
 
     private CSINodeSpecPatchArgs(CSINodeSpecPatchArgs $) {
+        this.driverRegistrations = $.driverRegistrations;
         this.drivers = $.drivers;
     }
 
@@ -60,7 +77,38 @@ public final class CSINodeSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param drivers drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+         * @param driverRegistrations driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver&#39;s NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry&#39;s nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder driverRegistrations(@Nullable Output<List<CSINodeDriverRegistrationPatchArgs>> driverRegistrations) {
+            $.driverRegistrations = driverRegistrations;
+            return this;
+        }
+
+        /**
+         * @param driverRegistrations driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver&#39;s NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry&#39;s nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder driverRegistrations(List<CSINodeDriverRegistrationPatchArgs> driverRegistrations) {
+            return driverRegistrations(Output.of(driverRegistrations));
+        }
+
+        /**
+         * @param driverRegistrations driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver&#39;s NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry&#39;s nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder driverRegistrations(CSINodeDriverRegistrationPatchArgs... driverRegistrations) {
+            return driverRegistrations(List.of(driverRegistrations));
+        }
+
+        /**
+         * @param drivers drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
          * 
          * @return builder
          * 
@@ -71,7 +119,7 @@ public final class CSINodeSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param drivers drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+         * @param drivers drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
          * 
          * @return builder
          * 
@@ -81,7 +129,7 @@ public final class CSINodeSpecPatchArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param drivers drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+         * @param drivers drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
          * 
          * @return builder
          * 

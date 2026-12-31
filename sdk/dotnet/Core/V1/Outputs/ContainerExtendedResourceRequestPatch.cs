@@ -17,15 +17,15 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ContainerExtendedResourceRequestPatch
     {
         /// <summary>
-        /// The name of the container requesting resources.
+        /// containerName is the name of the container requesting resources.
         /// </summary>
         public readonly string ContainerName;
         /// <summary>
-        /// The name of the request in the special ResourceClaim which corresponds to the extended resource.
+        /// requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
         /// </summary>
         public readonly string RequestName;
         /// <summary>
-        /// The name of the extended resource in that container which gets backed by DRA.
+        /// resourceName is the name of the extended resource in that container which gets backed by DRA.
         /// </summary>
         public readonly string ResourceName;
 

@@ -23,7 +23,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
     public static final LimitedPriorityLevelConfigurationPatchArgs Empty = new LimitedPriorityLevelConfigurationPatchArgs();
 
     /**
-     * `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level&#39;s BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level&#39;s nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+     * borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level&#39;s BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level&#39;s nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
      * 
      * BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
      * 
@@ -34,7 +34,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
     private @Nullable Output<Integer> borrowingLimitPercent;
 
     /**
-     * @return `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level&#39;s BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level&#39;s nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+     * @return borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level&#39;s BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level&#39;s nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
      * 
      * BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
      * 
@@ -46,7 +46,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
     }
 
     /**
-     * `lendablePercent` prescribes the fraction of the level&#39;s NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level&#39;s LendableConcurrencyLimit (LendableCL), is defined as follows.
+     * lendablePercent prescribes the fraction of the level&#39;s NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level&#39;s LendableConcurrencyLimit (LendableCL), is defined as follows.
      * 
      * LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
      * 
@@ -55,7 +55,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
     private @Nullable Output<Integer> lendablePercent;
 
     /**
-     * @return `lendablePercent` prescribes the fraction of the level&#39;s NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level&#39;s LendableConcurrencyLimit (LendableCL), is defined as follows.
+     * @return lendablePercent prescribes the fraction of the level&#39;s NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level&#39;s LendableConcurrencyLimit (LendableCL), is defined as follows.
      * 
      * LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
      * 
@@ -65,14 +65,14 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
     }
 
     /**
-     * `limitResponse` indicates what to do with requests that can not be executed right now
+     * limitResponse indicates what to do with requests that can not be executed right now
      * 
      */
     @Import(name="limitResponse")
     private @Nullable Output<LimitResponsePatchArgs> limitResponse;
 
     /**
-     * @return `limitResponse` indicates what to do with requests that can not be executed right now
+     * @return limitResponse indicates what to do with requests that can not be executed right now
      * 
      */
     public Optional<Output<LimitResponsePatchArgs>> limitResponse() {
@@ -80,7 +80,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
     }
 
     /**
-     * `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server&#39;s concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+     * nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server&#39;s concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
      * 
      * NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
      * 
@@ -95,7 +95,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
     private @Nullable Output<Integer> nominalConcurrencyShares;
 
     /**
-     * @return `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server&#39;s concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+     * @return nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server&#39;s concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
      * 
      * NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
      * 
@@ -138,7 +138,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
         }
 
         /**
-         * @param borrowingLimitPercent `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level&#39;s BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level&#39;s nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+         * @param borrowingLimitPercent borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level&#39;s BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level&#39;s nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
          * 
          * BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
          * 
@@ -153,7 +153,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
         }
 
         /**
-         * @param borrowingLimitPercent `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level&#39;s BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level&#39;s nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+         * @param borrowingLimitPercent borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level&#39;s BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level&#39;s nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
          * 
          * BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
          * 
@@ -167,7 +167,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
         }
 
         /**
-         * @param lendablePercent `lendablePercent` prescribes the fraction of the level&#39;s NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level&#39;s LendableConcurrencyLimit (LendableCL), is defined as follows.
+         * @param lendablePercent lendablePercent prescribes the fraction of the level&#39;s NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level&#39;s LendableConcurrencyLimit (LendableCL), is defined as follows.
          * 
          * LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
          * 
@@ -180,7 +180,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
         }
 
         /**
-         * @param lendablePercent `lendablePercent` prescribes the fraction of the level&#39;s NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level&#39;s LendableConcurrencyLimit (LendableCL), is defined as follows.
+         * @param lendablePercent lendablePercent prescribes the fraction of the level&#39;s NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level&#39;s LendableConcurrencyLimit (LendableCL), is defined as follows.
          * 
          * LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
          * 
@@ -192,7 +192,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
         }
 
         /**
-         * @param limitResponse `limitResponse` indicates what to do with requests that can not be executed right now
+         * @param limitResponse limitResponse indicates what to do with requests that can not be executed right now
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
         }
 
         /**
-         * @param limitResponse `limitResponse` indicates what to do with requests that can not be executed right now
+         * @param limitResponse limitResponse indicates what to do with requests that can not be executed right now
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
         }
 
         /**
-         * @param nominalConcurrencyShares `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server&#39;s concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+         * @param nominalConcurrencyShares nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server&#39;s concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
          * 
          * NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
          * 
@@ -232,7 +232,7 @@ public final class LimitedPriorityLevelConfigurationPatchArgs extends com.pulumi
         }
 
         /**
-         * @param nominalConcurrencyShares `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server&#39;s concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+         * @param nominalConcurrencyShares nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server&#39;s concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
          * 
          * NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
          * 

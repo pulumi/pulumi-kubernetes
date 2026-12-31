@@ -21,9 +21,9 @@ type DeviceClass struct {
 	ApiVersion pulumi.StringOutput `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringOutput `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object's metadata.
 	Metadata metav1.ObjectMetaOutput `pulumi:"metadata"`
-	// Spec defines what can be allocated and how to configure it.
+	// spec defines what can be allocated and how to configure it.
 	//
 	// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 	//
@@ -98,9 +98,9 @@ type deviceClassArgs struct {
 	ApiVersion *string `pulumi:"apiVersion"`
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind *string `pulumi:"kind"`
-	// Standard object metadata
+	// metadata is the standard object's metadata.
 	Metadata *metav1.ObjectMeta `pulumi:"metadata"`
-	// Spec defines what can be allocated and how to configure it.
+	// spec defines what can be allocated and how to configure it.
 	//
 	// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 	//
@@ -114,9 +114,9 @@ type DeviceClassArgs struct {
 	ApiVersion pulumi.StringPtrInput
 	// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	Kind pulumi.StringPtrInput
-	// Standard object metadata
+	// metadata is the standard object's metadata.
 	Metadata metav1.ObjectMetaPtrInput
-	// Spec defines what can be allocated and how to configure it.
+	// spec defines what can be allocated and how to configure it.
 	//
 	// This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 	//
@@ -221,12 +221,12 @@ func (o DeviceClassOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v *DeviceClass) pulumi.StringOutput { return v.Kind }).(pulumi.StringOutput)
 }
 
-// Standard object metadata
+// metadata is the standard object's metadata.
 func (o DeviceClassOutput) Metadata() metav1.ObjectMetaOutput {
 	return o.ApplyT(func(v *DeviceClass) metav1.ObjectMetaOutput { return v.Metadata }).(metav1.ObjectMetaOutput)
 }
 
-// Spec defines what can be allocated and how to configure it.
+// spec defines what can be allocated and how to configure it.
 //
 // This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 //

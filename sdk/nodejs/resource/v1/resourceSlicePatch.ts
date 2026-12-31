@@ -70,11 +70,11 @@ export class ResourceSlicePatch extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"ResourceSlice">;
     /**
-     * Standard object metadata
+     * metadata is the standard object's metadata.
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMetaPatch>;
     /**
-     * Contains the information published by the driver.
+     * spec contains the information published by the driver.
      *
      * Changing the spec automatically increments the metadata.generation number.
      */
@@ -121,11 +121,11 @@ export interface ResourceSlicePatchArgs {
      */
     kind?: pulumi.Input<"ResourceSlice" | undefined>;
     /**
-     * Standard object metadata
+     * metadata is the standard object's metadata.
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMetaPatch | undefined>;
     /**
-     * Contains the information published by the driver.
+     * spec contains the information published by the driver.
      *
      * Changing the spec automatically increments the metadata.generation number.
      */

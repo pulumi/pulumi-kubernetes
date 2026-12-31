@@ -13,86 +13,86 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerStateTerminatedPatch {
     /**
-     * @return Container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
+     * @return containerID is the container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
      * 
      */
     private @Nullable String containerID;
     /**
-     * @return Exit status from the last termination of the container
+     * @return exitCode is the exit status from the last termination of the container
      * 
      */
     private @Nullable Integer exitCode;
     /**
-     * @return Time at which the container last terminated
+     * @return finishedAt is the time at which the container last terminated
      * 
      */
     private @Nullable String finishedAt;
     /**
-     * @return Message regarding the last termination of the container
+     * @return message regarding the last termination of the container
      * 
      */
     private @Nullable String message;
     /**
-     * @return (brief) reason from the last termination of the container
+     * @return reason from the last termination of the container
      * 
      */
     private @Nullable String reason;
     /**
-     * @return Signal from the last termination of the container
+     * @return signal from the last termination of the container
      * 
      */
     private @Nullable Integer signal;
     /**
-     * @return Time at which previous execution of the container started
+     * @return startedAt is the time at which previous execution of the container started
      * 
      */
     private @Nullable String startedAt;
 
     private ContainerStateTerminatedPatch() {}
     /**
-     * @return Container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
+     * @return containerID is the container&#39;s ID in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;
      * 
      */
     public Optional<String> containerID() {
         return Optional.ofNullable(this.containerID);
     }
     /**
-     * @return Exit status from the last termination of the container
+     * @return exitCode is the exit status from the last termination of the container
      * 
      */
     public Optional<Integer> exitCode() {
         return Optional.ofNullable(this.exitCode);
     }
     /**
-     * @return Time at which the container last terminated
+     * @return finishedAt is the time at which the container last terminated
      * 
      */
     public Optional<String> finishedAt() {
         return Optional.ofNullable(this.finishedAt);
     }
     /**
-     * @return Message regarding the last termination of the container
+     * @return message regarding the last termination of the container
      * 
      */
     public Optional<String> message() {
         return Optional.ofNullable(this.message);
     }
     /**
-     * @return (brief) reason from the last termination of the container
+     * @return reason from the last termination of the container
      * 
      */
     public Optional<String> reason() {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return Signal from the last termination of the container
+     * @return signal from the last termination of the container
      * 
      */
     public Optional<Integer> signal() {
         return Optional.ofNullable(this.signal);
     }
     /**
-     * @return Time at which previous execution of the container started
+     * @return startedAt is the time at which previous execution of the container started
      * 
      */
     public Optional<String> startedAt() {

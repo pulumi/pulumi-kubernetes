@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Resource.V1Alpha3
     /// Conflicts will result in an error by default, but can be forced using the "pulumi.com/patchForce" annotation. See the
     /// [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
     /// additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
-    /// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+    /// ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
     /// </summary>
     [KubernetesResourceType("kubernetes:resource.k8s.io/v1alpha3:ResourcePoolStatusRequestPatch")]
     public partial class ResourcePoolStatusRequestPatch : KubernetesResource
@@ -34,19 +34,19 @@ namespace Pulumi.Kubernetes.Resource.V1Alpha3
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMetaPatch> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+        /// spec defines the filters for which pools to include in the status. The spec is immutable once created.
         /// </summary>
         [Output("spec")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Resource.V1Alpha3.ResourcePoolStatusRequestSpecPatch> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+        /// status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
         /// </summary>
         [Output("status")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Resource.V1Alpha3.ResourcePoolStatusRequestStatusPatch> Status { get; private set; } = null!;
@@ -124,13 +124,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaPatchArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+        /// spec defines the filters for which pools to include in the status. The spec is immutable once created.
         /// </summary>
         [Input("spec")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3.ResourcePoolStatusRequestSpecPatchArgs>? Spec { get; set; }

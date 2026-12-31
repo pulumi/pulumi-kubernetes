@@ -21,7 +21,7 @@ public final class ControllerRevision {
      */
     private @Nullable String apiVersion;
     /**
-     * @return Data is the serialized representation of the state.
+     * @return data is the serialized representation of the state.
      * 
      */
     private JsonElement data;
@@ -31,12 +31,12 @@ public final class ControllerRevision {
      */
     private @Nullable String kind;
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     private @Nullable ObjectMeta metadata;
     /**
-     * @return Revision indicates the revision of the state represented by Data.
+     * @return revision indicates the revision of the state represented by Data.
      * 
      */
     private @Nullable Integer revision;
@@ -50,7 +50,7 @@ public final class ControllerRevision {
         return Optional.ofNullable(this.apiVersion);
     }
     /**
-     * @return Data is the serialized representation of the state.
+     * @return data is the serialized representation of the state.
      * 
      */
     public JsonElement data() {
@@ -64,14 +64,14 @@ public final class ControllerRevision {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<ObjectMeta> metadata() {
         return Optional.ofNullable(this.metadata);
     }
     /**
-     * @return Revision indicates the revision of the state represented by Data.
+     * @return revision indicates the revision of the state represented by Data.
      * 
      */
     public Optional<Integer> revision() {

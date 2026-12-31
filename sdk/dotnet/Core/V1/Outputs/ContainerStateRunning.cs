@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ContainerStateRunning
     {
         /// <summary>
-        /// Time at which the container was last (re-)started
+        /// startedAt is the time at which the container was last (re-)started
         /// </summary>
         public readonly string StartedAt;
 

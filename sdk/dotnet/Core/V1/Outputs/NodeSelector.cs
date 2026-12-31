@@ -17,7 +17,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class NodeSelector
     {
         /// <summary>
-        /// Required. A list of node selector terms. The terms are ORed.
+        /// nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
         /// </summary>
         public readonly ImmutableArray<Pulumi.Kubernetes.Types.Outputs.Core.V1.NodeSelectorTerm> NodeSelectorTerms;
 

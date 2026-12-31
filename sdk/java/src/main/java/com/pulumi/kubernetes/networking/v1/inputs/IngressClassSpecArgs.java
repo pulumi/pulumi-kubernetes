@@ -5,6 +5,7 @@ package com.pulumi.kubernetes.networking.v1.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.networking.v1.inputs.IngressClassParametersReferenceArgs;
 import java.lang.String;
 import java.util.Objects;
@@ -24,15 +25,15 @@ public final class IngressClassSpecArgs extends com.pulumi.resources.ResourceArg
      * controller refers to the name of the controller that should handle this class. This allows for different &#34;flavors&#34; that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. &#34;acme.io/ingress-controller&#34;. This field is immutable.
      * 
      */
-    @Import(name="controller")
-    private @Nullable Output<String> controller;
+    @Import(name="controller", required=true)
+    private Output<String> controller;
 
     /**
      * @return controller refers to the name of the controller that should handle this class. This allows for different &#34;flavors&#34; that are controlled by the same controller. For example, you may have different parameters for the same implementing controller. This should be specified as a domain-prefixed path no more than 250 characters in length, e.g. &#34;acme.io/ingress-controller&#34;. This field is immutable.
      * 
      */
-    public Optional<Output<String>> controller() {
-        return Optional.ofNullable(this.controller);
+    public Output<String> controller() {
+        return this.controller;
     }
 
     /**
@@ -81,7 +82,7 @@ public final class IngressClassSpecArgs extends com.pulumi.resources.ResourceArg
          * @return builder
          * 
          */
-        public Builder controller(@Nullable Output<String> controller) {
+        public Builder controller(Output<String> controller) {
             $.controller = controller;
             return this;
         }
@@ -118,6 +119,9 @@ public final class IngressClassSpecArgs extends com.pulumi.resources.ResourceArg
         }
 
         public IngressClassSpecArgs build() {
+            if ($.controller == null) {
+                throw new MissingRequiredPropertyException("IngressClassSpecArgs", "controller");
+            }
             return $;
         }
     }

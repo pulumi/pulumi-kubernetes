@@ -17,19 +17,19 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Alpha3
     public sealed class ShareableCapacityStatusPatch
     {
         /// <summary>
-        /// Available is Total minus Consumed, never negative.
+        /// available is Total minus Consumed, never negative.
         /// </summary>
         public readonly string Available;
         /// <summary>
-        /// Consumed is the amount drawn by current allocations.
+        /// consumed is the amount drawn by current allocations.
         /// </summary>
         public readonly string Consumed;
         /// <summary>
-        /// Name is the capacity name.
+        /// name is the capacity name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Total is the sum of this capacity across shareable devices in the pool.
+        /// total is the sum of this capacity across shareable devices in the pool.
         /// </summary>
         public readonly string Total;
 

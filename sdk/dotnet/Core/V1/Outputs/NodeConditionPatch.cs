@@ -17,27 +17,27 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class NodeConditionPatch
     {
         /// <summary>
-        /// Last time we got an update on a given condition.
+        /// lastHeartbeatTime is the last time we got an update on a given condition.
         /// </summary>
         public readonly string LastHeartbeatTime;
         /// <summary>
-        /// Last time the condition transit from one status to another.
+        /// lastTransitionTime is the last time the condition transit from one status to another.
         /// </summary>
         public readonly string LastTransitionTime;
         /// <summary>
-        /// Human readable message indicating details about last transition.
+        /// message is a human readable message indicating details about last transition.
         /// </summary>
         public readonly string Message;
         /// <summary>
-        /// (brief) reason for the condition's last transition.
+        /// reason is the (brief) reason for the condition's last transition.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// Status of the condition, one of True, False, Unknown.
+        /// status is the status of the condition, one of True, False, Unknown.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Type of node condition.
+        /// type is the type of node condition.
         /// </summary>
         public readonly string Type;
 

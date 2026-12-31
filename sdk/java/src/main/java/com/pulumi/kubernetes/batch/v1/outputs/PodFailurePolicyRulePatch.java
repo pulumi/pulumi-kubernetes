@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodFailurePolicyRulePatch {
     /**
-     * @return Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+     * @return action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
      * 
      * - FailJob: indicates that the pod&#39;s job is marked as Failed and all
      *   running pods are terminated.
@@ -30,19 +30,24 @@ public final class PodFailurePolicyRulePatch {
      */
     private @Nullable String action;
     /**
-     * @return Represents the requirement on the container exit codes.
+     * @return name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+     * 
+     */
+    private @Nullable String name;
+    /**
+     * @return onExitCodes represents the requirement on the container exit codes.
      * 
      */
     private @Nullable PodFailurePolicyOnExitCodesRequirementPatch onExitCodes;
     /**
-     * @return Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+     * @return onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
      * 
      */
     private @Nullable List<PodFailurePolicyOnPodConditionsPatternPatch> onPodConditions;
 
     private PodFailurePolicyRulePatch() {}
     /**
-     * @return Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+     * @return action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
      * 
      * - FailJob: indicates that the pod&#39;s job is marked as Failed and all
      *   running pods are terminated.
@@ -59,14 +64,21 @@ public final class PodFailurePolicyRulePatch {
         return Optional.ofNullable(this.action);
     }
     /**
-     * @return Represents the requirement on the container exit codes.
+     * @return name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+     * 
+     */
+    public Optional<String> name() {
+        return Optional.ofNullable(this.name);
+    }
+    /**
+     * @return onExitCodes represents the requirement on the container exit codes.
      * 
      */
     public Optional<PodFailurePolicyOnExitCodesRequirementPatch> onExitCodes() {
         return Optional.ofNullable(this.onExitCodes);
     }
     /**
-     * @return Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+     * @return onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
      * 
      */
     public List<PodFailurePolicyOnPodConditionsPatternPatch> onPodConditions() {
@@ -83,12 +95,14 @@ public final class PodFailurePolicyRulePatch {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String action;
+        private @Nullable String name;
         private @Nullable PodFailurePolicyOnExitCodesRequirementPatch onExitCodes;
         private @Nullable List<PodFailurePolicyOnPodConditionsPatternPatch> onPodConditions;
         public Builder() {}
         public Builder(PodFailurePolicyRulePatch defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.action = defaults.action;
+    	      this.name = defaults.name;
     	      this.onExitCodes = defaults.onExitCodes;
     	      this.onPodConditions = defaults.onPodConditions;
         }
@@ -97,6 +111,12 @@ public final class PodFailurePolicyRulePatch {
         public Builder action(@Nullable String action) {
 
             this.action = action;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder name(@Nullable String name) {
+
+            this.name = name;
             return this;
         }
         @CustomType.Setter
@@ -117,6 +137,7 @@ public final class PodFailurePolicyRulePatch {
         public PodFailurePolicyRulePatch build() {
             final var _resultValue = new PodFailurePolicyRulePatch();
             _resultValue.action = action;
+            _resultValue.name = name;
             _resultValue.onExitCodes = onExitCodes;
             _resultValue.onPodConditions = onPodConditions;
             return _resultValue;

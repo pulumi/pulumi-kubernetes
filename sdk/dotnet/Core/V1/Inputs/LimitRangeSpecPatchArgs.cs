@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.LimitRangeItemPatchArgs>? _limits;
 
         /// <summary>
-        /// Limits is the list of LimitRangeItem objects that are enforced.
+        /// limits is the list of LimitRangeItem objects that are enforced.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.LimitRangeItemPatchArgs> Limits
         {

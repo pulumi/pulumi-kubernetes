@@ -24,8 +24,8 @@ namespace Pulumi.Kubernetes.Types.Inputs.Meta.V1
         /// <summary>
         /// message is a human readable message indicating details about the transition. This may be an empty string.
         /// </summary>
-        [Input("message", required: true)]
-        public Input<string> Message { get; set; } = null!;
+        [Input("message")]
+        public Input<string>? Message { get; set; }
 
         /// <summary>
         /// observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.

@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodIPPatch {
     /**
-     * @return IP is the IP address assigned to the pod
+     * @return ip is the IP address assigned to the pod
      * 
      */
     private @Nullable String ip;
 
     private PodIPPatch() {}
     /**
-     * @return IP is the IP address assigned to the pod
+     * @return ip is the IP address assigned to the pod
      * 
      */
     public Optional<String> ip() {

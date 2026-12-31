@@ -25,14 +25,14 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     public static final NodeSpecPatchArgs Empty = new NodeSpecPatchArgs();
 
     /**
-     * Deprecated: Previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. This feature is removed.
+     * configSource previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. Deprecated. This feature is removed.
      * 
      */
     @Import(name="configSource")
     private @Nullable Output<NodeConfigSourcePatchArgs> configSource;
 
     /**
-     * @return Deprecated: Previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. This feature is removed.
+     * @return configSource previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. Deprecated. This feature is removed.
      * 
      */
     public Optional<Output<NodeConfigSourcePatchArgs>> configSource() {
@@ -40,14 +40,14 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
+     * externalID is deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
      * 
      */
     @Import(name="externalID")
     private @Nullable Output<String> externalID;
 
     /**
-     * @return Deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
+     * @return externalID is deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
      * 
      */
     public Optional<Output<String>> externalID() {
@@ -55,14 +55,14 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * PodCIDR represents the pod IP range assigned to the node.
+     * podCIDR represents the pod IP range assigned to the node.
      * 
      */
     @Import(name="podCIDR")
     private @Nullable Output<String> podCIDR;
 
     /**
-     * @return PodCIDR represents the pod IP range assigned to the node.
+     * @return podCIDR represents the pod IP range assigned to the node.
      * 
      */
     public Optional<Output<String>> podCIDR() {
@@ -85,14 +85,14 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * PodPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.
+     * podPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
      * 
      */
     @Import(name="podPreemptionPolicy")
     private @Nullable Output<NodePodPreemptionPolicyPatchArgs> podPreemptionPolicy;
 
     /**
-     * @return PodPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.
+     * @return podPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
      * 
      */
     public Optional<Output<NodePodPreemptionPolicyPatchArgs>> podPreemptionPolicy() {
@@ -100,14 +100,14 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
+     * providerID is the ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
      * 
      */
     @Import(name="providerID")
     private @Nullable Output<String> providerID;
 
     /**
-     * @return ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
+     * @return providerID is the ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
      * 
      */
     public Optional<Output<String>> providerID() {
@@ -115,14 +115,14 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If specified, the node&#39;s taints.
+     * taints if specified, is the node&#39;s taints.
      * 
      */
     @Import(name="taints")
     private @Nullable Output<List<TaintPatchArgs>> taints;
 
     /**
-     * @return If specified, the node&#39;s taints.
+     * @return taints if specified, is the node&#39;s taints.
      * 
      */
     public Optional<Output<List<TaintPatchArgs>>> taints() {
@@ -130,14 +130,14 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
+     * unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
      * 
      */
     @Import(name="unschedulable")
     private @Nullable Output<Boolean> unschedulable;
 
     /**
-     * @return Unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
+     * @return unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
      * 
      */
     public Optional<Output<Boolean>> unschedulable() {
@@ -176,7 +176,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configSource Deprecated: Previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. This feature is removed.
+         * @param configSource configSource previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. Deprecated. This feature is removed.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configSource Deprecated: Previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. This feature is removed.
+         * @param configSource configSource previously used to specify the source of the node&#39;s configuration for the DynamicKubeletConfig feature. Deprecated. This feature is removed.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param externalID Deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
+         * @param externalID externalID is deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param externalID Deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
+         * @param externalID externalID is deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param podCIDR PodCIDR represents the pod IP range assigned to the node.
+         * @param podCIDR podCIDR represents the pod IP range assigned to the node.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param podCIDR PodCIDR represents the pod IP range assigned to the node.
+         * @param podCIDR podCIDR represents the pod IP range assigned to the node.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param podPreemptionPolicy PodPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.
+         * @param podPreemptionPolicy podPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param podPreemptionPolicy PodPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.
+         * @param podPreemptionPolicy podPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param providerID ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
+         * @param providerID providerID is the ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param providerID ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
+         * @param providerID providerID is the ID of the node assigned by the cloud provider in the format: &lt;ProviderName&gt;://&lt;ProviderSpecificNodeID&gt;
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taints If specified, the node&#39;s taints.
+         * @param taints taints if specified, is the node&#39;s taints.
          * 
          * @return builder
          * 
@@ -323,7 +323,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taints If specified, the node&#39;s taints.
+         * @param taints taints if specified, is the node&#39;s taints.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taints If specified, the node&#39;s taints.
+         * @param taints taints if specified, is the node&#39;s taints.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param unschedulable Unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
+         * @param unschedulable unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class NodeSpecPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param unschedulable Unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
+         * @param unschedulable unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
          * 
          * @return builder
          * 

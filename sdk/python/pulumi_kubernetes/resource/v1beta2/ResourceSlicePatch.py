@@ -32,8 +32,8 @@ class ResourceSlicePatchArgs:
 
         :param pulumi.Input[Literal['resource.k8s.io/v1beta2']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ResourceSlice']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: Standard object metadata
-        :param pulumi.Input['ResourceSliceSpecPatchArgs'] spec: Contains the information published by the driver.
+        :param pulumi.Input['_meta.v1.ObjectMetaPatchArgs'] metadata: metadata is the standard object metadata.
+        :param pulumi.Input['ResourceSliceSpecPatchArgs'] spec: spec contains the information published by the driver.
                
                Changing the spec automatically increments the metadata.generation number.
         """
@@ -74,7 +74,7 @@ class ResourceSlicePatchArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaPatchArgs']]:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -86,7 +86,7 @@ class ResourceSlicePatchArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input[Optional['ResourceSliceSpecPatchArgs']]:
         """
-        Contains the information published by the driver.
+        spec contains the information published by the driver.
 
         Changing the spec automatically increments the metadata.generation number.
         """
@@ -125,14 +125,12 @@ class ResourceSlicePatch(pulumi.CustomResource):
 
         For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
 
-        This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
-
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Literal['resource.k8s.io/v1beta2']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ResourceSlice']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: Standard object metadata
-        :param pulumi.Input[Union['ResourceSliceSpecPatchArgs', 'ResourceSliceSpecPatchArgsDict', 'outputs.ResourceSliceSpecPatch']] spec: Contains the information published by the driver.
+        :param pulumi.Input[Union['_meta.v1.ObjectMetaPatchArgs', '_meta.v1.ObjectMetaPatchArgsDict', '_meta.v1.outputs.ObjectMetaPatch']] metadata: metadata is the standard object metadata.
+        :param pulumi.Input[Union['ResourceSliceSpecPatchArgs', 'ResourceSliceSpecPatchArgsDict', 'outputs.ResourceSliceSpecPatch']] spec: spec contains the information published by the driver.
                
                Changing the spec automatically increments the metadata.generation number.
         """
@@ -158,8 +156,6 @@ class ResourceSlicePatch(pulumi.CustomResource):
         When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
 
         For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-
-        This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
 
         :param str resource_name: The name of the resource.
         :param ResourceSlicePatchArgs args: The arguments to use to populate this resource's properties.
@@ -249,7 +245,7 @@ class ResourceSlicePatch(pulumi.CustomResource):
     @pulumi.getter
     def metadata(self) -> pulumi.Output[Optional['_meta.v1.outputs.ObjectMetaPatch']]:
         """
-        Standard object metadata
+        metadata is the standard object metadata.
         """
         return pulumi.get(self, "metadata")
 
@@ -257,7 +253,7 @@ class ResourceSlicePatch(pulumi.CustomResource):
     @pulumi.getter
     def spec(self) -> pulumi.Output[Optional['outputs.ResourceSliceSpecPatch']]:
         """
-        Contains the information published by the driver.
+        spec contains the information published by the driver.
 
         Changing the spec automatically increments the metadata.generation number.
         """

@@ -96,13 +96,13 @@ class ExemptPriorityLevelConfigurationArgsDict(TypedDict):
     """
     lendable_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+    lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 
     LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
     """
     nominal_concurrency_shares: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+    nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 
     NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 
@@ -117,10 +117,10 @@ class ExemptPriorityLevelConfigurationArgs:
         """
         ExemptPriorityLevelConfiguration describes the configurable aspects of the handling of exempt requests. In the mandatory exempt configuration object the values in the fields here can be modified by authorized users, unlike the rest of the `spec`.
 
-        :param pulumi.Input[_builtins.int] lendable_percent: `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+        :param pulumi.Input[_builtins.int] lendable_percent: lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
                
                LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
-        :param pulumi.Input[_builtins.int] nominal_concurrency_shares: `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+        :param pulumi.Input[_builtins.int] nominal_concurrency_shares: nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
                
                NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
                
@@ -135,7 +135,7 @@ class ExemptPriorityLevelConfigurationArgs:
     @pulumi.getter(name="lendablePercent")
     def lendable_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+        lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 
         LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
         """
@@ -149,7 +149,7 @@ class ExemptPriorityLevelConfigurationArgs:
     @pulumi.getter(name="nominalConcurrencyShares")
     def nominal_concurrency_shares(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+        nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 
         NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 
@@ -168,13 +168,13 @@ class ExemptPriorityLevelConfigurationPatchArgsDict(TypedDict):
     """
     lendable_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+    lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 
     LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
     """
     nominal_concurrency_shares: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+    nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 
     NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 
@@ -189,10 +189,10 @@ class ExemptPriorityLevelConfigurationPatchArgs:
         """
         ExemptPriorityLevelConfiguration describes the configurable aspects of the handling of exempt requests. In the mandatory exempt configuration object the values in the fields here can be modified by authorized users, unlike the rest of the `spec`.
 
-        :param pulumi.Input[_builtins.int] lendable_percent: `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+        :param pulumi.Input[_builtins.int] lendable_percent: lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
                
                LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
-        :param pulumi.Input[_builtins.int] nominal_concurrency_shares: `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+        :param pulumi.Input[_builtins.int] nominal_concurrency_shares: nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
                
                NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
                
@@ -207,7 +207,7 @@ class ExemptPriorityLevelConfigurationPatchArgs:
     @pulumi.getter(name="lendablePercent")
     def lendable_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+        lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 
         LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
         """
@@ -221,7 +221,7 @@ class ExemptPriorityLevelConfigurationPatchArgs:
     @pulumi.getter(name="nominalConcurrencyShares")
     def nominal_concurrency_shares(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+        nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
 
         NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 
@@ -240,7 +240,7 @@ class FlowDistinguisherMethodArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.str]
     """
-    `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+    type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
     """
 
 @pulumi.input_type
@@ -250,7 +250,7 @@ class FlowDistinguisherMethodArgs:
         """
         FlowDistinguisherMethod specifies the method of a flow distinguisher.
 
-        :param pulumi.Input[_builtins.str] type: `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+        :param pulumi.Input[_builtins.str] type: type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
         """
         pulumi.set(__self__, "type", type)
 
@@ -258,7 +258,7 @@ class FlowDistinguisherMethodArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+        type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
         """
         return pulumi.get(self, "type")
 
@@ -273,7 +273,7 @@ class FlowDistinguisherMethodPatchArgsDict(TypedDict):
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+    type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
     """
 
 @pulumi.input_type
@@ -283,7 +283,7 @@ class FlowDistinguisherMethodPatchArgs:
         """
         FlowDistinguisherMethod specifies the method of a flow distinguisher.
 
-        :param pulumi.Input[_builtins.str] type: `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+        :param pulumi.Input[_builtins.str] type: type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
         """
         if type is not None:
             pulumi.set(__self__, "type", type)
@@ -292,7 +292,7 @@ class FlowDistinguisherMethodPatchArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+        type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
         """
         return pulumi.get(self, "type")
 
@@ -307,7 +307,7 @@ class FlowSchemaArgsDict(TypedDict):
     """
     spec: pulumi.Input['FlowSchemaSpecArgsDict']
     """
-    `spec` is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    spec is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
     api_version: NotRequired[pulumi.Input[Optional[Literal['flowcontrol.apiserver.k8s.io/v1']]]]
     """
@@ -319,11 +319,11 @@ class FlowSchemaArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+    metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
     status: NotRequired[pulumi.Input[Optional['FlowSchemaStatusArgsDict']]]
     """
-    `status` is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    status is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
 
 @pulumi.input_type
@@ -337,11 +337,11 @@ class FlowSchemaArgs:
         """
         FlowSchema defines the schema of a group of flows. Note that a flow is made up of a set of inbound API requests with similar attributes and is identified by a pair of strings: the name of the FlowSchema and a "flow distinguisher".
 
-        :param pulumi.Input['FlowSchemaSpecArgs'] spec: `spec` is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['FlowSchemaSpecArgs'] spec: spec is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         :param pulumi.Input[Literal['flowcontrol.apiserver.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['FlowSchema']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['FlowSchemaStatusArgs'] status: `status` is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['FlowSchemaStatusArgs'] status: status is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -357,7 +357,7 @@ class FlowSchemaArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['FlowSchemaSpecArgs']:
         """
-        `spec` is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        spec is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "spec")
 
@@ -393,7 +393,7 @@ class FlowSchemaArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -405,7 +405,7 @@ class FlowSchemaArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['FlowSchemaStatusArgs']]:
         """
-        `status` is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        status is the current status of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "status")
 
@@ -420,23 +420,23 @@ class FlowSchemaConditionArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.str]
     """
-    `type` is the type of the condition. Required.
+    type is the type of the condition. Required.
     """
     last_transition_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `lastTransitionTime` is the last time the condition transitioned from one status to another.
+    lastTransitionTime is the last time the condition transitioned from one status to another.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `message` is a human-readable message indicating details about last transition.
+    message is a human-readable message indicating details about last transition.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+    reason is a unique, one-word, CamelCase reason for the condition's last transition.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+    status is the status of the condition. Should be specified and set to one of True, False, Unknown.
     """
 
 @pulumi.input_type
@@ -450,11 +450,11 @@ class FlowSchemaConditionArgs:
         """
         FlowSchemaCondition describes conditions for a FlowSchema.
 
-        :param pulumi.Input[_builtins.str] type: `type` is the type of the condition. Required.
-        :param pulumi.Input[_builtins.str] last_transition_time: `lastTransitionTime` is the last time the condition transitioned from one status to another.
-        :param pulumi.Input[_builtins.str] message: `message` is a human-readable message indicating details about last transition.
-        :param pulumi.Input[_builtins.str] reason: `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
-        :param pulumi.Input[_builtins.str] status: `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+        :param pulumi.Input[_builtins.str] type: type is the type of the condition. Required.
+        :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is the last time the condition transitioned from one status to another.
+        :param pulumi.Input[_builtins.str] message: message is a human-readable message indicating details about last transition.
+        :param pulumi.Input[_builtins.str] reason: reason is a unique, one-word, CamelCase reason for the condition's last transition.
+        :param pulumi.Input[_builtins.str] status: status is the status of the condition. Should be specified and set to one of True, False, Unknown.
         """
         pulumi.set(__self__, "type", type)
         if last_transition_time is not None:
@@ -470,7 +470,7 @@ class FlowSchemaConditionArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        `type` is the type of the condition. Required.
+        type is the type of the condition. Required.
         """
         return pulumi.get(self, "type")
 
@@ -482,7 +482,7 @@ class FlowSchemaConditionArgs:
     @pulumi.getter(name="lastTransitionTime")
     def last_transition_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `lastTransitionTime` is the last time the condition transitioned from one status to another.
+        lastTransitionTime is the last time the condition transitioned from one status to another.
         """
         return pulumi.get(self, "last_transition_time")
 
@@ -494,7 +494,7 @@ class FlowSchemaConditionArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `message` is a human-readable message indicating details about last transition.
+        message is a human-readable message indicating details about last transition.
         """
         return pulumi.get(self, "message")
 
@@ -506,7 +506,7 @@ class FlowSchemaConditionArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+        reason is a unique, one-word, CamelCase reason for the condition's last transition.
         """
         return pulumi.get(self, "reason")
 
@@ -518,7 +518,7 @@ class FlowSchemaConditionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+        status is the status of the condition. Should be specified and set to one of True, False, Unknown.
         """
         return pulumi.get(self, "status")
 
@@ -533,19 +533,19 @@ class FlowSchemaSpecArgsDict(TypedDict):
     """
     priority_level_configuration: pulumi.Input['PriorityLevelConfigurationReferenceArgsDict']
     """
-    `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+    priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
     """
     distinguisher_method: NotRequired[pulumi.Input[Optional['FlowDistinguisherMethodArgsDict']]]
     """
-    `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+    distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
     """
     matching_precedence: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+    matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
     """
     rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRulesWithSubjectsArgsDict']]]]]
     """
-    `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+    rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
     """
 
 @pulumi.input_type
@@ -558,10 +558,10 @@ class FlowSchemaSpecArgs:
         """
         FlowSchemaSpec describes how the FlowSchema's specification looks like.
 
-        :param pulumi.Input['PriorityLevelConfigurationReferenceArgs'] priority_level_configuration: `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
-        :param pulumi.Input['FlowDistinguisherMethodArgs'] distinguisher_method: `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
-        :param pulumi.Input[_builtins.int] matching_precedence: `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
-        :param pulumi.Input[Sequence[pulumi.Input['PolicyRulesWithSubjectsArgs']]] rules: `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+        :param pulumi.Input['PriorityLevelConfigurationReferenceArgs'] priority_level_configuration: priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+        :param pulumi.Input['FlowDistinguisherMethodArgs'] distinguisher_method: distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+        :param pulumi.Input[_builtins.int] matching_precedence: matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+        :param pulumi.Input[Sequence[pulumi.Input['PolicyRulesWithSubjectsArgs']]] rules: rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
         """
         pulumi.set(__self__, "priority_level_configuration", priority_level_configuration)
         if distinguisher_method is not None:
@@ -575,7 +575,7 @@ class FlowSchemaSpecArgs:
     @pulumi.getter(name="priorityLevelConfiguration")
     def priority_level_configuration(self) -> pulumi.Input['PriorityLevelConfigurationReferenceArgs']:
         """
-        `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+        priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
         """
         return pulumi.get(self, "priority_level_configuration")
 
@@ -587,7 +587,7 @@ class FlowSchemaSpecArgs:
     @pulumi.getter(name="distinguisherMethod")
     def distinguisher_method(self) -> pulumi.Input[Optional['FlowDistinguisherMethodArgs']]:
         """
-        `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+        distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
         """
         return pulumi.get(self, "distinguisher_method")
 
@@ -599,7 +599,7 @@ class FlowSchemaSpecArgs:
     @pulumi.getter(name="matchingPrecedence")
     def matching_precedence(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+        matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
         """
         return pulumi.get(self, "matching_precedence")
 
@@ -611,7 +611,7 @@ class FlowSchemaSpecArgs:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRulesWithSubjectsArgs']]]]:
         """
-        `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+        rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
         """
         return pulumi.get(self, "rules")
 
@@ -626,19 +626,19 @@ class FlowSchemaSpecPatchArgsDict(TypedDict):
     """
     distinguisher_method: NotRequired[pulumi.Input[Optional['FlowDistinguisherMethodPatchArgsDict']]]
     """
-    `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+    distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
     """
     matching_precedence: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+    matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
     """
     priority_level_configuration: NotRequired[pulumi.Input[Optional['PriorityLevelConfigurationReferencePatchArgsDict']]]
     """
-    `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+    priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
     """
     rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRulesWithSubjectsPatchArgsDict']]]]]
     """
-    `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+    rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
     """
 
 @pulumi.input_type
@@ -651,10 +651,10 @@ class FlowSchemaSpecPatchArgs:
         """
         FlowSchemaSpec describes how the FlowSchema's specification looks like.
 
-        :param pulumi.Input['FlowDistinguisherMethodPatchArgs'] distinguisher_method: `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
-        :param pulumi.Input[_builtins.int] matching_precedence: `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
-        :param pulumi.Input['PriorityLevelConfigurationReferencePatchArgs'] priority_level_configuration: `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
-        :param pulumi.Input[Sequence[pulumi.Input['PolicyRulesWithSubjectsPatchArgs']]] rules: `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+        :param pulumi.Input['FlowDistinguisherMethodPatchArgs'] distinguisher_method: distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+        :param pulumi.Input[_builtins.int] matching_precedence: matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+        :param pulumi.Input['PriorityLevelConfigurationReferencePatchArgs'] priority_level_configuration: priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+        :param pulumi.Input[Sequence[pulumi.Input['PolicyRulesWithSubjectsPatchArgs']]] rules: rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
         """
         if distinguisher_method is not None:
             pulumi.set(__self__, "distinguisher_method", distinguisher_method)
@@ -669,7 +669,7 @@ class FlowSchemaSpecPatchArgs:
     @pulumi.getter(name="distinguisherMethod")
     def distinguisher_method(self) -> pulumi.Input[Optional['FlowDistinguisherMethodPatchArgs']]:
         """
-        `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+        distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
         """
         return pulumi.get(self, "distinguisher_method")
 
@@ -681,7 +681,7 @@ class FlowSchemaSpecPatchArgs:
     @pulumi.getter(name="matchingPrecedence")
     def matching_precedence(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+        matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
         """
         return pulumi.get(self, "matching_precedence")
 
@@ -693,7 +693,7 @@ class FlowSchemaSpecPatchArgs:
     @pulumi.getter(name="priorityLevelConfiguration")
     def priority_level_configuration(self) -> pulumi.Input[Optional['PriorityLevelConfigurationReferencePatchArgs']]:
         """
-        `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+        priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
         """
         return pulumi.get(self, "priority_level_configuration")
 
@@ -705,7 +705,7 @@ class FlowSchemaSpecPatchArgs:
     @pulumi.getter
     def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PolicyRulesWithSubjectsPatchArgs']]]]:
         """
-        `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+        rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
         """
         return pulumi.get(self, "rules")
 
@@ -821,11 +821,11 @@ class LimitResponseArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.str]
     """
-    `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+    type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
     """
     queuing: NotRequired[pulumi.Input[Optional['QueuingConfigurationArgsDict']]]
     """
-    `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+    queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
     """
 
 @pulumi.input_type
@@ -836,8 +836,8 @@ class LimitResponseArgs:
         """
         LimitResponse defines how to handle requests that can not be executed right now.
 
-        :param pulumi.Input[_builtins.str] type: `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
-        :param pulumi.Input['QueuingConfigurationArgs'] queuing: `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+        :param pulumi.Input[_builtins.str] type: type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+        :param pulumi.Input['QueuingConfigurationArgs'] queuing: queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
         """
         pulumi.set(__self__, "type", type)
         if queuing is not None:
@@ -847,7 +847,7 @@ class LimitResponseArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+        type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
         """
         return pulumi.get(self, "type")
 
@@ -859,7 +859,7 @@ class LimitResponseArgs:
     @pulumi.getter
     def queuing(self) -> pulumi.Input[Optional['QueuingConfigurationArgs']]:
         """
-        `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+        queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
         """
         return pulumi.get(self, "queuing")
 
@@ -874,11 +874,11 @@ class LimitResponsePatchArgsDict(TypedDict):
     """
     queuing: NotRequired[pulumi.Input[Optional['QueuingConfigurationPatchArgsDict']]]
     """
-    `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+    queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+    type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
     """
 
 @pulumi.input_type
@@ -889,8 +889,8 @@ class LimitResponsePatchArgs:
         """
         LimitResponse defines how to handle requests that can not be executed right now.
 
-        :param pulumi.Input['QueuingConfigurationPatchArgs'] queuing: `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
-        :param pulumi.Input[_builtins.str] type: `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+        :param pulumi.Input['QueuingConfigurationPatchArgs'] queuing: queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+        :param pulumi.Input[_builtins.str] type: type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
         """
         if queuing is not None:
             pulumi.set(__self__, "queuing", queuing)
@@ -901,7 +901,7 @@ class LimitResponsePatchArgs:
     @pulumi.getter
     def queuing(self) -> pulumi.Input[Optional['QueuingConfigurationPatchArgs']]:
         """
-        `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+        queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
         """
         return pulumi.get(self, "queuing")
 
@@ -913,7 +913,7 @@ class LimitResponsePatchArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+        type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
         """
         return pulumi.get(self, "type")
 
@@ -930,11 +930,11 @@ class LimitedPriorityLevelConfigurationArgsDict(TypedDict):
     """
     limit_response: pulumi.Input['LimitResponseArgsDict']
     """
-    `limitResponse` indicates what to do with requests that can not be executed right now
+    limitResponse indicates what to do with requests that can not be executed right now
     """
     borrowing_limit_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+    borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 
     BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 
@@ -942,13 +942,13 @@ class LimitedPriorityLevelConfigurationArgsDict(TypedDict):
     """
     lendable_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+    lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 
     LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
     """
     nominal_concurrency_shares: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+    nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 
     NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 
@@ -971,16 +971,16 @@ class LimitedPriorityLevelConfigurationArgs:
           - How are requests for this priority level limited?
           - What should be done with requests that exceed the limit?
 
-        :param pulumi.Input['LimitResponseArgs'] limit_response: `limitResponse` indicates what to do with requests that can not be executed right now
-        :param pulumi.Input[_builtins.int] borrowing_limit_percent: `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+        :param pulumi.Input['LimitResponseArgs'] limit_response: limitResponse indicates what to do with requests that can not be executed right now
+        :param pulumi.Input[_builtins.int] borrowing_limit_percent: borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
                
                BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
                
                The value of this field can be more than 100, implying that this priority level can borrow a number of seats that is greater than its own nominal concurrency limit (NominalCL). When this field is left `nil`, the limit is effectively infinite.
-        :param pulumi.Input[_builtins.int] lendable_percent: `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+        :param pulumi.Input[_builtins.int] lendable_percent: lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
                
                LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
-        :param pulumi.Input[_builtins.int] nominal_concurrency_shares: `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+        :param pulumi.Input[_builtins.int] nominal_concurrency_shares: nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
                
                NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
                
@@ -1002,7 +1002,7 @@ class LimitedPriorityLevelConfigurationArgs:
     @pulumi.getter(name="limitResponse")
     def limit_response(self) -> pulumi.Input['LimitResponseArgs']:
         """
-        `limitResponse` indicates what to do with requests that can not be executed right now
+        limitResponse indicates what to do with requests that can not be executed right now
         """
         return pulumi.get(self, "limit_response")
 
@@ -1014,7 +1014,7 @@ class LimitedPriorityLevelConfigurationArgs:
     @pulumi.getter(name="borrowingLimitPercent")
     def borrowing_limit_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+        borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 
         BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 
@@ -1030,7 +1030,7 @@ class LimitedPriorityLevelConfigurationArgs:
     @pulumi.getter(name="lendablePercent")
     def lendable_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+        lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 
         LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
         """
@@ -1044,7 +1044,7 @@ class LimitedPriorityLevelConfigurationArgs:
     @pulumi.getter(name="nominalConcurrencyShares")
     def nominal_concurrency_shares(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+        nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 
         NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 
@@ -1069,7 +1069,7 @@ class LimitedPriorityLevelConfigurationPatchArgsDict(TypedDict):
     """
     borrowing_limit_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+    borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 
     BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 
@@ -1077,17 +1077,17 @@ class LimitedPriorityLevelConfigurationPatchArgsDict(TypedDict):
     """
     lendable_percent: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+    lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 
     LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
     """
     limit_response: NotRequired[pulumi.Input[Optional['LimitResponsePatchArgsDict']]]
     """
-    `limitResponse` indicates what to do with requests that can not be executed right now
+    limitResponse indicates what to do with requests that can not be executed right now
     """
     nominal_concurrency_shares: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+    nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 
     NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 
@@ -1110,16 +1110,16 @@ class LimitedPriorityLevelConfigurationPatchArgs:
           - How are requests for this priority level limited?
           - What should be done with requests that exceed the limit?
 
-        :param pulumi.Input[_builtins.int] borrowing_limit_percent: `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+        :param pulumi.Input[_builtins.int] borrowing_limit_percent: borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
                
                BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
                
                The value of this field can be more than 100, implying that this priority level can borrow a number of seats that is greater than its own nominal concurrency limit (NominalCL). When this field is left `nil`, the limit is effectively infinite.
-        :param pulumi.Input[_builtins.int] lendable_percent: `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+        :param pulumi.Input[_builtins.int] lendable_percent: lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
                
                LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
-        :param pulumi.Input['LimitResponsePatchArgs'] limit_response: `limitResponse` indicates what to do with requests that can not be executed right now
-        :param pulumi.Input[_builtins.int] nominal_concurrency_shares: `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+        :param pulumi.Input['LimitResponsePatchArgs'] limit_response: limitResponse indicates what to do with requests that can not be executed right now
+        :param pulumi.Input[_builtins.int] nominal_concurrency_shares: nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
                
                NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
                
@@ -1142,7 +1142,7 @@ class LimitedPriorityLevelConfigurationPatchArgs:
     @pulumi.getter(name="borrowingLimitPercent")
     def borrowing_limit_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+        borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
 
         BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
 
@@ -1158,7 +1158,7 @@ class LimitedPriorityLevelConfigurationPatchArgs:
     @pulumi.getter(name="lendablePercent")
     def lendable_percent(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+        lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
 
         LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
         """
@@ -1172,7 +1172,7 @@ class LimitedPriorityLevelConfigurationPatchArgs:
     @pulumi.getter(name="limitResponse")
     def limit_response(self) -> pulumi.Input[Optional['LimitResponsePatchArgs']]:
         """
-        `limitResponse` indicates what to do with requests that can not be executed right now
+        limitResponse indicates what to do with requests that can not be executed right now
         """
         return pulumi.get(self, "limit_response")
 
@@ -1184,7 +1184,7 @@ class LimitedPriorityLevelConfigurationPatchArgs:
     @pulumi.getter(name="nominalConcurrencyShares")
     def nominal_concurrency_shares(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+        nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
 
         NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
 
@@ -1207,7 +1207,7 @@ class NonResourcePolicyRuleArgsDict(TypedDict):
     """
     non_resource_urls: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+    nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
       - "/healthz" is legal
       - "/hea*" is illegal
       - "/hea" is legal but matches nothing
@@ -1217,7 +1217,7 @@ class NonResourcePolicyRuleArgsDict(TypedDict):
     """
     verbs: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+    verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
     """
 
 @pulumi.input_type
@@ -1228,14 +1228,14 @@ class NonResourcePolicyRuleArgs:
         """
         NonResourcePolicyRule is a predicate that matches non-resource requests according to their verb and the target non-resource URL. A NonResourcePolicyRule matches a request if and only if both (a) at least one member of verbs matches the request and (b) at least one member of nonResourceURLs matches the request.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] non_resource_urls: `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] non_resource_urls: nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
                  - "/healthz" is legal
                  - "/hea*" is illegal
                  - "/hea" is legal but matches nothing
                  - "/hea/*" also matches nothing
                  - "/healthz/*" matches all per-component health checks.
                    "*" matches all non-resource urls. if it is present, it must be the only entry. Required.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] verbs: `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] verbs: verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
         """
         pulumi.set(__self__, "non_resource_urls", non_resource_urls)
         pulumi.set(__self__, "verbs", verbs)
@@ -1244,7 +1244,7 @@ class NonResourcePolicyRuleArgs:
     @pulumi.getter(name="nonResourceURLs")
     def non_resource_urls(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+        nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
           - "/healthz" is legal
           - "/hea*" is illegal
           - "/hea" is legal but matches nothing
@@ -1262,7 +1262,7 @@ class NonResourcePolicyRuleArgs:
     @pulumi.getter
     def verbs(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+        verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
         """
         return pulumi.get(self, "verbs")
 
@@ -1277,7 +1277,7 @@ class NonResourcePolicyRulePatchArgsDict(TypedDict):
     """
     non_resource_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+    nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
       - "/healthz" is legal
       - "/hea*" is illegal
       - "/hea" is legal but matches nothing
@@ -1287,7 +1287,7 @@ class NonResourcePolicyRulePatchArgsDict(TypedDict):
     """
     verbs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+    verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
     """
 
 @pulumi.input_type
@@ -1298,14 +1298,14 @@ class NonResourcePolicyRulePatchArgs:
         """
         NonResourcePolicyRule is a predicate that matches non-resource requests according to their verb and the target non-resource URL. A NonResourcePolicyRule matches a request if and only if both (a) at least one member of verbs matches the request and (b) at least one member of nonResourceURLs matches the request.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] non_resource_urls: `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] non_resource_urls: nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
                  - "/healthz" is legal
                  - "/hea*" is illegal
                  - "/hea" is legal but matches nothing
                  - "/hea/*" also matches nothing
                  - "/healthz/*" matches all per-component health checks.
                    "*" matches all non-resource urls. if it is present, it must be the only entry. Required.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] verbs: `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] verbs: verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
         """
         if non_resource_urls is not None:
             pulumi.set(__self__, "non_resource_urls", non_resource_urls)
@@ -1316,7 +1316,7 @@ class NonResourcePolicyRulePatchArgs:
     @pulumi.getter(name="nonResourceURLs")
     def non_resource_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+        nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
           - "/healthz" is legal
           - "/hea*" is illegal
           - "/hea" is legal but matches nothing
@@ -1334,7 +1334,7 @@ class NonResourcePolicyRulePatchArgs:
     @pulumi.getter
     def verbs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+        verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
         """
         return pulumi.get(self, "verbs")
 
@@ -1353,11 +1353,11 @@ class PolicyRulesWithSubjectsArgsDict(TypedDict):
     """
     non_resource_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NonResourcePolicyRuleArgsDict']]]]]
     """
-    `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+    nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
     """
     resource_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ResourcePolicyRuleArgsDict']]]]]
     """
-    `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+    resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
     """
 
 @pulumi.input_type
@@ -1370,8 +1370,8 @@ class PolicyRulesWithSubjectsArgs:
         PolicyRulesWithSubjects prescribes a test that applies to a request to an apiserver. The test considers the subject making the request, the verb being requested, and the resource to be acted upon. This PolicyRulesWithSubjects matches a request if and only if both (a) at least one member of subjects matches the request and (b) at least one member of resourceRules or nonResourceRules matches the request.
 
         :param pulumi.Input[Sequence[pulumi.Input['SubjectArgs']]] subjects: subjects is the list of normal user, serviceaccount, or group that this rule cares about. There must be at least one member in this slice. A slice that includes both the system:authenticated and system:unauthenticated user groups matches every request. Required.
-        :param pulumi.Input[Sequence[pulumi.Input['NonResourcePolicyRuleArgs']]] non_resource_rules: `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
-        :param pulumi.Input[Sequence[pulumi.Input['ResourcePolicyRuleArgs']]] resource_rules: `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+        :param pulumi.Input[Sequence[pulumi.Input['NonResourcePolicyRuleArgs']]] non_resource_rules: nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+        :param pulumi.Input[Sequence[pulumi.Input['ResourcePolicyRuleArgs']]] resource_rules: resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
         """
         pulumi.set(__self__, "subjects", subjects)
         if non_resource_rules is not None:
@@ -1395,7 +1395,7 @@ class PolicyRulesWithSubjectsArgs:
     @pulumi.getter(name="nonResourceRules")
     def non_resource_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NonResourcePolicyRuleArgs']]]]:
         """
-        `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+        nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
         """
         return pulumi.get(self, "non_resource_rules")
 
@@ -1407,7 +1407,7 @@ class PolicyRulesWithSubjectsArgs:
     @pulumi.getter(name="resourceRules")
     def resource_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ResourcePolicyRuleArgs']]]]:
         """
-        `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+        resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
         """
         return pulumi.get(self, "resource_rules")
 
@@ -1422,11 +1422,11 @@ class PolicyRulesWithSubjectsPatchArgsDict(TypedDict):
     """
     non_resource_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NonResourcePolicyRulePatchArgsDict']]]]]
     """
-    `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+    nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
     """
     resource_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ResourcePolicyRulePatchArgsDict']]]]]
     """
-    `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+    resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
     """
     subjects: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SubjectPatchArgsDict']]]]]
     """
@@ -1442,8 +1442,8 @@ class PolicyRulesWithSubjectsPatchArgs:
         """
         PolicyRulesWithSubjects prescribes a test that applies to a request to an apiserver. The test considers the subject making the request, the verb being requested, and the resource to be acted upon. This PolicyRulesWithSubjects matches a request if and only if both (a) at least one member of subjects matches the request and (b) at least one member of resourceRules or nonResourceRules matches the request.
 
-        :param pulumi.Input[Sequence[pulumi.Input['NonResourcePolicyRulePatchArgs']]] non_resource_rules: `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
-        :param pulumi.Input[Sequence[pulumi.Input['ResourcePolicyRulePatchArgs']]] resource_rules: `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+        :param pulumi.Input[Sequence[pulumi.Input['NonResourcePolicyRulePatchArgs']]] non_resource_rules: nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+        :param pulumi.Input[Sequence[pulumi.Input['ResourcePolicyRulePatchArgs']]] resource_rules: resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
         :param pulumi.Input[Sequence[pulumi.Input['SubjectPatchArgs']]] subjects: subjects is the list of normal user, serviceaccount, or group that this rule cares about. There must be at least one member in this slice. A slice that includes both the system:authenticated and system:unauthenticated user groups matches every request. Required.
         """
         if non_resource_rules is not None:
@@ -1457,7 +1457,7 @@ class PolicyRulesWithSubjectsPatchArgs:
     @pulumi.getter(name="nonResourceRules")
     def non_resource_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NonResourcePolicyRulePatchArgs']]]]:
         """
-        `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+        nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
         """
         return pulumi.get(self, "non_resource_rules")
 
@@ -1469,7 +1469,7 @@ class PolicyRulesWithSubjectsPatchArgs:
     @pulumi.getter(name="resourceRules")
     def resource_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ResourcePolicyRulePatchArgs']]]]:
         """
-        `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+        resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
         """
         return pulumi.get(self, "resource_rules")
 
@@ -1496,7 +1496,7 @@ class PriorityLevelConfigurationArgsDict(TypedDict):
     """
     spec: pulumi.Input['PriorityLevelConfigurationSpecArgsDict']
     """
-    `spec` is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    spec is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
     api_version: NotRequired[pulumi.Input[Optional[Literal['flowcontrol.apiserver.k8s.io/v1']]]]
     """
@@ -1508,11 +1508,11 @@ class PriorityLevelConfigurationArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+    metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
     status: NotRequired[pulumi.Input[Optional['PriorityLevelConfigurationStatusArgsDict']]]
     """
-    `status` is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    status is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
 
 @pulumi.input_type
@@ -1526,11 +1526,11 @@ class PriorityLevelConfigurationArgs:
         """
         PriorityLevelConfiguration represents the configuration of a priority level.
 
-        :param pulumi.Input['PriorityLevelConfigurationSpecArgs'] spec: `spec` is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['PriorityLevelConfigurationSpecArgs'] spec: spec is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         :param pulumi.Input[Literal['flowcontrol.apiserver.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['PriorityLevelConfiguration']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['PriorityLevelConfigurationStatusArgs'] status: `status` is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['PriorityLevelConfigurationStatusArgs'] status: status is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -1546,7 +1546,7 @@ class PriorityLevelConfigurationArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['PriorityLevelConfigurationSpecArgs']:
         """
-        `spec` is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        spec is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "spec")
 
@@ -1582,7 +1582,7 @@ class PriorityLevelConfigurationArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -1594,7 +1594,7 @@ class PriorityLevelConfigurationArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['PriorityLevelConfigurationStatusArgs']]:
         """
-        `status` is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        status is the current status of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "status")
 
@@ -1609,23 +1609,23 @@ class PriorityLevelConfigurationConditionArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.str]
     """
-    `type` is the type of the condition. Required.
+    type is the type of the condition. Required.
     """
     last_transition_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `lastTransitionTime` is the last time the condition transitioned from one status to another.
+    lastTransitionTime is the last time the condition transitioned from one status to another.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `message` is a human-readable message indicating details about last transition.
+    message is a human-readable message indicating details about last transition.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+    reason is a unique, one-word, CamelCase reason for the condition's last transition.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+    status is the status of the condition. Should be specified and set to one of True, False, Unknown.
     """
 
 @pulumi.input_type
@@ -1639,11 +1639,11 @@ class PriorityLevelConfigurationConditionArgs:
         """
         PriorityLevelConfigurationCondition defines the condition of priority level.
 
-        :param pulumi.Input[_builtins.str] type: `type` is the type of the condition. Required.
-        :param pulumi.Input[_builtins.str] last_transition_time: `lastTransitionTime` is the last time the condition transitioned from one status to another.
-        :param pulumi.Input[_builtins.str] message: `message` is a human-readable message indicating details about last transition.
-        :param pulumi.Input[_builtins.str] reason: `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
-        :param pulumi.Input[_builtins.str] status: `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+        :param pulumi.Input[_builtins.str] type: type is the type of the condition. Required.
+        :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is the last time the condition transitioned from one status to another.
+        :param pulumi.Input[_builtins.str] message: message is a human-readable message indicating details about last transition.
+        :param pulumi.Input[_builtins.str] reason: reason is a unique, one-word, CamelCase reason for the condition's last transition.
+        :param pulumi.Input[_builtins.str] status: status is the status of the condition. Should be specified and set to one of True, False, Unknown.
         """
         pulumi.set(__self__, "type", type)
         if last_transition_time is not None:
@@ -1659,7 +1659,7 @@ class PriorityLevelConfigurationConditionArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        `type` is the type of the condition. Required.
+        type is the type of the condition. Required.
         """
         return pulumi.get(self, "type")
 
@@ -1671,7 +1671,7 @@ class PriorityLevelConfigurationConditionArgs:
     @pulumi.getter(name="lastTransitionTime")
     def last_transition_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `lastTransitionTime` is the last time the condition transitioned from one status to another.
+        lastTransitionTime is the last time the condition transitioned from one status to another.
         """
         return pulumi.get(self, "last_transition_time")
 
@@ -1683,7 +1683,7 @@ class PriorityLevelConfigurationConditionArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `message` is a human-readable message indicating details about last transition.
+        message is a human-readable message indicating details about last transition.
         """
         return pulumi.get(self, "message")
 
@@ -1695,7 +1695,7 @@ class PriorityLevelConfigurationConditionArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+        reason is a unique, one-word, CamelCase reason for the condition's last transition.
         """
         return pulumi.get(self, "reason")
 
@@ -1707,7 +1707,7 @@ class PriorityLevelConfigurationConditionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `status` is the status of the condition. Should be specified and set to one of True, False, Unknown.
+        status is the status of the condition. Should be specified and set to one of True, False, Unknown.
         """
         return pulumi.get(self, "status")
 
@@ -1722,7 +1722,7 @@ class PriorityLevelConfigurationReferenceArgsDict(TypedDict):
     """
     name: pulumi.Input[_builtins.str]
     """
-    `name` is the name of the priority level configuration being referenced Required.
+    name is the name of the priority level configuration being referenced Required.
     """
 
 @pulumi.input_type
@@ -1732,7 +1732,7 @@ class PriorityLevelConfigurationReferenceArgs:
         """
         PriorityLevelConfigurationReference contains information that points to the "request-priority" being used.
 
-        :param pulumi.Input[_builtins.str] name: `name` is the name of the priority level configuration being referenced Required.
+        :param pulumi.Input[_builtins.str] name: name is the name of the priority level configuration being referenced Required.
         """
         pulumi.set(__self__, "name", name)
 
@@ -1740,7 +1740,7 @@ class PriorityLevelConfigurationReferenceArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        `name` is the name of the priority level configuration being referenced Required.
+        name is the name of the priority level configuration being referenced Required.
         """
         return pulumi.get(self, "name")
 
@@ -1755,7 +1755,7 @@ class PriorityLevelConfigurationReferencePatchArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `name` is the name of the priority level configuration being referenced Required.
+    name is the name of the priority level configuration being referenced Required.
     """
 
 @pulumi.input_type
@@ -1765,7 +1765,7 @@ class PriorityLevelConfigurationReferencePatchArgs:
         """
         PriorityLevelConfigurationReference contains information that points to the "request-priority" being used.
 
-        :param pulumi.Input[_builtins.str] name: `name` is the name of the priority level configuration being referenced Required.
+        :param pulumi.Input[_builtins.str] name: name is the name of the priority level configuration being referenced Required.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -1774,7 +1774,7 @@ class PriorityLevelConfigurationReferencePatchArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `name` is the name of the priority level configuration being referenced Required.
+        name is the name of the priority level configuration being referenced Required.
         """
         return pulumi.get(self, "name")
 
@@ -1789,15 +1789,15 @@ class PriorityLevelConfigurationSpecArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.str]
     """
-    `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+    type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
     """
     exempt: NotRequired[pulumi.Input[Optional['ExemptPriorityLevelConfigurationArgsDict']]]
     """
-    `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+    exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
     """
     limited: NotRequired[pulumi.Input[Optional['LimitedPriorityLevelConfigurationArgsDict']]]
     """
-    `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+    limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
     """
 
 @pulumi.input_type
@@ -1809,9 +1809,9 @@ class PriorityLevelConfigurationSpecArgs:
         """
         PriorityLevelConfigurationSpec specifies the configuration of a priority level.
 
-        :param pulumi.Input[_builtins.str] type: `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
-        :param pulumi.Input['ExemptPriorityLevelConfigurationArgs'] exempt: `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
-        :param pulumi.Input['LimitedPriorityLevelConfigurationArgs'] limited: `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+        :param pulumi.Input[_builtins.str] type: type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+        :param pulumi.Input['ExemptPriorityLevelConfigurationArgs'] exempt: exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+        :param pulumi.Input['LimitedPriorityLevelConfigurationArgs'] limited: limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
         """
         pulumi.set(__self__, "type", type)
         if exempt is not None:
@@ -1823,7 +1823,7 @@ class PriorityLevelConfigurationSpecArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+        type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
         """
         return pulumi.get(self, "type")
 
@@ -1835,7 +1835,7 @@ class PriorityLevelConfigurationSpecArgs:
     @pulumi.getter
     def exempt(self) -> pulumi.Input[Optional['ExemptPriorityLevelConfigurationArgs']]:
         """
-        `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+        exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
         """
         return pulumi.get(self, "exempt")
 
@@ -1847,7 +1847,7 @@ class PriorityLevelConfigurationSpecArgs:
     @pulumi.getter
     def limited(self) -> pulumi.Input[Optional['LimitedPriorityLevelConfigurationArgs']]:
         """
-        `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+        limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
         """
         return pulumi.get(self, "limited")
 
@@ -1862,15 +1862,15 @@ class PriorityLevelConfigurationSpecPatchArgsDict(TypedDict):
     """
     exempt: NotRequired[pulumi.Input[Optional['ExemptPriorityLevelConfigurationPatchArgsDict']]]
     """
-    `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+    exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
     """
     limited: NotRequired[pulumi.Input[Optional['LimitedPriorityLevelConfigurationPatchArgsDict']]]
     """
-    `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+    limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+    type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
     """
 
 @pulumi.input_type
@@ -1882,9 +1882,9 @@ class PriorityLevelConfigurationSpecPatchArgs:
         """
         PriorityLevelConfigurationSpec specifies the configuration of a priority level.
 
-        :param pulumi.Input['ExemptPriorityLevelConfigurationPatchArgs'] exempt: `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
-        :param pulumi.Input['LimitedPriorityLevelConfigurationPatchArgs'] limited: `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
-        :param pulumi.Input[_builtins.str] type: `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+        :param pulumi.Input['ExemptPriorityLevelConfigurationPatchArgs'] exempt: exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+        :param pulumi.Input['LimitedPriorityLevelConfigurationPatchArgs'] limited: limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
+        :param pulumi.Input[_builtins.str] type: type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
         """
         if exempt is not None:
             pulumi.set(__self__, "exempt", exempt)
@@ -1897,7 +1897,7 @@ class PriorityLevelConfigurationSpecPatchArgs:
     @pulumi.getter
     def exempt(self) -> pulumi.Input[Optional['ExemptPriorityLevelConfigurationPatchArgs']]:
         """
-        `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+        exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
         """
         return pulumi.get(self, "exempt")
 
@@ -1909,7 +1909,7 @@ class PriorityLevelConfigurationSpecPatchArgs:
     @pulumi.getter
     def limited(self) -> pulumi.Input[Optional['LimitedPriorityLevelConfigurationPatchArgs']]:
         """
-        `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+        limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
         """
         return pulumi.get(self, "limited")
 
@@ -1921,7 +1921,7 @@ class PriorityLevelConfigurationSpecPatchArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+        type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
         """
         return pulumi.get(self, "type")
 
@@ -1970,15 +1970,15 @@ class QueuingConfigurationArgsDict(TypedDict):
     """
     hand_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+    handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
     """
     queue_length_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+    queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
     """
     queues: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+    queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
     """
 
 @pulumi.input_type
@@ -1990,9 +1990,9 @@ class QueuingConfigurationArgs:
         """
         QueuingConfiguration holds the configuration parameters for queuing
 
-        :param pulumi.Input[_builtins.int] hand_size: `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
-        :param pulumi.Input[_builtins.int] queue_length_limit: `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
-        :param pulumi.Input[_builtins.int] queues: `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+        :param pulumi.Input[_builtins.int] hand_size: handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+        :param pulumi.Input[_builtins.int] queue_length_limit: queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+        :param pulumi.Input[_builtins.int] queues: queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
         """
         if hand_size is not None:
             pulumi.set(__self__, "hand_size", hand_size)
@@ -2005,7 +2005,7 @@ class QueuingConfigurationArgs:
     @pulumi.getter(name="handSize")
     def hand_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+        handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
         """
         return pulumi.get(self, "hand_size")
 
@@ -2017,7 +2017,7 @@ class QueuingConfigurationArgs:
     @pulumi.getter(name="queueLengthLimit")
     def queue_length_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+        queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
         """
         return pulumi.get(self, "queue_length_limit")
 
@@ -2029,7 +2029,7 @@ class QueuingConfigurationArgs:
     @pulumi.getter
     def queues(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+        queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
         """
         return pulumi.get(self, "queues")
 
@@ -2044,15 +2044,15 @@ class QueuingConfigurationPatchArgsDict(TypedDict):
     """
     hand_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+    handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
     """
     queue_length_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+    queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
     """
     queues: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+    queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
     """
 
 @pulumi.input_type
@@ -2064,9 +2064,9 @@ class QueuingConfigurationPatchArgs:
         """
         QueuingConfiguration holds the configuration parameters for queuing
 
-        :param pulumi.Input[_builtins.int] hand_size: `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
-        :param pulumi.Input[_builtins.int] queue_length_limit: `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
-        :param pulumi.Input[_builtins.int] queues: `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+        :param pulumi.Input[_builtins.int] hand_size: handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+        :param pulumi.Input[_builtins.int] queue_length_limit: queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+        :param pulumi.Input[_builtins.int] queues: queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
         """
         if hand_size is not None:
             pulumi.set(__self__, "hand_size", hand_size)
@@ -2079,7 +2079,7 @@ class QueuingConfigurationPatchArgs:
     @pulumi.getter(name="handSize")
     def hand_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+        handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
         """
         return pulumi.get(self, "hand_size")
 
@@ -2091,7 +2091,7 @@ class QueuingConfigurationPatchArgs:
     @pulumi.getter(name="queueLengthLimit")
     def queue_length_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+        queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
         """
         return pulumi.get(self, "queue_length_limit")
 
@@ -2103,7 +2103,7 @@ class QueuingConfigurationPatchArgs:
     @pulumi.getter
     def queues(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+        queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
         """
         return pulumi.get(self, "queues")
 
@@ -2118,23 +2118,23 @@ class ResourcePolicyRuleArgsDict(TypedDict):
     """
     api_groups: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+    apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
     """
     resources: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+    resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
     """
     verbs: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+    verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
     """
     cluster_scope: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+    clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
     """
     namespaces: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+    namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
     """
 
 @pulumi.input_type
@@ -2148,11 +2148,11 @@ class ResourcePolicyRuleArgs:
         """
         ResourcePolicyRule is a predicate that matches some resource requests, testing the request's verb and the target resource. A ResourcePolicyRule matches a resource request if and only if: (a) at least one member of verbs matches the request, (b) at least one member of apiGroups matches the request, (c) at least one member of resources matches the request, and (d) either (d1) the request does not specify a namespace (i.e., `Namespace==""`) and clusterScope is true or (d2) the request specifies a namespace and least one member of namespaces matches the request's namespace.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_groups: `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] verbs: `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
-        :param pulumi.Input[_builtins.bool] cluster_scope: `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_groups: apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] verbs: verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+        :param pulumi.Input[_builtins.bool] cluster_scope: clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
         """
         pulumi.set(__self__, "api_groups", api_groups)
         pulumi.set(__self__, "resources", resources)
@@ -2166,7 +2166,7 @@ class ResourcePolicyRuleArgs:
     @pulumi.getter(name="apiGroups")
     def api_groups(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+        apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
         """
         return pulumi.get(self, "api_groups")
 
@@ -2178,7 +2178,7 @@ class ResourcePolicyRuleArgs:
     @pulumi.getter
     def resources(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+        resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
         """
         return pulumi.get(self, "resources")
 
@@ -2190,7 +2190,7 @@ class ResourcePolicyRuleArgs:
     @pulumi.getter
     def verbs(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+        verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
         """
         return pulumi.get(self, "verbs")
 
@@ -2202,7 +2202,7 @@ class ResourcePolicyRuleArgs:
     @pulumi.getter(name="clusterScope")
     def cluster_scope(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+        clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
         """
         return pulumi.get(self, "cluster_scope")
 
@@ -2214,7 +2214,7 @@ class ResourcePolicyRuleArgs:
     @pulumi.getter
     def namespaces(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+        namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
         """
         return pulumi.get(self, "namespaces")
 
@@ -2229,23 +2229,23 @@ class ResourcePolicyRulePatchArgsDict(TypedDict):
     """
     api_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+    apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
     """
     cluster_scope: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+    clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
     """
     namespaces: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+    namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
     """
     resources: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+    resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
     """
     verbs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+    verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
     """
 
 @pulumi.input_type
@@ -2259,11 +2259,11 @@ class ResourcePolicyRulePatchArgs:
         """
         ResourcePolicyRule is a predicate that matches some resource requests, testing the request's verb and the target resource. A ResourcePolicyRule matches a resource request if and only if: (a) at least one member of verbs matches the request, (b) at least one member of apiGroups matches the request, (c) at least one member of resources matches the request, and (d) either (d1) the request does not specify a namespace (i.e., `Namespace==""`) and clusterScope is true or (d2) the request specifies a namespace and least one member of namespaces matches the request's namespace.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_groups: `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
-        :param pulumi.Input[_builtins.bool] cluster_scope: `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] verbs: `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_groups: apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+        :param pulumi.Input[_builtins.bool] cluster_scope: clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] namespaces: namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resources: resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] verbs: verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
         """
         if api_groups is not None:
             pulumi.set(__self__, "api_groups", api_groups)
@@ -2280,7 +2280,7 @@ class ResourcePolicyRulePatchArgs:
     @pulumi.getter(name="apiGroups")
     def api_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+        apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
         """
         return pulumi.get(self, "api_groups")
 
@@ -2292,7 +2292,7 @@ class ResourcePolicyRulePatchArgs:
     @pulumi.getter(name="clusterScope")
     def cluster_scope(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+        clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
         """
         return pulumi.get(self, "cluster_scope")
 
@@ -2304,7 +2304,7 @@ class ResourcePolicyRulePatchArgs:
     @pulumi.getter
     def namespaces(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+        namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
         """
         return pulumi.get(self, "namespaces")
 
@@ -2316,7 +2316,7 @@ class ResourcePolicyRulePatchArgs:
     @pulumi.getter
     def resources(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+        resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
         """
         return pulumi.get(self, "resources")
 
@@ -2328,7 +2328,7 @@ class ResourcePolicyRulePatchArgs:
     @pulumi.getter
     def verbs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+        verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
         """
         return pulumi.get(self, "verbs")
 
@@ -2343,11 +2343,11 @@ class ServiceAccountSubjectArgsDict(TypedDict):
     """
     name: pulumi.Input[_builtins.str]
     """
-    `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+    name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
     """
     namespace: pulumi.Input[_builtins.str]
     """
-    `namespace` is the namespace of matching ServiceAccount objects. Required.
+    namespace is the namespace of matching ServiceAccount objects. Required.
     """
 
 @pulumi.input_type
@@ -2358,8 +2358,8 @@ class ServiceAccountSubjectArgs:
         """
         ServiceAccountSubject holds detailed information for service-account-kind subject.
 
-        :param pulumi.Input[_builtins.str] name: `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
-        :param pulumi.Input[_builtins.str] namespace: `namespace` is the namespace of matching ServiceAccount objects. Required.
+        :param pulumi.Input[_builtins.str] name: name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+        :param pulumi.Input[_builtins.str] namespace: namespace is the namespace of matching ServiceAccount objects. Required.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "namespace", namespace)
@@ -2368,7 +2368,7 @@ class ServiceAccountSubjectArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+        name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
         """
         return pulumi.get(self, "name")
 
@@ -2380,7 +2380,7 @@ class ServiceAccountSubjectArgs:
     @pulumi.getter
     def namespace(self) -> pulumi.Input[_builtins.str]:
         """
-        `namespace` is the namespace of matching ServiceAccount objects. Required.
+        namespace is the namespace of matching ServiceAccount objects. Required.
         """
         return pulumi.get(self, "namespace")
 
@@ -2395,11 +2395,11 @@ class ServiceAccountSubjectPatchArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+    name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
     """
     namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `namespace` is the namespace of matching ServiceAccount objects. Required.
+    namespace is the namespace of matching ServiceAccount objects. Required.
     """
 
 @pulumi.input_type
@@ -2410,8 +2410,8 @@ class ServiceAccountSubjectPatchArgs:
         """
         ServiceAccountSubject holds detailed information for service-account-kind subject.
 
-        :param pulumi.Input[_builtins.str] name: `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
-        :param pulumi.Input[_builtins.str] namespace: `namespace` is the namespace of matching ServiceAccount objects. Required.
+        :param pulumi.Input[_builtins.str] name: name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+        :param pulumi.Input[_builtins.str] namespace: namespace is the namespace of matching ServiceAccount objects. Required.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -2422,7 +2422,7 @@ class ServiceAccountSubjectPatchArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
+        name is the name of matching ServiceAccount objects, or "*" to match regardless of name. Required.
         """
         return pulumi.get(self, "name")
 
@@ -2434,7 +2434,7 @@ class ServiceAccountSubjectPatchArgs:
     @pulumi.getter
     def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `namespace` is the namespace of matching ServiceAccount objects. Required.
+        namespace is the namespace of matching ServiceAccount objects. Required.
         """
         return pulumi.get(self, "namespace")
 
@@ -2449,19 +2449,19 @@ class SubjectArgsDict(TypedDict):
     """
     kind: pulumi.Input[_builtins.str]
     """
-    `kind` indicates which one of the other fields is non-empty. Required
+    kind indicates which one of the other fields is non-empty. Required
     """
     group: NotRequired[pulumi.Input[Optional['GroupSubjectArgsDict']]]
     """
-    `group` matches based on user group name.
+    group matches based on user group name.
     """
     service_account: NotRequired[pulumi.Input[Optional['ServiceAccountSubjectArgsDict']]]
     """
-    `serviceAccount` matches ServiceAccounts.
+    serviceAccount matches ServiceAccounts.
     """
     user: NotRequired[pulumi.Input[Optional['UserSubjectArgsDict']]]
     """
-    `user` matches based on username.
+    user matches based on username.
     """
 
 @pulumi.input_type
@@ -2474,10 +2474,10 @@ class SubjectArgs:
         """
         Subject matches the originator of a request, as identified by the request authentication system. There are three ways of matching an originator; by user, group, or service account.
 
-        :param pulumi.Input[_builtins.str] kind: `kind` indicates which one of the other fields is non-empty. Required
-        :param pulumi.Input['GroupSubjectArgs'] group: `group` matches based on user group name.
-        :param pulumi.Input['ServiceAccountSubjectArgs'] service_account: `serviceAccount` matches ServiceAccounts.
-        :param pulumi.Input['UserSubjectArgs'] user: `user` matches based on username.
+        :param pulumi.Input[_builtins.str] kind: kind indicates which one of the other fields is non-empty. Required
+        :param pulumi.Input['GroupSubjectArgs'] group: group matches based on user group name.
+        :param pulumi.Input['ServiceAccountSubjectArgs'] service_account: serviceAccount matches ServiceAccounts.
+        :param pulumi.Input['UserSubjectArgs'] user: user matches based on username.
         """
         pulumi.set(__self__, "kind", kind)
         if group is not None:
@@ -2491,7 +2491,7 @@ class SubjectArgs:
     @pulumi.getter
     def kind(self) -> pulumi.Input[_builtins.str]:
         """
-        `kind` indicates which one of the other fields is non-empty. Required
+        kind indicates which one of the other fields is non-empty. Required
         """
         return pulumi.get(self, "kind")
 
@@ -2503,7 +2503,7 @@ class SubjectArgs:
     @pulumi.getter
     def group(self) -> pulumi.Input[Optional['GroupSubjectArgs']]:
         """
-        `group` matches based on user group name.
+        group matches based on user group name.
         """
         return pulumi.get(self, "group")
 
@@ -2515,7 +2515,7 @@ class SubjectArgs:
     @pulumi.getter(name="serviceAccount")
     def service_account(self) -> pulumi.Input[Optional['ServiceAccountSubjectArgs']]:
         """
-        `serviceAccount` matches ServiceAccounts.
+        serviceAccount matches ServiceAccounts.
         """
         return pulumi.get(self, "service_account")
 
@@ -2527,7 +2527,7 @@ class SubjectArgs:
     @pulumi.getter
     def user(self) -> pulumi.Input[Optional['UserSubjectArgs']]:
         """
-        `user` matches based on username.
+        user matches based on username.
         """
         return pulumi.get(self, "user")
 
@@ -2542,19 +2542,19 @@ class SubjectPatchArgsDict(TypedDict):
     """
     group: NotRequired[pulumi.Input[Optional['GroupSubjectPatchArgsDict']]]
     """
-    `group` matches based on user group name.
+    group matches based on user group name.
     """
     kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `kind` indicates which one of the other fields is non-empty. Required
+    kind indicates which one of the other fields is non-empty. Required
     """
     service_account: NotRequired[pulumi.Input[Optional['ServiceAccountSubjectPatchArgsDict']]]
     """
-    `serviceAccount` matches ServiceAccounts.
+    serviceAccount matches ServiceAccounts.
     """
     user: NotRequired[pulumi.Input[Optional['UserSubjectPatchArgsDict']]]
     """
-    `user` matches based on username.
+    user matches based on username.
     """
 
 @pulumi.input_type
@@ -2567,10 +2567,10 @@ class SubjectPatchArgs:
         """
         Subject matches the originator of a request, as identified by the request authentication system. There are three ways of matching an originator; by user, group, or service account.
 
-        :param pulumi.Input['GroupSubjectPatchArgs'] group: `group` matches based on user group name.
-        :param pulumi.Input[_builtins.str] kind: `kind` indicates which one of the other fields is non-empty. Required
-        :param pulumi.Input['ServiceAccountSubjectPatchArgs'] service_account: `serviceAccount` matches ServiceAccounts.
-        :param pulumi.Input['UserSubjectPatchArgs'] user: `user` matches based on username.
+        :param pulumi.Input['GroupSubjectPatchArgs'] group: group matches based on user group name.
+        :param pulumi.Input[_builtins.str] kind: kind indicates which one of the other fields is non-empty. Required
+        :param pulumi.Input['ServiceAccountSubjectPatchArgs'] service_account: serviceAccount matches ServiceAccounts.
+        :param pulumi.Input['UserSubjectPatchArgs'] user: user matches based on username.
         """
         if group is not None:
             pulumi.set(__self__, "group", group)
@@ -2585,7 +2585,7 @@ class SubjectPatchArgs:
     @pulumi.getter
     def group(self) -> pulumi.Input[Optional['GroupSubjectPatchArgs']]:
         """
-        `group` matches based on user group name.
+        group matches based on user group name.
         """
         return pulumi.get(self, "group")
 
@@ -2597,7 +2597,7 @@ class SubjectPatchArgs:
     @pulumi.getter
     def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `kind` indicates which one of the other fields is non-empty. Required
+        kind indicates which one of the other fields is non-empty. Required
         """
         return pulumi.get(self, "kind")
 
@@ -2609,7 +2609,7 @@ class SubjectPatchArgs:
     @pulumi.getter(name="serviceAccount")
     def service_account(self) -> pulumi.Input[Optional['ServiceAccountSubjectPatchArgs']]:
         """
-        `serviceAccount` matches ServiceAccounts.
+        serviceAccount matches ServiceAccounts.
         """
         return pulumi.get(self, "service_account")
 
@@ -2621,7 +2621,7 @@ class SubjectPatchArgs:
     @pulumi.getter
     def user(self) -> pulumi.Input[Optional['UserSubjectPatchArgs']]:
         """
-        `user` matches based on username.
+        user matches based on username.
         """
         return pulumi.get(self, "user")
 
@@ -2636,7 +2636,7 @@ class UserSubjectArgsDict(TypedDict):
     """
     name: pulumi.Input[_builtins.str]
     """
-    `name` is the username that matches, or "*" to match all usernames. Required.
+    name is the username that matches, or "*" to match all usernames. Required.
     """
 
 @pulumi.input_type
@@ -2646,7 +2646,7 @@ class UserSubjectArgs:
         """
         UserSubject holds detailed information for user-kind subject.
 
-        :param pulumi.Input[_builtins.str] name: `name` is the username that matches, or "*" to match all usernames. Required.
+        :param pulumi.Input[_builtins.str] name: name is the username that matches, or "*" to match all usernames. Required.
         """
         pulumi.set(__self__, "name", name)
 
@@ -2654,7 +2654,7 @@ class UserSubjectArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        `name` is the username that matches, or "*" to match all usernames. Required.
+        name is the username that matches, or "*" to match all usernames. Required.
         """
         return pulumi.get(self, "name")
 
@@ -2669,7 +2669,7 @@ class UserSubjectPatchArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `name` is the username that matches, or "*" to match all usernames. Required.
+    name is the username that matches, or "*" to match all usernames. Required.
     """
 
 @pulumi.input_type
@@ -2679,7 +2679,7 @@ class UserSubjectPatchArgs:
         """
         UserSubject holds detailed information for user-kind subject.
 
-        :param pulumi.Input[_builtins.str] name: `name` is the username that matches, or "*" to match all usernames. Required.
+        :param pulumi.Input[_builtins.str] name: name is the username that matches, or "*" to match all usernames. Required.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -2688,7 +2688,7 @@ class UserSubjectPatchArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `name` is the username that matches, or "*" to match all usernames. Required.
+        name is the username that matches, or "*" to match all usernames. Required.
         """
         return pulumi.get(self, "name")
 

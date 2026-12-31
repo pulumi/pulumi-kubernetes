@@ -16,13 +16,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ObjectFieldSelectorArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Version of the schema the FieldPath is written in terms of, defaults to "v1".
+        /// apiVersion is the version of the schema the FieldPath is written in terms of, defaults to "v1".
         /// </summary>
         [Input("apiVersion")]
         public Input<string>? ApiVersion { get; set; }
 
         /// <summary>
-        /// Path of the field to select in the specified API version.
+        /// fieldPath is the path of the field to select in the specified API version.
         /// </summary>
         [Input("fieldPath", required: true)]
         public Input<string> FieldPath { get; set; } = null!;

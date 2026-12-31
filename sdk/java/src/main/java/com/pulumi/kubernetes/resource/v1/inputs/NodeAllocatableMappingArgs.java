@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 
 
 /**
- * NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+ * NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod&#39;s `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
  * 
  */
 public final class NodeAllocatableMappingArgs extends com.pulumi.resources.ResourceArgs {
@@ -20,14 +20,22 @@ public final class NodeAllocatableMappingArgs extends com.pulumi.resources.Resou
     public static final NodeAllocatableMappingArgs Empty = new NodeAllocatableMappingArgs();
 
     /**
-     * CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry &#34;dra.example.com/memory&#34;: &#34;128Gi&#34;, and this field is set to &#34;dra.example.com/memory&#34;, then for a claim allocation that consumes { &#34;dra.example.com/memory&#34;: &#34;4Gi&#34; } the base quantity for the node allocatable resource mapping will be &#34;4Gi&#34;. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+     * capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+     * 
+     * For example, if `spec.devices[*].capacity` has an entry &#34;dra.example.com/memory&#34;: &#34;128Gi&#34;, and this field is set to &#34;dra.example.com/memory&#34;, then for a claim allocation that consumes { &#34;dra.example.com/memory&#34;: &#34;4Gi&#34; } the base quantity for the node allocatable resource mapping will be &#34;4Gi&#34;. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+     * 
+     * In this example, &#34;dra.example.com/memory&#34; is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
      * 
      */
     @Import(name="capacityKey")
     private @Nullable Output<String> capacityKey;
 
     /**
-     * @return CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry &#34;dra.example.com/memory&#34;: &#34;128Gi&#34;, and this field is set to &#34;dra.example.com/memory&#34;, then for a claim allocation that consumes { &#34;dra.example.com/memory&#34;: &#34;4Gi&#34; } the base quantity for the node allocatable resource mapping will be &#34;4Gi&#34;. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+     * @return capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+     * 
+     * For example, if `spec.devices[*].capacity` has an entry &#34;dra.example.com/memory&#34;: &#34;128Gi&#34;, and this field is set to &#34;dra.example.com/memory&#34;, then for a claim allocation that consumes { &#34;dra.example.com/memory&#34;: &#34;4Gi&#34; } the base quantity for the node allocatable resource mapping will be &#34;4Gi&#34;. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+     * 
+     * In this example, &#34;dra.example.com/memory&#34; is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
      * 
      */
     public Optional<Output<String>> capacityKey() {
@@ -35,14 +43,14 @@ public final class NodeAllocatableMappingArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device&#39;s capacity &#34;dra.example.com/cores&#34; is consumed, and each &#34;core&#34; provides 2 &#34;cpu&#34;s, the mapping would be: {ResourceName: &#34;cpu&#34;, capacityKey: &#34;dra.example.com/cores&#34;, capacityMultiplier: &#34;2&#34;}. If a claim consumes 8 &#34;dra.example.com/cores&#34;, the CPU footprint is 8 * 2 = 16.
+     * capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device&#39;s capacity &#34;dra.example.com/cores&#34; is consumed, and each &#34;core&#34; provides 2 &#34;cpu&#34;s, the mapping would be: {ResourceName: &#34;cpu&#34;, capacityKey: &#34;dra.example.com/cores&#34;, capacityMultiplier: &#34;2&#34;}. If a claim consumes 8 &#34;dra.example.com/cores&#34;, the CPU footprint is 8 * 2 = 16.
      * 
      */
     @Import(name="capacityMultiplier")
     private @Nullable Output<String> capacityMultiplier;
 
     /**
-     * @return CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device&#39;s capacity &#34;dra.example.com/cores&#34; is consumed, and each &#34;core&#34; provides 2 &#34;cpu&#34;s, the mapping would be: {ResourceName: &#34;cpu&#34;, capacityKey: &#34;dra.example.com/cores&#34;, capacityMultiplier: &#34;2&#34;}. If a claim consumes 8 &#34;dra.example.com/cores&#34;, the CPU footprint is 8 * 2 = 16.
+     * @return capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device&#39;s capacity &#34;dra.example.com/cores&#34; is consumed, and each &#34;core&#34; provides 2 &#34;cpu&#34;s, the mapping would be: {ResourceName: &#34;cpu&#34;, capacityKey: &#34;dra.example.com/cores&#34;, capacityMultiplier: &#34;2&#34;}. If a claim consumes 8 &#34;dra.example.com/cores&#34;, the CPU footprint is 8 * 2 = 16.
      * 
      */
     public Optional<Output<String>> capacityMultiplier() {
@@ -50,14 +58,14 @@ public final class NodeAllocatableMappingArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: &#34;cpu&#34;, deviceMultiplier: &#34;8&#34;} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+     * deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: &#34;cpu&#34;, deviceMultiplier: &#34;8&#34;} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
      * 
      */
     @Import(name="deviceMultiplier")
     private @Nullable Output<String> deviceMultiplier;
 
     /**
-     * @return DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: &#34;cpu&#34;, deviceMultiplier: &#34;8&#34;} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+     * @return deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: &#34;cpu&#34;, deviceMultiplier: &#34;8&#34;} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
      * 
      */
     public Optional<Output<String>> deviceMultiplier() {
@@ -91,7 +99,11 @@ public final class NodeAllocatableMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param capacityKey CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry &#34;dra.example.com/memory&#34;: &#34;128Gi&#34;, and this field is set to &#34;dra.example.com/memory&#34;, then for a claim allocation that consumes { &#34;dra.example.com/memory&#34;: &#34;4Gi&#34; } the base quantity for the node allocatable resource mapping will be &#34;4Gi&#34;. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+         * @param capacityKey capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+         * 
+         * For example, if `spec.devices[*].capacity` has an entry &#34;dra.example.com/memory&#34;: &#34;128Gi&#34;, and this field is set to &#34;dra.example.com/memory&#34;, then for a claim allocation that consumes { &#34;dra.example.com/memory&#34;: &#34;4Gi&#34; } the base quantity for the node allocatable resource mapping will be &#34;4Gi&#34;. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+         * 
+         * In this example, &#34;dra.example.com/memory&#34; is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
          * 
          * @return builder
          * 
@@ -102,7 +114,11 @@ public final class NodeAllocatableMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param capacityKey CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry &#34;dra.example.com/memory&#34;: &#34;128Gi&#34;, and this field is set to &#34;dra.example.com/memory&#34;, then for a claim allocation that consumes { &#34;dra.example.com/memory&#34;: &#34;4Gi&#34; } the base quantity for the node allocatable resource mapping will be &#34;4Gi&#34;. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+         * @param capacityKey capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+         * 
+         * For example, if `spec.devices[*].capacity` has an entry &#34;dra.example.com/memory&#34;: &#34;128Gi&#34;, and this field is set to &#34;dra.example.com/memory&#34;, then for a claim allocation that consumes { &#34;dra.example.com/memory&#34;: &#34;4Gi&#34; } the base quantity for the node allocatable resource mapping will be &#34;4Gi&#34;. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+         * 
+         * In this example, &#34;dra.example.com/memory&#34; is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
          * 
          * @return builder
          * 
@@ -112,7 +128,7 @@ public final class NodeAllocatableMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param capacityMultiplier CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device&#39;s capacity &#34;dra.example.com/cores&#34; is consumed, and each &#34;core&#34; provides 2 &#34;cpu&#34;s, the mapping would be: {ResourceName: &#34;cpu&#34;, capacityKey: &#34;dra.example.com/cores&#34;, capacityMultiplier: &#34;2&#34;}. If a claim consumes 8 &#34;dra.example.com/cores&#34;, the CPU footprint is 8 * 2 = 16.
+         * @param capacityMultiplier capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device&#39;s capacity &#34;dra.example.com/cores&#34; is consumed, and each &#34;core&#34; provides 2 &#34;cpu&#34;s, the mapping would be: {ResourceName: &#34;cpu&#34;, capacityKey: &#34;dra.example.com/cores&#34;, capacityMultiplier: &#34;2&#34;}. If a claim consumes 8 &#34;dra.example.com/cores&#34;, the CPU footprint is 8 * 2 = 16.
          * 
          * @return builder
          * 
@@ -123,7 +139,7 @@ public final class NodeAllocatableMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param capacityMultiplier CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device&#39;s capacity &#34;dra.example.com/cores&#34; is consumed, and each &#34;core&#34; provides 2 &#34;cpu&#34;s, the mapping would be: {ResourceName: &#34;cpu&#34;, capacityKey: &#34;dra.example.com/cores&#34;, capacityMultiplier: &#34;2&#34;}. If a claim consumes 8 &#34;dra.example.com/cores&#34;, the CPU footprint is 8 * 2 = 16.
+         * @param capacityMultiplier capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device&#39;s capacity &#34;dra.example.com/cores&#34; is consumed, and each &#34;core&#34; provides 2 &#34;cpu&#34;s, the mapping would be: {ResourceName: &#34;cpu&#34;, capacityKey: &#34;dra.example.com/cores&#34;, capacityMultiplier: &#34;2&#34;}. If a claim consumes 8 &#34;dra.example.com/cores&#34;, the CPU footprint is 8 * 2 = 16.
          * 
          * @return builder
          * 
@@ -133,7 +149,7 @@ public final class NodeAllocatableMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param deviceMultiplier DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: &#34;cpu&#34;, deviceMultiplier: &#34;8&#34;} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+         * @param deviceMultiplier deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: &#34;cpu&#34;, deviceMultiplier: &#34;8&#34;} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
          * 
          * @return builder
          * 
@@ -144,7 +160,7 @@ public final class NodeAllocatableMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param deviceMultiplier DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: &#34;cpu&#34;, deviceMultiplier: &#34;8&#34;} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+         * @param deviceMultiplier deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: &#34;cpu&#34;, deviceMultiplier: &#34;8&#34;} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
          * 
          * @return builder
          * 

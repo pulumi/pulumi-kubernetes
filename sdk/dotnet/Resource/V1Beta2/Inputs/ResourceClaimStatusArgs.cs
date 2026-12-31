@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
     public class ResourceClaimStatusArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Allocation is set once the claim has been allocated successfully.
+        /// allocation is set once the claim has been allocated successfully.
         /// </summary>
         [Input("allocation")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.AllocationResultArgs>? Allocation { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.AllocatedDeviceStatusArgs>? _devices;
 
         /// <summary>
-        /// Devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
+        /// devices contains the status of each device allocated for this claim, as reported by the driver. This can include driver-specific information. Entries are owned by their respective drivers.
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.AllocatedDeviceStatusArgs> Devices
         {
@@ -37,7 +37,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2
         private InputList<Pulumi.Kubernetes.Types.Inputs.Resource.V1Beta2.ResourceClaimConsumerReferenceArgs>? _reservedFor;
 
         /// <summary>
-        /// ReservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
+        /// reservedFor indicates which entities are currently allowed to use the claim. A Pod which references a ResourceClaim which is not reserved for that Pod will not be started. A claim that is in use or might be in use because it has been reserved must not get deallocated.
         /// 
         /// In a cluster with multiple scheduler instances, two pods might get scheduled concurrently by different schedulers. When they reference the same ResourceClaim which already has reached its maximum number of consumers, only one pod can be scheduled.
         /// 

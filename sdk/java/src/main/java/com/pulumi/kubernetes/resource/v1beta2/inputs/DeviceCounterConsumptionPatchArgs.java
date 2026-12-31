@@ -5,7 +5,7 @@ package com.pulumi.kubernetes.resource.v1beta2.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.kubernetes.resource.v1beta2.inputs.CounterArgs;
+import com.pulumi.kubernetes.resource.v1beta2.inputs.CounterRequirementArgs;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -23,7 +23,7 @@ public final class DeviceCounterConsumptionPatchArgs extends com.pulumi.resource
     public static final DeviceCounterConsumptionPatchArgs Empty = new DeviceCounterConsumptionPatchArgs();
 
     /**
-     * CompatibilityGroups is a list of opaque group names for this counter set consumption.
+     * compatibilityGroups is a list of opaque group names for this counter set consumption.
      * 
      * Devices that consume counters from the same counter set may only be allocated at the same time (&#34;co-allocated&#34;) if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
      * 
@@ -38,7 +38,7 @@ public final class DeviceCounterConsumptionPatchArgs extends com.pulumi.resource
     private @Nullable Output<List<String>> compatibilityGroups;
 
     /**
-     * @return CompatibilityGroups is a list of opaque group names for this counter set consumption.
+     * @return compatibilityGroups is a list of opaque group names for this counter set consumption.
      * 
      * Devices that consume counters from the same counter set may only be allocated at the same time (&#34;co-allocated&#34;) if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
      * 
@@ -54,14 +54,14 @@ public final class DeviceCounterConsumptionPatchArgs extends com.pulumi.resource
     }
 
     /**
-     * CounterSet is the name of the set from which the counters defined will be consumed.
+     * counterSet is the name of the set from which the counters defined will be consumed.
      * 
      */
     @Import(name="counterSet")
     private @Nullable Output<String> counterSet;
 
     /**
-     * @return CounterSet is the name of the set from which the counters defined will be consumed.
+     * @return counterSet is the name of the set from which the counters defined will be consumed.
      * 
      */
     public Optional<Output<String>> counterSet() {
@@ -69,21 +69,21 @@ public final class DeviceCounterConsumptionPatchArgs extends com.pulumi.resource
     }
 
     /**
-     * Counters defines the counters that will be consumed by the device.
+     * counters defines the counters that will be consumed by the device.
      * 
      * The maximum number of counters is 32.
      * 
      */
     @Import(name="counters")
-    private @Nullable Output<Map<String,CounterArgs>> counters;
+    private @Nullable Output<Map<String,CounterRequirementArgs>> counters;
 
     /**
-     * @return Counters defines the counters that will be consumed by the device.
+     * @return counters defines the counters that will be consumed by the device.
      * 
      * The maximum number of counters is 32.
      * 
      */
-    public Optional<Output<Map<String,CounterArgs>>> counters() {
+    public Optional<Output<Map<String,CounterRequirementArgs>>> counters() {
         return Optional.ofNullable(this.counters);
     }
 
@@ -114,7 +114,7 @@ public final class DeviceCounterConsumptionPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param compatibilityGroups CompatibilityGroups is a list of opaque group names for this counter set consumption.
+         * @param compatibilityGroups compatibilityGroups is a list of opaque group names for this counter set consumption.
          * 
          * Devices that consume counters from the same counter set may only be allocated at the same time (&#34;co-allocated&#34;) if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
          * 
@@ -133,7 +133,7 @@ public final class DeviceCounterConsumptionPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param compatibilityGroups CompatibilityGroups is a list of opaque group names for this counter set consumption.
+         * @param compatibilityGroups compatibilityGroups is a list of opaque group names for this counter set consumption.
          * 
          * Devices that consume counters from the same counter set may only be allocated at the same time (&#34;co-allocated&#34;) if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
          * 
@@ -151,7 +151,7 @@ public final class DeviceCounterConsumptionPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param compatibilityGroups CompatibilityGroups is a list of opaque group names for this counter set consumption.
+         * @param compatibilityGroups compatibilityGroups is a list of opaque group names for this counter set consumption.
          * 
          * Devices that consume counters from the same counter set may only be allocated at the same time (&#34;co-allocated&#34;) if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
          * 
@@ -169,7 +169,7 @@ public final class DeviceCounterConsumptionPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param counterSet CounterSet is the name of the set from which the counters defined will be consumed.
+         * @param counterSet counterSet is the name of the set from which the counters defined will be consumed.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class DeviceCounterConsumptionPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param counterSet CounterSet is the name of the set from which the counters defined will be consumed.
+         * @param counterSet counterSet is the name of the set from which the counters defined will be consumed.
          * 
          * @return builder
          * 
@@ -190,27 +190,27 @@ public final class DeviceCounterConsumptionPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param counters Counters defines the counters that will be consumed by the device.
+         * @param counters counters defines the counters that will be consumed by the device.
          * 
          * The maximum number of counters is 32.
          * 
          * @return builder
          * 
          */
-        public Builder counters(@Nullable Output<Map<String,CounterArgs>> counters) {
+        public Builder counters(@Nullable Output<Map<String,CounterRequirementArgs>> counters) {
             $.counters = counters;
             return this;
         }
 
         /**
-         * @param counters Counters defines the counters that will be consumed by the device.
+         * @param counters counters defines the counters that will be consumed by the device.
          * 
          * The maximum number of counters is 32.
          * 
          * @return builder
          * 
          */
-        public Builder counters(Map<String,CounterArgs> counters) {
+        public Builder counters(Map<String,CounterRequirementArgs> counters) {
             return counters(Output.of(counters));
         }
 

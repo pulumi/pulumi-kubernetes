@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeSelectorTermPatch {
     /**
-     * @return A list of node selector requirements by node&#39;s labels.
+     * @return matchExpressions is a list of node selector requirements by node&#39;s labels.
      * 
      */
     private @Nullable List<NodeSelectorRequirementPatch> matchExpressions;
     /**
-     * @return A list of node selector requirements by node&#39;s fields.
+     * @return matchFields is a list of node selector requirements by node&#39;s fields.
      * 
      */
     private @Nullable List<NodeSelectorRequirementPatch> matchFields;
 
     private NodeSelectorTermPatch() {}
     /**
-     * @return A list of node selector requirements by node&#39;s labels.
+     * @return matchExpressions is a list of node selector requirements by node&#39;s labels.
      * 
      */
     public List<NodeSelectorRequirementPatch> matchExpressions() {
         return this.matchExpressions == null ? List.of() : this.matchExpressions;
     }
     /**
-     * @return A list of node selector requirements by node&#39;s fields.
+     * @return matchFields is a list of node selector requirements by node&#39;s fields.
      * 
      */
     public List<NodeSelectorRequirementPatch> matchFields() {

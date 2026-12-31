@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class PreferredSchedulingTerm
     {
         /// <summary>
-        /// A node selector term, associated with the corresponding weight.
+        /// preference is a node selector term, associated with the corresponding weight.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.NodeSelectorTerm Preference;
         /// <summary>
-        /// Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+        /// weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
         /// </summary>
         public readonly int Weight;
 

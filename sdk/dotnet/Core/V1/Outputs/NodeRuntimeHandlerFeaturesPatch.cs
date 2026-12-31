@@ -17,20 +17,27 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class NodeRuntimeHandlerFeaturesPatch
     {
         /// <summary>
-        /// RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
+        /// cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.
+        /// </summary>
+        public readonly bool CgroupNamespaces;
+        /// <summary>
+        /// recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
         /// </summary>
         public readonly bool RecursiveReadOnlyMounts;
         /// <summary>
-        /// UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+        /// userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
         /// </summary>
         public readonly bool UserNamespaces;
 
         [OutputConstructor]
         private NodeRuntimeHandlerFeaturesPatch(
+            bool cgroupNamespaces,
+
             bool recursiveReadOnlyMounts,
 
             bool userNamespaces)
         {
+            CgroupNamespaces = cgroupNamespaces;
             RecursiveReadOnlyMounts = recursiveReadOnlyMounts;
             UserNamespaces = userNamespaces;
         }

@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class UserSubjectPatch {
     /**
-     * @return `name` is the username that matches, or &#34;*&#34; to match all usernames. Required.
+     * @return name is the username that matches, or &#34;*&#34; to match all usernames. Required.
      * 
      */
     private @Nullable String name;
 
     private UserSubjectPatch() {}
     /**
-     * @return `name` is the username that matches, or &#34;*&#34; to match all usernames. Required.
+     * @return name is the username that matches, or &#34;*&#34; to match all usernames. Required.
      * 
      */
     public Optional<String> name() {

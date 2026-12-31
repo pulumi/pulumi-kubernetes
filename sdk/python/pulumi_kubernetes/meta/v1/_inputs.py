@@ -67,10 +67,6 @@ class ConditionArgsDict(TypedDict):
     """
     lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
     """
-    message: pulumi.Input[_builtins.str]
-    """
-    message is a human readable message indicating details about the transition. This may be an empty string.
-    """
     reason: pulumi.Input[_builtins.str]
     """
     reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.
@@ -83,6 +79,10 @@ class ConditionArgsDict(TypedDict):
     """
     type of condition in CamelCase or in foo.example.com/CamelCase.
     """
+    message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    message is a human readable message indicating details about the transition. This may be an empty string.
+    """
     observed_generation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.
@@ -92,26 +92,27 @@ class ConditionArgsDict(TypedDict):
 class ConditionArgs:
     def __init__(__self__, *,
                  last_transition_time: pulumi.Input[_builtins.str],
-                 message: pulumi.Input[_builtins.str],
                  reason: pulumi.Input[_builtins.str],
                  status: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
                  observed_generation: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Condition contains details for one aspect of the current state of this API Resource.
 
         :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
-        :param pulumi.Input[_builtins.str] message: message is a human readable message indicating details about the transition. This may be an empty string.
         :param pulumi.Input[_builtins.str] reason: reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.
         :param pulumi.Input[_builtins.str] status: status of the condition, one of True, False, Unknown.
         :param pulumi.Input[_builtins.str] type: type of condition in CamelCase or in foo.example.com/CamelCase.
+        :param pulumi.Input[_builtins.str] message: message is a human readable message indicating details about the transition. This may be an empty string.
         :param pulumi.Input[_builtins.int] observed_generation: observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.
         """
         pulumi.set(__self__, "last_transition_time", last_transition_time)
-        pulumi.set(__self__, "message", message)
         pulumi.set(__self__, "reason", reason)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "type", type)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
         if observed_generation is not None:
             pulumi.set(__self__, "observed_generation", observed_generation)
 
@@ -126,18 +127,6 @@ class ConditionArgs:
     @last_transition_time.setter
     def last_transition_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_transition_time", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def message(self) -> pulumi.Input[_builtins.str]:
-        """
-        message is a human readable message indicating details about the transition. This may be an empty string.
-        """
-        return pulumi.get(self, "message")
-
-    @message.setter
-    def message(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "message", value)
 
     @_builtins.property
     @pulumi.getter
@@ -174,6 +163,18 @@ class ConditionArgs:
     @type.setter
     def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        message is a human readable message indicating details about the transition. This may be an empty string.
+        """
+        return pulumi.get(self, "message")
+
+    @message.setter
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "message", value)
 
     @_builtins.property
     @pulumi.getter(name="observedGeneration")
@@ -542,7 +543,7 @@ class ListMetaArgsDict(TypedDict):
     """
     shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 
-    This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+    This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
     """
 
 @pulumi.input_type
@@ -562,7 +563,7 @@ class ListMetaArgs:
         :param pulumi.Input[_builtins.str] self_link: Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.
         :param pulumi.Input['ShardInfoArgs'] shard_info: shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
                
-               This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+               This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
         """
         if continue_ is not None:
             pulumi.set(__self__, "continue_", continue_)
@@ -629,7 +630,7 @@ class ListMetaArgs:
         """
         shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 
-        This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+        This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
         """
         return pulumi.get(self, "shard_info")
 
@@ -662,7 +663,7 @@ class ListMetaPatchArgsDict(TypedDict):
     """
     shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 
-    This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+    This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
     """
 
 @pulumi.input_type
@@ -682,7 +683,7 @@ class ListMetaPatchArgs:
         :param pulumi.Input[_builtins.str] self_link: Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.
         :param pulumi.Input['ShardInfoPatchArgs'] shard_info: shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
                
-               This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+               This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
         """
         if continue_ is not None:
             pulumi.set(__self__, "continue_", continue_)
@@ -749,7 +750,7 @@ class ListMetaPatchArgs:
         """
         shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
 
-        This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+        This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
         """
         return pulumi.get(self, "shard_info")
 

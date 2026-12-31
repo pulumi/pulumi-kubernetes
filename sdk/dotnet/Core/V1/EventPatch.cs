@@ -22,7 +22,7 @@ namespace Pulumi.Kubernetes.Core.V1
     public partial class EventPatch : KubernetesResource
     {
         /// <summary>
-        /// What action was taken/failed regarding to the Regarding object.
+        /// action is what action was taken/failed regarding to the Regarding object.
         /// </summary>
         [Output("action")]
         public Output<string> Action { get; private set; } = null!;
@@ -34,25 +34,25 @@ namespace Pulumi.Kubernetes.Core.V1
         public Output<string> ApiVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The number of times this event has occurred.
+        /// count is the number of times this event has occurred.
         /// </summary>
         [Output("count")]
         public Output<int> Count { get; private set; } = null!;
 
         /// <summary>
-        /// Time when this Event was first observed.
+        /// eventTime is the time when this Event was first observed.
         /// </summary>
         [Output("eventTime")]
         public Output<string> EventTime { get; private set; } = null!;
 
         /// <summary>
-        /// The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+        /// firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
         /// </summary>
         [Output("firstTimestamp")]
         public Output<string> FirstTimestamp { get; private set; } = null!;
 
         /// <summary>
-        /// The object that this event is about.
+        /// involvedObject is the object that this event is about.
         /// </summary>
         [Output("involvedObject")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Core.V1.ObjectReferencePatch> InvolvedObject { get; private set; } = null!;
@@ -64,61 +64,61 @@ namespace Pulumi.Kubernetes.Core.V1
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// The time at which the most recent occurrence of this event was recorded.
+        /// lastTimestamp is the time at which the most recent occurrence of this event was recorded.
         /// </summary>
         [Output("lastTimestamp")]
         public Output<string> LastTimestamp { get; private set; } = null!;
 
         /// <summary>
-        /// A human-readable description of the status of this operation.
+        /// message is a human-readable description of the status of this operation.
         /// </summary>
         [Output("message")]
         public Output<string> Message { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMetaPatch> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+        /// reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
         /// </summary>
         [Output("reason")]
         public Output<string> Reason { get; private set; } = null!;
 
         /// <summary>
-        /// Optional secondary object for more complex actions.
+        /// related is an optional secondary object for more complex actions.
         /// </summary>
         [Output("related")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Core.V1.ObjectReferencePatch> Related { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+        /// reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
         /// </summary>
         [Output("reportingComponent")]
         public Output<string> ReportingComponent { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the controller instance, e.g. `kubelet-xyzf`.
+        /// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
         /// </summary>
         [Output("reportingInstance")]
         public Output<string> ReportingInstance { get; private set; } = null!;
 
         /// <summary>
-        /// Data about the Event series this event represents or nil if it's a singleton Event.
+        /// series is data about the Event series this event represents or nil if it's a singleton Event.
         /// </summary>
         [Output("series")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Core.V1.EventSeriesPatch> Series { get; private set; } = null!;
 
         /// <summary>
-        /// The component reporting this event. Should be a short machine understandable string.
+        /// source is the component reporting this event. Should be a short machine understandable string.
         /// </summary>
         [Output("source")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Core.V1.EventSourcePatch> Source { get; private set; } = null!;
 
         /// <summary>
-        /// Type of this event (Normal, Warning), new types could be added in the future
+        /// type is the type of this event (Normal, Warning), new types could be added in the future
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -189,7 +189,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class EventPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// What action was taken/failed regarding to the Regarding object.
+        /// action is what action was taken/failed regarding to the Regarding object.
         /// </summary>
         [Input("action")]
         public Input<string>? Action { get; set; }
@@ -201,25 +201,25 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<string>? ApiVersion { get; set; }
 
         /// <summary>
-        /// The number of times this event has occurred.
+        /// count is the number of times this event has occurred.
         /// </summary>
         [Input("count")]
         public Input<int>? Count { get; set; }
 
         /// <summary>
-        /// Time when this Event was first observed.
+        /// eventTime is the time when this Event was first observed.
         /// </summary>
         [Input("eventTime")]
         public Input<string>? EventTime { get; set; }
 
         /// <summary>
-        /// The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+        /// firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
         /// </summary>
         [Input("firstTimestamp")]
         public Input<string>? FirstTimestamp { get; set; }
 
         /// <summary>
-        /// The object that this event is about.
+        /// involvedObject is the object that this event is about.
         /// </summary>
         [Input("involvedObject")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ObjectReferencePatchArgs>? InvolvedObject { get; set; }
@@ -231,61 +231,61 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// The time at which the most recent occurrence of this event was recorded.
+        /// lastTimestamp is the time at which the most recent occurrence of this event was recorded.
         /// </summary>
         [Input("lastTimestamp")]
         public Input<string>? LastTimestamp { get; set; }
 
         /// <summary>
-        /// A human-readable description of the status of this operation.
+        /// message is a human-readable description of the status of this operation.
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaPatchArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// This should be a short, machine understandable string that gives the reason for the transition into the object's current status.
+        /// reason is a short, machine understandable string that gives the reason for the transition into the object's current status.
         /// </summary>
         [Input("reason")]
         public Input<string>? Reason { get; set; }
 
         /// <summary>
-        /// Optional secondary object for more complex actions.
+        /// related is an optional secondary object for more complex actions.
         /// </summary>
         [Input("related")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.ObjectReferencePatchArgs>? Related { get; set; }
 
         /// <summary>
-        /// Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+        /// reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
         /// </summary>
         [Input("reportingComponent")]
         public Input<string>? ReportingComponent { get; set; }
 
         /// <summary>
-        /// ID of the controller instance, e.g. `kubelet-xyzf`.
+        /// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
         /// </summary>
         [Input("reportingInstance")]
         public Input<string>? ReportingInstance { get; set; }
 
         /// <summary>
-        /// Data about the Event series this event represents or nil if it's a singleton Event.
+        /// series is data about the Event series this event represents or nil if it's a singleton Event.
         /// </summary>
         [Input("series")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.EventSeriesPatchArgs>? Series { get; set; }
 
         /// <summary>
-        /// The component reporting this event. Should be a short machine understandable string.
+        /// source is the component reporting this event. Should be a short machine understandable string.
         /// </summary>
         [Input("source")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.EventSourcePatchArgs>? Source { get; set; }
 
         /// <summary>
-        /// Type of this event (Normal, Warning), new types could be added in the future
+        /// type is the type of this event (Normal, Warning), new types could be added in the future
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

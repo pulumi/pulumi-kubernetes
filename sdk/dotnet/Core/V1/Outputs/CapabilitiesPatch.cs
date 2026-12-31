@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class CapabilitiesPatch
     {
         /// <summary>
-        /// Added capabilities
+        /// add lists the capabilities to add to the container.
         /// </summary>
         public readonly ImmutableArray<string> Add;
         /// <summary>
-        /// Removed capabilities
+        /// drop lists the capabilities to remove from the container.
         /// </summary>
         public readonly ImmutableArray<string> Drop;
 

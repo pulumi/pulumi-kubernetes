@@ -22,14 +22,14 @@ public final class PersistentVolumeClaimTemplateArgs extends com.pulumi.resource
     public static final PersistentVolumeClaimTemplateArgs Empty = new PersistentVolumeClaimTemplateArgs();
 
     /**
-     * May contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
+     * metadata may contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaArgs> metadata;
 
     /**
-     * @return May contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
+     * @return metadata may contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
      * 
      */
     public Optional<Output<ObjectMetaArgs>> metadata() {
@@ -37,14 +37,14 @@ public final class PersistentVolumeClaimTemplateArgs extends com.pulumi.resource
     }
 
     /**
-     * The specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.
+     * spec is the specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.
      * 
      */
     @Import(name="spec", required=true)
     private Output<PersistentVolumeClaimSpecArgs> spec;
 
     /**
-     * @return The specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.
+     * @return spec is the specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.
      * 
      */
     public Output<PersistentVolumeClaimSpecArgs> spec() {
@@ -77,7 +77,7 @@ public final class PersistentVolumeClaimTemplateArgs extends com.pulumi.resource
         }
 
         /**
-         * @param metadata May contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
+         * @param metadata metadata may contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
          * 
          * @return builder
          * 
@@ -88,7 +88,7 @@ public final class PersistentVolumeClaimTemplateArgs extends com.pulumi.resource
         }
 
         /**
-         * @param metadata May contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
+         * @param metadata metadata may contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class PersistentVolumeClaimTemplateArgs extends com.pulumi.resource
         }
 
         /**
-         * @param spec The specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.
+         * @param spec spec is the specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class PersistentVolumeClaimTemplateArgs extends com.pulumi.resource
         }
 
         /**
-         * @param spec The specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.
+         * @param spec spec is the specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.
          * 
          * @return builder
          * 

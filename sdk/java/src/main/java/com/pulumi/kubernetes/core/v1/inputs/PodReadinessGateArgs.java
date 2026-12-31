@@ -19,14 +19,14 @@ public final class PodReadinessGateArgs extends com.pulumi.resources.ResourceArg
     public static final PodReadinessGateArgs Empty = new PodReadinessGateArgs();
 
     /**
-     * ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+     * conditionType refers to a condition in the pod&#39;s condition list with matching type.
      * 
      */
     @Import(name="conditionType", required=true)
     private Output<String> conditionType;
 
     /**
-     * @return ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+     * @return conditionType refers to a condition in the pod&#39;s condition list with matching type.
      * 
      */
     public Output<String> conditionType() {
@@ -58,7 +58,7 @@ public final class PodReadinessGateArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param conditionType ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+         * @param conditionType conditionType refers to a condition in the pod&#39;s condition list with matching type.
          * 
          * @return builder
          * 
@@ -69,7 +69,7 @@ public final class PodReadinessGateArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param conditionType ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+         * @param conditionType conditionType refers to a condition in the pod&#39;s condition list with matching type.
          * 
          * @return builder
          * 

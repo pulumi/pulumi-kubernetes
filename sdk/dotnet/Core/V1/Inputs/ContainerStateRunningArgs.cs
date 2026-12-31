@@ -16,7 +16,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class ContainerStateRunningArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Time at which the container was last (re-)started
+        /// startedAt is the time at which the container was last (re-)started
         /// </summary>
         [Input("startedAt")]
         public Input<string>? StartedAt { get; set; }

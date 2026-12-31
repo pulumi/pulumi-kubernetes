@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SleepActionPatch {
     /**
-     * @return Seconds is the number of seconds to sleep.
+     * @return seconds is the number of seconds to sleep.
      * 
      */
     private @Nullable Integer seconds;
 
     private SleepActionPatch() {}
     /**
-     * @return Seconds is the number of seconds to sleep.
+     * @return seconds is the number of seconds to sleep.
      * 
      */
     public Optional<Integer> seconds() {

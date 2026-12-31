@@ -65,6 +65,9 @@ class CertificateSigningRequestArgsDict(TypedDict):
     Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
+    """
+    metadata is the standard object's metadata.
+    """
     status: NotRequired[pulumi.Input[Optional['CertificateSigningRequestStatusArgsDict']]]
     """
     status contains information about whether the request is approved or denied, and the certificate issued by the signer, or the failure condition indicating signer failure.
@@ -90,6 +93,7 @@ class CertificateSigningRequestArgs:
         :param pulumi.Input['CertificateSigningRequestSpecArgs'] spec: spec contains the certificate request, and is immutable after creation. Only the request, signerName, expirationSeconds, and usages fields can be set on creation. Other fields are derived by Kubernetes and cannot be modified by users.
         :param pulumi.Input[Literal['certificates.k8s.io/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['CertificateSigningRequest']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object's metadata.
         :param pulumi.Input['CertificateSigningRequestStatusArgs'] status: status contains information about whether the request is approved or denied, and the certificate issued by the signer, or the failure condition indicating signer failure.
         """
         pulumi.set(__self__, "spec", spec)
@@ -141,6 +145,9 @@ class CertificateSigningRequestArgs:
     @_builtins.property
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
+        """
+        metadata is the standard object's metadata.
+        """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
@@ -354,6 +361,25 @@ class CertificateSigningRequestSpecArgsDict(TypedDict):
      5. Expiration/certificate lifetime: whether it is fixed by the signer, configurable by the admin.
      6. Whether or not requests for CA certificates are allowed.
     """
+    usages: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    usages specifies a set of key usages requested in the issued certificate.
+
+    Requests for TLS client certificates typically request: "digital signature", "client auth".
+
+    Requests for TLS serving certificates typically request: "digital signature", "server auth".
+
+    Valid values are:
+     "signing", "digital signature", "content commitment",
+     "key encipherment", "key agreement", "data encipherment",
+     "cert sign", "crl sign", "encipher only", "decipher only", "any",
+     "server auth", "client auth",
+     "code signing", "email protection", "s/mime",
+     "ipsec end system", "ipsec tunnel", "ipsec user",
+     "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc"
+
+    When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of "digital signature", "content commitment", "cert sign", or "crl sign" and must not contain "key encipherment", "key agreement", "data encipherment", "encipher only", or "decipher only".
+    """
     expiration_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     expirationSeconds is the requested duration of validity of the issued certificate. The certificate signer may issue a certificate with a different validity duration so a client must check the delta between the notBefore and and notAfter fields in the issued certificate to determine the actual duration.
@@ -381,23 +407,6 @@ class CertificateSigningRequestSpecArgsDict(TypedDict):
     """
     uid contains the uid of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
     """
-    usages: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    usages specifies a set of key usages requested in the issued certificate.
-
-    Requests for TLS client certificates typically request: "digital signature", "key encipherment", "client auth".
-
-    Requests for TLS serving certificates typically request: "key encipherment", "digital signature", "server auth".
-
-    Valid values are:
-     "signing", "digital signature", "content commitment",
-     "key encipherment", "key agreement", "data encipherment",
-     "cert sign", "crl sign", "encipher only", "decipher only", "any",
-     "server auth", "client auth",
-     "code signing", "email protection", "s/mime",
-     "ipsec end system", "ipsec tunnel", "ipsec user",
-     "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc"
-    """
     username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     username contains the name of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
@@ -408,11 +417,11 @@ class CertificateSigningRequestSpecArgs:
     def __init__(__self__, *,
                  request: pulumi.Input[_builtins.str],
                  signer_name: pulumi.Input[_builtins.str],
+                 usages: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  expiration_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  extra: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
                  groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  uid: pulumi.Input[Optional[_builtins.str]] = None,
-                 usages: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None):
         """
         CertificateSigningRequestSpec contains the certificate request.
@@ -439,6 +448,22 @@ class CertificateSigningRequestSpecArgs:
                 4. Required, permitted, or forbidden key usages / extended key usages.
                 5. Expiration/certificate lifetime: whether it is fixed by the signer, configurable by the admin.
                 6. Whether or not requests for CA certificates are allowed.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] usages: usages specifies a set of key usages requested in the issued certificate.
+               
+               Requests for TLS client certificates typically request: "digital signature", "client auth".
+               
+               Requests for TLS serving certificates typically request: "digital signature", "server auth".
+               
+               Valid values are:
+                "signing", "digital signature", "content commitment",
+                "key encipherment", "key agreement", "data encipherment",
+                "cert sign", "crl sign", "encipher only", "decipher only", "any",
+                "server auth", "client auth",
+                "code signing", "email protection", "s/mime",
+                "ipsec end system", "ipsec tunnel", "ipsec user",
+                "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc"
+               
+               When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of "digital signature", "content commitment", "cert sign", or "crl sign" and must not contain "key encipherment", "key agreement", "data encipherment", "encipher only", or "decipher only".
         :param pulumi.Input[_builtins.int] expiration_seconds: expirationSeconds is the requested duration of validity of the issued certificate. The certificate signer may issue a certificate with a different validity duration so a client must check the delta between the notBefore and and notAfter fields in the issued certificate to determine the actual duration.
                
                The v1.22+ in-tree implementations of the well-known Kubernetes signers will honor this field as long as the requested duration is not greater than the maximum duration they will honor per the --cluster-signing-duration CLI flag to the Kubernetes controller manager.
@@ -454,24 +479,11 @@ class CertificateSigningRequestSpecArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]] extra: extra contains extra attributes of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] groups: groups contains group membership of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
         :param pulumi.Input[_builtins.str] uid: uid contains the uid of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] usages: usages specifies a set of key usages requested in the issued certificate.
-               
-               Requests for TLS client certificates typically request: "digital signature", "key encipherment", "client auth".
-               
-               Requests for TLS serving certificates typically request: "key encipherment", "digital signature", "server auth".
-               
-               Valid values are:
-                "signing", "digital signature", "content commitment",
-                "key encipherment", "key agreement", "data encipherment",
-                "cert sign", "crl sign", "encipher only", "decipher only", "any",
-                "server auth", "client auth",
-                "code signing", "email protection", "s/mime",
-                "ipsec end system", "ipsec tunnel", "ipsec user",
-                "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc"
         :param pulumi.Input[_builtins.str] username: username contains the name of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
         """
         pulumi.set(__self__, "request", request)
         pulumi.set(__self__, "signer_name", signer_name)
+        pulumi.set(__self__, "usages", usages)
         if expiration_seconds is not None:
             pulumi.set(__self__, "expiration_seconds", expiration_seconds)
         if extra is not None:
@@ -480,8 +492,6 @@ class CertificateSigningRequestSpecArgs:
             pulumi.set(__self__, "groups", groups)
         if uid is not None:
             pulumi.set(__self__, "uid", uid)
-        if usages is not None:
-            pulumi.set(__self__, "usages", usages)
         if username is not None:
             pulumi.set(__self__, "username", username)
 
@@ -528,6 +538,33 @@ class CertificateSigningRequestSpecArgs:
     @signer_name.setter
     def signer_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "signer_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def usages(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        usages specifies a set of key usages requested in the issued certificate.
+
+        Requests for TLS client certificates typically request: "digital signature", "client auth".
+
+        Requests for TLS serving certificates typically request: "digital signature", "server auth".
+
+        Valid values are:
+         "signing", "digital signature", "content commitment",
+         "key encipherment", "key agreement", "data encipherment",
+         "cert sign", "crl sign", "encipher only", "decipher only", "any",
+         "server auth", "client auth",
+         "code signing", "email protection", "s/mime",
+         "ipsec end system", "ipsec tunnel", "ipsec user",
+         "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc"
+
+        When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of "digital signature", "content commitment", "cert sign", or "crl sign" and must not contain "key encipherment", "key agreement", "data encipherment", "encipher only", or "decipher only".
+        """
+        return pulumi.get(self, "usages")
+
+    @usages.setter
+    def usages(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "usages", value)
 
     @_builtins.property
     @pulumi.getter(name="expirationSeconds")
@@ -587,31 +624,6 @@ class CertificateSigningRequestSpecArgs:
     @uid.setter
     def uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def usages(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        usages specifies a set of key usages requested in the issued certificate.
-
-        Requests for TLS client certificates typically request: "digital signature", "key encipherment", "client auth".
-
-        Requests for TLS serving certificates typically request: "key encipherment", "digital signature", "server auth".
-
-        Valid values are:
-         "signing", "digital signature", "content commitment",
-         "key encipherment", "key agreement", "data encipherment",
-         "cert sign", "crl sign", "encipher only", "decipher only", "any",
-         "server auth", "client auth",
-         "code signing", "email protection", "s/mime",
-         "ipsec end system", "ipsec tunnel", "ipsec user",
-         "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc"
-        """
-        return pulumi.get(self, "usages")
-
-    @usages.setter
-    def usages(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "usages", value)
 
     @_builtins.property
     @pulumi.getter
@@ -689,9 +701,9 @@ class CertificateSigningRequestSpecPatchArgsDict(TypedDict):
     """
     usages specifies a set of key usages requested in the issued certificate.
 
-    Requests for TLS client certificates typically request: "digital signature", "key encipherment", "client auth".
+    Requests for TLS client certificates typically request: "digital signature", "client auth".
 
-    Requests for TLS serving certificates typically request: "key encipherment", "digital signature", "server auth".
+    Requests for TLS serving certificates typically request: "digital signature", "server auth".
 
     Valid values are:
      "signing", "digital signature", "content commitment",
@@ -701,6 +713,8 @@ class CertificateSigningRequestSpecPatchArgsDict(TypedDict):
      "code signing", "email protection", "s/mime",
      "ipsec end system", "ipsec tunnel", "ipsec user",
      "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc"
+
+    When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of "digital signature", "content commitment", "cert sign", or "crl sign" and must not contain "key encipherment", "key agreement", "data encipherment", "encipher only", or "decipher only".
     """
     username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -760,9 +774,9 @@ class CertificateSigningRequestSpecPatchArgs:
         :param pulumi.Input[_builtins.str] uid: uid contains the uid of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] usages: usages specifies a set of key usages requested in the issued certificate.
                
-               Requests for TLS client certificates typically request: "digital signature", "key encipherment", "client auth".
+               Requests for TLS client certificates typically request: "digital signature", "client auth".
                
-               Requests for TLS serving certificates typically request: "key encipherment", "digital signature", "server auth".
+               Requests for TLS serving certificates typically request: "digital signature", "server auth".
                
                Valid values are:
                 "signing", "digital signature", "content commitment",
@@ -772,6 +786,8 @@ class CertificateSigningRequestSpecPatchArgs:
                 "code signing", "email protection", "s/mime",
                 "ipsec end system", "ipsec tunnel", "ipsec user",
                 "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc"
+               
+               When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of "digital signature", "content commitment", "cert sign", or "crl sign" and must not contain "key encipherment", "key agreement", "data encipherment", "encipher only", or "decipher only".
         :param pulumi.Input[_builtins.str] username: username contains the name of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
         """
         if expiration_seconds is not None:
@@ -900,9 +916,9 @@ class CertificateSigningRequestSpecPatchArgs:
         """
         usages specifies a set of key usages requested in the issued certificate.
 
-        Requests for TLS client certificates typically request: "digital signature", "key encipherment", "client auth".
+        Requests for TLS client certificates typically request: "digital signature", "client auth".
 
-        Requests for TLS serving certificates typically request: "key encipherment", "digital signature", "server auth".
+        Requests for TLS serving certificates typically request: "digital signature", "server auth".
 
         Valid values are:
          "signing", "digital signature", "content commitment",
@@ -912,6 +928,8 @@ class CertificateSigningRequestSpecPatchArgs:
          "code signing", "email protection", "s/mime",
          "ipsec end system", "ipsec tunnel", "ipsec user",
          "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc"
+
+        When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of "digital signature", "content commitment", "cert sign", or "crl sign" and must not contain "key encipherment", "key agreement", "data encipherment", "encipher only", or "decipher only".
         """
         return pulumi.get(self, "usages")
 
@@ -1482,11 +1500,11 @@ class PodCertificateRequestSpecArgsDict(TypedDict):
     """
     stub_pkcs10_request: pulumi.Input[_builtins.str]
     """
-    A PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
+    stubPKCS10Request is a PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
 
     Most signer implementations will ignore the contents of the CSR except to extract the subject public key. The API server automatically verifies the CSR signature during admission, so the signer does not need to repeat the verification.  CSRs generated by kubelet are completely empty.
 
-    The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, or ED25519. Note that this list may be expanded in the future.
+    The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, ED25519, MLDSA44, MLDSA65, or MLDSA87. Note that this list may be expanded in the future.
 
     Signer implementations do not need to support all key types supported by kube-apiserver and kubelet.  If a signer does not support the key type used for a given PodCertificateRequest, it must deny the request by setting a status.conditions entry with a type of "Denied" and a reason of "UnsupportedKeyType". It may also suggest a key type that it does support in the message field.
     """
@@ -1532,11 +1550,11 @@ class PodCertificateRequestSpecArgs:
         :param pulumi.Input[_builtins.str] signer_name: signerName indicates the requested signer.
                
                All signer names beginning with `kubernetes.io` are reserved for use by the Kubernetes project.  There is currently one well-known signer documented by the Kubernetes project, `kubernetes.io/kube-apiserver-client-pod`, which will issue client certificates understood by kube-apiserver.  It is currently unimplemented.
-        :param pulumi.Input[_builtins.str] stub_pkcs10_request: A PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
+        :param pulumi.Input[_builtins.str] stub_pkcs10_request: stubPKCS10Request is a PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
                
                Most signer implementations will ignore the contents of the CSR except to extract the subject public key. The API server automatically verifies the CSR signature during admission, so the signer does not need to repeat the verification.  CSRs generated by kubelet are completely empty.
                
-               The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, or ED25519. Note that this list may be expanded in the future.
+               The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, ED25519, MLDSA44, MLDSA65, or MLDSA87. Note that this list may be expanded in the future.
                
                Signer implementations do not need to support all key types supported by kube-apiserver and kubelet.  If a signer does not support the key type used for a given PodCertificateRequest, it must deny the request by setting a status.conditions entry with a type of "Denied" and a reason of "UnsupportedKeyType". It may also suggest a key type that it does support in the message field.
         :param pulumi.Input[_builtins.int] max_expiration_seconds: maxExpirationSeconds is the maximum lifetime permitted for the certificate.
@@ -1653,11 +1671,11 @@ class PodCertificateRequestSpecArgs:
     @pulumi.getter(name="stubPKCS10Request")
     def stub_pkcs10_request(self) -> pulumi.Input[_builtins.str]:
         """
-        A PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
+        stubPKCS10Request is a PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
 
         Most signer implementations will ignore the contents of the CSR except to extract the subject public key. The API server automatically verifies the CSR signature during admission, so the signer does not need to repeat the verification.  CSRs generated by kubelet are completely empty.
 
-        The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, or ED25519. Note that this list may be expanded in the future.
+        The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, ED25519, MLDSA44, MLDSA65, or MLDSA87. Note that this list may be expanded in the future.
 
         Signer implementations do not need to support all key types supported by kube-apiserver and kubelet.  If a signer does not support the key type used for a given PodCertificateRequest, it must deny the request by setting a status.conditions entry with a type of "Denied" and a reason of "UnsupportedKeyType". It may also suggest a key type that it does support in the message field.
         """
@@ -1744,11 +1762,11 @@ class PodCertificateRequestSpecPatchArgsDict(TypedDict):
     """
     stub_pkcs10_request: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    A PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
+    stubPKCS10Request is a PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
 
     Most signer implementations will ignore the contents of the CSR except to extract the subject public key. The API server automatically verifies the CSR signature during admission, so the signer does not need to repeat the verification.  CSRs generated by kubelet are completely empty.
 
-    The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, or ED25519. Note that this list may be expanded in the future.
+    The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, ED25519, MLDSA44, MLDSA65, or MLDSA87. Note that this list may be expanded in the future.
 
     Signer implementations do not need to support all key types supported by kube-apiserver and kubelet.  If a signer does not support the key type used for a given PodCertificateRequest, it must deny the request by setting a status.conditions entry with a type of "Denied" and a reason of "UnsupportedKeyType". It may also suggest a key type that it does support in the message field.
     """
@@ -1791,11 +1809,11 @@ class PodCertificateRequestSpecPatchArgs:
         :param pulumi.Input[_builtins.str] signer_name: signerName indicates the requested signer.
                
                All signer names beginning with `kubernetes.io` are reserved for use by the Kubernetes project.  There is currently one well-known signer documented by the Kubernetes project, `kubernetes.io/kube-apiserver-client-pod`, which will issue client certificates understood by kube-apiserver.  It is currently unimplemented.
-        :param pulumi.Input[_builtins.str] stub_pkcs10_request: A PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
+        :param pulumi.Input[_builtins.str] stub_pkcs10_request: stubPKCS10Request is a PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
                
                Most signer implementations will ignore the contents of the CSR except to extract the subject public key. The API server automatically verifies the CSR signature during admission, so the signer does not need to repeat the verification.  CSRs generated by kubelet are completely empty.
                
-               The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, or ED25519. Note that this list may be expanded in the future.
+               The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, ED25519, MLDSA44, MLDSA65, or MLDSA87. Note that this list may be expanded in the future.
                
                Signer implementations do not need to support all key types supported by kube-apiserver and kubelet.  If a signer does not support the key type used for a given PodCertificateRequest, it must deny the request by setting a status.conditions entry with a type of "Denied" and a reason of "UnsupportedKeyType". It may also suggest a key type that it does support in the message field.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] unverified_user_annotations: unverifiedUserAnnotations allow pod authors to pass additional information to the signer implementation.  Kubernetes does not restrict or validate this metadata in any way.
@@ -1931,11 +1949,11 @@ class PodCertificateRequestSpecPatchArgs:
     @pulumi.getter(name="stubPKCS10Request")
     def stub_pkcs10_request(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
+        stubPKCS10Request is a PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
 
         Most signer implementations will ignore the contents of the CSR except to extract the subject public key. The API server automatically verifies the CSR signature during admission, so the signer does not need to repeat the verification.  CSRs generated by kubelet are completely empty.
 
-        The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, or ED25519. Note that this list may be expanded in the future.
+        The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, ED25519, MLDSA44, MLDSA65, or MLDSA87. Note that this list may be expanded in the future.
 
         Signer implementations do not need to support all key types supported by kube-apiserver and kubelet.  If a signer does not support the key type used for a given PodCertificateRequest, it must deny the request by setting a status.conditions entry with a type of "Denied" and a reason of "UnsupportedKeyType". It may also suggest a key type that it does support in the message field.
         """

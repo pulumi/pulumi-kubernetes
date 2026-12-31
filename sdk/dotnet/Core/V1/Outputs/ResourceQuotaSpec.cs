@@ -25,7 +25,7 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Core.V1.ScopeSelector ScopeSelector;
         /// <summary>
-        /// A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+        /// scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
         /// </summary>
         public readonly ImmutableArray<string> Scopes;
 

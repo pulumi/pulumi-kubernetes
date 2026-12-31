@@ -26,17 +26,17 @@ public final class ResourcePoolStatusRequest {
      */
     private @Nullable String kind;
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     private ObjectMeta metadata;
     /**
-     * @return Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * @return spec defines the filters for which pools to include in the status. The spec is immutable once created.
      * 
      */
     private ResourcePoolStatusRequestSpec spec;
     /**
-     * @return Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+     * @return status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
      * 
      */
     private @Nullable ResourcePoolStatusRequestStatus status;
@@ -57,21 +57,21 @@ public final class ResourcePoolStatusRequest {
         return Optional.ofNullable(this.kind);
     }
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public ObjectMeta metadata() {
         return this.metadata;
     }
     /**
-     * @return Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+     * @return spec defines the filters for which pools to include in the status. The spec is immutable once created.
      * 
      */
     public ResourcePoolStatusRequestSpec spec() {
         return this.spec;
     }
     /**
-     * @return Status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.
+     * @return status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.
      * 
      */
     public Optional<ResourcePoolStatusRequestStatus> status() {

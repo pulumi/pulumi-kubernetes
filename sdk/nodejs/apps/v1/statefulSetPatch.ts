@@ -79,15 +79,15 @@ export class StatefulSetPatch extends pulumi.CustomResource {
      */
     declare public readonly kind: pulumi.Output<"StatefulSet">;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     declare public readonly metadata: pulumi.Output<outputs.meta.v1.ObjectMetaPatch>;
     /**
-     * Spec defines the desired identities of pods in this set.
+     * spec defines the desired identities of pods in this set.
      */
     declare public readonly spec: pulumi.Output<outputs.apps.v1.StatefulSetSpecPatch>;
     /**
-     * Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+     * status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
      */
     declare public /*out*/ readonly status: pulumi.Output<outputs.apps.v1.StatefulSetStatusPatch>;
 
@@ -134,11 +134,11 @@ export interface StatefulSetPatchArgs {
      */
     kind?: pulumi.Input<"StatefulSet" | undefined>;
     /**
-     * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      */
     metadata?: pulumi.Input<inputs.meta.v1.ObjectMetaPatch | undefined>;
     /**
-     * Spec defines the desired identities of pods in this set.
+     * spec defines the desired identities of pods in this set.
      */
     spec?: pulumi.Input<inputs.apps.v1.StatefulSetSpecPatch | undefined>;
 }

@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
         private InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.DownwardAPIVolumeFilePatchArgs>? _items;
 
         /// <summary>
-        /// Items is a list of DownwardAPIVolume file
+        /// items is a list of DownwardAPIVolume file
         /// </summary>
         public InputList<Pulumi.Kubernetes.Types.Inputs.Core.V1.DownwardAPIVolumeFilePatchArgs> Items
         {

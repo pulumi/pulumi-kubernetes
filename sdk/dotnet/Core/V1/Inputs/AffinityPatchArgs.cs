@@ -16,19 +16,19 @@ namespace Pulumi.Kubernetes.Types.Inputs.Core.V1
     public class AffinityPatchArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Describes node affinity scheduling rules for the pod.
+        /// nodeAffinity describes node affinity scheduling rules for the pod.
         /// </summary>
         [Input("nodeAffinity")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.NodeAffinityPatchArgs>? NodeAffinity { get; set; }
 
         /// <summary>
-        /// Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
+        /// podAffinity describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
         /// </summary>
         [Input("podAffinity")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.PodAffinityPatchArgs>? PodAffinity { get; set; }
 
         /// <summary>
-        /// Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
+        /// podAntiAffinity describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
         /// </summary>
         [Input("podAntiAffinity")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Core.V1.PodAntiAffinityPatchArgs>? PodAntiAffinity { get; set; }

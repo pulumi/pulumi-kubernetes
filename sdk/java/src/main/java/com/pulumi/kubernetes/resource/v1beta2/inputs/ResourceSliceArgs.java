@@ -26,8 +26,6 @@ import javax.annotation.Nullable;
  * 
  * For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
  * 
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- * 
  */
 public final class ResourceSliceArgs extends com.pulumi.resources.ResourceArgs {
 
@@ -64,14 +62,14 @@ public final class ResourceSliceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Standard object metadata
+     * metadata is the standard object metadata.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaArgs> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object metadata.
      * 
      */
     public Optional<Output<ObjectMetaArgs>> metadata() {
@@ -79,7 +77,7 @@ public final class ResourceSliceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Contains the information published by the driver.
+     * spec contains the information published by the driver.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -88,7 +86,7 @@ public final class ResourceSliceArgs extends com.pulumi.resources.ResourceArgs {
     private Output<ResourceSliceSpecArgs> spec;
 
     /**
-     * @return Contains the information published by the driver.
+     * @return spec contains the information published by the driver.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -179,7 +177,7 @@ public final class ResourceSliceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -190,7 +188,7 @@ public final class ResourceSliceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object metadata.
          * 
          * @return builder
          * 
@@ -200,7 +198,7 @@ public final class ResourceSliceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Contains the information published by the driver.
+         * @param spec spec contains the information published by the driver.
          * 
          * Changing the spec automatically increments the metadata.generation number.
          * 
@@ -213,7 +211,7 @@ public final class ResourceSliceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Contains the information published by the driver.
+         * @param spec spec contains the information published by the driver.
          * 
          * Changing the spec automatically increments the metadata.generation number.
          * 

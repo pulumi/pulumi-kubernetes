@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class StorageVersionMigrationSpec {
     /**
-     * @return The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+     * @return resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
      * 
      */
     private GroupResource resource;
 
     private StorageVersionMigrationSpec() {}
     /**
-     * @return The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+     * @return resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
      * 
      */
     public GroupResource resource() {

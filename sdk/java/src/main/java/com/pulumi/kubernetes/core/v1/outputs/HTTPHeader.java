@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class HTTPHeader {
     /**
-     * @return The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+     * @return name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
      * 
      */
     private String name;
     /**
-     * @return The header field value
+     * @return value is the header field value
      * 
      */
     private String value;
 
     private HTTPHeader() {}
     /**
-     * @return The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+     * @return name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The header field value
+     * @return value is the header field value
      * 
      */
     public String value() {

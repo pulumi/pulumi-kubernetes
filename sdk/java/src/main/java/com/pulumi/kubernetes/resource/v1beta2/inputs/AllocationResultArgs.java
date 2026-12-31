@@ -22,18 +22,14 @@ public final class AllocationResultArgs extends com.pulumi.resources.ResourceArg
     public static final AllocationResultArgs Empty = new AllocationResultArgs();
 
     /**
-     * AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+     * allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
      * 
      */
     @Import(name="allocationTimestamp")
     private @Nullable Output<String> allocationTimestamp;
 
     /**
-     * @return AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-     * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+     * @return allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
      * 
      */
     public Optional<Output<String>> allocationTimestamp() {
@@ -41,14 +37,14 @@ public final class AllocationResultArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Devices is the result of allocating devices.
+     * devices is the result of allocating devices.
      * 
      */
     @Import(name="devices")
     private @Nullable Output<DeviceAllocationResultArgs> devices;
 
     /**
-     * @return Devices is the result of allocating devices.
+     * @return devices is the result of allocating devices.
      * 
      */
     public Optional<Output<DeviceAllocationResultArgs>> devices() {
@@ -56,14 +52,14 @@ public final class AllocationResultArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+     * nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
      * 
      */
     @Import(name="nodeSelector")
     private @Nullable Output<NodeSelectorArgs> nodeSelector;
 
     /**
-     * @return NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+     * @return nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
      * 
      */
     public Optional<Output<NodeSelectorArgs>> nodeSelector() {
@@ -97,9 +93,7 @@ public final class AllocationResultArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param allocationTimestamp AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+         * @param allocationTimestamp allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
          * 
          * @return builder
          * 
@@ -110,9 +104,7 @@ public final class AllocationResultArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param allocationTimestamp AllocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
-         * 
-         * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gate.
+         * @param allocationTimestamp allocationTimestamp stores the time when the resources were allocated. This field is not guaranteed to be set, in which case that time is unknown.
          * 
          * @return builder
          * 
@@ -122,7 +114,7 @@ public final class AllocationResultArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param devices Devices is the result of allocating devices.
+         * @param devices devices is the result of allocating devices.
          * 
          * @return builder
          * 
@@ -133,7 +125,7 @@ public final class AllocationResultArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param devices Devices is the result of allocating devices.
+         * @param devices devices is the result of allocating devices.
          * 
          * @return builder
          * 
@@ -143,7 +135,7 @@ public final class AllocationResultArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nodeSelector NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+         * @param nodeSelector nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
          * 
          * @return builder
          * 
@@ -154,7 +146,7 @@ public final class AllocationResultArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nodeSelector NodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
+         * @param nodeSelector nodeSelector defines where the allocated resources are available. If unset, they are available everywhere.
          * 
          * @return builder
          * 

@@ -22,14 +22,14 @@ public final class AffinityPatchArgs extends com.pulumi.resources.ResourceArgs {
     public static final AffinityPatchArgs Empty = new AffinityPatchArgs();
 
     /**
-     * Describes node affinity scheduling rules for the pod.
+     * nodeAffinity describes node affinity scheduling rules for the pod.
      * 
      */
     @Import(name="nodeAffinity")
     private @Nullable Output<NodeAffinityPatchArgs> nodeAffinity;
 
     /**
-     * @return Describes node affinity scheduling rules for the pod.
+     * @return nodeAffinity describes node affinity scheduling rules for the pod.
      * 
      */
     public Optional<Output<NodeAffinityPatchArgs>> nodeAffinity() {
@@ -37,14 +37,14 @@ public final class AffinityPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
+     * podAffinity describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
      * 
      */
     @Import(name="podAffinity")
     private @Nullable Output<PodAffinityPatchArgs> podAffinity;
 
     /**
-     * @return Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
+     * @return podAffinity describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
      * 
      */
     public Optional<Output<PodAffinityPatchArgs>> podAffinity() {
@@ -52,14 +52,14 @@ public final class AffinityPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
+     * podAntiAffinity describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
      * 
      */
     @Import(name="podAntiAffinity")
     private @Nullable Output<PodAntiAffinityPatchArgs> podAntiAffinity;
 
     /**
-     * @return Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
+     * @return podAntiAffinity describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
      * 
      */
     public Optional<Output<PodAntiAffinityPatchArgs>> podAntiAffinity() {
@@ -93,7 +93,7 @@ public final class AffinityPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeAffinity Describes node affinity scheduling rules for the pod.
+         * @param nodeAffinity nodeAffinity describes node affinity scheduling rules for the pod.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class AffinityPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeAffinity Describes node affinity scheduling rules for the pod.
+         * @param nodeAffinity nodeAffinity describes node affinity scheduling rules for the pod.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class AffinityPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param podAffinity Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
+         * @param podAffinity podAffinity describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class AffinityPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param podAffinity Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
+         * @param podAffinity podAffinity describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class AffinityPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param podAntiAffinity Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
+         * @param podAntiAffinity podAntiAffinity describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class AffinityPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param podAntiAffinity Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
+         * @param podAntiAffinity podAntiAffinity describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
          * 
          * @return builder
          * 

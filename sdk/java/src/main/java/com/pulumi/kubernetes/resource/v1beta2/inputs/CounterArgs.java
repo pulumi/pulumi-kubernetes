@@ -6,12 +6,15 @@ package com.pulumi.kubernetes.resource.v1beta2.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.kubernetes.resource.v1beta2.inputs.CapacityRequestPolicyArgs;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 /**
- * Counter describes a quantity associated with a device.
+ * Counter describes a quantity that is available in a counter set.
  * 
  */
 public final class CounterArgs extends com.pulumi.resources.ResourceArgs {
@@ -19,14 +22,37 @@ public final class CounterArgs extends com.pulumi.resources.ResourceArgs {
     public static final CounterArgs Empty = new CounterArgs();
 
     /**
-     * Value defines how much of a certain device counter is available.
+     * consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+     * 
+     * If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+     * 
+     * Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy&#39;s limits.
+     * 
+     */
+    @Import(name="consumptionPolicy")
+    private @Nullable Output<CapacityRequestPolicyArgs> consumptionPolicy;
+
+    /**
+     * @return consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+     * 
+     * If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+     * 
+     * Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy&#39;s limits.
+     * 
+     */
+    public Optional<Output<CapacityRequestPolicyArgs>> consumptionPolicy() {
+        return Optional.ofNullable(this.consumptionPolicy);
+    }
+
+    /**
+     * value defines how much of a certain device counter is available.
      * 
      */
     @Import(name="value", required=true)
     private Output<String> value;
 
     /**
-     * @return Value defines how much of a certain device counter is available.
+     * @return value defines how much of a certain device counter is available.
      * 
      */
     public Output<String> value() {
@@ -36,6 +62,7 @@ public final class CounterArgs extends com.pulumi.resources.ResourceArgs {
     private CounterArgs() {}
 
     private CounterArgs(CounterArgs $) {
+        this.consumptionPolicy = $.consumptionPolicy;
         this.value = $.value;
     }
 
@@ -58,7 +85,36 @@ public final class CounterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value Value defines how much of a certain device counter is available.
+         * @param consumptionPolicy consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+         * 
+         * If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+         * 
+         * Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy&#39;s limits.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder consumptionPolicy(@Nullable Output<CapacityRequestPolicyArgs> consumptionPolicy) {
+            $.consumptionPolicy = consumptionPolicy;
+            return this;
+        }
+
+        /**
+         * @param consumptionPolicy consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+         * 
+         * If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+         * 
+         * Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy&#39;s limits.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder consumptionPolicy(CapacityRequestPolicyArgs consumptionPolicy) {
+            return consumptionPolicy(Output.of(consumptionPolicy));
+        }
+
+        /**
+         * @param value value defines how much of a certain device counter is available.
          * 
          * @return builder
          * 
@@ -69,7 +125,7 @@ public final class CounterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value Value defines how much of a certain device counter is available.
+         * @param value value defines how much of a certain device counter is available.
          * 
          * @return builder
          * 

@@ -15,6 +15,7 @@ else:
 from ... import _utilities
 from ... import core as _core
 from ... import meta as _meta
+from ... import scheduling as _scheduling
 
 __all__ = [
     'ControllerRevisionArgs',
@@ -37,6 +38,10 @@ __all__ = [
     'DeploymentArgsDict',
     'DeploymentConditionArgs',
     'DeploymentConditionArgsDict',
+    'DeploymentSchedulingConfigurationArgs',
+    'DeploymentSchedulingConfigurationArgsDict',
+    'DeploymentSchedulingConfigurationPatchArgs',
+    'DeploymentSchedulingConfigurationPatchArgsDict',
     'DeploymentSpecArgs',
     'DeploymentSpecArgsDict',
     'DeploymentSpecPatchArgs',
@@ -99,7 +104,7 @@ class ControllerRevisionArgsDict(TypedDict):
     """
     data: Any
     """
-    Data is the serialized representation of the state.
+    data is the serialized representation of the state.
     """
     api_version: NotRequired[pulumi.Input[Optional[Literal['apps/v1']]]]
     """
@@ -111,11 +116,11 @@ class ControllerRevisionArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+    metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
     revision: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Revision indicates the revision of the state represented by Data.
+    revision indicates the revision of the state represented by Data.
     """
 
 @pulumi.input_type
@@ -129,11 +134,11 @@ class ControllerRevisionArgs:
         """
         ControllerRevision implements an immutable snapshot of state data. Clients are responsible for serializing and deserializing the objects that contain their internal state. Once a ControllerRevision has been successfully created, it can not be updated. The API Server will fail validation of all requests that attempt to mutate the Data field. ControllerRevisions may, however, be deleted. Note that, due to its use by both the DaemonSet and StatefulSet controllers for update and rollback, this object is beta. However, it may be subject to name and representation changes in future releases, and clients should not depend on its stability. It is primarily for internal use by controllers.
 
-        :param Any data: Data is the serialized representation of the state.
+        :param Any data: data is the serialized representation of the state.
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ControllerRevision']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input[_builtins.int] revision: Revision indicates the revision of the state represented by Data.
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input[_builtins.int] revision: revision indicates the revision of the state represented by Data.
         """
         pulumi.set(__self__, "data", data)
         if api_version is not None:
@@ -149,7 +154,7 @@ class ControllerRevisionArgs:
     @pulumi.getter
     def data(self) -> Any:
         """
-        Data is the serialized representation of the state.
+        data is the serialized representation of the state.
         """
         return pulumi.get(self, "data")
 
@@ -185,7 +190,7 @@ class ControllerRevisionArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -197,7 +202,7 @@ class ControllerRevisionArgs:
     @pulumi.getter
     def revision(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Revision indicates the revision of the state represented by Data.
+        revision indicates the revision of the state represented by Data.
         """
         return pulumi.get(self, "revision")
 
@@ -212,7 +217,7 @@ class DaemonSetArgsDict(TypedDict):
     """
     spec: pulumi.Input['DaemonSetSpecArgsDict']
     """
-    The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
     api_version: NotRequired[pulumi.Input[Optional[Literal['apps/v1']]]]
     """
@@ -224,11 +229,11 @@ class DaemonSetArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+    metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
     status: NotRequired[pulumi.Input[Optional['DaemonSetStatusArgsDict']]]
     """
-    The current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    status is the current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
 
 @pulumi.input_type
@@ -242,11 +247,11 @@ class DaemonSetArgs:
         """
         DaemonSet represents the configuration of a daemon set.
 
-        :param pulumi.Input['DaemonSetSpecArgs'] spec: The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['DaemonSetSpecArgs'] spec: spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['DaemonSet']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['DaemonSetStatusArgs'] status: The current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['DaemonSetStatusArgs'] status: status is the current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -262,7 +267,7 @@ class DaemonSetArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['DaemonSetSpecArgs']:
         """
-        The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "spec")
 
@@ -298,7 +303,7 @@ class DaemonSetArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -310,7 +315,7 @@ class DaemonSetArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['DaemonSetStatusArgs']]:
         """
-        The current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        status is the current status of this daemon set. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "status")
 
@@ -325,23 +330,23 @@ class DaemonSetConditionArgsDict(TypedDict):
     """
     status: pulumi.Input[_builtins.str]
     """
-    Status of the condition, one of True, False, Unknown.
+    status of the condition, one of True, False, Unknown.
     """
     type: pulumi.Input[_builtins.str]
     """
-    Type of DaemonSet condition.
+    type of DaemonSet condition.
     """
     last_transition_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Last time the condition transitioned from one status to another.
+    lastTransitionTime is the last time the condition transitioned from one status to another.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    A human readable message indicating details about the transition.
+    message is a human readable string indicating details about the transition.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The reason for the condition's last transition.
+    reason for the condition's last transition.
     """
 
 @pulumi.input_type
@@ -355,11 +360,11 @@ class DaemonSetConditionArgs:
         """
         DaemonSetCondition describes the state of a DaemonSet at a certain point.
 
-        :param pulumi.Input[_builtins.str] status: Status of the condition, one of True, False, Unknown.
-        :param pulumi.Input[_builtins.str] type: Type of DaemonSet condition.
-        :param pulumi.Input[_builtins.str] last_transition_time: Last time the condition transitioned from one status to another.
-        :param pulumi.Input[_builtins.str] message: A human readable message indicating details about the transition.
-        :param pulumi.Input[_builtins.str] reason: The reason for the condition's last transition.
+        :param pulumi.Input[_builtins.str] status: status of the condition, one of True, False, Unknown.
+        :param pulumi.Input[_builtins.str] type: type of DaemonSet condition.
+        :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is the last time the condition transitioned from one status to another.
+        :param pulumi.Input[_builtins.str] message: message is a human readable string indicating details about the transition.
+        :param pulumi.Input[_builtins.str] reason: reason for the condition's last transition.
         """
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "type", type)
@@ -374,7 +379,7 @@ class DaemonSetConditionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[_builtins.str]:
         """
-        Status of the condition, one of True, False, Unknown.
+        status of the condition, one of True, False, Unknown.
         """
         return pulumi.get(self, "status")
 
@@ -386,7 +391,7 @@ class DaemonSetConditionArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of DaemonSet condition.
+        type of DaemonSet condition.
         """
         return pulumi.get(self, "type")
 
@@ -398,7 +403,7 @@ class DaemonSetConditionArgs:
     @pulumi.getter(name="lastTransitionTime")
     def last_transition_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last time the condition transitioned from one status to another.
+        lastTransitionTime is the last time the condition transitioned from one status to another.
         """
         return pulumi.get(self, "last_transition_time")
 
@@ -410,7 +415,7 @@ class DaemonSetConditionArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A human readable message indicating details about the transition.
+        message is a human readable string indicating details about the transition.
         """
         return pulumi.get(self, "message")
 
@@ -422,7 +427,7 @@ class DaemonSetConditionArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reason for the condition's last transition.
+        reason for the condition's last transition.
         """
         return pulumi.get(self, "reason")
 
@@ -437,23 +442,23 @@ class DaemonSetSpecArgsDict(TypedDict):
     """
     selector: pulumi.Input['_meta.v1.LabelSelectorArgsDict']
     """
-    A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+    selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
     """
     template: pulumi.Input['_core.v1.PodTemplateSpecArgsDict']
     """
-    An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+    template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
     """
     min_ready_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+    minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
     """
     revision_history_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+    revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
     """
     update_strategy: NotRequired[pulumi.Input[Optional['DaemonSetUpdateStrategyArgsDict']]]
     """
-    An update strategy to replace existing DaemonSet pods with new pods.
+    updateStrategy to replace existing DaemonSet pods with new pods.
     """
 
 @pulumi.input_type
@@ -467,11 +472,11 @@ class DaemonSetSpecArgs:
         """
         DaemonSetSpec is the specification of a daemon set.
 
-        :param pulumi.Input['_meta.v1.LabelSelectorArgs'] selector: A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
-        :param pulumi.Input['_core.v1.PodTemplateSpecArgs'] template: An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
-        :param pulumi.Input[_builtins.int] min_ready_seconds: The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
-        :param pulumi.Input[_builtins.int] revision_history_limit: The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
-        :param pulumi.Input['DaemonSetUpdateStrategyArgs'] update_strategy: An update strategy to replace existing DaemonSet pods with new pods.
+        :param pulumi.Input['_meta.v1.LabelSelectorArgs'] selector: selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        :param pulumi.Input['_core.v1.PodTemplateSpecArgs'] template: template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+        :param pulumi.Input[_builtins.int] min_ready_seconds: minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+        :param pulumi.Input[_builtins.int] revision_history_limit: revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+        :param pulumi.Input['DaemonSetUpdateStrategyArgs'] update_strategy: updateStrategy to replace existing DaemonSet pods with new pods.
         """
         pulumi.set(__self__, "selector", selector)
         pulumi.set(__self__, "template", template)
@@ -486,7 +491,7 @@ class DaemonSetSpecArgs:
     @pulumi.getter
     def selector(self) -> pulumi.Input['_meta.v1.LabelSelectorArgs']:
         """
-        A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
         """
         return pulumi.get(self, "selector")
 
@@ -498,7 +503,7 @@ class DaemonSetSpecArgs:
     @pulumi.getter
     def template(self) -> pulumi.Input['_core.v1.PodTemplateSpecArgs']:
         """
-        An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+        template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
         """
         return pulumi.get(self, "template")
 
@@ -510,7 +515,7 @@ class DaemonSetSpecArgs:
     @pulumi.getter(name="minReadySeconds")
     def min_ready_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+        minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
         """
         return pulumi.get(self, "min_ready_seconds")
 
@@ -522,7 +527,7 @@ class DaemonSetSpecArgs:
     @pulumi.getter(name="revisionHistoryLimit")
     def revision_history_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+        revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
         """
         return pulumi.get(self, "revision_history_limit")
 
@@ -534,7 +539,7 @@ class DaemonSetSpecArgs:
     @pulumi.getter(name="updateStrategy")
     def update_strategy(self) -> pulumi.Input[Optional['DaemonSetUpdateStrategyArgs']]:
         """
-        An update strategy to replace existing DaemonSet pods with new pods.
+        updateStrategy to replace existing DaemonSet pods with new pods.
         """
         return pulumi.get(self, "update_strategy")
 
@@ -549,23 +554,23 @@ class DaemonSetSpecPatchArgsDict(TypedDict):
     """
     min_ready_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+    minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
     """
     revision_history_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+    revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
     """
     selector: NotRequired[pulumi.Input[Optional['_meta.v1.LabelSelectorPatchArgsDict']]]
     """
-    A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+    selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
     """
     template: NotRequired[pulumi.Input[Optional['_core.v1.PodTemplateSpecPatchArgsDict']]]
     """
-    An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+    template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
     """
     update_strategy: NotRequired[pulumi.Input[Optional['DaemonSetUpdateStrategyPatchArgsDict']]]
     """
-    An update strategy to replace existing DaemonSet pods with new pods.
+    updateStrategy to replace existing DaemonSet pods with new pods.
     """
 
 @pulumi.input_type
@@ -579,11 +584,11 @@ class DaemonSetSpecPatchArgs:
         """
         DaemonSetSpec is the specification of a daemon set.
 
-        :param pulumi.Input[_builtins.int] min_ready_seconds: The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
-        :param pulumi.Input[_builtins.int] revision_history_limit: The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
-        :param pulumi.Input['_meta.v1.LabelSelectorPatchArgs'] selector: A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
-        :param pulumi.Input['_core.v1.PodTemplateSpecPatchArgs'] template: An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
-        :param pulumi.Input['DaemonSetUpdateStrategyPatchArgs'] update_strategy: An update strategy to replace existing DaemonSet pods with new pods.
+        :param pulumi.Input[_builtins.int] min_ready_seconds: minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+        :param pulumi.Input[_builtins.int] revision_history_limit: revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+        :param pulumi.Input['_meta.v1.LabelSelectorPatchArgs'] selector: selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        :param pulumi.Input['_core.v1.PodTemplateSpecPatchArgs'] template: template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+        :param pulumi.Input['DaemonSetUpdateStrategyPatchArgs'] update_strategy: updateStrategy to replace existing DaemonSet pods with new pods.
         """
         if min_ready_seconds is not None:
             pulumi.set(__self__, "min_ready_seconds", min_ready_seconds)
@@ -600,7 +605,7 @@ class DaemonSetSpecPatchArgs:
     @pulumi.getter(name="minReadySeconds")
     def min_ready_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+        minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
         """
         return pulumi.get(self, "min_ready_seconds")
 
@@ -612,7 +617,7 @@ class DaemonSetSpecPatchArgs:
     @pulumi.getter(name="revisionHistoryLimit")
     def revision_history_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+        revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
         """
         return pulumi.get(self, "revision_history_limit")
 
@@ -624,7 +629,7 @@ class DaemonSetSpecPatchArgs:
     @pulumi.getter
     def selector(self) -> pulumi.Input[Optional['_meta.v1.LabelSelectorPatchArgs']]:
         """
-        A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
         """
         return pulumi.get(self, "selector")
 
@@ -636,7 +641,7 @@ class DaemonSetSpecPatchArgs:
     @pulumi.getter
     def template(self) -> pulumi.Input[Optional['_core.v1.PodTemplateSpecPatchArgs']]:
         """
-        An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+        template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
         """
         return pulumi.get(self, "template")
 
@@ -648,7 +653,7 @@ class DaemonSetSpecPatchArgs:
     @pulumi.getter(name="updateStrategy")
     def update_strategy(self) -> pulumi.Input[Optional['DaemonSetUpdateStrategyPatchArgs']]:
         """
-        An update strategy to replace existing DaemonSet pods with new pods.
+        updateStrategy to replace existing DaemonSet pods with new pods.
         """
         return pulumi.get(self, "update_strategy")
 
@@ -663,15 +668,15 @@ class DaemonSetStatusArgsDict(TypedDict):
     """
     current_number_scheduled: pulumi.Input[_builtins.int]
     """
-    The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+    currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
     """
     desired_number_scheduled: pulumi.Input[_builtins.int]
     """
-    The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+    desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
     """
     number_misscheduled: pulumi.Input[_builtins.int]
     """
-    The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+    numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
     """
     number_ready: pulumi.Input[_builtins.int]
     """
@@ -679,27 +684,27 @@ class DaemonSetStatusArgsDict(TypedDict):
     """
     collision_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+    collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
     """
     conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DaemonSetConditionArgsDict']]]]]
     """
-    Represents the latest available observations of a DaemonSet's current state.
+    conditions lists the latest available observations of a DaemonSet's current state.
     """
     number_available: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+    numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
     """
     number_unavailable: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+    numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
     """
     observed_generation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The most recent generation observed by the daemon set controller.
+    observedGeneration is the most recent generation observed by the daemon set controller.
     """
     updated_number_scheduled: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The total number of nodes that are running updated daemon pod
+    updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
     """
 
 @pulumi.input_type
@@ -718,16 +723,16 @@ class DaemonSetStatusArgs:
         """
         DaemonSetStatus represents the current status of a daemon set.
 
-        :param pulumi.Input[_builtins.int] current_number_scheduled: The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
-        :param pulumi.Input[_builtins.int] desired_number_scheduled: The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
-        :param pulumi.Input[_builtins.int] number_misscheduled: The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+        :param pulumi.Input[_builtins.int] current_number_scheduled: currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+        :param pulumi.Input[_builtins.int] desired_number_scheduled: desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+        :param pulumi.Input[_builtins.int] number_misscheduled: numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
         :param pulumi.Input[_builtins.int] number_ready: numberReady is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running with a Ready Condition.
-        :param pulumi.Input[_builtins.int] collision_count: Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
-        :param pulumi.Input[Sequence[pulumi.Input['DaemonSetConditionArgs']]] conditions: Represents the latest available observations of a DaemonSet's current state.
-        :param pulumi.Input[_builtins.int] number_available: The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
-        :param pulumi.Input[_builtins.int] number_unavailable: The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
-        :param pulumi.Input[_builtins.int] observed_generation: The most recent generation observed by the daemon set controller.
-        :param pulumi.Input[_builtins.int] updated_number_scheduled: The total number of nodes that are running updated daemon pod
+        :param pulumi.Input[_builtins.int] collision_count: collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+        :param pulumi.Input[Sequence[pulumi.Input['DaemonSetConditionArgs']]] conditions: conditions lists the latest available observations of a DaemonSet's current state.
+        :param pulumi.Input[_builtins.int] number_available: numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
+        :param pulumi.Input[_builtins.int] number_unavailable: numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
+        :param pulumi.Input[_builtins.int] observed_generation: observedGeneration is the most recent generation observed by the daemon set controller.
+        :param pulumi.Input[_builtins.int] updated_number_scheduled: updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
         """
         pulumi.set(__self__, "current_number_scheduled", current_number_scheduled)
         pulumi.set(__self__, "desired_number_scheduled", desired_number_scheduled)
@@ -750,7 +755,7 @@ class DaemonSetStatusArgs:
     @pulumi.getter(name="currentNumberScheduled")
     def current_number_scheduled(self) -> pulumi.Input[_builtins.int]:
         """
-        The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+        currentNumberScheduled is the number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
         """
         return pulumi.get(self, "current_number_scheduled")
 
@@ -762,7 +767,7 @@ class DaemonSetStatusArgs:
     @pulumi.getter(name="desiredNumberScheduled")
     def desired_number_scheduled(self) -> pulumi.Input[_builtins.int]:
         """
-        The total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+        desiredNumberScheduled is the total number of nodes that should be running the daemon pod (including nodes correctly running the daemon pod). More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
         """
         return pulumi.get(self, "desired_number_scheduled")
 
@@ -774,7 +779,7 @@ class DaemonSetStatusArgs:
     @pulumi.getter(name="numberMisscheduled")
     def number_misscheduled(self) -> pulumi.Input[_builtins.int]:
         """
-        The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+        numberMisscheduled is the number of nodes that are running the daemon pod, but are not supposed to run the daemon pod. More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
         """
         return pulumi.get(self, "number_misscheduled")
 
@@ -798,7 +803,7 @@ class DaemonSetStatusArgs:
     @pulumi.getter(name="collisionCount")
     def collision_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Count of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
+        collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
         """
         return pulumi.get(self, "collision_count")
 
@@ -810,7 +815,7 @@ class DaemonSetStatusArgs:
     @pulumi.getter
     def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DaemonSetConditionArgs']]]]:
         """
-        Represents the latest available observations of a DaemonSet's current state.
+        conditions lists the latest available observations of a DaemonSet's current state.
         """
         return pulumi.get(self, "conditions")
 
@@ -822,7 +827,7 @@ class DaemonSetStatusArgs:
     @pulumi.getter(name="numberAvailable")
     def number_available(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds)
+        numberAvailable is the number of nodes that should be running the daemon pod and have one or more of the daemon pod running and available (ready for at least spec.minReadySeconds).
         """
         return pulumi.get(self, "number_available")
 
@@ -834,7 +839,7 @@ class DaemonSetStatusArgs:
     @pulumi.getter(name="numberUnavailable")
     def number_unavailable(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds)
+        numberUnavailable is the number of nodes that should be running the daemon pod and have none of the daemon pod running and available (ready for at least spec.minReadySeconds).
         """
         return pulumi.get(self, "number_unavailable")
 
@@ -846,7 +851,7 @@ class DaemonSetStatusArgs:
     @pulumi.getter(name="observedGeneration")
     def observed_generation(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The most recent generation observed by the daemon set controller.
+        observedGeneration is the most recent generation observed by the daemon set controller.
         """
         return pulumi.get(self, "observed_generation")
 
@@ -858,7 +863,7 @@ class DaemonSetStatusArgs:
     @pulumi.getter(name="updatedNumberScheduled")
     def updated_number_scheduled(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The total number of nodes that are running updated daemon pod
+        updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
         """
         return pulumi.get(self, "updated_number_scheduled")
 
@@ -873,11 +878,11 @@ class DaemonSetUpdateStrategyArgsDict(TypedDict):
     """
     rolling_update: NotRequired[pulumi.Input[Optional['RollingUpdateDaemonSetArgsDict']]]
     """
-    Rolling update config params. Present only if type = "RollingUpdate".
+    rollingUpdate config params. Present only if type = "RollingUpdate".
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+    type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
     """
 
 @pulumi.input_type
@@ -888,8 +893,8 @@ class DaemonSetUpdateStrategyArgs:
         """
         DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.
 
-        :param pulumi.Input['RollingUpdateDaemonSetArgs'] rolling_update: Rolling update config params. Present only if type = "RollingUpdate".
-        :param pulumi.Input[_builtins.str] type: Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+        :param pulumi.Input['RollingUpdateDaemonSetArgs'] rolling_update: rollingUpdate config params. Present only if type = "RollingUpdate".
+        :param pulumi.Input[_builtins.str] type: type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
         """
         if rolling_update is not None:
             pulumi.set(__self__, "rolling_update", rolling_update)
@@ -900,7 +905,7 @@ class DaemonSetUpdateStrategyArgs:
     @pulumi.getter(name="rollingUpdate")
     def rolling_update(self) -> pulumi.Input[Optional['RollingUpdateDaemonSetArgs']]:
         """
-        Rolling update config params. Present only if type = "RollingUpdate".
+        rollingUpdate config params. Present only if type = "RollingUpdate".
         """
         return pulumi.get(self, "rolling_update")
 
@@ -912,7 +917,7 @@ class DaemonSetUpdateStrategyArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+        type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
         """
         return pulumi.get(self, "type")
 
@@ -927,11 +932,11 @@ class DaemonSetUpdateStrategyPatchArgsDict(TypedDict):
     """
     rolling_update: NotRequired[pulumi.Input[Optional['RollingUpdateDaemonSetPatchArgsDict']]]
     """
-    Rolling update config params. Present only if type = "RollingUpdate".
+    rollingUpdate config params. Present only if type = "RollingUpdate".
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+    type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
     """
 
 @pulumi.input_type
@@ -942,8 +947,8 @@ class DaemonSetUpdateStrategyPatchArgs:
         """
         DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.
 
-        :param pulumi.Input['RollingUpdateDaemonSetPatchArgs'] rolling_update: Rolling update config params. Present only if type = "RollingUpdate".
-        :param pulumi.Input[_builtins.str] type: Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+        :param pulumi.Input['RollingUpdateDaemonSetPatchArgs'] rolling_update: rollingUpdate config params. Present only if type = "RollingUpdate".
+        :param pulumi.Input[_builtins.str] type: type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
         """
         if rolling_update is not None:
             pulumi.set(__self__, "rolling_update", rolling_update)
@@ -954,7 +959,7 @@ class DaemonSetUpdateStrategyPatchArgs:
     @pulumi.getter(name="rollingUpdate")
     def rolling_update(self) -> pulumi.Input[Optional['RollingUpdateDaemonSetPatchArgs']]:
         """
-        Rolling update config params. Present only if type = "RollingUpdate".
+        rollingUpdate config params. Present only if type = "RollingUpdate".
         """
         return pulumi.get(self, "rolling_update")
 
@@ -966,7 +971,7 @@ class DaemonSetUpdateStrategyPatchArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+        type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
         """
         return pulumi.get(self, "type")
 
@@ -1003,7 +1008,7 @@ class DeploymentArgsDict(TypedDict):
     """
     spec: pulumi.Input['DeploymentSpecArgsDict']
     """
-    Specification of the desired behavior of the Deployment.
+    spec defines the desired behavior of the Deployment.
     """
     api_version: NotRequired[pulumi.Input[Optional[Literal['apps/v1']]]]
     """
@@ -1015,11 +1020,11 @@ class DeploymentArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+    metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
     status: NotRequired[pulumi.Input[Optional['DeploymentStatusArgsDict']]]
     """
-    Most recently observed status of the Deployment.
+    status is the most recently observed status of the Deployment.
     """
 
 @pulumi.input_type
@@ -1055,11 +1060,11 @@ class DeploymentArgs:
         time out and mark the resource update as Failed. You can override the default timeout value
         by setting the 'customTimeouts' option on the resource.
 
-        :param pulumi.Input['DeploymentSpecArgs'] spec: Specification of the desired behavior of the Deployment.
+        :param pulumi.Input['DeploymentSpecArgs'] spec: spec defines the desired behavior of the Deployment.
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['Deployment']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['DeploymentStatusArgs'] status: Most recently observed status of the Deployment.
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['DeploymentStatusArgs'] status: status is the most recently observed status of the Deployment.
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -1075,7 +1080,7 @@ class DeploymentArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['DeploymentSpecArgs']:
         """
-        Specification of the desired behavior of the Deployment.
+        spec defines the desired behavior of the Deployment.
         """
         return pulumi.get(self, "spec")
 
@@ -1111,7 +1116,7 @@ class DeploymentArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -1123,7 +1128,7 @@ class DeploymentArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['DeploymentStatusArgs']]:
         """
-        Most recently observed status of the Deployment.
+        status is the most recently observed status of the Deployment.
         """
         return pulumi.get(self, "status")
 
@@ -1138,27 +1143,27 @@ class DeploymentConditionArgsDict(TypedDict):
     """
     status: pulumi.Input[_builtins.str]
     """
-    Status of the condition, one of True, False, Unknown.
+    status of the condition, one of True, False, Unknown.
     """
     type: pulumi.Input[_builtins.str]
     """
-    Type of deployment condition.
+    type of deployment condition.
     """
     last_transition_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Last time the condition transitioned from one status to another.
+    lastTransitionTime is the last time the condition transitioned from one status to another.
     """
     last_update_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The last time this condition was updated.
+    lastUpdateTime is the last time this condition was updated.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    A human readable message indicating details about the transition.
+    message is a human readable string indicating details about the transition.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The reason for the condition's last transition.
+    reason for the condition's last transition.
     """
 
 @pulumi.input_type
@@ -1173,12 +1178,12 @@ class DeploymentConditionArgs:
         """
         DeploymentCondition describes the state of a deployment at a certain point.
 
-        :param pulumi.Input[_builtins.str] status: Status of the condition, one of True, False, Unknown.
-        :param pulumi.Input[_builtins.str] type: Type of deployment condition.
-        :param pulumi.Input[_builtins.str] last_transition_time: Last time the condition transitioned from one status to another.
-        :param pulumi.Input[_builtins.str] last_update_time: The last time this condition was updated.
-        :param pulumi.Input[_builtins.str] message: A human readable message indicating details about the transition.
-        :param pulumi.Input[_builtins.str] reason: The reason for the condition's last transition.
+        :param pulumi.Input[_builtins.str] status: status of the condition, one of True, False, Unknown.
+        :param pulumi.Input[_builtins.str] type: type of deployment condition.
+        :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is the last time the condition transitioned from one status to another.
+        :param pulumi.Input[_builtins.str] last_update_time: lastUpdateTime is the last time this condition was updated.
+        :param pulumi.Input[_builtins.str] message: message is a human readable string indicating details about the transition.
+        :param pulumi.Input[_builtins.str] reason: reason for the condition's last transition.
         """
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "type", type)
@@ -1195,7 +1200,7 @@ class DeploymentConditionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[_builtins.str]:
         """
-        Status of the condition, one of True, False, Unknown.
+        status of the condition, one of True, False, Unknown.
         """
         return pulumi.get(self, "status")
 
@@ -1207,7 +1212,7 @@ class DeploymentConditionArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of deployment condition.
+        type of deployment condition.
         """
         return pulumi.get(self, "type")
 
@@ -1219,7 +1224,7 @@ class DeploymentConditionArgs:
     @pulumi.getter(name="lastTransitionTime")
     def last_transition_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last time the condition transitioned from one status to another.
+        lastTransitionTime is the last time the condition transitioned from one status to another.
         """
         return pulumi.get(self, "last_transition_time")
 
@@ -1231,7 +1236,7 @@ class DeploymentConditionArgs:
     @pulumi.getter(name="lastUpdateTime")
     def last_update_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The last time this condition was updated.
+        lastUpdateTime is the last time this condition was updated.
         """
         return pulumi.get(self, "last_update_time")
 
@@ -1243,7 +1248,7 @@ class DeploymentConditionArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A human readable message indicating details about the transition.
+        message is a human readable string indicating details about the transition.
         """
         return pulumi.get(self, "message")
 
@@ -1255,7 +1260,7 @@ class DeploymentConditionArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reason for the condition's last transition.
+        reason for the condition's last transition.
         """
         return pulumi.get(self, "reason")
 
@@ -1264,41 +1269,235 @@ class DeploymentConditionArgs:
         pulumi.set(self, "reason", value)
 
 
+class DeploymentSchedulingConfigurationArgsDict(TypedDict):
+    """
+    DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+    """
+    disruption_mode: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModeArgsDict']]]
+    """
+    disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+    """
+    resource_claims: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimArgsDict']]]]]
+    """
+    resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+    """
+    scheduling_constraints: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsArgsDict']]]
+    """
+    schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+    """
+    scheduling_policy: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyArgsDict']]]
+    """
+    schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+    """
+
+@pulumi.input_type
+class DeploymentSchedulingConfigurationArgs:
+    def __init__(__self__, *,
+                 disruption_mode: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModeArgs']] = None,
+                 resource_claims: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimArgs']]]] = None,
+                 scheduling_constraints: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsArgs']] = None,
+                 scheduling_policy: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyArgs']] = None):
+        """
+        DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupDisruptionModeArgs'] disruption_mode: disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+        :param pulumi.Input[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimArgs']]] resource_claims: resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsArgs'] scheduling_constraints: schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupSchedulingPolicyArgs'] scheduling_policy: schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+        """
+        if disruption_mode is not None:
+            pulumi.set(__self__, "disruption_mode", disruption_mode)
+        if resource_claims is not None:
+            pulumi.set(__self__, "resource_claims", resource_claims)
+        if scheduling_constraints is not None:
+            pulumi.set(__self__, "scheduling_constraints", scheduling_constraints)
+        if scheduling_policy is not None:
+            pulumi.set(__self__, "scheduling_policy", scheduling_policy)
+
+    @_builtins.property
+    @pulumi.getter(name="disruptionMode")
+    def disruption_mode(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModeArgs']]:
+        """
+        disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+        """
+        return pulumi.get(self, "disruption_mode")
+
+    @disruption_mode.setter
+    def disruption_mode(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModeArgs']]):
+        pulumi.set(self, "disruption_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceClaims")
+    def resource_claims(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimArgs']]]]:
+        """
+        resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+        """
+        return pulumi.get(self, "resource_claims")
+
+    @resource_claims.setter
+    def resource_claims(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimArgs']]]]):
+        pulumi.set(self, "resource_claims", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schedulingConstraints")
+    def scheduling_constraints(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsArgs']]:
+        """
+        schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+        """
+        return pulumi.get(self, "scheduling_constraints")
+
+    @scheduling_constraints.setter
+    def scheduling_constraints(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsArgs']]):
+        pulumi.set(self, "scheduling_constraints", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schedulingPolicy")
+    def scheduling_policy(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyArgs']]:
+        """
+        schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+        """
+        return pulumi.get(self, "scheduling_policy")
+
+    @scheduling_policy.setter
+    def scheduling_policy(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyArgs']]):
+        pulumi.set(self, "scheduling_policy", value)
+
+
+class DeploymentSchedulingConfigurationPatchArgsDict(TypedDict):
+    """
+    DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+    """
+    disruption_mode: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModePatchArgsDict']]]
+    """
+    disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+    """
+    resource_claims: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimPatchArgsDict']]]]]
+    """
+    resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+    """
+    scheduling_constraints: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsPatchArgsDict']]]
+    """
+    schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+    """
+    scheduling_policy: NotRequired[pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyPatchArgsDict']]]
+    """
+    schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+    """
+
+@pulumi.input_type
+class DeploymentSchedulingConfigurationPatchArgs:
+    def __init__(__self__, *,
+                 disruption_mode: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModePatchArgs']] = None,
+                 resource_claims: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimPatchArgs']]]] = None,
+                 scheduling_constraints: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsPatchArgs']] = None,
+                 scheduling_policy: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyPatchArgs']] = None):
+        """
+        DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupDisruptionModePatchArgs'] disruption_mode: disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+        :param pulumi.Input[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimPatchArgs']]] resource_claims: resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsPatchArgs'] scheduling_constraints: schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+        :param pulumi.Input['_scheduling.v1.WorkloadPodGroupSchedulingPolicyPatchArgs'] scheduling_policy: schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+        """
+        if disruption_mode is not None:
+            pulumi.set(__self__, "disruption_mode", disruption_mode)
+        if resource_claims is not None:
+            pulumi.set(__self__, "resource_claims", resource_claims)
+        if scheduling_constraints is not None:
+            pulumi.set(__self__, "scheduling_constraints", scheduling_constraints)
+        if scheduling_policy is not None:
+            pulumi.set(__self__, "scheduling_policy", scheduling_policy)
+
+    @_builtins.property
+    @pulumi.getter(name="disruptionMode")
+    def disruption_mode(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModePatchArgs']]:
+        """
+        disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+        """
+        return pulumi.get(self, "disruption_mode")
+
+    @disruption_mode.setter
+    def disruption_mode(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupDisruptionModePatchArgs']]):
+        pulumi.set(self, "disruption_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceClaims")
+    def resource_claims(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimPatchArgs']]]]:
+        """
+        resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+        """
+        return pulumi.get(self, "resource_claims")
+
+    @resource_claims.setter
+    def resource_claims(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['_scheduling.v1.WorkloadPodGroupResourceClaimPatchArgs']]]]):
+        pulumi.set(self, "resource_claims", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schedulingConstraints")
+    def scheduling_constraints(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsPatchArgs']]:
+        """
+        schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+        """
+        return pulumi.get(self, "scheduling_constraints")
+
+    @scheduling_constraints.setter
+    def scheduling_constraints(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingConstraintsPatchArgs']]):
+        pulumi.set(self, "scheduling_constraints", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schedulingPolicy")
+    def scheduling_policy(self) -> pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyPatchArgs']]:
+        """
+        schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+        """
+        return pulumi.get(self, "scheduling_policy")
+
+    @scheduling_policy.setter
+    def scheduling_policy(self, value: pulumi.Input[Optional['_scheduling.v1.WorkloadPodGroupSchedulingPolicyPatchArgs']]):
+        pulumi.set(self, "scheduling_policy", value)
+
+
 class DeploymentSpecArgsDict(TypedDict):
     """
     DeploymentSpec is the specification of the desired behavior of the Deployment.
     """
     selector: pulumi.Input['_meta.v1.LabelSelectorArgsDict']
     """
-    Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+    selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
     """
     template: pulumi.Input['_core.v1.PodTemplateSpecArgsDict']
     """
-    Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+    template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
     """
     min_ready_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+    minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
     """
     paused: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Indicates that the deployment is paused.
+    paused indicates that the deployment is paused.
     """
     progress_deadline_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+    progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
     """
     replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+    replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
     """
     revision_history_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+    revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+    """
+    scheduling: NotRequired[pulumi.Input[Optional['DeploymentSchedulingConfigurationArgsDict']]]
+    """
+    scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+
+    - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
     """
     strategy: NotRequired[pulumi.Input[Optional['DeploymentStrategyArgsDict']]]
     """
-    The deployment strategy to use to replace existing pods with new ones.
+    strategy to use to replace existing Deployment pods with new ones.
     """
 
 @pulumi.input_type
@@ -1311,18 +1510,22 @@ class DeploymentSpecArgs:
                  progress_deadline_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  replicas: pulumi.Input[Optional[_builtins.int]] = None,
                  revision_history_limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 scheduling: pulumi.Input[Optional['DeploymentSchedulingConfigurationArgs']] = None,
                  strategy: pulumi.Input[Optional['DeploymentStrategyArgs']] = None):
         """
         DeploymentSpec is the specification of the desired behavior of the Deployment.
 
-        :param pulumi.Input['_meta.v1.LabelSelectorArgs'] selector: Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
-        :param pulumi.Input['_core.v1.PodTemplateSpecArgs'] template: Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
-        :param pulumi.Input[_builtins.int] min_ready_seconds: Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
-        :param pulumi.Input[_builtins.bool] paused: Indicates that the deployment is paused.
-        :param pulumi.Input[_builtins.int] progress_deadline_seconds: The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
-        :param pulumi.Input[_builtins.int] replicas: Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
-        :param pulumi.Input[_builtins.int] revision_history_limit: The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
-        :param pulumi.Input['DeploymentStrategyArgs'] strategy: The deployment strategy to use to replace existing pods with new ones.
+        :param pulumi.Input['_meta.v1.LabelSelectorArgs'] selector: selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+        :param pulumi.Input['_core.v1.PodTemplateSpecArgs'] template: template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+        :param pulumi.Input[_builtins.int] min_ready_seconds: minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+        :param pulumi.Input[_builtins.bool] paused: paused indicates that the deployment is paused.
+        :param pulumi.Input[_builtins.int] progress_deadline_seconds: progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+        :param pulumi.Input[_builtins.int] replicas: replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+        :param pulumi.Input[_builtins.int] revision_history_limit: revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+        :param pulumi.Input['DeploymentSchedulingConfigurationArgs'] scheduling: scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+               
+               - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+        :param pulumi.Input['DeploymentStrategyArgs'] strategy: strategy to use to replace existing Deployment pods with new ones.
         """
         pulumi.set(__self__, "selector", selector)
         pulumi.set(__self__, "template", template)
@@ -1336,6 +1539,8 @@ class DeploymentSpecArgs:
             pulumi.set(__self__, "replicas", replicas)
         if revision_history_limit is not None:
             pulumi.set(__self__, "revision_history_limit", revision_history_limit)
+        if scheduling is not None:
+            pulumi.set(__self__, "scheduling", scheduling)
         if strategy is not None:
             pulumi.set(__self__, "strategy", strategy)
 
@@ -1343,7 +1548,7 @@ class DeploymentSpecArgs:
     @pulumi.getter
     def selector(self) -> pulumi.Input['_meta.v1.LabelSelectorArgs']:
         """
-        Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+        selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
         """
         return pulumi.get(self, "selector")
 
@@ -1355,7 +1560,7 @@ class DeploymentSpecArgs:
     @pulumi.getter
     def template(self) -> pulumi.Input['_core.v1.PodTemplateSpecArgs']:
         """
-        Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+        template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
         """
         return pulumi.get(self, "template")
 
@@ -1367,7 +1572,7 @@ class DeploymentSpecArgs:
     @pulumi.getter(name="minReadySeconds")
     def min_ready_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
         """
         return pulumi.get(self, "min_ready_seconds")
 
@@ -1379,7 +1584,7 @@ class DeploymentSpecArgs:
     @pulumi.getter
     def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates that the deployment is paused.
+        paused indicates that the deployment is paused.
         """
         return pulumi.get(self, "paused")
 
@@ -1391,7 +1596,7 @@ class DeploymentSpecArgs:
     @pulumi.getter(name="progressDeadlineSeconds")
     def progress_deadline_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+        progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
         """
         return pulumi.get(self, "progress_deadline_seconds")
 
@@ -1403,7 +1608,7 @@ class DeploymentSpecArgs:
     @pulumi.getter
     def replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+        replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
         """
         return pulumi.get(self, "replicas")
 
@@ -1415,7 +1620,7 @@ class DeploymentSpecArgs:
     @pulumi.getter(name="revisionHistoryLimit")
     def revision_history_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+        revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
         """
         return pulumi.get(self, "revision_history_limit")
 
@@ -1425,9 +1630,23 @@ class DeploymentSpecArgs:
 
     @_builtins.property
     @pulumi.getter
+    def scheduling(self) -> pulumi.Input[Optional['DeploymentSchedulingConfigurationArgs']]:
+        """
+        scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+
+        - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+        """
+        return pulumi.get(self, "scheduling")
+
+    @scheduling.setter
+    def scheduling(self, value: pulumi.Input[Optional['DeploymentSchedulingConfigurationArgs']]):
+        pulumi.set(self, "scheduling", value)
+
+    @_builtins.property
+    @pulumi.getter
     def strategy(self) -> pulumi.Input[Optional['DeploymentStrategyArgs']]:
         """
-        The deployment strategy to use to replace existing pods with new ones.
+        strategy to use to replace existing Deployment pods with new ones.
         """
         return pulumi.get(self, "strategy")
 
@@ -1442,35 +1661,41 @@ class DeploymentSpecPatchArgsDict(TypedDict):
     """
     min_ready_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+    minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
     """
     paused: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Indicates that the deployment is paused.
+    paused indicates that the deployment is paused.
     """
     progress_deadline_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+    progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
     """
     replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+    replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
     """
     revision_history_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+    revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+    """
+    scheduling: NotRequired[pulumi.Input[Optional['DeploymentSchedulingConfigurationPatchArgsDict']]]
+    """
+    scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+
+    - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
     """
     selector: NotRequired[pulumi.Input[Optional['_meta.v1.LabelSelectorPatchArgsDict']]]
     """
-    Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+    selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
     """
     strategy: NotRequired[pulumi.Input[Optional['DeploymentStrategyPatchArgsDict']]]
     """
-    The deployment strategy to use to replace existing pods with new ones.
+    strategy to use to replace existing Deployment pods with new ones.
     """
     template: NotRequired[pulumi.Input[Optional['_core.v1.PodTemplateSpecPatchArgsDict']]]
     """
-    Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+    template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
     """
 
 @pulumi.input_type
@@ -1481,20 +1706,24 @@ class DeploymentSpecPatchArgs:
                  progress_deadline_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  replicas: pulumi.Input[Optional[_builtins.int]] = None,
                  revision_history_limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 scheduling: pulumi.Input[Optional['DeploymentSchedulingConfigurationPatchArgs']] = None,
                  selector: pulumi.Input[Optional['_meta.v1.LabelSelectorPatchArgs']] = None,
                  strategy: pulumi.Input[Optional['DeploymentStrategyPatchArgs']] = None,
                  template: pulumi.Input[Optional['_core.v1.PodTemplateSpecPatchArgs']] = None):
         """
         DeploymentSpec is the specification of the desired behavior of the Deployment.
 
-        :param pulumi.Input[_builtins.int] min_ready_seconds: Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
-        :param pulumi.Input[_builtins.bool] paused: Indicates that the deployment is paused.
-        :param pulumi.Input[_builtins.int] progress_deadline_seconds: The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
-        :param pulumi.Input[_builtins.int] replicas: Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
-        :param pulumi.Input[_builtins.int] revision_history_limit: The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
-        :param pulumi.Input['_meta.v1.LabelSelectorPatchArgs'] selector: Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
-        :param pulumi.Input['DeploymentStrategyPatchArgs'] strategy: The deployment strategy to use to replace existing pods with new ones.
-        :param pulumi.Input['_core.v1.PodTemplateSpecPatchArgs'] template: Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+        :param pulumi.Input[_builtins.int] min_ready_seconds: minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+        :param pulumi.Input[_builtins.bool] paused: paused indicates that the deployment is paused.
+        :param pulumi.Input[_builtins.int] progress_deadline_seconds: progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+        :param pulumi.Input[_builtins.int] replicas: replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+        :param pulumi.Input[_builtins.int] revision_history_limit: revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+        :param pulumi.Input['DeploymentSchedulingConfigurationPatchArgs'] scheduling: scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+               
+               - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+        :param pulumi.Input['_meta.v1.LabelSelectorPatchArgs'] selector: selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+        :param pulumi.Input['DeploymentStrategyPatchArgs'] strategy: strategy to use to replace existing Deployment pods with new ones.
+        :param pulumi.Input['_core.v1.PodTemplateSpecPatchArgs'] template: template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
         """
         if min_ready_seconds is not None:
             pulumi.set(__self__, "min_ready_seconds", min_ready_seconds)
@@ -1506,6 +1735,8 @@ class DeploymentSpecPatchArgs:
             pulumi.set(__self__, "replicas", replicas)
         if revision_history_limit is not None:
             pulumi.set(__self__, "revision_history_limit", revision_history_limit)
+        if scheduling is not None:
+            pulumi.set(__self__, "scheduling", scheduling)
         if selector is not None:
             pulumi.set(__self__, "selector", selector)
         if strategy is not None:
@@ -1517,7 +1748,7 @@ class DeploymentSpecPatchArgs:
     @pulumi.getter(name="minReadySeconds")
     def min_ready_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
         """
         return pulumi.get(self, "min_ready_seconds")
 
@@ -1529,7 +1760,7 @@ class DeploymentSpecPatchArgs:
     @pulumi.getter
     def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates that the deployment is paused.
+        paused indicates that the deployment is paused.
         """
         return pulumi.get(self, "paused")
 
@@ -1541,7 +1772,7 @@ class DeploymentSpecPatchArgs:
     @pulumi.getter(name="progressDeadlineSeconds")
     def progress_deadline_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+        progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
         """
         return pulumi.get(self, "progress_deadline_seconds")
 
@@ -1553,7 +1784,7 @@ class DeploymentSpecPatchArgs:
     @pulumi.getter
     def replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+        replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
         """
         return pulumi.get(self, "replicas")
 
@@ -1565,7 +1796,7 @@ class DeploymentSpecPatchArgs:
     @pulumi.getter(name="revisionHistoryLimit")
     def revision_history_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+        revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
         """
         return pulumi.get(self, "revision_history_limit")
 
@@ -1575,9 +1806,23 @@ class DeploymentSpecPatchArgs:
 
     @_builtins.property
     @pulumi.getter
+    def scheduling(self) -> pulumi.Input[Optional['DeploymentSchedulingConfigurationPatchArgs']]:
+        """
+        scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+
+        - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+        """
+        return pulumi.get(self, "scheduling")
+
+    @scheduling.setter
+    def scheduling(self, value: pulumi.Input[Optional['DeploymentSchedulingConfigurationPatchArgs']]):
+        pulumi.set(self, "scheduling", value)
+
+    @_builtins.property
+    @pulumi.getter
     def selector(self) -> pulumi.Input[Optional['_meta.v1.LabelSelectorPatchArgs']]:
         """
-        Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+        selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
         """
         return pulumi.get(self, "selector")
 
@@ -1589,7 +1834,7 @@ class DeploymentSpecPatchArgs:
     @pulumi.getter
     def strategy(self) -> pulumi.Input[Optional['DeploymentStrategyPatchArgs']]:
         """
-        The deployment strategy to use to replace existing pods with new ones.
+        strategy to use to replace existing Deployment pods with new ones.
         """
         return pulumi.get(self, "strategy")
 
@@ -1601,7 +1846,7 @@ class DeploymentSpecPatchArgs:
     @pulumi.getter
     def template(self) -> pulumi.Input[Optional['_core.v1.PodTemplateSpecPatchArgs']]:
         """
-        Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+        template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
         """
         return pulumi.get(self, "template")
 
@@ -1616,41 +1861,41 @@ class DeploymentStatusArgsDict(TypedDict):
     """
     available_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+    availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
     """
     collision_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+    collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
     """
     conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DeploymentConditionArgsDict']]]]]
     """
-    Represents the latest available observations of a deployment's current state.
+    conditions lists the latest available observations of a deployment's current state.
     """
     observed_generation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The generation observed by the deployment controller.
+    observedGeneration is the generation observed by the deployment controller.
     """
     ready_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+    readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
     """
     replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+    replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
     """
     terminating_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+    terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 
     This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
     """
     unavailable_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+    unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
     """
     updated_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+    updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
     """
 
 @pulumi.input_type
@@ -1668,17 +1913,17 @@ class DeploymentStatusArgs:
         """
         DeploymentStatus is the most recently observed status of the Deployment.
 
-        :param pulumi.Input[_builtins.int] available_replicas: Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
-        :param pulumi.Input[_builtins.int] collision_count: Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
-        :param pulumi.Input[Sequence[pulumi.Input['DeploymentConditionArgs']]] conditions: Represents the latest available observations of a deployment's current state.
-        :param pulumi.Input[_builtins.int] observed_generation: The generation observed by the deployment controller.
-        :param pulumi.Input[_builtins.int] ready_replicas: Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
-        :param pulumi.Input[_builtins.int] replicas: Total number of non-terminating pods targeted by this deployment (their labels match the selector).
-        :param pulumi.Input[_builtins.int] terminating_replicas: Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+        :param pulumi.Input[_builtins.int] available_replicas: availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+        :param pulumi.Input[_builtins.int] collision_count: collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+        :param pulumi.Input[Sequence[pulumi.Input['DeploymentConditionArgs']]] conditions: conditions lists the latest available observations of a deployment's current state.
+        :param pulumi.Input[_builtins.int] observed_generation: observedGeneration is the generation observed by the deployment controller.
+        :param pulumi.Input[_builtins.int] ready_replicas: readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+        :param pulumi.Input[_builtins.int] replicas: replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
+        :param pulumi.Input[_builtins.int] terminating_replicas: terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
                
                This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
-        :param pulumi.Input[_builtins.int] unavailable_replicas: Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
-        :param pulumi.Input[_builtins.int] updated_replicas: Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+        :param pulumi.Input[_builtins.int] unavailable_replicas: unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+        :param pulumi.Input[_builtins.int] updated_replicas: updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
         """
         if available_replicas is not None:
             pulumi.set(__self__, "available_replicas", available_replicas)
@@ -1703,7 +1948,7 @@ class DeploymentStatusArgs:
     @pulumi.getter(name="availableReplicas")
     def available_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+        availableReplicas is the total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
         """
         return pulumi.get(self, "available_replicas")
 
@@ -1715,7 +1960,7 @@ class DeploymentStatusArgs:
     @pulumi.getter(name="collisionCount")
     def collision_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Count of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
+        collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
         """
         return pulumi.get(self, "collision_count")
 
@@ -1727,7 +1972,7 @@ class DeploymentStatusArgs:
     @pulumi.getter
     def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DeploymentConditionArgs']]]]:
         """
-        Represents the latest available observations of a deployment's current state.
+        conditions lists the latest available observations of a deployment's current state.
         """
         return pulumi.get(self, "conditions")
 
@@ -1739,7 +1984,7 @@ class DeploymentStatusArgs:
     @pulumi.getter(name="observedGeneration")
     def observed_generation(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The generation observed by the deployment controller.
+        observedGeneration is the generation observed by the deployment controller.
         """
         return pulumi.get(self, "observed_generation")
 
@@ -1751,7 +1996,7 @@ class DeploymentStatusArgs:
     @pulumi.getter(name="readyReplicas")
     def ready_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+        readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
         """
         return pulumi.get(self, "ready_replicas")
 
@@ -1763,7 +2008,7 @@ class DeploymentStatusArgs:
     @pulumi.getter
     def replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+        replicas is the total number of non-terminating pods targeted by this deployment (their labels match the selector).
         """
         return pulumi.get(self, "replicas")
 
@@ -1775,7 +2020,7 @@ class DeploymentStatusArgs:
     @pulumi.getter(name="terminatingReplicas")
     def terminating_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Total number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+        terminatingReplicas is the number of terminating pods targeted by this deployment. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 
         This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
         """
@@ -1789,7 +2034,7 @@ class DeploymentStatusArgs:
     @pulumi.getter(name="unavailableReplicas")
     def unavailable_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
+        unavailableReplicas is the total number of unavailable pods targeted by this deployment. This is the total number of pods that are still required for the deployment to have 100% available capacity. They may either be pods that are running but not yet available or pods that still have not been created.
         """
         return pulumi.get(self, "unavailable_replicas")
 
@@ -1801,7 +2046,7 @@ class DeploymentStatusArgs:
     @pulumi.getter(name="updatedReplicas")
     def updated_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+        updatedReplicas is total number of non-terminating pods targeted by this deployment that have the desired template spec.
         """
         return pulumi.get(self, "updated_replicas")
 
@@ -1816,11 +2061,11 @@ class DeploymentStrategyArgsDict(TypedDict):
     """
     rolling_update: NotRequired[pulumi.Input[Optional['RollingUpdateDeploymentArgsDict']]]
     """
-    Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+    rollingUpdate config params. Present only if type = RollingUpdate.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+    type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
     """
 
 @pulumi.input_type
@@ -1831,8 +2076,8 @@ class DeploymentStrategyArgs:
         """
         DeploymentStrategy describes how to replace existing pods with new ones.
 
-        :param pulumi.Input['RollingUpdateDeploymentArgs'] rolling_update: Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
-        :param pulumi.Input[_builtins.str] type: Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+        :param pulumi.Input['RollingUpdateDeploymentArgs'] rolling_update: rollingUpdate config params. Present only if type = RollingUpdate.
+        :param pulumi.Input[_builtins.str] type: type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
         """
         if rolling_update is not None:
             pulumi.set(__self__, "rolling_update", rolling_update)
@@ -1843,7 +2088,7 @@ class DeploymentStrategyArgs:
     @pulumi.getter(name="rollingUpdate")
     def rolling_update(self) -> pulumi.Input[Optional['RollingUpdateDeploymentArgs']]:
         """
-        Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+        rollingUpdate config params. Present only if type = RollingUpdate.
         """
         return pulumi.get(self, "rolling_update")
 
@@ -1855,7 +2100,7 @@ class DeploymentStrategyArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+        type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
         """
         return pulumi.get(self, "type")
 
@@ -1870,11 +2115,11 @@ class DeploymentStrategyPatchArgsDict(TypedDict):
     """
     rolling_update: NotRequired[pulumi.Input[Optional['RollingUpdateDeploymentPatchArgsDict']]]
     """
-    Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+    rollingUpdate config params. Present only if type = RollingUpdate.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+    type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
     """
 
 @pulumi.input_type
@@ -1885,8 +2130,8 @@ class DeploymentStrategyPatchArgs:
         """
         DeploymentStrategy describes how to replace existing pods with new ones.
 
-        :param pulumi.Input['RollingUpdateDeploymentPatchArgs'] rolling_update: Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
-        :param pulumi.Input[_builtins.str] type: Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+        :param pulumi.Input['RollingUpdateDeploymentPatchArgs'] rolling_update: rollingUpdate config params. Present only if type = RollingUpdate.
+        :param pulumi.Input[_builtins.str] type: type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
         """
         if rolling_update is not None:
             pulumi.set(__self__, "rolling_update", rolling_update)
@@ -1897,7 +2142,7 @@ class DeploymentStrategyPatchArgs:
     @pulumi.getter(name="rollingUpdate")
     def rolling_update(self) -> pulumi.Input[Optional['RollingUpdateDeploymentPatchArgs']]:
         """
-        Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+        rollingUpdate config params. Present only if type = RollingUpdate.
         """
         return pulumi.get(self, "rolling_update")
 
@@ -1909,7 +2154,7 @@ class DeploymentStrategyPatchArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+        type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
         """
         return pulumi.get(self, "type")
 
@@ -1924,7 +2169,7 @@ class ReplicaSetArgsDict(TypedDict):
     """
     spec: pulumi.Input['ReplicaSetSpecArgsDict']
     """
-    Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
     api_version: NotRequired[pulumi.Input[Optional[Literal['apps/v1']]]]
     """
@@ -1936,11 +2181,11 @@ class ReplicaSetArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+    metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
     status: NotRequired[pulumi.Input[Optional['ReplicaSetStatusArgsDict']]]
     """
-    Status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
     """
 
 @pulumi.input_type
@@ -1954,11 +2199,11 @@ class ReplicaSetArgs:
         """
         ReplicaSet ensures that a specified number of pod replicas are running at any given time.
 
-        :param pulumi.Input['ReplicaSetSpecArgs'] spec: Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['ReplicaSetSpecArgs'] spec: spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['ReplicaSet']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['ReplicaSetStatusArgs'] status: Status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['ReplicaSetStatusArgs'] status: status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -1974,7 +2219,7 @@ class ReplicaSetArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['ReplicaSetSpecArgs']:
         """
-        Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "spec")
 
@@ -2010,7 +2255,7 @@ class ReplicaSetArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -2022,7 +2267,7 @@ class ReplicaSetArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['ReplicaSetStatusArgs']]:
         """
-        Status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+        status is the most recently observed status of the ReplicaSet. This data may be out of date by some window of time. Populated by the system. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
         """
         return pulumi.get(self, "status")
 
@@ -2037,23 +2282,23 @@ class ReplicaSetConditionArgsDict(TypedDict):
     """
     status: pulumi.Input[_builtins.str]
     """
-    Status of the condition, one of True, False, Unknown.
+    status of the condition, one of True, False, Unknown.
     """
     type: pulumi.Input[_builtins.str]
     """
-    Type of replica set condition.
+    type of replica set condition.
     """
     last_transition_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The last time the condition transitioned from one status to another.
+    lastTransitionTime is the last time the condition transitioned from one status to another.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    A human readable message indicating details about the transition.
+    message is a human readable string indicating details about the transition.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The reason for the condition's last transition.
+    reason for the condition's last transition.
     """
 
 @pulumi.input_type
@@ -2067,11 +2312,11 @@ class ReplicaSetConditionArgs:
         """
         ReplicaSetCondition describes the state of a replica set at a certain point.
 
-        :param pulumi.Input[_builtins.str] status: Status of the condition, one of True, False, Unknown.
-        :param pulumi.Input[_builtins.str] type: Type of replica set condition.
-        :param pulumi.Input[_builtins.str] last_transition_time: The last time the condition transitioned from one status to another.
-        :param pulumi.Input[_builtins.str] message: A human readable message indicating details about the transition.
-        :param pulumi.Input[_builtins.str] reason: The reason for the condition's last transition.
+        :param pulumi.Input[_builtins.str] status: status of the condition, one of True, False, Unknown.
+        :param pulumi.Input[_builtins.str] type: type of replica set condition.
+        :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is the last time the condition transitioned from one status to another.
+        :param pulumi.Input[_builtins.str] message: message is a human readable string indicating details about the transition.
+        :param pulumi.Input[_builtins.str] reason: reason for the condition's last transition.
         """
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "type", type)
@@ -2086,7 +2331,7 @@ class ReplicaSetConditionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[_builtins.str]:
         """
-        Status of the condition, one of True, False, Unknown.
+        status of the condition, one of True, False, Unknown.
         """
         return pulumi.get(self, "status")
 
@@ -2098,7 +2343,7 @@ class ReplicaSetConditionArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of replica set condition.
+        type of replica set condition.
         """
         return pulumi.get(self, "type")
 
@@ -2110,7 +2355,7 @@ class ReplicaSetConditionArgs:
     @pulumi.getter(name="lastTransitionTime")
     def last_transition_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The last time the condition transitioned from one status to another.
+        lastTransitionTime is the last time the condition transitioned from one status to another.
         """
         return pulumi.get(self, "last_transition_time")
 
@@ -2122,7 +2367,7 @@ class ReplicaSetConditionArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A human readable message indicating details about the transition.
+        message is a human readable string indicating details about the transition.
         """
         return pulumi.get(self, "message")
 
@@ -2134,7 +2379,7 @@ class ReplicaSetConditionArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reason for the condition's last transition.
+        reason for the condition's last transition.
         """
         return pulumi.get(self, "reason")
 
@@ -2149,19 +2394,19 @@ class ReplicaSetSpecArgsDict(TypedDict):
     """
     selector: pulumi.Input['_meta.v1.LabelSelectorArgsDict']
     """
-    Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+    selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
     """
     min_ready_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+    minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
     """
     replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+    replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
     """
     template: NotRequired[pulumi.Input[Optional['_core.v1.PodTemplateSpecArgsDict']]]
     """
-    Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+    template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
     """
 
 @pulumi.input_type
@@ -2174,10 +2419,10 @@ class ReplicaSetSpecArgs:
         """
         ReplicaSetSpec is the specification of a ReplicaSet.
 
-        :param pulumi.Input['_meta.v1.LabelSelectorArgs'] selector: Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
-        :param pulumi.Input[_builtins.int] min_ready_seconds: Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
-        :param pulumi.Input[_builtins.int] replicas: Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
-        :param pulumi.Input['_core.v1.PodTemplateSpecArgs'] template: Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+        :param pulumi.Input['_meta.v1.LabelSelectorArgs'] selector: selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        :param pulumi.Input[_builtins.int] min_ready_seconds: minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        :param pulumi.Input[_builtins.int] replicas: replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+        :param pulumi.Input['_core.v1.PodTemplateSpecArgs'] template: template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
         """
         pulumi.set(__self__, "selector", selector)
         if min_ready_seconds is not None:
@@ -2191,7 +2436,7 @@ class ReplicaSetSpecArgs:
     @pulumi.getter
     def selector(self) -> pulumi.Input['_meta.v1.LabelSelectorArgs']:
         """
-        Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
         """
         return pulumi.get(self, "selector")
 
@@ -2203,7 +2448,7 @@ class ReplicaSetSpecArgs:
     @pulumi.getter(name="minReadySeconds")
     def min_ready_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
         """
         return pulumi.get(self, "min_ready_seconds")
 
@@ -2215,7 +2460,7 @@ class ReplicaSetSpecArgs:
     @pulumi.getter
     def replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+        replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
         """
         return pulumi.get(self, "replicas")
 
@@ -2227,7 +2472,7 @@ class ReplicaSetSpecArgs:
     @pulumi.getter
     def template(self) -> pulumi.Input[Optional['_core.v1.PodTemplateSpecArgs']]:
         """
-        Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+        template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
         """
         return pulumi.get(self, "template")
 
@@ -2242,19 +2487,19 @@ class ReplicaSetSpecPatchArgsDict(TypedDict):
     """
     min_ready_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+    minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
     """
     replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+    replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
     """
     selector: NotRequired[pulumi.Input[Optional['_meta.v1.LabelSelectorPatchArgsDict']]]
     """
-    Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+    selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
     """
     template: NotRequired[pulumi.Input[Optional['_core.v1.PodTemplateSpecPatchArgsDict']]]
     """
-    Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+    template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
     """
 
 @pulumi.input_type
@@ -2267,10 +2512,10 @@ class ReplicaSetSpecPatchArgs:
         """
         ReplicaSetSpec is the specification of a ReplicaSet.
 
-        :param pulumi.Input[_builtins.int] min_ready_seconds: Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
-        :param pulumi.Input[_builtins.int] replicas: Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
-        :param pulumi.Input['_meta.v1.LabelSelectorPatchArgs'] selector: Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
-        :param pulumi.Input['_core.v1.PodTemplateSpecPatchArgs'] template: Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+        :param pulumi.Input[_builtins.int] min_ready_seconds: minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        :param pulumi.Input[_builtins.int] replicas: replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+        :param pulumi.Input['_meta.v1.LabelSelectorPatchArgs'] selector: selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        :param pulumi.Input['_core.v1.PodTemplateSpecPatchArgs'] template: template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
         """
         if min_ready_seconds is not None:
             pulumi.set(__self__, "min_ready_seconds", min_ready_seconds)
@@ -2285,7 +2530,7 @@ class ReplicaSetSpecPatchArgs:
     @pulumi.getter(name="minReadySeconds")
     def min_ready_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
         """
         return pulumi.get(self, "min_ready_seconds")
 
@@ -2297,7 +2542,7 @@ class ReplicaSetSpecPatchArgs:
     @pulumi.getter
     def replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+        replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
         """
         return pulumi.get(self, "replicas")
 
@@ -2309,7 +2554,7 @@ class ReplicaSetSpecPatchArgs:
     @pulumi.getter
     def selector(self) -> pulumi.Input[Optional['_meta.v1.LabelSelectorPatchArgs']]:
         """
-        Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+        selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
         """
         return pulumi.get(self, "selector")
 
@@ -2321,7 +2566,7 @@ class ReplicaSetSpecPatchArgs:
     @pulumi.getter
     def template(self) -> pulumi.Input[Optional['_core.v1.PodTemplateSpecPatchArgs']]:
         """
-        Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+        template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
         """
         return pulumi.get(self, "template")
 
@@ -2336,31 +2581,31 @@ class ReplicaSetStatusArgsDict(TypedDict):
     """
     replicas: pulumi.Input[_builtins.int]
     """
-    Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+    replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
     """
     available_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+    availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
     """
     conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ReplicaSetConditionArgsDict']]]]]
     """
-    Represents the latest available observations of a replica set's current state.
+    conditions lists the latest available observations of a ReplicaSet's current state.
     """
     fully_labeled_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+    fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
     """
     observed_generation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+    observedGeneration reflects the generation of the most recently observed ReplicaSet.
     """
     ready_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+    readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
     """
     terminating_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+    terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 
     This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
     """
@@ -2378,13 +2623,13 @@ class ReplicaSetStatusArgs:
         """
         ReplicaSetStatus represents the current status of a ReplicaSet.
 
-        :param pulumi.Input[_builtins.int] replicas: Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
-        :param pulumi.Input[_builtins.int] available_replicas: The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
-        :param pulumi.Input[Sequence[pulumi.Input['ReplicaSetConditionArgs']]] conditions: Represents the latest available observations of a replica set's current state.
-        :param pulumi.Input[_builtins.int] fully_labeled_replicas: The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
-        :param pulumi.Input[_builtins.int] observed_generation: ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
-        :param pulumi.Input[_builtins.int] ready_replicas: The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
-        :param pulumi.Input[_builtins.int] terminating_replicas: The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+        :param pulumi.Input[_builtins.int] replicas: replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+        :param pulumi.Input[_builtins.int] available_replicas: availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
+        :param pulumi.Input[Sequence[pulumi.Input['ReplicaSetConditionArgs']]] conditions: conditions lists the latest available observations of a ReplicaSet's current state.
+        :param pulumi.Input[_builtins.int] fully_labeled_replicas: fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
+        :param pulumi.Input[_builtins.int] observed_generation: observedGeneration reflects the generation of the most recently observed ReplicaSet.
+        :param pulumi.Input[_builtins.int] ready_replicas: readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+        :param pulumi.Input[_builtins.int] terminating_replicas: terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
                
                This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
         """
@@ -2406,7 +2651,7 @@ class ReplicaSetStatusArgs:
     @pulumi.getter
     def replicas(self) -> pulumi.Input[_builtins.int]:
         """
-        Replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+        replicas is the most recently observed number of non-terminating pods. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
         """
         return pulumi.get(self, "replicas")
 
@@ -2418,7 +2663,7 @@ class ReplicaSetStatusArgs:
     @pulumi.getter(name="availableReplicas")
     def available_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+        availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) for this ReplicaSet.
         """
         return pulumi.get(self, "available_replicas")
 
@@ -2430,7 +2675,7 @@ class ReplicaSetStatusArgs:
     @pulumi.getter
     def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ReplicaSetConditionArgs']]]]:
         """
-        Represents the latest available observations of a replica set's current state.
+        conditions lists the latest available observations of a ReplicaSet's current state.
         """
         return pulumi.get(self, "conditions")
 
@@ -2442,7 +2687,7 @@ class ReplicaSetStatusArgs:
     @pulumi.getter(name="fullyLabeledReplicas")
     def fully_labeled_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+        fullyLabeledReplicas is the number of non-terminating pods that have labels matching the labels of the pod template of the ReplicaSet.
         """
         return pulumi.get(self, "fully_labeled_replicas")
 
@@ -2454,7 +2699,7 @@ class ReplicaSetStatusArgs:
     @pulumi.getter(name="observedGeneration")
     def observed_generation(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+        observedGeneration reflects the generation of the most recently observed ReplicaSet.
         """
         return pulumi.get(self, "observed_generation")
 
@@ -2466,7 +2711,7 @@ class ReplicaSetStatusArgs:
     @pulumi.getter(name="readyReplicas")
     def ready_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+        readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
         """
         return pulumi.get(self, "ready_replicas")
 
@@ -2478,7 +2723,7 @@ class ReplicaSetStatusArgs:
     @pulumi.getter(name="terminatingReplicas")
     def terminating_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+        terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 
         This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
         """
@@ -2495,11 +2740,11 @@ class RollingUpdateDaemonSetArgsDict(TypedDict):
     """
     max_surge: NotRequired[pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]]
     """
-    The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+    maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
     """
     max_unavailable: NotRequired[pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]]
     """
-    The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+    maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
     """
 
 @pulumi.input_type
@@ -2510,8 +2755,8 @@ class RollingUpdateDaemonSetArgs:
         """
         Spec to control the desired behavior of daemon set rolling update.
 
-        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_surge: The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
-        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_surge: maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
         """
         if max_surge is not None:
             pulumi.set(__self__, "max_surge", max_surge)
@@ -2522,7 +2767,7 @@ class RollingUpdateDaemonSetArgs:
     @pulumi.getter(name="maxSurge")
     def max_surge(self) -> pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]:
         """
-        The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+        maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
         """
         return pulumi.get(self, "max_surge")
 
@@ -2534,7 +2779,7 @@ class RollingUpdateDaemonSetArgs:
     @pulumi.getter(name="maxUnavailable")
     def max_unavailable(self) -> pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]:
         """
-        The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+        maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
         """
         return pulumi.get(self, "max_unavailable")
 
@@ -2549,11 +2794,11 @@ class RollingUpdateDaemonSetPatchArgsDict(TypedDict):
     """
     max_surge: NotRequired[pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]]
     """
-    The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+    maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
     """
     max_unavailable: NotRequired[pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]]
     """
-    The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+    maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
     """
 
 @pulumi.input_type
@@ -2564,8 +2809,8 @@ class RollingUpdateDaemonSetPatchArgs:
         """
         Spec to control the desired behavior of daemon set rolling update.
 
-        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_surge: The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
-        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_surge: maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
         """
         if max_surge is not None:
             pulumi.set(__self__, "max_surge", max_surge)
@@ -2576,7 +2821,7 @@ class RollingUpdateDaemonSetPatchArgs:
     @pulumi.getter(name="maxSurge")
     def max_surge(self) -> pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]:
         """
-        The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+        maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
         """
         return pulumi.get(self, "max_surge")
 
@@ -2588,7 +2833,7 @@ class RollingUpdateDaemonSetPatchArgs:
     @pulumi.getter(name="maxUnavailable")
     def max_unavailable(self) -> pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]:
         """
-        The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+        maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
         """
         return pulumi.get(self, "max_unavailable")
 
@@ -2603,11 +2848,11 @@ class RollingUpdateDeploymentArgsDict(TypedDict):
     """
     max_surge: NotRequired[pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]]
     """
-    The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+    maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
     """
     max_unavailable: NotRequired[pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]]
     """
-    The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+    maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
     """
 
 @pulumi.input_type
@@ -2618,8 +2863,8 @@ class RollingUpdateDeploymentArgs:
         """
         Spec to control the desired behavior of rolling update.
 
-        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_surge: The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
-        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_surge: maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
         """
         if max_surge is not None:
             pulumi.set(__self__, "max_surge", max_surge)
@@ -2630,7 +2875,7 @@ class RollingUpdateDeploymentArgs:
     @pulumi.getter(name="maxSurge")
     def max_surge(self) -> pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]:
         """
-        The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+        maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
         """
         return pulumi.get(self, "max_surge")
 
@@ -2642,7 +2887,7 @@ class RollingUpdateDeploymentArgs:
     @pulumi.getter(name="maxUnavailable")
     def max_unavailable(self) -> pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]:
         """
-        The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+        maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
         """
         return pulumi.get(self, "max_unavailable")
 
@@ -2657,11 +2902,11 @@ class RollingUpdateDeploymentPatchArgsDict(TypedDict):
     """
     max_surge: NotRequired[pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]]
     """
-    The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+    maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
     """
     max_unavailable: NotRequired[pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]]
     """
-    The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+    maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
     """
 
 @pulumi.input_type
@@ -2672,8 +2917,8 @@ class RollingUpdateDeploymentPatchArgs:
         """
         Spec to control the desired behavior of rolling update.
 
-        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_surge: The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
-        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_surge: maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
         """
         if max_surge is not None:
             pulumi.set(__self__, "max_surge", max_surge)
@@ -2684,7 +2929,7 @@ class RollingUpdateDeploymentPatchArgs:
     @pulumi.getter(name="maxSurge")
     def max_surge(self) -> pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]:
         """
-        The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+        maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
         """
         return pulumi.get(self, "max_surge")
 
@@ -2696,7 +2941,7 @@ class RollingUpdateDeploymentPatchArgs:
     @pulumi.getter(name="maxUnavailable")
     def max_unavailable(self) -> pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]:
         """
-        The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+        maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
         """
         return pulumi.get(self, "max_unavailable")
 
@@ -2711,11 +2956,11 @@ class RollingUpdateStatefulSetStrategyArgsDict(TypedDict):
     """
     max_unavailable: NotRequired[pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]]
     """
-    The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+    maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
     """
     partition: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+    partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
     """
 
 @pulumi.input_type
@@ -2726,8 +2971,8 @@ class RollingUpdateStatefulSetStrategyArgs:
         """
         RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
 
-        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
-        :param pulumi.Input[_builtins.int] partition: Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+        :param pulumi.Input[_builtins.int] partition: partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
         """
         if max_unavailable is not None:
             pulumi.set(__self__, "max_unavailable", max_unavailable)
@@ -2738,7 +2983,7 @@ class RollingUpdateStatefulSetStrategyArgs:
     @pulumi.getter(name="maxUnavailable")
     def max_unavailable(self) -> pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]:
         """
-        The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+        maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
         """
         return pulumi.get(self, "max_unavailable")
 
@@ -2750,7 +2995,7 @@ class RollingUpdateStatefulSetStrategyArgs:
     @pulumi.getter
     def partition(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+        partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
         """
         return pulumi.get(self, "partition")
 
@@ -2765,11 +3010,11 @@ class RollingUpdateStatefulSetStrategyPatchArgsDict(TypedDict):
     """
     max_unavailable: NotRequired[pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]]
     """
-    The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+    maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
     """
     partition: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+    partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
     """
 
 @pulumi.input_type
@@ -2780,8 +3025,8 @@ class RollingUpdateStatefulSetStrategyPatchArgs:
         """
         RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
 
-        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
-        :param pulumi.Input[_builtins.int] partition: Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+        :param pulumi.Input[Union[_builtins.int, _builtins.str]] max_unavailable: maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+        :param pulumi.Input[_builtins.int] partition: partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
         """
         if max_unavailable is not None:
             pulumi.set(__self__, "max_unavailable", max_unavailable)
@@ -2792,7 +3037,7 @@ class RollingUpdateStatefulSetStrategyPatchArgs:
     @pulumi.getter(name="maxUnavailable")
     def max_unavailable(self) -> pulumi.Input[Optional[Union[_builtins.int, _builtins.str]]]:
         """
-        The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+        maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
         """
         return pulumi.get(self, "max_unavailable")
 
@@ -2804,7 +3049,7 @@ class RollingUpdateStatefulSetStrategyPatchArgs:
     @pulumi.getter
     def partition(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+        partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
         """
         return pulumi.get(self, "partition")
 
@@ -2836,7 +3081,7 @@ class StatefulSetArgsDict(TypedDict):
     """
     spec: pulumi.Input['StatefulSetSpecArgsDict']
     """
-    Spec defines the desired identities of pods in this set.
+    spec defines the desired identities of pods in this set.
     """
     api_version: NotRequired[pulumi.Input[Optional[Literal['apps/v1']]]]
     """
@@ -2848,11 +3093,11 @@ class StatefulSetArgsDict(TypedDict):
     """
     metadata: NotRequired[pulumi.Input[Optional['_meta.v1.ObjectMetaArgsDict']]]
     """
-    Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+    metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
     """
     status: NotRequired[pulumi.Input[Optional['StatefulSetStatusArgsDict']]]
     """
-    Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+    status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
     """
 
 @pulumi.input_type
@@ -2883,11 +3128,11 @@ class StatefulSetArgs:
         time out and mark the resource update as Failed. You can override the default timeout value
         by setting the 'customTimeouts' option on the resource.
 
-        :param pulumi.Input['StatefulSetSpecArgs'] spec: Spec defines the desired identities of pods in this set.
+        :param pulumi.Input['StatefulSetSpecArgs'] spec: spec defines the desired identities of pods in this set.
         :param pulumi.Input[Literal['apps/v1']] api_version: APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
         :param pulumi.Input[Literal['StatefulSet']] kind: Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-        :param pulumi.Input['StatefulSetStatusArgs'] status: Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+        :param pulumi.Input['_meta.v1.ObjectMetaArgs'] metadata: metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        :param pulumi.Input['StatefulSetStatusArgs'] status: status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
         """
         pulumi.set(__self__, "spec", spec)
         if api_version is not None:
@@ -2903,7 +3148,7 @@ class StatefulSetArgs:
     @pulumi.getter
     def spec(self) -> pulumi.Input['StatefulSetSpecArgs']:
         """
-        Spec defines the desired identities of pods in this set.
+        spec defines the desired identities of pods in this set.
         """
         return pulumi.get(self, "spec")
 
@@ -2939,7 +3184,7 @@ class StatefulSetArgs:
     @pulumi.getter
     def metadata(self) -> pulumi.Input[Optional['_meta.v1.ObjectMetaArgs']]:
         """
-        Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         """
         return pulumi.get(self, "metadata")
 
@@ -2951,7 +3196,7 @@ class StatefulSetArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['StatefulSetStatusArgs']]:
         """
-        Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+        status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
         """
         return pulumi.get(self, "status")
 
@@ -2966,23 +3211,23 @@ class StatefulSetConditionArgsDict(TypedDict):
     """
     status: pulumi.Input[_builtins.str]
     """
-    Status of the condition, one of True, False, Unknown.
+    status of the condition, one of True, False, Unknown.
     """
     type: pulumi.Input[_builtins.str]
     """
-    Type of statefulset condition.
+    type of statefulset condition.
     """
     last_transition_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Last time the condition transitioned from one status to another.
+    lastTransitionTime is the last time the condition transitioned from one status to another.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    A human readable message indicating details about the transition.
+    message is a human readable string indicating details about the transition.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The reason for the condition's last transition.
+    reason for the condition's last transition.
     """
 
 @pulumi.input_type
@@ -2996,11 +3241,11 @@ class StatefulSetConditionArgs:
         """
         StatefulSetCondition describes the state of a statefulset at a certain point.
 
-        :param pulumi.Input[_builtins.str] status: Status of the condition, one of True, False, Unknown.
-        :param pulumi.Input[_builtins.str] type: Type of statefulset condition.
-        :param pulumi.Input[_builtins.str] last_transition_time: Last time the condition transitioned from one status to another.
-        :param pulumi.Input[_builtins.str] message: A human readable message indicating details about the transition.
-        :param pulumi.Input[_builtins.str] reason: The reason for the condition's last transition.
+        :param pulumi.Input[_builtins.str] status: status of the condition, one of True, False, Unknown.
+        :param pulumi.Input[_builtins.str] type: type of statefulset condition.
+        :param pulumi.Input[_builtins.str] last_transition_time: lastTransitionTime is the last time the condition transitioned from one status to another.
+        :param pulumi.Input[_builtins.str] message: message is a human readable string indicating details about the transition.
+        :param pulumi.Input[_builtins.str] reason: reason for the condition's last transition.
         """
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "type", type)
@@ -3015,7 +3260,7 @@ class StatefulSetConditionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[_builtins.str]:
         """
-        Status of the condition, one of True, False, Unknown.
+        status of the condition, one of True, False, Unknown.
         """
         return pulumi.get(self, "status")
 
@@ -3027,7 +3272,7 @@ class StatefulSetConditionArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of statefulset condition.
+        type of statefulset condition.
         """
         return pulumi.get(self, "type")
 
@@ -3039,7 +3284,7 @@ class StatefulSetConditionArgs:
     @pulumi.getter(name="lastTransitionTime")
     def last_transition_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last time the condition transitioned from one status to another.
+        lastTransitionTime is the last time the condition transitioned from one status to another.
         """
         return pulumi.get(self, "last_transition_time")
 
@@ -3051,7 +3296,7 @@ class StatefulSetConditionArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A human readable message indicating details about the transition.
+        message is a human readable string indicating details about the transition.
         """
         return pulumi.get(self, "message")
 
@@ -3063,7 +3308,7 @@ class StatefulSetConditionArgs:
     @pulumi.getter
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reason for the condition's last transition.
+        reason for the condition's last transition.
         """
         return pulumi.get(self, "reason")
 
@@ -3164,11 +3409,11 @@ class StatefulSetPersistentVolumeClaimRetentionPolicyArgsDict(TypedDict):
     """
     when_deleted: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+    whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
     """
     when_scaled: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+    whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
     """
 
 @pulumi.input_type
@@ -3179,8 +3424,8 @@ class StatefulSetPersistentVolumeClaimRetentionPolicyArgs:
         """
         StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs created from the StatefulSet VolumeClaimTemplates.
 
-        :param pulumi.Input[_builtins.str] when_deleted: WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
-        :param pulumi.Input[_builtins.str] when_scaled: WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+        :param pulumi.Input[_builtins.str] when_deleted: whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+        :param pulumi.Input[_builtins.str] when_scaled: whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
         """
         if when_deleted is not None:
             pulumi.set(__self__, "when_deleted", when_deleted)
@@ -3191,7 +3436,7 @@ class StatefulSetPersistentVolumeClaimRetentionPolicyArgs:
     @pulumi.getter(name="whenDeleted")
     def when_deleted(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+        whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
         """
         return pulumi.get(self, "when_deleted")
 
@@ -3203,7 +3448,7 @@ class StatefulSetPersistentVolumeClaimRetentionPolicyArgs:
     @pulumi.getter(name="whenScaled")
     def when_scaled(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+        whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
         """
         return pulumi.get(self, "when_scaled")
 
@@ -3218,11 +3463,11 @@ class StatefulSetPersistentVolumeClaimRetentionPolicyPatchArgsDict(TypedDict):
     """
     when_deleted: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+    whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
     """
     when_scaled: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+    whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
     """
 
 @pulumi.input_type
@@ -3233,8 +3478,8 @@ class StatefulSetPersistentVolumeClaimRetentionPolicyPatchArgs:
         """
         StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs created from the StatefulSet VolumeClaimTemplates.
 
-        :param pulumi.Input[_builtins.str] when_deleted: WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
-        :param pulumi.Input[_builtins.str] when_scaled: WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+        :param pulumi.Input[_builtins.str] when_deleted: whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+        :param pulumi.Input[_builtins.str] when_scaled: whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
         """
         if when_deleted is not None:
             pulumi.set(__self__, "when_deleted", when_deleted)
@@ -3245,7 +3490,7 @@ class StatefulSetPersistentVolumeClaimRetentionPolicyPatchArgs:
     @pulumi.getter(name="whenDeleted")
     def when_deleted(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+        whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
         """
         return pulumi.get(self, "when_deleted")
 
@@ -3257,7 +3502,7 @@ class StatefulSetPersistentVolumeClaimRetentionPolicyPatchArgs:
     @pulumi.getter(name="whenScaled")
     def when_scaled(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+        whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
         """
         return pulumi.get(self, "when_scaled")
 
@@ -3280,7 +3525,7 @@ class StatefulSetSpecArgsDict(TypedDict):
     """
     min_ready_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+    minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
     """
     ordinals: NotRequired[pulumi.Input[Optional['StatefulSetOrdinalsArgsDict']]]
     """
@@ -3334,7 +3579,7 @@ class StatefulSetSpecArgs:
 
         :param pulumi.Input['_meta.v1.LabelSelectorArgs'] selector: selector is a label query over pods that should match the replica count. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
         :param pulumi.Input['_core.v1.PodTemplateSpecArgs'] template: template is the object that describes the pod that will be created if insufficient replicas are detected. Each pod stamped out by the StatefulSet will fulfill this Template, but have a unique identity from the rest of the StatefulSet. Each pod will be named with the format <statefulsetname>-<podindex>. For example, a pod in a StatefulSet named "web" with index number "3" would be named "web-3". The only allowed template.spec.restartPolicy value is "Always".
-        :param pulumi.Input[_builtins.int] min_ready_seconds: Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        :param pulumi.Input[_builtins.int] min_ready_seconds: minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
         :param pulumi.Input['StatefulSetOrdinalsArgs'] ordinals: ordinals controls the numbering of replica indices in a StatefulSet. The default ordinals behavior assigns a "0" index to the first replica and increments the index by one for each additional replica requested.
         :param pulumi.Input['StatefulSetPersistentVolumeClaimRetentionPolicyArgs'] persistent_volume_claim_retention_policy: persistentVolumeClaimRetentionPolicy describes the lifecycle of persistent volume claims created from volumeClaimTemplates. By default, all persistent volume claims are created as needed and retained until manually deleted. This policy allows the lifecycle to be altered, for example by deleting persistent volume claims when their stateful set is deleted, or when their pod is scaled down.
         :param pulumi.Input[_builtins.str] pod_management_policy: podManagementPolicy controls how pods are created during initial scale up, when replacing pods on nodes, or when scaling down. The default policy is `OrderedReady`, where pods are created in increasing order (pod-0, then pod-1, etc) and the controller will wait until each pod is ready before continuing. When scaling down, the pods are removed in the opposite order. The alternative policy is `Parallel` which will create pods in parallel to match the desired scale without waiting, and on scale down will delete all pods at once.
@@ -3393,7 +3638,7 @@ class StatefulSetSpecArgs:
     @pulumi.getter(name="minReadySeconds")
     def min_ready_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
         """
         return pulumi.get(self, "min_ready_seconds")
 
@@ -3504,7 +3749,7 @@ class StatefulSetSpecPatchArgsDict(TypedDict):
     """
     min_ready_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+    minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
     """
     ordinals: NotRequired[pulumi.Input[Optional['StatefulSetOrdinalsPatchArgsDict']]]
     """
@@ -3564,7 +3809,7 @@ class StatefulSetSpecPatchArgs:
         """
         A StatefulSetSpec is the specification of a StatefulSet.
 
-        :param pulumi.Input[_builtins.int] min_ready_seconds: Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        :param pulumi.Input[_builtins.int] min_ready_seconds: minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
         :param pulumi.Input['StatefulSetOrdinalsPatchArgs'] ordinals: ordinals controls the numbering of replica indices in a StatefulSet. The default ordinals behavior assigns a "0" index to the first replica and increments the index by one for each additional replica requested.
         :param pulumi.Input['StatefulSetPersistentVolumeClaimRetentionPolicyPatchArgs'] persistent_volume_claim_retention_policy: persistentVolumeClaimRetentionPolicy describes the lifecycle of persistent volume claims created from volumeClaimTemplates. By default, all persistent volume claims are created as needed and retained until manually deleted. This policy allows the lifecycle to be altered, for example by deleting persistent volume claims when their stateful set is deleted, or when their pod is scaled down.
         :param pulumi.Input[_builtins.str] pod_management_policy: podManagementPolicy controls how pods are created during initial scale up, when replacing pods on nodes, or when scaling down. The default policy is `OrderedReady`, where pods are created in increasing order (pod-0, then pod-1, etc) and the controller will wait until each pod is ready before continuing. When scaling down, the pods are removed in the opposite order. The alternative policy is `Parallel` which will create pods in parallel to match the desired scale without waiting, and on scale down will delete all pods at once.
@@ -3603,7 +3848,7 @@ class StatefulSetSpecPatchArgs:
     @pulumi.getter(name="minReadySeconds")
     def min_ready_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+        minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
         """
         return pulumi.get(self, "min_ready_seconds")
 
@@ -3742,7 +3987,7 @@ class StatefulSetStatusArgsDict(TypedDict):
     """
     available_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+    availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
     """
     collision_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -3750,7 +3995,7 @@ class StatefulSetStatusArgsDict(TypedDict):
     """
     conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['StatefulSetConditionArgsDict']]]]]
     """
-    Represents the latest available observations of a statefulset's current state.
+    conditions lists the latest available observations of a StatefulSet's current state.
     """
     current_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -3770,7 +4015,7 @@ class StatefulSetStatusArgsDict(TypedDict):
     """
     update_revision: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+    updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
     """
     updated_replicas: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -3794,14 +4039,14 @@ class StatefulSetStatusArgs:
         StatefulSetStatus represents the current state of a StatefulSet.
 
         :param pulumi.Input[_builtins.int] replicas: replicas is the number of Pods created by the StatefulSet controller.
-        :param pulumi.Input[_builtins.int] available_replicas: Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+        :param pulumi.Input[_builtins.int] available_replicas: availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
         :param pulumi.Input[_builtins.int] collision_count: collisionCount is the count of hash collisions for the StatefulSet. The StatefulSet controller uses this field as a collision avoidance mechanism when it needs to create the name for the newest ControllerRevision.
-        :param pulumi.Input[Sequence[pulumi.Input['StatefulSetConditionArgs']]] conditions: Represents the latest available observations of a statefulset's current state.
+        :param pulumi.Input[Sequence[pulumi.Input['StatefulSetConditionArgs']]] conditions: conditions lists the latest available observations of a StatefulSet's current state.
         :param pulumi.Input[_builtins.int] current_replicas: currentReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by currentRevision.
         :param pulumi.Input[_builtins.str] current_revision: currentRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [0,currentReplicas).
         :param pulumi.Input[_builtins.int] observed_generation: observedGeneration is the most recent generation observed for this StatefulSet. It corresponds to the StatefulSet's generation, which is updated on mutation by the API Server.
         :param pulumi.Input[_builtins.int] ready_replicas: readyReplicas is the number of pods created for this StatefulSet with a Ready Condition.
-        :param pulumi.Input[_builtins.str] update_revision: updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+        :param pulumi.Input[_builtins.str] update_revision: updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
         :param pulumi.Input[_builtins.int] updated_replicas: updatedReplicas is the number of Pods created by the StatefulSet controller from the StatefulSet version indicated by updateRevision.
         """
         pulumi.set(__self__, "replicas", replicas)
@@ -3840,7 +4085,7 @@ class StatefulSetStatusArgs:
     @pulumi.getter(name="availableReplicas")
     def available_replicas(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+        availableReplicas is the number of available non-terminating pods (ready for at least minReadySeconds) targeted by this StatefulSet.
         """
         return pulumi.get(self, "available_replicas")
 
@@ -3864,7 +4109,7 @@ class StatefulSetStatusArgs:
     @pulumi.getter
     def conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StatefulSetConditionArgs']]]]:
         """
-        Represents the latest available observations of a statefulset's current state.
+        conditions lists the latest available observations of a StatefulSet's current state.
         """
         return pulumi.get(self, "conditions")
 
@@ -3924,7 +4169,7 @@ class StatefulSetStatusArgs:
     @pulumi.getter(name="updateRevision")
     def update_revision(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
+        updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence [replicas-updatedReplicas,replicas)
         """
         return pulumi.get(self, "update_revision")
 
@@ -3951,11 +4196,11 @@ class StatefulSetUpdateStrategyArgsDict(TypedDict):
     """
     rolling_update: NotRequired[pulumi.Input[Optional['RollingUpdateStatefulSetStrategyArgsDict']]]
     """
-    RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+    rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+    type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
     """
 
 @pulumi.input_type
@@ -3966,8 +4211,8 @@ class StatefulSetUpdateStrategyArgs:
         """
         StatefulSetUpdateStrategy indicates the strategy that the StatefulSet controller will use to perform updates. It includes any additional parameters necessary to perform the update for the indicated strategy.
 
-        :param pulumi.Input['RollingUpdateStatefulSetStrategyArgs'] rolling_update: RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
-        :param pulumi.Input[_builtins.str] type: Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+        :param pulumi.Input['RollingUpdateStatefulSetStrategyArgs'] rolling_update: rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+        :param pulumi.Input[_builtins.str] type: type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
         """
         if rolling_update is not None:
             pulumi.set(__self__, "rolling_update", rolling_update)
@@ -3978,7 +4223,7 @@ class StatefulSetUpdateStrategyArgs:
     @pulumi.getter(name="rollingUpdate")
     def rolling_update(self) -> pulumi.Input[Optional['RollingUpdateStatefulSetStrategyArgs']]:
         """
-        RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+        rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
         """
         return pulumi.get(self, "rolling_update")
 
@@ -3990,7 +4235,7 @@ class StatefulSetUpdateStrategyArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+        type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
         """
         return pulumi.get(self, "type")
 
@@ -4005,11 +4250,11 @@ class StatefulSetUpdateStrategyPatchArgsDict(TypedDict):
     """
     rolling_update: NotRequired[pulumi.Input[Optional['RollingUpdateStatefulSetStrategyPatchArgsDict']]]
     """
-    RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+    rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+    type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
     """
 
 @pulumi.input_type
@@ -4020,8 +4265,8 @@ class StatefulSetUpdateStrategyPatchArgs:
         """
         StatefulSetUpdateStrategy indicates the strategy that the StatefulSet controller will use to perform updates. It includes any additional parameters necessary to perform the update for the indicated strategy.
 
-        :param pulumi.Input['RollingUpdateStatefulSetStrategyPatchArgs'] rolling_update: RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
-        :param pulumi.Input[_builtins.str] type: Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+        :param pulumi.Input['RollingUpdateStatefulSetStrategyPatchArgs'] rolling_update: rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+        :param pulumi.Input[_builtins.str] type: type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
         """
         if rolling_update is not None:
             pulumi.set(__self__, "rolling_update", rolling_update)
@@ -4032,7 +4277,7 @@ class StatefulSetUpdateStrategyPatchArgs:
     @pulumi.getter(name="rollingUpdate")
     def rolling_update(self) -> pulumi.Input[Optional['RollingUpdateStatefulSetStrategyPatchArgs']]:
         """
-        RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+        rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
         """
         return pulumi.get(self, "rolling_update")
 
@@ -4044,7 +4289,7 @@ class StatefulSetUpdateStrategyPatchArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+        type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
         """
         return pulumi.get(self, "type")
 

@@ -12,8 +12,6 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
 
     /// <summary>
     /// ResourceClaimTemplate is used to produce ResourceClaim objects.
-    /// 
-    /// This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
     /// </summary>
     [OutputType]
     public sealed class ResourceClaimTemplate
@@ -27,11 +25,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Resource.V1Beta2
         /// </summary>
         public readonly string Kind;
         /// <summary>
-        /// Standard object metadata
+        /// metadata is the standard object metadata.
         /// </summary>
         public readonly Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta Metadata;
         /// <summary>
-        /// Describes the ResourceClaim that is to be generated.
+        /// spec describes the ResourceClaim that is to be generated.
         /// 
         /// This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
         /// </summary>

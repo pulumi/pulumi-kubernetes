@@ -49,14 +49,14 @@ public final class BindingPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaPatchArgs> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Optional<Output<ObjectMetaPatchArgs>> metadata() {
@@ -64,14 +64,14 @@ public final class BindingPatchArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The target object that you want to bind to the standard object.
+     * target is the node that you want to bind the pod to.
      * 
      */
     @Import(name="target")
     private @Nullable Output<ObjectReferencePatchArgs> target;
 
     /**
-     * @return The target object that you want to bind to the standard object.
+     * @return target is the node that you want to bind the pod to.
      * 
      */
     public Optional<Output<ObjectReferencePatchArgs>> target() {
@@ -160,7 +160,7 @@ public final class BindingPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class BindingPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param metadata Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+         * @param metadata metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class BindingPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param target The target object that you want to bind to the standard object.
+         * @param target target is the node that you want to bind the pod to.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class BindingPatchArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param target The target object that you want to bind to the standard object.
+         * @param target target is the node that you want to bind the pod to.
          * 
          * @return builder
          * 

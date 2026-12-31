@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodReadinessGatePatch {
     /**
-     * @return ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+     * @return conditionType refers to a condition in the pod&#39;s condition list with matching type.
      * 
      */
     private @Nullable String conditionType;
 
     private PodReadinessGatePatch() {}
     /**
-     * @return ConditionType refers to a condition in the pod&#39;s condition list with matching type.
+     * @return conditionType refers to a condition in the pod&#39;s condition list with matching type.
      * 
      */
     public Optional<String> conditionType() {

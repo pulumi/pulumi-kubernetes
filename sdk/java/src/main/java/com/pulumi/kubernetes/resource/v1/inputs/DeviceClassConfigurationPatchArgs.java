@@ -20,14 +20,14 @@ public final class DeviceClassConfigurationPatchArgs extends com.pulumi.resource
     public static final DeviceClassConfigurationPatchArgs Empty = new DeviceClassConfigurationPatchArgs();
 
     /**
-     * Opaque provides driver-specific configuration parameters.
+     * opaque provides driver-specific configuration parameters.
      * 
      */
     @Import(name="opaque")
     private @Nullable Output<OpaqueDeviceConfigurationPatchArgs> opaque;
 
     /**
-     * @return Opaque provides driver-specific configuration parameters.
+     * @return opaque provides driver-specific configuration parameters.
      * 
      */
     public Optional<Output<OpaqueDeviceConfigurationPatchArgs>> opaque() {
@@ -59,7 +59,7 @@ public final class DeviceClassConfigurationPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param opaque Opaque provides driver-specific configuration parameters.
+         * @param opaque opaque provides driver-specific configuration parameters.
          * 
          * @return builder
          * 
@@ -70,7 +70,7 @@ public final class DeviceClassConfigurationPatchArgs extends com.pulumi.resource
         }
 
         /**
-         * @param opaque Opaque provides driver-specific configuration parameters.
+         * @param opaque opaque provides driver-specific configuration parameters.
          * 
          * @return builder
          * 

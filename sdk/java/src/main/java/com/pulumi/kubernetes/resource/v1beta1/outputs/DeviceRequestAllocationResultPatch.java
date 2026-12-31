@@ -25,14 +25,14 @@ public final class DeviceRequestAllocationResultPatch {
     /**
      * @return BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     private @Nullable List<String> bindingConditions;
     /**
      * @return BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     private @Nullable List<String> bindingFailureConditions;
@@ -77,16 +77,11 @@ public final class DeviceRequestAllocationResultPatch {
      */
     private @Nullable String shareID;
     /**
-     * @return SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
-     * 
-     */
-    private @Nullable List<String> skipNodeOperations;
-    /**
      * @return A copy of all tolerations specified in the request at the time when the device got allocated.
      * 
      * The maximum number of tolerations is 16.
      * 
-     * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+     * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
      * 
      */
     private @Nullable List<DeviceTolerationPatch> tolerations;
@@ -104,7 +99,7 @@ public final class DeviceRequestAllocationResultPatch {
     /**
      * @return BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     public List<String> bindingConditions() {
@@ -113,7 +108,7 @@ public final class DeviceRequestAllocationResultPatch {
     /**
      * @return BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
      * 
-     * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+     * This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
      * 
      */
     public List<String> bindingFailureConditions() {
@@ -172,18 +167,11 @@ public final class DeviceRequestAllocationResultPatch {
         return Optional.ofNullable(this.shareID);
     }
     /**
-     * @return SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.
-     * 
-     */
-    public List<String> skipNodeOperations() {
-        return this.skipNodeOperations == null ? List.of() : this.skipNodeOperations;
-    }
-    /**
      * @return A copy of all tolerations specified in the request at the time when the device got allocated.
      * 
      * The maximum number of tolerations is 16.
      * 
-     * This is a beta field and requires enabling the DRADeviceTaints feature gate.
+     * This is an alpha field and requires enabling the DRADeviceTaints feature gate.
      * 
      */
     public List<DeviceTolerationPatch> tolerations() {
@@ -208,7 +196,6 @@ public final class DeviceRequestAllocationResultPatch {
         private @Nullable String pool;
         private @Nullable String request;
         private @Nullable String shareID;
-        private @Nullable List<String> skipNodeOperations;
         private @Nullable List<DeviceTolerationPatch> tolerations;
         public Builder() {}
         public Builder(DeviceRequestAllocationResultPatch defaults) {
@@ -222,7 +209,6 @@ public final class DeviceRequestAllocationResultPatch {
     	      this.pool = defaults.pool;
     	      this.request = defaults.request;
     	      this.shareID = defaults.shareID;
-    	      this.skipNodeOperations = defaults.skipNodeOperations;
     	      this.tolerations = defaults.tolerations;
         }
 
@@ -287,15 +273,6 @@ public final class DeviceRequestAllocationResultPatch {
             return this;
         }
         @CustomType.Setter
-        public Builder skipNodeOperations(@Nullable List<String> skipNodeOperations) {
-
-            this.skipNodeOperations = skipNodeOperations;
-            return this;
-        }
-        public Builder skipNodeOperations(String... skipNodeOperations) {
-            return skipNodeOperations(List.of(skipNodeOperations));
-        }
-        @CustomType.Setter
         public Builder tolerations(@Nullable List<DeviceTolerationPatch> tolerations) {
 
             this.tolerations = tolerations;
@@ -315,7 +292,6 @@ public final class DeviceRequestAllocationResultPatch {
             _resultValue.pool = pool;
             _resultValue.request = request;
             _resultValue.shareID = shareID;
-            _resultValue.skipNodeOperations = skipNodeOperations;
             _resultValue.tolerations = tolerations;
             return _resultValue;
         }

@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DeviceSubRequest {
     /**
-     * @return AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+     * @return allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
      * 
      * - ExactCount: This request is for a specific number of devices.
      * This is the default. The exact number is provided in the
@@ -36,7 +36,7 @@ public final class DeviceSubRequest {
      */
     private @Nullable String allocationMode;
     /**
-     * @return Capacity define resource requirements against each capacity.
+     * @return capacity define resource requirements against each capacity.
      * 
      * If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
      * 
@@ -45,12 +45,12 @@ public final class DeviceSubRequest {
      */
     private @Nullable CapacityRequirements capacity;
     /**
-     * @return Count is used only when the count mode is &#34;ExactCount&#34;. Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+     * @return count is used only when the count mode is &#34;ExactCount&#34;. Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
      * 
      */
     private @Nullable Integer count;
     /**
-     * @return DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+     * @return derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
      * 
      * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
      * 
@@ -63,7 +63,7 @@ public final class DeviceSubRequest {
      */
     private @Nullable List<DeviceDerivedAttribute> derivedAttributes;
     /**
-     * @return DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+     * @return deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
      * 
      * A class is required. Which classes are available depends on the cluster.
      * 
@@ -72,19 +72,19 @@ public final class DeviceSubRequest {
      */
     private String deviceClassName;
     /**
-     * @return Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format &lt;main request&gt;/&lt;subrequest&gt;.
+     * @return name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format &lt;main request&gt;/&lt;subrequest&gt;.
      * 
      * Must be a DNS label.
      * 
      */
     private String name;
     /**
-     * @return Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+     * @return selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
      * 
      */
     private @Nullable List<DeviceSelector> selectors;
     /**
-     * @return If specified, the request&#39;s tolerations.
+     * @return tolerations if specified, the request&#39;s tolerations.
      * 
      * Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
      * 
@@ -99,7 +99,7 @@ public final class DeviceSubRequest {
 
     private DeviceSubRequest() {}
     /**
-     * @return AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+     * @return allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
      * 
      * - ExactCount: This request is for a specific number of devices.
      * This is the default. The exact number is provided in the
@@ -118,7 +118,7 @@ public final class DeviceSubRequest {
         return Optional.ofNullable(this.allocationMode);
     }
     /**
-     * @return Capacity define resource requirements against each capacity.
+     * @return capacity define resource requirements against each capacity.
      * 
      * If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
      * 
@@ -129,14 +129,14 @@ public final class DeviceSubRequest {
         return Optional.ofNullable(this.capacity);
     }
     /**
-     * @return Count is used only when the count mode is &#34;ExactCount&#34;. Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+     * @return count is used only when the count mode is &#34;ExactCount&#34;. Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
      * 
      */
     public Optional<Integer> count() {
         return Optional.ofNullable(this.count);
     }
     /**
-     * @return DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+     * @return derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
      * 
      * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
      * 
@@ -151,7 +151,7 @@ public final class DeviceSubRequest {
         return this.derivedAttributes == null ? List.of() : this.derivedAttributes;
     }
     /**
-     * @return DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+     * @return deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
      * 
      * A class is required. Which classes are available depends on the cluster.
      * 
@@ -162,7 +162,7 @@ public final class DeviceSubRequest {
         return this.deviceClassName;
     }
     /**
-     * @return Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format &lt;main request&gt;/&lt;subrequest&gt;.
+     * @return name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format &lt;main request&gt;/&lt;subrequest&gt;.
      * 
      * Must be a DNS label.
      * 
@@ -171,14 +171,14 @@ public final class DeviceSubRequest {
         return this.name;
     }
     /**
-     * @return Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+     * @return selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
      * 
      */
     public List<DeviceSelector> selectors() {
         return this.selectors == null ? List.of() : this.selectors;
     }
     /**
-     * @return If specified, the request&#39;s tolerations.
+     * @return tolerations if specified, the request&#39;s tolerations.
      * 
      * Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
      * 

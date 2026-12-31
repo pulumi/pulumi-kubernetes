@@ -49,14 +49,14 @@ public final class DeviceTaintRulePatchArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Standard object metadata
+     * metadata is the standard object&#39;s metadata.
      * 
      */
     @Import(name="metadata")
     private @Nullable Output<ObjectMetaPatchArgs> metadata;
 
     /**
-     * @return Standard object metadata
+     * @return metadata is the standard object&#39;s metadata.
      * 
      */
     public Optional<Output<ObjectMetaPatchArgs>> metadata() {
@@ -64,7 +64,7 @@ public final class DeviceTaintRulePatchArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Spec specifies the selector and one taint.
+     * spec specifies the selector and one taint.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -73,7 +73,7 @@ public final class DeviceTaintRulePatchArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<DeviceTaintRuleSpecPatchArgs> spec;
 
     /**
-     * @return Spec specifies the selector and one taint.
+     * @return spec specifies the selector and one taint.
      * 
      * Changing the spec automatically increments the metadata.generation number.
      * 
@@ -164,7 +164,7 @@ public final class DeviceTaintRulePatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object&#39;s metadata.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class DeviceTaintRulePatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param metadata Standard object metadata
+         * @param metadata metadata is the standard object&#39;s metadata.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class DeviceTaintRulePatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param spec Spec specifies the selector and one taint.
+         * @param spec spec specifies the selector and one taint.
          * 
          * Changing the spec automatically increments the metadata.generation number.
          * 
@@ -198,7 +198,7 @@ public final class DeviceTaintRulePatchArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param spec Spec specifies the selector and one taint.
+         * @param spec spec specifies the selector and one taint.
          * 
          * Changing the spec automatically increments the metadata.generation number.
          * 

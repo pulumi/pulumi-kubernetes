@@ -5,6 +5,21 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
+export { CompositePodGroupArgs } from "./compositePodGroup";
+export type CompositePodGroup = import("./compositePodGroup").CompositePodGroup;
+export const CompositePodGroup: typeof import("./compositePodGroup").CompositePodGroup = null as any;
+utilities.lazyLoad(exports, ["CompositePodGroup"], () => require("./compositePodGroup"));
+
+export { CompositePodGroupListArgs } from "./compositePodGroupList";
+export type CompositePodGroupList = import("./compositePodGroupList").CompositePodGroupList;
+export const CompositePodGroupList: typeof import("./compositePodGroupList").CompositePodGroupList = null as any;
+utilities.lazyLoad(exports, ["CompositePodGroupList"], () => require("./compositePodGroupList"));
+
+export { CompositePodGroupPatchArgs } from "./compositePodGroupPatch";
+export type CompositePodGroupPatch = import("./compositePodGroupPatch").CompositePodGroupPatch;
+export const CompositePodGroupPatch: typeof import("./compositePodGroupPatch").CompositePodGroupPatch = null as any;
+utilities.lazyLoad(exports, ["CompositePodGroupPatch"], () => require("./compositePodGroupPatch"));
+
 export { PodGroupArgs } from "./podGroup";
 export type PodGroup = import("./podGroup").PodGroup;
 export const PodGroup: typeof import("./podGroup").PodGroup = null as any;
@@ -55,6 +70,12 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroup":
+                return new CompositePodGroup(name, <any>undefined, { urn })
+            case "kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroupList":
+                return new CompositePodGroupList(name, <any>undefined, { urn })
+            case "kubernetes:scheduling.k8s.io/v1beta1:CompositePodGroupPatch":
+                return new CompositePodGroupPatch(name, <any>undefined, { urn })
             case "kubernetes:scheduling.k8s.io/v1beta1:PodGroup":
                 return new PodGroup(name, <any>undefined, { urn })
             case "kubernetes:scheduling.k8s.io/v1beta1:PodGroupList":

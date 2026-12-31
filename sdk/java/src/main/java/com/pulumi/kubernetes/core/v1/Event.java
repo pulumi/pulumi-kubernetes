@@ -26,14 +26,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="kubernetes:core/v1:Event")
 public class Event extends com.pulumi.resources.CustomResource {
     /**
-     * What action was taken/failed regarding to the Regarding object.
+     * action is what action was taken/failed regarding to the Regarding object.
      * 
      */
     @Export(name="action", refs={String.class}, tree="[0]")
     private Output<String> action;
 
     /**
-     * @return What action was taken/failed regarding to the Regarding object.
+     * @return action is what action was taken/failed regarding to the Regarding object.
      * 
      */
     public Output<String> action() {
@@ -54,56 +54,56 @@ public class Event extends com.pulumi.resources.CustomResource {
         return this.apiVersion;
     }
     /**
-     * The number of times this event has occurred.
+     * count is the number of times this event has occurred.
      * 
      */
     @Export(name="count", refs={Integer.class}, tree="[0]")
     private Output<Integer> count;
 
     /**
-     * @return The number of times this event has occurred.
+     * @return count is the number of times this event has occurred.
      * 
      */
     public Output<Integer> count() {
         return this.count;
     }
     /**
-     * Time when this Event was first observed.
+     * eventTime is the time when this Event was first observed.
      * 
      */
     @Export(name="eventTime", refs={String.class}, tree="[0]")
     private Output<String> eventTime;
 
     /**
-     * @return Time when this Event was first observed.
+     * @return eventTime is the time when this Event was first observed.
      * 
      */
     public Output<String> eventTime() {
         return this.eventTime;
     }
     /**
-     * The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+     * firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
      * 
      */
     @Export(name="firstTimestamp", refs={String.class}, tree="[0]")
     private Output<String> firstTimestamp;
 
     /**
-     * @return The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+     * @return firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
      * 
      */
     public Output<String> firstTimestamp() {
         return this.firstTimestamp;
     }
     /**
-     * The object that this event is about.
+     * involvedObject is the object that this event is about.
      * 
      */
     @Export(name="involvedObject", refs={ObjectReference.class}, tree="[0]")
     private Output<ObjectReference> involvedObject;
 
     /**
-     * @return The object that this event is about.
+     * @return involvedObject is the object that this event is about.
      * 
      */
     public Output<ObjectReference> involvedObject() {
@@ -124,140 +124,140 @@ public class Event extends com.pulumi.resources.CustomResource {
         return this.kind;
     }
     /**
-     * The time at which the most recent occurrence of this event was recorded.
+     * lastTimestamp is the time at which the most recent occurrence of this event was recorded.
      * 
      */
     @Export(name="lastTimestamp", refs={String.class}, tree="[0]")
     private Output<String> lastTimestamp;
 
     /**
-     * @return The time at which the most recent occurrence of this event was recorded.
+     * @return lastTimestamp is the time at which the most recent occurrence of this event was recorded.
      * 
      */
     public Output<String> lastTimestamp() {
         return this.lastTimestamp;
     }
     /**
-     * A human-readable description of the status of this operation.
+     * message is a human-readable description of the status of this operation.
      * 
      */
     @Export(name="message", refs={String.class}, tree="[0]")
     private Output<String> message;
 
     /**
-     * @return A human-readable description of the status of this operation.
+     * @return message is a human-readable description of the status of this operation.
      * 
      */
     public Output<String> message() {
         return this.message;
     }
     /**
-     * Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMeta.class}, tree="[0]")
     private Output<ObjectMeta> metadata;
 
     /**
-     * @return Standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object&#39;s metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<ObjectMeta> metadata() {
         return this.metadata;
     }
     /**
-     * This should be a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
+     * reason is a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
      * 
      */
     @Export(name="reason", refs={String.class}, tree="[0]")
     private Output<String> reason;
 
     /**
-     * @return This should be a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
+     * @return reason is a short, machine understandable string that gives the reason for the transition into the object&#39;s current status.
      * 
      */
     public Output<String> reason() {
         return this.reason;
     }
     /**
-     * Optional secondary object for more complex actions.
+     * related is an optional secondary object for more complex actions.
      * 
      */
     @Export(name="related", refs={ObjectReference.class}, tree="[0]")
     private Output<ObjectReference> related;
 
     /**
-     * @return Optional secondary object for more complex actions.
+     * @return related is an optional secondary object for more complex actions.
      * 
      */
     public Output<ObjectReference> related() {
         return this.related;
     }
     /**
-     * Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      * 
      */
     @Export(name="reportingComponent", refs={String.class}, tree="[0]")
     private Output<String> reportingComponent;
 
     /**
-     * @return Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+     * @return reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
      * 
      */
     public Output<String> reportingComponent() {
         return this.reportingComponent;
     }
     /**
-     * ID of the controller instance, e.g. `kubelet-xyzf`.
+     * reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      * 
      */
     @Export(name="reportingInstance", refs={String.class}, tree="[0]")
     private Output<String> reportingInstance;
 
     /**
-     * @return ID of the controller instance, e.g. `kubelet-xyzf`.
+     * @return reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
      * 
      */
     public Output<String> reportingInstance() {
         return this.reportingInstance;
     }
     /**
-     * Data about the Event series this event represents or nil if it&#39;s a singleton Event.
+     * series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
      * 
      */
     @Export(name="series", refs={EventSeries.class}, tree="[0]")
     private Output<EventSeries> series;
 
     /**
-     * @return Data about the Event series this event represents or nil if it&#39;s a singleton Event.
+     * @return series is data about the Event series this event represents or nil if it&#39;s a singleton Event.
      * 
      */
     public Output<EventSeries> series() {
         return this.series;
     }
     /**
-     * The component reporting this event. Should be a short machine understandable string.
+     * source is the component reporting this event. Should be a short machine understandable string.
      * 
      */
     @Export(name="source", refs={EventSource.class}, tree="[0]")
     private Output<EventSource> source;
 
     /**
-     * @return The component reporting this event. Should be a short machine understandable string.
+     * @return source is the component reporting this event. Should be a short machine understandable string.
      * 
      */
     public Output<EventSource> source() {
         return this.source;
     }
     /**
-     * Type of this event (Normal, Warning), new types could be added in the future
+     * type is the type of this event (Normal, Warning), new types could be added in the future
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return Type of this event (Normal, Warning), new types could be added in the future
+     * @return type is the type of this event (Normal, Warning), new types could be added in the future
      * 
      */
     public Output<String> type() {

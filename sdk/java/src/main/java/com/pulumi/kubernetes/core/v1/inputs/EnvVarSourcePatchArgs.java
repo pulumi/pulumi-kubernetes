@@ -24,14 +24,14 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
     public static final EnvVarSourcePatchArgs Empty = new EnvVarSourcePatchArgs();
 
     /**
-     * Selects a key of a ConfigMap.
+     * configMapKeyRef selects a key of a ConfigMap.
      * 
      */
     @Import(name="configMapKeyRef")
     private @Nullable Output<ConfigMapKeySelectorPatchArgs> configMapKeyRef;
 
     /**
-     * @return Selects a key of a ConfigMap.
+     * @return configMapKeyRef selects a key of a ConfigMap.
      * 
      */
     public Optional<Output<ConfigMapKeySelectorPatchArgs>> configMapKeyRef() {
@@ -39,14 +39,14 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
+     * fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
      * 
      */
     @Import(name="fieldRef")
     private @Nullable Output<ObjectFieldSelectorPatchArgs> fieldRef;
 
     /**
-     * @return Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
+     * @return fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
      * 
      */
     public Optional<Output<ObjectFieldSelectorPatchArgs>> fieldRef() {
@@ -54,14 +54,14 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
+     * fileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
      * 
      */
     @Import(name="fileKeyRef")
     private @Nullable Output<FileKeySelectorPatchArgs> fileKeyRef;
 
     /**
-     * @return FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
+     * @return fileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
      * 
      */
     public Optional<Output<FileKeySelectorPatchArgs>> fileKeyRef() {
@@ -69,14 +69,14 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
+     * resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
      * 
      */
     @Import(name="resourceFieldRef")
     private @Nullable Output<ResourceFieldSelectorPatchArgs> resourceFieldRef;
 
     /**
-     * @return Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
+     * @return resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
      * 
      */
     public Optional<Output<ResourceFieldSelectorPatchArgs>> resourceFieldRef() {
@@ -84,14 +84,14 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Selects a key of a secret in the pod&#39;s namespace
+     * secretKeyRef selects a key of a secret in the pod&#39;s namespace
      * 
      */
     @Import(name="secretKeyRef")
     private @Nullable Output<SecretKeySelectorPatchArgs> secretKeyRef;
 
     /**
-     * @return Selects a key of a secret in the pod&#39;s namespace
+     * @return secretKeyRef selects a key of a secret in the pod&#39;s namespace
      * 
      */
     public Optional<Output<SecretKeySelectorPatchArgs>> secretKeyRef() {
@@ -127,7 +127,7 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param configMapKeyRef Selects a key of a ConfigMap.
+         * @param configMapKeyRef configMapKeyRef selects a key of a ConfigMap.
          * 
          * @return builder
          * 
@@ -138,7 +138,7 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param configMapKeyRef Selects a key of a ConfigMap.
+         * @param configMapKeyRef configMapKeyRef selects a key of a ConfigMap.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param fieldRef Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
+         * @param fieldRef fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param fieldRef Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
+         * @param fieldRef fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels[&#39;&lt;KEY&gt;&#39;]`, `metadata.annotations[&#39;&lt;KEY&gt;&#39;]`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param fileKeyRef FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
+         * @param fileKeyRef fileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param fileKeyRef FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
+         * @param fileKeyRef fileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param resourceFieldRef Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
+         * @param resourceFieldRef resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param resourceFieldRef Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
+         * @param resourceFieldRef resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param secretKeyRef Selects a key of a secret in the pod&#39;s namespace
+         * @param secretKeyRef secretKeyRef selects a key of a secret in the pod&#39;s namespace
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class EnvVarSourcePatchArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param secretKeyRef Selects a key of a secret in the pod&#39;s namespace
+         * @param secretKeyRef secretKeyRef selects a key of a secret in the pod&#39;s namespace
          * 
          * @return builder
          * 

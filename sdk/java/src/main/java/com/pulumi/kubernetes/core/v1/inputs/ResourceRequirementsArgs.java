@@ -23,9 +23,7 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
     public static final ResourceRequirementsArgs Empty = new ResourceRequirementsArgs();
 
     /**
-     * Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
-     * 
-     * This field depends on the DynamicResourceAllocation feature gate.
+     * claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
      * 
      * This field is immutable. It can only be set for containers.
      * 
@@ -34,9 +32,7 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
     private @Nullable Output<List<ResourceClaimArgs>> claims;
 
     /**
-     * @return Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
-     * 
-     * This field depends on the DynamicResourceAllocation feature gate.
+     * @return claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
      * 
      * This field is immutable. It can only be set for containers.
      * 
@@ -46,14 +42,18 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * limits describes the maximum amount of compute resources allowed. For kubelet cgroup enforcement: - cpu and memory: a limit of 0 is treated the same as an unspecified limit. If
+     *   neither the container nor the pod specifies a limit, the resource is not limited.
+     * - hugepages: an unspecified limit is treated the same as a limit of 0. More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     @Import(name="limits")
     private @Nullable Output<Map<String,String>> limits;
 
     /**
-     * @return Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * @return limits describes the maximum amount of compute resources allowed. For kubelet cgroup enforcement: - cpu and memory: a limit of 0 is treated the same as an unspecified limit. If
+     *   neither the container nor the pod specifies a limit, the resource is not limited.
+     * - hugepages: an unspecified limit is treated the same as a limit of 0. More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     public Optional<Output<Map<String,String>>> limits() {
@@ -61,14 +61,14 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     @Import(name="requests")
     private @Nullable Output<Map<String,String>> requests;
 
     /**
-     * @return Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+     * @return requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
      * 
      */
     public Optional<Output<Map<String,String>>> requests() {
@@ -102,9 +102,7 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param claims Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
-         * 
-         * This field depends on the DynamicResourceAllocation feature gate.
+         * @param claims claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
          * 
          * This field is immutable. It can only be set for containers.
          * 
@@ -117,9 +115,7 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param claims Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
-         * 
-         * This field depends on the DynamicResourceAllocation feature gate.
+         * @param claims claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
          * 
          * This field is immutable. It can only be set for containers.
          * 
@@ -131,9 +127,7 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param claims Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
-         * 
-         * This field depends on the DynamicResourceAllocation feature gate.
+         * @param claims claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
          * 
          * This field is immutable. It can only be set for containers.
          * 
@@ -145,7 +139,9 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param limits Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+         * @param limits limits describes the maximum amount of compute resources allowed. For kubelet cgroup enforcement: - cpu and memory: a limit of 0 is treated the same as an unspecified limit. If
+         *   neither the container nor the pod specifies a limit, the resource is not limited.
+         * - hugepages: an unspecified limit is treated the same as a limit of 0. More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 
@@ -156,7 +152,9 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param limits Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+         * @param limits limits describes the maximum amount of compute resources allowed. For kubelet cgroup enforcement: - cpu and memory: a limit of 0 is treated the same as an unspecified limit. If
+         *   neither the container nor the pod specifies a limit, the resource is not limited.
+         * - hugepages: an unspecified limit is treated the same as a limit of 0. More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 
@@ -166,7 +164,7 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param requests Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+         * @param requests requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 
@@ -177,7 +175,7 @@ public final class ResourceRequirementsArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param requests Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+         * @param requests requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
          * 
          * @return builder
          * 

@@ -59,42 +59,42 @@ public class StorageVersionMigrationPatch extends com.pulumi.resources.CustomRes
         return Codegen.optional(this.kind);
     }
     /**
-     * Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     @Export(name="metadata", refs={ObjectMetaPatch.class}, tree="[0]")
     private Output</* @Nullable */ ObjectMetaPatch> metadata;
 
     /**
-     * @return Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+     * @return metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
      * 
      */
     public Output<Optional<ObjectMetaPatch>> metadata() {
         return Codegen.optional(this.metadata);
     }
     /**
-     * Specification of the migration.
+     * spec is the specification of the migration.
      * 
      */
     @Export(name="spec", refs={StorageVersionMigrationSpecPatch.class}, tree="[0]")
     private Output</* @Nullable */ StorageVersionMigrationSpecPatch> spec;
 
     /**
-     * @return Specification of the migration.
+     * @return spec is the specification of the migration.
      * 
      */
     public Output<Optional<StorageVersionMigrationSpecPatch>> spec() {
         return Codegen.optional(this.spec);
     }
     /**
-     * Status of the migration.
+     * status is the status of the migration.
      * 
      */
     @Export(name="status", refs={StorageVersionMigrationStatusPatch.class}, tree="[0]")
     private Output</* @Nullable */ StorageVersionMigrationStatusPatch> status;
 
     /**
-     * @return Status of the migration.
+     * @return status is the status of the migration.
      * 
      */
     public Output<Optional<StorageVersionMigrationStatusPatch>> status() {

@@ -21,14 +21,14 @@ public final class ScopedResourceSelectorRequirementPatchArgs extends com.pulumi
     public static final ScopedResourceSelectorRequirementPatchArgs Empty = new ScopedResourceSelectorRequirementPatchArgs();
 
     /**
-     * Represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
+     * operator represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
      * 
      */
     @Import(name="operator")
     private @Nullable Output<String> operator;
 
     /**
-     * @return Represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
+     * @return operator represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
      * 
      */
     public Optional<Output<String>> operator() {
@@ -36,14 +36,14 @@ public final class ScopedResourceSelectorRequirementPatchArgs extends com.pulumi
     }
 
     /**
-     * The name of the scope that the selector applies to.
+     * scopeName is the name of the scope that the selector applies to.
      * 
      */
     @Import(name="scopeName")
     private @Nullable Output<String> scopeName;
 
     /**
-     * @return The name of the scope that the selector applies to.
+     * @return scopeName is the name of the scope that the selector applies to.
      * 
      */
     public Optional<Output<String>> scopeName() {
@@ -51,14 +51,14 @@ public final class ScopedResourceSelectorRequirementPatchArgs extends com.pulumi
     }
 
     /**
-     * An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+     * values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
      * 
      */
     @Import(name="values")
     private @Nullable Output<List<String>> values;
 
     /**
-     * @return An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+     * @return values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
      * 
      */
     public Optional<Output<List<String>>> values() {
@@ -92,7 +92,7 @@ public final class ScopedResourceSelectorRequirementPatchArgs extends com.pulumi
         }
 
         /**
-         * @param operator Represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
+         * @param operator operator represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ScopedResourceSelectorRequirementPatchArgs extends com.pulumi
         }
 
         /**
-         * @param operator Represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
+         * @param operator operator represents a scope&#39;s relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
          * 
          * @return builder
          * 
@@ -113,7 +113,7 @@ public final class ScopedResourceSelectorRequirementPatchArgs extends com.pulumi
         }
 
         /**
-         * @param scopeName The name of the scope that the selector applies to.
+         * @param scopeName scopeName is the name of the scope that the selector applies to.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class ScopedResourceSelectorRequirementPatchArgs extends com.pulumi
         }
 
         /**
-         * @param scopeName The name of the scope that the selector applies to.
+         * @param scopeName scopeName is the name of the scope that the selector applies to.
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class ScopedResourceSelectorRequirementPatchArgs extends com.pulumi
         }
 
         /**
-         * @param values An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+         * @param values values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class ScopedResourceSelectorRequirementPatchArgs extends com.pulumi
         }
 
         /**
-         * @param values An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+         * @param values values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
          * 
          * @return builder
          * 
@@ -155,7 +155,7 @@ public final class ScopedResourceSelectorRequirementPatchArgs extends com.pulumi
         }
 
         /**
-         * @param values An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+         * @param values values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
          * 
          * @return builder
          * 

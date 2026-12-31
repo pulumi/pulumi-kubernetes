@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PreferredSchedulingTermPatch {
     /**
-     * @return A node selector term, associated with the corresponding weight.
+     * @return preference is a node selector term, associated with the corresponding weight.
      * 
      */
     private @Nullable NodeSelectorTermPatch preference;
     /**
-     * @return Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+     * @return weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
      * 
      */
     private @Nullable Integer weight;
 
     private PreferredSchedulingTermPatch() {}
     /**
-     * @return A node selector term, associated with the corresponding weight.
+     * @return preference is a node selector term, associated with the corresponding weight.
      * 
      */
     public Optional<NodeSelectorTermPatch> preference() {
         return Optional.ofNullable(this.preference);
     }
     /**
-     * @return Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+     * @return weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
      * 
      */
     public Optional<Integer> weight() {

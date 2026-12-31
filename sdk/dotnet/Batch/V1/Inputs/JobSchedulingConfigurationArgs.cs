@@ -16,34 +16,34 @@ namespace Pulumi.Kubernetes.Types.Inputs.Batch.V1
     public class JobSchedulingConfigurationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+        /// disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
         /// </summary>
         [Input("disruptionMode")]
-        public Input<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Alpha3.WorkloadPodGroupDisruptionModeArgs>? DisruptionMode { get; set; }
+        public Input<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1.WorkloadPodGroupDisruptionModeArgs>? DisruptionMode { get; set; }
 
         [Input("resourceClaims")]
-        private InputList<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Alpha3.WorkloadPodGroupResourceClaimArgs>? _resourceClaims;
+        private InputList<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1.WorkloadPodGroupResourceClaimArgs>? _resourceClaims;
 
         /// <summary>
-        /// ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+        /// resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
         /// </summary>
-        public InputList<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Alpha3.WorkloadPodGroupResourceClaimArgs> ResourceClaims
+        public InputList<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1.WorkloadPodGroupResourceClaimArgs> ResourceClaims
         {
-            get => _resourceClaims ?? (_resourceClaims = new InputList<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Alpha3.WorkloadPodGroupResourceClaimArgs>());
+            get => _resourceClaims ?? (_resourceClaims = new InputList<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1.WorkloadPodGroupResourceClaimArgs>());
             set => _resourceClaims = value;
         }
 
         /// <summary>
-        /// SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+        /// schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
         /// </summary>
         [Input("schedulingConstraints")]
-        public Input<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Alpha3.WorkloadPodGroupSchedulingConstraintsArgs>? SchedulingConstraints { get; set; }
+        public Input<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1.WorkloadPodGroupSchedulingConstraintsArgs>? SchedulingConstraints { get; set; }
 
         /// <summary>
-        /// SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+        /// schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
         /// </summary>
         [Input("schedulingPolicy")]
-        public Input<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1Alpha3.WorkloadPodGroupSchedulingPolicyArgs>? SchedulingPolicy { get; set; }
+        public Input<Pulumi.Kubernetes.Types.Inputs.Scheduling.V1.WorkloadPodGroupSchedulingPolicyArgs>? SchedulingPolicy { get; set; }
 
         public JobSchedulingConfigurationArgs()
         {

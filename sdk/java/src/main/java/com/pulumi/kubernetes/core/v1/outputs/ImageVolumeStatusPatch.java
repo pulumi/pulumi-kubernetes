@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ImageVolumeStatusPatch {
     /**
-     * @return ImageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
+     * @return imageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
      * 
      */
     private @Nullable String imageRef;
 
     private ImageVolumeStatusPatch() {}
     /**
-     * @return ImageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
+     * @return imageRef is the digest of the image used for this volume. It should have a value that&#39;s similar to the pod&#39;s status.containerStatuses[i].imageID. The ImageRef length should not exceed 256 characters.
      * 
      */
     public Optional<String> imageRef() {

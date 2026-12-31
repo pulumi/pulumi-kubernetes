@@ -5,10 +5,9 @@ package com.pulumi.kubernetes.core.v1.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.kubernetes.core.v1.inputs.NodeSelectorArgs;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 
 /**
@@ -23,15 +22,15 @@ public final class VolumeNodeAffinityArgs extends com.pulumi.resources.ResourceA
      * required specifies hard node constraints that must be met.
      * 
      */
-    @Import(name="required")
-    private @Nullable Output<NodeSelectorArgs> required;
+    @Import(name="required", required=true)
+    private Output<NodeSelectorArgs> required;
 
     /**
      * @return required specifies hard node constraints that must be met.
      * 
      */
-    public Optional<Output<NodeSelectorArgs>> required() {
-        return Optional.ofNullable(this.required);
+    public Output<NodeSelectorArgs> required() {
+        return this.required;
     }
 
     private VolumeNodeAffinityArgs() {}
@@ -64,7 +63,7 @@ public final class VolumeNodeAffinityArgs extends com.pulumi.resources.ResourceA
          * @return builder
          * 
          */
-        public Builder required(@Nullable Output<NodeSelectorArgs> required) {
+        public Builder required(Output<NodeSelectorArgs> required) {
             $.required = required;
             return this;
         }
@@ -80,6 +79,9 @@ public final class VolumeNodeAffinityArgs extends com.pulumi.resources.ResourceA
         }
 
         public VolumeNodeAffinityArgs build() {
+            if ($.required == null) {
+                throw new MissingRequiredPropertyException("VolumeNodeAffinityArgs", "required");
+            }
             return $;
         }
     }

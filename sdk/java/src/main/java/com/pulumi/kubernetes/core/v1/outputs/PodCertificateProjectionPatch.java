@@ -14,14 +14,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PodCertificateProjectionPatch {
     /**
-     * @return Write the certificate chain at this path in the projected volume.
+     * @return certificateChainPath is the path to write the certificate chain at this path in the projected volume.
      * 
      * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      * 
      */
     private @Nullable String certificateChainPath;
     /**
-     * @return Write the credential bundle at this path in the projected volume.
+     * @return credentialBundlePath is the path to write the credential bundle at in the projected volume.
      * 
      * The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.
      * 
@@ -32,16 +32,18 @@ public final class PodCertificateProjectionPatch {
      */
     private @Nullable String credentialBundlePath;
     /**
-     * @return Write the key at this path in the projected volume.
+     * @return keyPath is the path to write the key at in the projected volume.
      * 
      * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      * 
      */
     private @Nullable String keyPath;
     /**
-     * @return The type of keypair Kubelet will generate for the pod.
+     * @return keyType is the type of keypair Kubelet will generate for the pod.
      * 
-     * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, and &#34;ED25519&#34;.
+     * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, &#34;ED25519&#34;, &#34;MLDSA44&#34;, &#34;MLDSA65&#34;, and &#34;MLDSA87&#34;.
+     * 
+     * MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
      * 
      */
     private @Nullable String keyType;
@@ -57,12 +59,12 @@ public final class PodCertificateProjectionPatch {
      */
     private @Nullable Integer maxExpirationSeconds;
     /**
-     * @return Kubelet&#39;s generated CSRs will be addressed to this signer.
+     * @return signerName is the name of the signer. Kubelet&#39;s generated CSRs will be addressed to this signer.
      * 
      */
     private @Nullable String signerName;
     /**
-     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     private @Nullable Integer user;
@@ -80,7 +82,7 @@ public final class PodCertificateProjectionPatch {
 
     private PodCertificateProjectionPatch() {}
     /**
-     * @return Write the certificate chain at this path in the projected volume.
+     * @return certificateChainPath is the path to write the certificate chain at this path in the projected volume.
      * 
      * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      * 
@@ -89,7 +91,7 @@ public final class PodCertificateProjectionPatch {
         return Optional.ofNullable(this.certificateChainPath);
     }
     /**
-     * @return Write the credential bundle at this path in the projected volume.
+     * @return credentialBundlePath is the path to write the credential bundle at in the projected volume.
      * 
      * The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.
      * 
@@ -102,7 +104,7 @@ public final class PodCertificateProjectionPatch {
         return Optional.ofNullable(this.credentialBundlePath);
     }
     /**
-     * @return Write the key at this path in the projected volume.
+     * @return keyPath is the path to write the key at in the projected volume.
      * 
      * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
      * 
@@ -111,9 +113,11 @@ public final class PodCertificateProjectionPatch {
         return Optional.ofNullable(this.keyPath);
     }
     /**
-     * @return The type of keypair Kubelet will generate for the pod.
+     * @return keyType is the type of keypair Kubelet will generate for the pod.
      * 
-     * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, and &#34;ED25519&#34;.
+     * Valid values are &#34;RSA3072&#34;, &#34;RSA4096&#34;, &#34;ECDSAP256&#34;, &#34;ECDSAP384&#34;, &#34;ECDSAP521&#34;, &#34;ED25519&#34;, &#34;MLDSA44&#34;, &#34;MLDSA65&#34;, and &#34;MLDSA87&#34;.
+     * 
+     * MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
      * 
      */
     public Optional<String> keyType() {
@@ -133,14 +137,14 @@ public final class PodCertificateProjectionPatch {
         return Optional.ofNullable(this.maxExpirationSeconds);
     }
     /**
-     * @return Kubelet&#39;s generated CSRs will be addressed to this signer.
+     * @return signerName is the name of the signer. Kubelet&#39;s generated CSRs will be addressed to this signer.
      * 
      */
     public Optional<String> signerName() {
         return Optional.ofNullable(this.signerName);
     }
     /**
-     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+     * @return user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
      * 
      */
     public Optional<Integer> user() {

@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class NodeSelectorPatch {
     /**
-     * @return Required. A list of node selector terms. The terms are ORed.
+     * @return nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
      * 
      */
     private @Nullable List<NodeSelectorTermPatch> nodeSelectorTerms;
 
     private NodeSelectorPatch() {}
     /**
-     * @return Required. A list of node selector terms. The terms are ORed.
+     * @return nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
      * 
      */
     public List<NodeSelectorTermPatch> nodeSelectorTerms() {

@@ -19,7 +19,7 @@ namespace Pulumi.Kubernetes.Types.Inputs.Resource.V1Alpha3
         private InputList<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ConditionArgs>? _conditions;
 
         /// <summary>
-        /// Conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
+        /// conditions provide information about the state of the DeviceTaintRule and the cluster at some point in time, in a machine-readable and human-readable format.
         /// 
         /// The following condition is currently defined as part of this API, more may get added: - Type: EvictionInProgress - Status: True if there are currently pods which need to be evicted, False otherwise
         ///   (includes the effects which don't cause eviction).

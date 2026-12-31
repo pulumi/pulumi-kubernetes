@@ -21,14 +21,14 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
     public static final DeploymentConditionArgs Empty = new DeploymentConditionArgs();
 
     /**
-     * Last time the condition transitioned from one status to another.
+     * lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     @Import(name="lastTransitionTime")
     private @Nullable Output<String> lastTransitionTime;
 
     /**
-     * @return Last time the condition transitioned from one status to another.
+     * @return lastTransitionTime is the last time the condition transitioned from one status to another.
      * 
      */
     public Optional<Output<String>> lastTransitionTime() {
@@ -36,14 +36,14 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The last time this condition was updated.
+     * lastUpdateTime is the last time this condition was updated.
      * 
      */
     @Import(name="lastUpdateTime")
     private @Nullable Output<String> lastUpdateTime;
 
     /**
-     * @return The last time this condition was updated.
+     * @return lastUpdateTime is the last time this condition was updated.
      * 
      */
     public Optional<Output<String>> lastUpdateTime() {
@@ -51,14 +51,14 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * A human readable message indicating details about the transition.
+     * message is a human readable string indicating details about the transition.
      * 
      */
     @Import(name="message")
     private @Nullable Output<String> message;
 
     /**
-     * @return A human readable message indicating details about the transition.
+     * @return message is a human readable string indicating details about the transition.
      * 
      */
     public Optional<Output<String>> message() {
@@ -66,14 +66,14 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The reason for the condition&#39;s last transition.
+     * reason for the condition&#39;s last transition.
      * 
      */
     @Import(name="reason")
     private @Nullable Output<String> reason;
 
     /**
-     * @return The reason for the condition&#39;s last transition.
+     * @return reason for the condition&#39;s last transition.
      * 
      */
     public Optional<Output<String>> reason() {
@@ -81,14 +81,14 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Status of the condition, one of True, False, Unknown.
+     * status of the condition, one of True, False, Unknown.
      * 
      */
     @Import(name="status", required=true)
     private Output<String> status;
 
     /**
-     * @return Status of the condition, one of True, False, Unknown.
+     * @return status of the condition, one of True, False, Unknown.
      * 
      */
     public Output<String> status() {
@@ -96,14 +96,14 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Type of deployment condition.
+     * type of deployment condition.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Type of deployment condition.
+     * @return type of deployment condition.
      * 
      */
     public Output<String> type() {
@@ -140,7 +140,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastTransitionTime Last time the condition transitioned from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transitioned from one status to another.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastTransitionTime Last time the condition transitioned from one status to another.
+         * @param lastTransitionTime lastTransitionTime is the last time the condition transitioned from one status to another.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastUpdateTime The last time this condition was updated.
+         * @param lastUpdateTime lastUpdateTime is the last time this condition was updated.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param lastUpdateTime The last time this condition was updated.
+         * @param lastUpdateTime lastUpdateTime is the last time this condition was updated.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param message A human readable message indicating details about the transition.
+         * @param message message is a human readable string indicating details about the transition.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param message A human readable message indicating details about the transition.
+         * @param message message is a human readable string indicating details about the transition.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param reason The reason for the condition&#39;s last transition.
+         * @param reason reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param reason The reason for the condition&#39;s last transition.
+         * @param reason reason for the condition&#39;s last transition.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Status of the condition, one of True, False, Unknown.
+         * @param status status of the condition, one of True, False, Unknown.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Status of the condition, one of True, False, Unknown.
+         * @param status status of the condition, one of True, False, Unknown.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Type of deployment condition.
+         * @param type type of deployment condition.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class DeploymentConditionArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Type of deployment condition.
+         * @param type type of deployment condition.
          * 
          * @return builder
          * 

@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class ContainerImage
     {
         /// <summary>
-        /// Names by which this image is known. e.g. ["kubernetes.example/hyperkube:v1.0.7", "cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7"]
+        /// names by which this image is known. e.g. ["kubernetes.example/hyperkube:v1.0.7", "cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7"]
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// The size of the image in bytes.
+        /// sizeBytes is the size of the image in bytes.
         /// </summary>
         public readonly int SizeBytes;
 

@@ -17,11 +17,11 @@ namespace Pulumi.Kubernetes.Types.Outputs.Core.V1
     public sealed class EventSourcePatch
     {
         /// <summary>
-        /// Component from which the event is generated.
+        /// component from which the event is generated.
         /// </summary>
         public readonly string Component;
         /// <summary>
-        /// Node name on which the event is generated.
+        /// host name on which the event is generated.
         /// </summary>
         public readonly string Host;
 

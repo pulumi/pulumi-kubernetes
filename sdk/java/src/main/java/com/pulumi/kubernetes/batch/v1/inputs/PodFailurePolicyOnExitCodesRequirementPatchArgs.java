@@ -22,14 +22,14 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
     public static final PodFailurePolicyOnExitCodesRequirementPatchArgs Empty = new PodFailurePolicyOnExitCodesRequirementPatchArgs();
 
     /**
-     * Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+     * containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
      * 
      */
     @Import(name="containerName")
     private @Nullable Output<String> containerName;
 
     /**
-     * @return Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+     * @return containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
      * 
      */
     public Optional<Output<String>> containerName() {
@@ -37,7 +37,7 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
     }
 
     /**
-     * Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+     * operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
      * 
      * - In: the requirement is satisfied if at least one container exit code
      *   (might be multiple if there are multiple containers not restricted
@@ -52,7 +52,7 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
     private @Nullable Output<String> operator;
 
     /**
-     * @return Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+     * @return operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
      * 
      * - In: the requirement is satisfied if at least one container exit code
      *   (might be multiple if there are multiple containers not restricted
@@ -68,14 +68,14 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
     }
 
     /**
-     * Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value &#39;0&#39; cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+     * values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value &#39;0&#39; cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
      * 
      */
     @Import(name="values")
     private @Nullable Output<List<Integer>> values;
 
     /**
-     * @return Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value &#39;0&#39; cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+     * @return values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value &#39;0&#39; cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
      * 
      */
     public Optional<Output<List<Integer>>> values() {
@@ -109,7 +109,7 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
         }
 
         /**
-         * @param containerName Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+         * @param containerName containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
         }
 
         /**
-         * @param containerName Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+         * @param containerName containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
         }
 
         /**
-         * @param operator Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+         * @param operator operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
          * 
          * - In: the requirement is satisfied if at least one container exit code
          *   (might be multiple if there are multiple containers not restricted
@@ -149,7 +149,7 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
         }
 
         /**
-         * @param operator Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+         * @param operator operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
          * 
          * - In: the requirement is satisfied if at least one container exit code
          *   (might be multiple if there are multiple containers not restricted
@@ -167,7 +167,7 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
         }
 
         /**
-         * @param values Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value &#39;0&#39; cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+         * @param values values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value &#39;0&#39; cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
         }
 
         /**
-         * @param values Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value &#39;0&#39; cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+         * @param values values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value &#39;0&#39; cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class PodFailurePolicyOnExitCodesRequirementPatchArgs extends com.p
         }
 
         /**
-         * @param values Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value &#39;0&#39; cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+         * @param values values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value &#39;0&#39; cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
          * 
          * @return builder
          * 

@@ -286,19 +286,19 @@ namespace Pulumi.Kubernetes.Apps.V1
         public Output<string> Kind { get; private set; } = null!;
 
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         [Output("metadata")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Meta.V1.ObjectMeta> Metadata { get; private set; } = null!;
 
         /// <summary>
-        /// Spec defines the desired identities of pods in this set.
+        /// spec defines the desired identities of pods in this set.
         /// </summary>
         [Output("spec")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Apps.V1.StatefulSetSpec> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// Status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
+        /// status is the current status of Pods in this StatefulSet. This data may be out of date by some window of time.
         /// </summary>
         [Output("status")]
         public Output<Pulumi.Kubernetes.Types.Outputs.Apps.V1.StatefulSetStatus> Status { get; private set; } = null!;
@@ -381,13 +381,13 @@ namespace Pulumi.Kubernetes.Types.Inputs.Apps.V1
         public Input<string>? Kind { get; set; }
 
         /// <summary>
-        /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+        /// metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
         /// </summary>
         [Input("metadata")]
         public Input<Pulumi.Kubernetes.Types.Inputs.Meta.V1.ObjectMetaArgs>? Metadata { get; set; }
 
         /// <summary>
-        /// Spec defines the desired identities of pods in this set.
+        /// spec defines the desired identities of pods in this set.
         /// </summary>
         [Input("spec", required: true)]
         public Input<Pulumi.Kubernetes.Types.Inputs.Apps.V1.StatefulSetSpecArgs> Spec { get; set; } = null!;

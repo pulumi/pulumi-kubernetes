@@ -21,14 +21,14 @@ public final class DeploymentStrategyArgs extends com.pulumi.resources.ResourceA
     public static final DeploymentStrategyArgs Empty = new DeploymentStrategyArgs();
 
     /**
-     * Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+     * rollingUpdate config params. Present only if type = RollingUpdate.
      * 
      */
     @Import(name="rollingUpdate")
     private @Nullable Output<RollingUpdateDeploymentArgs> rollingUpdate;
 
     /**
-     * @return Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+     * @return rollingUpdate config params. Present only if type = RollingUpdate.
      * 
      */
     public Optional<Output<RollingUpdateDeploymentArgs>> rollingUpdate() {
@@ -36,14 +36,14 @@ public final class DeploymentStrategyArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
+     * type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
+     * @return type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
      * 
      */
     public Optional<Output<String>> type() {
@@ -76,7 +76,7 @@ public final class DeploymentStrategyArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param rollingUpdate Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+         * @param rollingUpdate rollingUpdate config params. Present only if type = RollingUpdate.
          * 
          * @return builder
          * 
@@ -87,7 +87,7 @@ public final class DeploymentStrategyArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param rollingUpdate Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+         * @param rollingUpdate rollingUpdate config params. Present only if type = RollingUpdate.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class DeploymentStrategyArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param type Type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
+         * @param type type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class DeploymentStrategyArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param type Type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
+         * @param type type of deployment. Can be &#34;Recreate&#34; or &#34;RollingUpdate&#34;. Default is RollingUpdate.
          * 
          * @return builder
          * 

@@ -21,135 +21,135 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ContainerStatusPatch {
     /**
-     * @return AllocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
+     * @return allocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
      * 
      */
     private @Nullable Map<String,String> allocatedResources;
     /**
-     * @return AllocatedResourcesStatus represents the status of various resources allocated for this Pod.
+     * @return allocatedResourcesStatus represents the status of various resources allocated for this Pod.
      * 
      */
     private @Nullable List<ResourceStatusPatch> allocatedResourcesStatus;
     /**
-     * @return ContainerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
+     * @return containerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
      * 
      */
     private @Nullable String containerID;
     /**
-     * @return Image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
+     * @return image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
      * 
      */
     private @Nullable String image;
     /**
-     * @return ImageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
+     * @return imageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
      * 
      */
     private @Nullable String imageID;
     /**
-     * @return LastTerminationState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
+     * @return lastState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
      * 
      */
     private @Nullable ContainerStatePatch lastState;
     /**
-     * @return Name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
+     * @return name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
      * 
      */
     private @Nullable String name;
     /**
-     * @return Ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
+     * @return ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
      * 
      * The value is typically used to determine whether a container is ready to accept traffic.
      * 
      */
     private @Nullable Boolean ready;
     /**
-     * @return Resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
+     * @return resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
      * 
      */
     private @Nullable ResourceRequirementsPatch resources;
     /**
-     * @return RestartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
+     * @return restartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
      * 
      */
     private @Nullable Integer restartCount;
     /**
-     * @return Started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
+     * @return started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
      * 
      */
     private @Nullable Boolean started;
     /**
-     * @return State holds details about the container&#39;s current condition.
+     * @return state holds details about the container&#39;s current condition.
      * 
      */
     private @Nullable ContainerStatePatch state;
     /**
-     * @return StopSignal reports the effective stop signal for this container
+     * @return stopSignal reports the effective stop signal for this container
      * 
      */
     private @Nullable String stopSignal;
     /**
-     * @return User represents user identity information initially attached to the first process of the container
+     * @return user represents user identity information initially attached to the first process of the container
      * 
      */
     private @Nullable ContainerUserPatch user;
     /**
-     * @return Status of volume mounts.
+     * @return volumeMounts represents the status of volume mounts.
      * 
      */
     private @Nullable List<VolumeMountStatusPatch> volumeMounts;
 
     private ContainerStatusPatch() {}
     /**
-     * @return AllocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
+     * @return allocatedResources represents the compute resources allocated for this container by the node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission and after successfully admitting desired pod resize.
      * 
      */
     public Map<String,String> allocatedResources() {
         return this.allocatedResources == null ? Map.of() : this.allocatedResources;
     }
     /**
-     * @return AllocatedResourcesStatus represents the status of various resources allocated for this Pod.
+     * @return allocatedResourcesStatus represents the status of various resources allocated for this Pod.
      * 
      */
     public List<ResourceStatusPatch> allocatedResourcesStatus() {
         return this.allocatedResourcesStatus == null ? List.of() : this.allocatedResourcesStatus;
     }
     /**
-     * @return ContainerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
+     * @return containerID is the ID of the container in the format &#39;&lt;type&gt;://&lt;container_id&gt;&#39;. Where type is a container runtime identifier, returned from Version call of CRI API (for example &#34;containerd&#34;).
      * 
      */
     public Optional<String> containerID() {
         return Optional.ofNullable(this.containerID);
     }
     /**
-     * @return Image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
+     * @return image is the name of container image that the container is running. The container image may not match the image used in the PodSpec, as it may have been resolved by the runtime. More info: https://kubernetes.io/docs/concepts/containers/images.
      * 
      */
     public Optional<String> image() {
         return Optional.ofNullable(this.image);
     }
     /**
-     * @return ImageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
+     * @return imageID is the image ID of the container&#39;s image. The image ID may not match the image ID of the image used in the PodSpec, as it may have been resolved by the runtime.
      * 
      */
     public Optional<String> imageID() {
         return Optional.ofNullable(this.imageID);
     }
     /**
-     * @return LastTerminationState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
+     * @return lastState holds the last termination state of the container to help debug container crashes and restarts. This field is not populated if the container is still running and RestartCount is 0.
      * 
      */
     public Optional<ContainerStatePatch> lastState() {
         return Optional.ofNullable(this.lastState);
     }
     /**
-     * @return Name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
+     * @return name is a DNS_LABEL representing the unique name of the container. Each container in a pod must have a unique name across all container types. Cannot be updated.
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return Ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
+     * @return ready specifies whether the container is currently passing its readiness check. The value will change as readiness probes keep executing. If no readiness probes are specified, this field defaults to true once the container is fully started (see Started field).
      * 
      * The value is typically used to determine whether a container is ready to accept traffic.
      * 
@@ -158,49 +158,49 @@ public final class ContainerStatusPatch {
         return Optional.ofNullable(this.ready);
     }
     /**
-     * @return Resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
+     * @return resources represents the compute resource requests and limits that have been successfully enacted on the running container after it has been started or has been successfully resized.
      * 
      */
     public Optional<ResourceRequirementsPatch> resources() {
         return Optional.ofNullable(this.resources);
     }
     /**
-     * @return RestartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
+     * @return restartCount holds the number of times the container has been restarted. Kubelet makes an effort to always increment the value, but there are cases when the state may be lost due to node restarts and then the value may be reset to 0. The value is never negative.
      * 
      */
     public Optional<Integer> restartCount() {
         return Optional.ofNullable(this.restartCount);
     }
     /**
-     * @return Started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
+     * @return started indicates whether the container has finished its postStart lifecycle hook and passed its startup probe. Initialized as false, becomes true after startupProbe is considered successful. Resets to false when the container is restarted, or if kubelet loses state temporarily. In both cases, startup probes will run again. Is always true when no startupProbe is defined and container is running and has passed the postStart lifecycle hook. The null value must be treated the same as false.
      * 
      */
     public Optional<Boolean> started() {
         return Optional.ofNullable(this.started);
     }
     /**
-     * @return State holds details about the container&#39;s current condition.
+     * @return state holds details about the container&#39;s current condition.
      * 
      */
     public Optional<ContainerStatePatch> state() {
         return Optional.ofNullable(this.state);
     }
     /**
-     * @return StopSignal reports the effective stop signal for this container
+     * @return stopSignal reports the effective stop signal for this container
      * 
      */
     public Optional<String> stopSignal() {
         return Optional.ofNullable(this.stopSignal);
     }
     /**
-     * @return User represents user identity information initially attached to the first process of the container
+     * @return user represents user identity information initially attached to the first process of the container
      * 
      */
     public Optional<ContainerUserPatch> user() {
         return Optional.ofNullable(this.user);
     }
     /**
-     * @return Status of volume mounts.
+     * @return volumeMounts represents the status of volume mounts.
      * 
      */
     public List<VolumeMountStatusPatch> volumeMounts() {
