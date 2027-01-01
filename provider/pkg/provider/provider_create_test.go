@@ -16,13 +16,16 @@ package provider
 
 import (
 	"context"
+	"errors"
 	"maps"
+	"net/http"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	structpb "google.golang.org/protobuf/types/known/structpb"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"
@@ -45,11 +48,29 @@ import (
 // holds whether Diff asked for the replacement or the engine forced it after an in-place diff, as
 // replaceOnChanges does. A new resource takes the existing Pod over instead: the refusal is what the
 // apply would get, so the preview fails. So does a second Create that no Check with old inputs came
-// before. A preview that retried reports the requested name, not the generated one, with what else the
-// server returned, so a resource that reads the name sees the name the apply uses.
+// before, and a replacement that an admission rule refuses by its name, since the apply's create meets
+// that rule too. A preview that retried reports the requested name, not the generated one, with what
+// else the server returned, so a resource that reads the name sees the name the apply uses.
 func TestCreate_PreviewRetriesOnlyAReplacement(t *testing.T) {
 	const urn = "urn:pulumi:test::test::kubernetes:core/v1:Pod::web"
 	const refusal = "pod updates may not change fields other than the allowed ones"
+	const denial = "ValidatingAdmissionPolicy 'reserve-web' with binding 'reserve-web' denied request: " +
+		"the name web is reserved"
+
+	updateRefusal := func(name string) error {
+		return apierrors.NewInvalid(schema.GroupKind{Kind: "Pod"}, name,
+			field.ErrorList{field.Forbidden(field.NewPath("spec"), refusal)})
+	}
+	// As k8s.io/apiserver v0.37.2 pkg/admission/plugin/policy/validating/dispatcher.go:301-317 makes it
+	// for a ValidatingAdmissionPolicy that gives no reason: the reason Invalid, and a cause with only a
+	// message.
+	admissionDenial := func(name string) error {
+		err := apierrors.NewForbidden(schema.GroupResource{Resource: "pods"}, name, errors.New(denial))
+		err.ErrStatus.Reason = metav1.StatusReasonInvalid
+		err.ErrStatus.Code = http.StatusUnprocessableEntity
+		err.ErrStatus.Details.Causes = append(err.ErrStatus.Details.Causes, metav1.StatusCause{Message: denial})
+		return err
+	}
 
 	pod := func(nodeName, tier string) map[string]any {
 		return map[string]any{
@@ -83,6 +104,9 @@ func TestCreate_PreviewRetriesOnlyAReplacement(t *testing.T) {
 		repeat      bool
 		wantPatches int
 		wantError   string
+		// refuse is the server's answer to an apply under the requested name; nil is updateRefusal. An
+		// apply under another name passes.
+		refuse func(name string) error
 	}{
 		{
 			name:         "a replacement that Diff asks for retries under a generated name",
@@ -113,6 +137,15 @@ func TestCreate_PreviewRetriesOnlyAReplacement(t *testing.T) {
 			wantPatches:  1,
 			wantError:    refusal,
 		},
+		{
+			name:         "a replacement that an admission rule refuses by name keeps the refusal",
+			olds:         pod("node-a", "web"),
+			news:         pod("node-b", "web"),
+			wantReplaces: true,
+			wantPatches:  1,
+			wantError:    denial,
+			refuse:       admissionDenial,
+		},
 	}
 
 	for _, tt := range tests {
@@ -126,14 +159,17 @@ func TestCreate_PreviewRetriesOnlyAReplacement(t *testing.T) {
 			k.serverSideApplyMode = true
 			k.upsertExistingObjects = true
 
+			refuse := tt.refuse
+			if refuse == nil {
+				refuse = updateRefusal
+			}
 			var patched []string
 			clientset.PrependReactor("patch", "*",
 				func(action kubetesting.Action) (bool, runtime.Object, error) {
 					patchAction := action.(kubetesting.PatchAction)
 					patched = append(patched, patchAction.GetName())
 					if patchAction.GetName() == existing.GetName() {
-						return true, nil, apierrors.NewInvalid(schema.GroupKind{Kind: "Pod"}, patchAction.GetName(),
-							field.ErrorList{field.Forbidden(field.NewPath("spec"), refusal)})
+						return true, nil, refuse(patchAction.GetName())
 					}
 					obj := &unstructured.Unstructured{}
 					if err := yaml.Unmarshal(patchAction.GetPatch(), &obj.Object); err != nil {

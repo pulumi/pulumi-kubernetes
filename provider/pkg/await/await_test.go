@@ -17,7 +17,9 @@ package await
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"net/http"
 	"testing"
 	"time"
 
@@ -2205,23 +2207,58 @@ func TestUpdateIgnoresStaleEvents(t *testing.T) {
 // TestCreationPreviewRetriesARefusedReplacement checks the preview of a create that replaces an
 // existing object of the same name with server-side apply and upsertExistingObjects. The server
 // validates such an apply as an update, so it can refuse a valid new object with an error that does
-// not say "field is immutable". The preview then retries under a generated name, where the new
-// object is validated as a create, and the outputs keep what the server returned under the requested
-// name. A create that replaces nothing takes the existing object over, so the server's refusal of the
-// update stands.
+// not say "field is immutable". When every cause of the refusal is one that only an update meets, the
+// preview retries under a generated name, where the new object is validated as a create, and the
+// outputs keep what the server returned under the requested name. Any other refusal stands, such as an
+// admission rule that refuses the requested name, since the apply's create meets it too. A create that
+// replaces nothing takes the existing object over, so the server's refusal of the update stands.
 func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 	t.Parallel()
 
-	forbiddenUpdate := func(name string) error {
-		return apierrors.NewInvalid(schema.GroupKind{Kind: "Pod"}, name, field.ErrorList{
-			field.Forbidden(field.NewPath("spec"), "pod updates may not change fields other than the allowed ones"),
-		})
+	// The server's refusals, as Kubernetes makes them: the validation of a kind returns field errors,
+	// and apierrors.NewInvalid gives each one a cause with its field, its type and its message.
+	refusal := func(kind string, errs ...*field.Error) func(string) error {
+		return func(name string) error {
+			return apierrors.NewInvalid(schema.GroupKind{Kind: kind}, name, errs)
+		}
 	}
-	invalidObject := func(name string) error {
-		return apierrors.NewInvalid(schema.GroupKind{Kind: "Pod"}, name, field.ErrorList{
-			field.Invalid(field.NewPath("spec", "containers").Index(0).Child("image"), " ",
-				"must not have leading or trailing whitespace"),
-		})
+	// k8s.io/kubernetes v1.37.2 pkg/apis/core/validation/validation.go:5998 (ValidatePodUpdate), with the
+	// field list and the diff shortened.
+	podUpdate := field.Forbidden(field.NewPath("spec"),
+		"pod updates may not change fields other than `spec.containers[*].image`,`spec.activeDeadlineSeconds`\n"+
+			"  core.PodSpec{\n-\tNodeName: \"node-a\",\n+\tNodeName: \"node-b\",\n  }")
+	// k8s.io/kubernetes v1.36.0 pkg/apis/apps/validation/validation.go:268 (ValidateStatefulSetUpdate). From
+	// 1.37 a StatefulSet refuses such a change with "field is immutable" on the field.
+	statefulSetUpdate := field.Forbidden(field.NewPath("spec"),
+		"updates to statefulset spec for fields other than 'replicas', 'ordinals', 'template', 'updateStrategy', "+
+			"'revisionHistoryLimit', 'persistentVolumeClaimRetentionPolicy' and 'minReadySeconds' are forbidden")
+	// k8s.io/kubernetes v1.37.2 pkg/apis/core/validation/validation.go:2611
+	// (ValidatePersistentVolumeClaimUpdate), with the diff shortened.
+	claimUpdate := field.Forbidden(field.NewPath("spec"),
+		"spec is immutable after creation except resources.requests and volumeAttributesClassName for bound claims\n"+
+			"  core.PersistentVolumeClaimSpec{\n-\tStorageClassName: &\"standard\",\n+\tStorageClassName: &\"fast\",\n  }")
+	invalidImage := field.Invalid(field.NewPath("spec", "containers").Index(0).Child("image"), " ",
+		"must not have leading or trailing whitespace")
+	// k8s.io/apiserver v0.37.2 pkg/admission/plugin/policy/validating/dispatcher.go:301-317: a
+	// ValidatingAdmissionPolicy that denies a request with no reason of its own answers with the reason
+	// Invalid and a cause that has only a message.
+	admissionDenial := func(name string) error {
+		message := "ValidatingAdmissionPolicy 'reserve-foo' with binding 'reserve-foo' denied request: " +
+			"the name foo is reserved"
+		err := apierrors.NewForbidden(schema.GroupResource{Resource: "pods"}, name, errors.New(message))
+		err.ErrStatus.Reason = metav1.StatusReasonInvalid
+		err.ErrStatus.Code = http.StatusUnprocessableEntity
+		err.ErrStatus.Details.Causes = append(err.ErrStatus.Details.Causes, metav1.StatusCause{Message: message})
+		return err
+	}
+	// onRequestedName refuses an apply under the requested name and accepts one under any other name.
+	onRequestedName := func(refuse func(string) error) func(original, name string) error {
+		return func(original, name string) error {
+			if name == original {
+				return refuse(name)
+			}
+			return nil
+		}
 	}
 
 	tests := []struct {
@@ -2236,45 +2273,79 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 		wantError   string
 	}{
 		{
-			name:        "a replacement refused as an update retries and passes",
+			name:        "a replacement refused as a Pod update retries and passes",
 			exists:      true,
 			replacement: true,
-			refuse: func(original, name string) error {
-				if name == original {
-					return forbiddenUpdate(name)
-				}
-				return nil
-			},
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			wantPatches: 2,
+		},
+		{
+			name:        "a replacement refused as a StatefulSet update retries and passes",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("StatefulSet", statefulSetUpdate)),
+			wantPatches: 2,
+		},
+		{
+			name:        "a replacement refused as a PersistentVolumeClaim update retries and passes",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("PersistentVolumeClaim", claimUpdate)),
 			wantPatches: 2,
 		},
 		{
 			name:        "an invalid new object fails after the retry",
 			exists:      true,
 			replacement: true,
-			refuse:      func(_, name string) error { return invalidObject(name) },
+			refuse: func(original, name string) error {
+				if name == original {
+					return refusal("Pod", podUpdate)(name)
+				}
+				return refusal("Pod", invalidImage)(name)
+			},
 			wantPatches: 2,
 			wantError:   "must not have leading or trailing whitespace",
 		},
 		{
-			name:        "an invalid object that does not exist fails without a retry",
-			exists:      false,
+			name:        "an update refusal with a cause that a create meets too fails without a retry",
+			exists:      true,
 			replacement: true,
-			refuse:      func(_, name string) error { return invalidObject(name) },
+			refuse:      onRequestedName(refusal("Pod", podUpdate, invalidImage)),
 			wantPatches: 1,
 			wantError:   "must not have leading or trailing whitespace",
+		},
+		{
+			name:        "an admission rule that refuses the requested name fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(admissionDenial),
+			wantPatches: 1,
+			wantError:   "the name foo is reserved",
+		},
+		{
+			name:        "a field rule that refuses the requested name fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse: onRequestedName(refusal("Widget",
+				field.Invalid(field.NewPath("metadata", "name"), "foo", "the name foo is reserved"))),
+			wantPatches: 1,
+			wantError:   "the name foo is reserved",
+		},
+		{
+			name:        "an update refusal with no object of the name fails without a retry",
+			exists:      false,
+			replacement: true,
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			wantPatches: 1,
+			wantError:   "pod updates may not change fields other than",
 		},
 		{
 			name:        "a takeover refused as an update fails without a retry",
 			exists:      true,
 			replacement: false,
-			refuse: func(original, name string) error {
-				if name == original {
-					return forbiddenUpdate(name)
-				}
-				return nil
-			},
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
 			wantPatches: 1,
-			wantError:   "pod updates may not change fields other than the allowed ones",
+			wantError:   "pod updates may not change fields other than",
 		},
 	}
 

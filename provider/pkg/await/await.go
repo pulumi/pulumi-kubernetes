@@ -32,6 +32,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/apimachinery/pkg/util/validation/field"
 	"k8s.io/apimachinery/pkg/watch"
 	"k8s.io/apiserver/pkg/storage/names"
 	"k8s.io/client-go/dynamic"
@@ -157,6 +158,47 @@ func objectExists(ctx context.Context, client dynamic.ResourceInterface, name st
 	return err == nil
 }
 
+// updateOnlyRefusal reports whether err is the server's refusal of an update that a create of the
+// same object does not meet. Each cause must be a field error, with a field path and the type
+// "FieldValueForbidden" or "FieldValueInvalid", that says the update is forbidden or the field is
+// immutable. Kubernetes refuses such updates in its validation of the kind, for example:
+//   - a StatefulSet (1.36 and earlier): spec, "updates to statefulset spec for fields other than
+//     ... are forbidden";
+//   - a PersistentVolumeClaim: spec, "spec is immutable after creation except ...";
+//   - a Pod: spec, "pod updates may not change fields other than ...";
+//   - an immutable field: that field, "field is immutable".
+//
+// Any other refusal can apply to the create too, so it does not count. A ValidatingAdmissionPolicy
+// refuses with the reason Invalid by default, and its cause has a message but no field and no type.
+// An admission rule that the server reports as such a field error, for example a CustomResourceDefinition
+// validation rule on metadata.name, cannot be told apart.
+func updateOnlyRefusal(err error) bool {
+	var status apierrors.APIStatus
+	if !errors.As(err, &status) {
+		return false
+	}
+	details := status.Status().Details
+	if details == nil || len(details.Causes) == 0 {
+		return false
+	}
+	for _, cause := range details.Causes {
+		if cause.Field == "" {
+			return false
+		}
+		if cause.Type != metav1.CauseType(field.ErrorTypeForbidden) &&
+			cause.Type != metav1.CauseType(field.ErrorTypeInvalid) {
+			return false
+		}
+		immutable := strings.Contains(cause.Message, "immutable")
+		forbidden := strings.Contains(cause.Message, "updates may not change") ||
+			strings.Contains(cause.Message, "updates to ") && strings.Contains(cause.Message, "forbidden")
+		if !immutable && !forbidden {
+			return false
+		}
+	}
+	return true
+}
+
 // Creation (as the usage, `await.Creation`, implies) will block until one of the following is true:
 // (1) the Kubernetes resource is reported to be initialized; (2) the initialization timeout has
 // occurred; or (3) an error has occurred while the resource was being initialized.
@@ -224,16 +266,18 @@ func Creation(c CreateConfig) (*unstructured.Unstructured, error) {
 				// The server validates an apply to an existing object as an update. Some kinds refuse a
 				// forbidden update without the immutable field message: a StatefulSet's spec ("updates to
 				// statefulset spec for fields other than ... are forbidden") and a PersistentVolumeClaim's
-				// spec ("spec is immutable after creation ..."). So when the create replaces a resource, any
-				// Invalid error on an existing object also retries. The retry validates the new object as a
-				// create, so an invalid new object still fails. A create that replaces nothing takes the
-				// existing object over, the apply is an update, and the server's refusal stands.
+				// spec ("spec is immutable after creation ..."). So when the create replaces a resource and an
+				// object of its name exists, a refusal that only an update meets (updateOnlyRefusal) also
+				// retries. The retry validates the new object as a create, so an invalid new object still
+				// fails. Any other refusal stands, such as an admission rule that refuses the name, since the
+				// create the apply makes meets it too. A create that replaces nothing takes the existing object
+				// over, the apply is an update, and the server's refusal stands.
 				//
 				// Note that the AlreadyExists error does not occur since we always send a PATCH request during
 				// creates with SSA enabled. This means that we currently always upsert the object.
 				if c.Preview && apierrors.IsInvalid(err) &&
 					(strings.Contains(err.Error(), apivalidation.FieldImmutableErrorMsg) ||
-						c.Replacement && objectExists(c.Context, client, c.Inputs.GetName())) {
+						c.Replacement && updateOnlyRefusal(err) && objectExists(c.Context, client, c.Inputs.GetName())) {
 					previewName := names.SimpleNameGenerator.GenerateName(c.Inputs.GetName())
 					_ = c.Host.Log(
 						c.Context,
