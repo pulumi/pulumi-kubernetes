@@ -43,14 +43,17 @@ import (
 
 // TestCreate_PreviewRetriesOnlyAReplacement previews the create of a Pod whose name is taken by an
 // existing Pod, with server-side apply and upsertExistingObjects, calling Check, Diff and Create as the
-// engine does. The server refuses the apply as a forbidden update. When the engine holds state for the
-// resource, the create replaces it, so the preview retries under a generated name and passes. This
-// holds whether Diff asked for the replacement or the engine forced it after an in-place diff, as
-// replaceOnChanges does. A new resource takes the existing Pod over instead: the refusal is what the
-// apply would get, so the preview fails. So does a second Create that no Check with old inputs came
-// before, and a replacement that an admission rule refuses by its name, since the apply's create meets
-// that rule too. A preview that retried reports the requested name, not the generated one, with what
-// else the server returned, so a resource that reads the name sees the name the apply uses.
+// engine does: for a replacement, Check with old inputs, Diff, Check again with no old inputs, then
+// Create; for a new resource, Check with no old inputs, then Create. The server refuses the apply as a
+// forbidden update. When the engine holds state for the resource, the create replaces it, so the
+// preview retries under a generated name and passes. This holds whether Diff asked for the replacement
+// or the engine forced it after an in-place diff, as replaceOnChanges does, and the Check with no old
+// inputs between Diff and Create keeps it. A new resource takes the existing Pod over instead: the
+// refusal is what the apply would get, so the preview fails. So does a second Create that no Check with
+// old inputs came before, and a replacement that an admission rule refuses by its name, since the
+// apply's create meets that rule too. A preview that retried reports the requested name, not the
+// generated one, with what else the server returned, so a resource that reads the name sees the name
+// the apply uses.
 func TestCreate_PreviewRetriesOnlyAReplacement(t *testing.T) {
 	const urn = "urn:pulumi:test::test::kubernetes:core/v1:Pod::web"
 	const refusal = "pod updates may not change fields other than the allowed ones"
@@ -200,6 +203,13 @@ func TestCreate_PreviewRetriesOnlyAReplacement(t *testing.T) {
 				require.NoError(t, err)
 				assert.Equal(t, tt.wantReplaces, len(resp.GetReplaces()) > 0,
 					"replaces: %v", resp.GetReplaces())
+
+				// Each case with olds is a replacement: Diff asked for it, or the engine forces it. The engine
+				// then calls Check again, with no old inputs, to compute the new resource's defaults, and
+				// creates from that (pulumi v3.281.0 pkg/resource/deploy/step_generator.go:2120-2140).
+				checked, err = k.Check(context.Background(), &pulumirpc.CheckRequest{Urn: urn, News: marshal(tt.news)})
+				require.NoError(t, err)
+				require.Empty(t, checked.GetFailures())
 			}
 
 			var created *pulumirpc.CreateResponse
