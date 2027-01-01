@@ -2205,8 +2205,9 @@ func TestUpdateIgnoresStaleEvents(t *testing.T) {
 // existing object of the same name with server-side apply and upsertExistingObjects. The server
 // validates such an apply as an update, so it can refuse a valid new object with an error that does
 // not say "field is immutable". The preview then retries under a generated name, where the new
-// object is validated as a create. A create that replaces nothing takes the existing object over, so
-// the server's refusal of the update stands.
+// object is validated as a create, and the outputs keep what the server returned under the requested
+// name. A create that replaces nothing takes the existing object over, so the server's refusal of the
+// update stands.
 func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 	t.Parallel()
 
@@ -2302,13 +2303,14 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 					if err := yaml.Unmarshal(patchAction.GetPatch(), &obj.Object); err != nil {
 						return true, nil, err
 					}
+					obj.SetResourceVersion("7")
 					return true, obj, nil
 				},
 			)
 
 			urn := resource.NewURN(tokens.QName("teststack"), tokens.PackageName("testproj"), tokens.Type(""),
 				tokens.Type("kubernetes:core/v1:Pod"), "testresource")
-			_, err = Creation(CreateConfig{
+			outputs, err := Creation(CreateConfig{
 				ProviderConfig: ProviderConfig{
 					Context:               context.Background(),
 					Host:                  host,
@@ -2338,6 +2340,9 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 				assert.Contains(t, err.Error(), tt.wantError)
 			} else {
 				require.NoError(t, err)
+				assert.Equal(t, original, outputs.GetName(), "outputs")
+				assert.Equal(t, "7", outputs.GetResourceVersion(), "outputs")
+				assert.Equal(t, original, inputs.GetName(), "inputs")
 			}
 		})
 	}

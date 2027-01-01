@@ -244,16 +244,23 @@ func Creation(c CreateConfig) (*unstructured.Unstructured, error) {
 							previewName,
 						),
 					)
-					c.Inputs.SetName(previewName)
+					// Only the dry run uses the generated name. The inputs keep the requested name, and the
+					// outputs report it with the rest of the server's answer, so a resource that reads the
+					// name sees the name the apply uses.
+					renamed := c.Inputs.DeepCopy()
+					renamed.SetName(previewName)
 
-					objYAML, errYaml := yaml.Marshal(c.Inputs.Object)
+					objYAML, errYaml := yaml.Marshal(renamed.Object)
 					if errYaml != nil {
 						return err
 					}
 
 					outputs, err = client.Patch(
-						c.Context, c.Inputs.GetName(), types.ApplyPatchType, objYAML, options,
+						c.Context, previewName, types.ApplyPatchType, objYAML, options,
 					)
+					if err == nil {
+						outputs.SetName(c.Inputs.GetName())
+					}
 				}
 
 				err = handleSSAErr(err, c.FieldManager)

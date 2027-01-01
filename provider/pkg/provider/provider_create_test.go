@@ -45,7 +45,8 @@ import (
 // holds whether Diff asked for the replacement or the engine forced it after an in-place diff, as
 // replaceOnChanges does. A new resource takes the existing Pod over instead: the refusal is what the
 // apply would get, so the preview fails. So does a second Create that no Check with old inputs came
-// before.
+// before. A preview that retried reports the requested name, not the generated one, with what else the
+// server returned, so a resource that reads the name sees the name the apply uses.
 func TestCreate_PreviewRetriesOnlyAReplacement(t *testing.T) {
 	const urn = "urn:pulumi:test::test::kubernetes:core/v1:Pod::web"
 	const refusal = "pod updates may not change fields other than the allowed ones"
@@ -138,6 +139,7 @@ func TestCreate_PreviewRetriesOnlyAReplacement(t *testing.T) {
 					if err := yaml.Unmarshal(patchAction.GetPatch(), &obj.Object); err != nil {
 						return true, nil, err
 					}
+					obj.SetResourceVersion("7")
 					return true, obj, nil
 				},
 			)
@@ -164,8 +166,10 @@ func TestCreate_PreviewRetriesOnlyAReplacement(t *testing.T) {
 					"replaces: %v", resp.GetReplaces())
 			}
 
+			var created *pulumirpc.CreateResponse
 			create := func() error {
-				_, err := k.Create(context.Background(), &pulumirpc.CreateRequest{
+				var err error
+				created, err = k.Create(context.Background(), &pulumirpc.CreateRequest{
 					Urn:        urn,
 					Properties: checked.GetInputs(),
 					Preview:    true,
@@ -188,6 +192,14 @@ func TestCreate_PreviewRetriesOnlyAReplacement(t *testing.T) {
 				assert.Contains(t, err.Error(), tt.wantError)
 			} else {
 				require.NoError(t, err)
+				outputs, err := plugin.UnmarshalProperties(created.GetProperties(),
+					plugin.MarshalOptions{KeepUnknowns: true, SkipNulls: false, KeepSecrets: true})
+				require.NoError(t, err)
+				metadata := outputs["metadata"].ObjectValue()
+				assert.Equal(t, "web", metadata["name"].StringValue(), "the name a dependent reads")
+				assert.Equal(t, "7", metadata["resourceVersion"].StringValue(), "a field only the server sets")
+				inputs := outputs["__inputs"].ObjectValue()["metadata"].ObjectValue()
+				assert.Equal(t, "web", inputs["name"].StringValue(), "the name in the saved inputs")
 			}
 		})
 	}
