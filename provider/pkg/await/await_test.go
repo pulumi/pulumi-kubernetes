@@ -2205,7 +2205,8 @@ func TestUpdateIgnoresStaleEvents(t *testing.T) {
 // existing object of the same name with server-side apply and upsertExistingObjects. The server
 // validates such an apply as an update, so it can refuse a valid new object with an error that does
 // not say "field is immutable". The preview then retries under a generated name, where the new
-// object is validated as a create.
+// object is validated as a create. A create that replaces nothing takes the existing object over, so
+// the server's refusal of the update stands.
 func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 	t.Parallel()
 
@@ -2225,14 +2226,17 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 		name string
 		// exists puts an object of the input's name on the server before the create.
 		exists bool
+		// replacement marks the create as a replacement of a resource the engine holds state for.
+		replacement bool
 		// refuse returns the server's answer to an apply of an object of this name, or nil to accept it.
 		refuse      func(original, name string) error
 		wantPatches int
 		wantError   string
 	}{
 		{
-			name:   "a replacement refused as an update retries and passes",
-			exists: true,
+			name:        "a replacement refused as an update retries and passes",
+			exists:      true,
+			replacement: true,
 			refuse: func(original, name string) error {
 				if name == original {
 					return forbiddenUpdate(name)
@@ -2244,6 +2248,7 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 		{
 			name:        "an invalid new object fails after the retry",
 			exists:      true,
+			replacement: true,
 			refuse:      func(_, name string) error { return invalidObject(name) },
 			wantPatches: 2,
 			wantError:   "must not have leading or trailing whitespace",
@@ -2251,9 +2256,23 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 		{
 			name:        "an invalid object that does not exist fails without a retry",
 			exists:      false,
+			replacement: true,
 			refuse:      func(_, name string) error { return invalidObject(name) },
 			wantPatches: 1,
 			wantError:   "must not have leading or trailing whitespace",
+		},
+		{
+			name:        "a takeover refused as an update fails without a retry",
+			exists:      true,
+			replacement: false,
+			refuse: func(original, name string) error {
+				if name == original {
+					return forbiddenUpdate(name)
+				}
+				return nil
+			},
+			wantPatches: 1,
+			wantError:   "pod updates may not change fields other than the allowed ones",
 		},
 	}
 
@@ -2304,8 +2323,9 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 					awaiters:              map[string]awaitSpec{},
 					Factories:             informers.NewFactories(t.Context()),
 				},
-				Inputs:  inputs,
-				Preview: true,
+				Inputs:      inputs,
+				Preview:     true,
+				Replacement: tt.replacement,
 			})
 
 			assert.Len(t, patched, tt.wantPatches, "patches: %v", patched)

@@ -106,6 +106,9 @@ type CreateConfig struct {
 	Inputs  *unstructured.Unstructured
 	Timeout float64
 	Preview bool
+	// Replacement reports that the engine holds state for this resource, so the create replaces it. A
+	// create that is not a replacement and finds an object of its name takes that object over.
+	Replacement bool
 }
 
 type ReadConfig struct {
@@ -221,15 +224,16 @@ func Creation(c CreateConfig) (*unstructured.Unstructured, error) {
 				// The server validates an apply to an existing object as an update. Some kinds refuse a
 				// forbidden update without the immutable field message: a StatefulSet's spec ("updates to
 				// statefulset spec for fields other than ... are forbidden") and a PersistentVolumeClaim's
-				// spec ("spec is immutable after creation ..."). So any Invalid error on an existing object
-				// also retries. The retry validates the new object as a create, so an invalid new object still
-				// fails.
+				// spec ("spec is immutable after creation ..."). So when the create replaces a resource, any
+				// Invalid error on an existing object also retries. The retry validates the new object as a
+				// create, so an invalid new object still fails. A create that replaces nothing takes the
+				// existing object over, the apply is an update, and the server's refusal stands.
 				//
 				// Note that the AlreadyExists error does not occur since we always send a PATCH request during
 				// creates with SSA enabled. This means that we currently always upsert the object.
 				if c.Preview && apierrors.IsInvalid(err) &&
 					(strings.Contains(err.Error(), apivalidation.FieldImmutableErrorMsg) ||
-						objectExists(c.Context, client, c.Inputs.GetName())) {
+						c.Replacement && objectExists(c.Context, client, c.Inputs.GetName())) {
 					previewName := names.SimpleNameGenerator.GenerateName(c.Inputs.GetName())
 					_ = c.Host.Log(
 						c.Context,
