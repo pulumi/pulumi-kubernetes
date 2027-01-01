@@ -44,6 +44,7 @@ import (
 
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
+	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
 
 	"github.com/pulumi/pulumi-kubernetes/provider/v4/pkg/await/condition"
 	"github.com/pulumi/pulumi-kubernetes/provider/v4/pkg/await/informers"
@@ -2286,7 +2287,8 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 			if tt.exists {
 				objects = append(objects, validPodUnstructured.DeepCopy())
 			}
-			host := &fakehost.HostClient{}
+			engine := fakehost.NewEngineServer(t)
+			host := &fakehost.HostClient{Engine: engine}
 			client, disco, _, clientset := fake.NewSimpleDynamicClient(fake.WithObjects(objects...))
 			resources, err := openapi.GetResourceSchemasForClient(disco)
 			require.NoError(t, err)
@@ -2334,6 +2336,16 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 			if len(patched) == 2 {
 				assert.Equal(t, original, patched[0])
 				assert.NotEqual(t, original, patched[1])
+				// Tools that read preview logs find a repeated create by this Info text, so a change to it
+				// must be deliberate.
+				const retryText = "Preview creation failed due to immutable fields; retrying with name "
+				var infos []string
+				for _, l := range engine.Logs() {
+					if l.GetSeverity() == pulumirpc.LogSeverity_INFO {
+						infos = append(infos, l.GetMessage())
+					}
+				}
+				assert.Contains(t, infos, retryText+fmt.Sprintf("%q", patched[1]))
 			}
 			if tt.wantError != "" {
 				require.Error(t, err)
