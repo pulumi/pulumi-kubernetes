@@ -151,11 +151,22 @@ func skipRetry(gvk schema.GroupVersionKind, k8sVersion *cluster.ServerVersion, e
 	return false, nil
 }
 
-// objectExists reports whether the server holds an object of this name. Any error, including a
-// refused read, reports false.
-func objectExists(ctx context.Context, client dynamic.ResourceInterface, name string) bool {
-	_, err := client.Get(ctx, name, metav1.GetOptions{})
-	return err == nil
+// createMeetsOnlyTheExistingObject reports whether the server refuses a dry-run create of obj, under its
+// own name, only because an object of that name exists. The generic store's create runs the kind's
+// create validation (rest.BeforeCreate, with the rules of a CustomResourceDefinition) and validating
+// admission (createValidation, with each ValidatingAdmissionPolicy) before its storage answers
+// AlreadyExists (k8s.io/apiserver v0.37.2 pkg/registry/generic/registry/store.go:569-578 and 594-599).
+// So that answer shows that a create under the name passes every check of a create. Any other answer
+// reports false: an admission denial, a validation error, a refused request or no answer.
+func createMeetsOnlyTheExistingObject(ctx context.Context, client dynamic.ResourceInterface,
+	obj *unstructured.Unstructured, fieldManager string,
+) bool {
+	_, err := client.Create(ctx, obj, metav1.CreateOptions{
+		DryRun:          []string{metav1.DryRunAll},
+		FieldManager:    fieldManager,
+		FieldValidation: metav1.FieldValidationWarn,
+	})
+	return apierrors.IsAlreadyExists(err)
 }
 
 // restoreName returns value with each string in it, at any depth, that equals generated replaced by
@@ -197,7 +208,7 @@ func restoreName(value any, generated, requested string) any {
 // Any other refusal can apply to the create too, so it does not count. A ValidatingAdmissionPolicy
 // refuses with the reason Invalid by default, and its cause has a message but no field and no type.
 // An admission rule that the server reports as such a field error, for example a CustomResourceDefinition
-// validation rule on metadata.name, cannot be told apart.
+// validation rule on metadata.name, looks the same here; createMeetsOnlyTheExistingObject tells it apart.
 func updateOnlyRefusal(err error) bool {
 	var status apierrors.APIStatus
 	if !errors.As(err, &status) {
@@ -292,18 +303,24 @@ func Creation(c CreateConfig) (*unstructured.Unstructured, error) {
 				// The server validates an apply to an existing object as an update. Some kinds refuse a
 				// forbidden update without the immutable field message: a StatefulSet's spec ("updates to
 				// statefulset spec for fields other than ... are forbidden") and a PersistentVolumeClaim's
-				// spec ("spec is immutable after creation ..."). So when the create replaces a resource and an
-				// object of its name exists, a refusal that only an update meets (updateOnlyRefusal) also
-				// retries. The retry validates the new object as a create, so an invalid new object still
-				// fails. Any other refusal stands, such as an admission rule that refuses the name, since the
-				// create the apply makes meets it too. A create that replaces nothing takes the existing object
-				// over, the apply is an update, and the server's refusal stands.
+				// spec ("spec is immutable after creation ..."). So when the create replaces a resource, a
+				// refusal that only an update meets (updateOnlyRefusal) also retries. A create that replaces
+				// nothing takes the existing object over, the apply is an update, and the server's refusal
+				// stands.
+				//
+				// The server checks an update before admission, so an update refusal can hide a refusal of
+				// the create that the apply makes, such as an admission rule that refuses the name. So the
+				// preview retries only when a dry-run create under the requested name is refused because the
+				// object exists, after every check of a create passed (createMeetsOnlyTheExistingObject).
+				// Any other answer keeps the server's refusal. The retry validates the new object as a
+				// create, so an invalid new object still fails.
 				//
 				// Note that the AlreadyExists error does not occur since we always send a PATCH request during
 				// creates with SSA enabled. This means that we currently always upsert the object.
 				if c.Preview && apierrors.IsInvalid(err) &&
 					(strings.Contains(err.Error(), apivalidation.FieldImmutableErrorMsg) ||
-						c.Replacement && updateOnlyRefusal(err) && objectExists(c.Context, client, c.Inputs.GetName())) {
+						c.Replacement && updateOnlyRefusal(err)) &&
+					createMeetsOnlyTheExistingObject(c.Context, client, c.Inputs, c.FieldManager) {
 					previewName := names.SimpleNameGenerator.GenerateName(c.Inputs.GetName())
 					_ = c.Host.Log(
 						c.Context,

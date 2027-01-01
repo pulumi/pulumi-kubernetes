@@ -2209,11 +2209,13 @@ func TestUpdateIgnoresStaleEvents(t *testing.T) {
 // TestCreationPreviewRetriesARefusedReplacement checks the preview of a create that replaces an
 // existing object of the same name with server-side apply and upsertExistingObjects. The server
 // validates such an apply as an update, so it can refuse a valid new object with an error that does
-// not say "field is immutable". When every cause of the refusal is one that only an update meets, the
-// preview retries under a generated name, where the new object is validated as a create, and the
-// outputs keep what the server returned under the requested name. Any other refusal stands, such as an
-// admission rule that refuses the requested name, since the apply's create meets it too. A create that
-// replaces nothing takes the existing object over, so the server's refusal of the update stands.
+// not say "field is immutable". When every cause of the refusal is one that only an update meets, and a
+// dry-run create under the requested name is refused only because the object exists, the preview
+// retries under a generated name, where the new object is validated as a create, and the outputs keep
+// what the server returned under the requested name. Any other refusal stands, such as an admission rule
+// that refuses the requested name, since the apply's create meets it too, also behind an update refusal.
+// A create that replaces nothing takes the existing object over, so the server's refusal of the update
+// stands.
 func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 	t.Parallel()
 
@@ -2270,7 +2272,10 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 		// replacement marks the create as a replacement of a resource the engine holds state for.
 		replacement bool
 		// refuse returns the server's answer to an apply of an object of this name, or nil to accept it.
-		refuse      func(original, name string) error
+		refuse func(original, name string) error
+		// denyCreate returns the server's answer to a dry-run create under the requested name. Without it
+		// the fake server answers AlreadyExists when an object of the name exists.
+		denyCreate  func(name string) error
 		wantPatches int
 		wantError   string
 	}{
@@ -2334,6 +2339,49 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 			wantError:   "the name foo is reserved",
 		},
 		{
+			// The server checks the update before admission, so the update refusal hides the admission
+			// rule; the dry-run create meets it.
+			name:        "an update refusal whose create an admission rule denies fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			denyCreate:  admissionDenial,
+			wantPatches: 1,
+			wantError:   "pod updates may not change fields other than",
+		},
+		{
+			name:        "an immutable field whose create an admission rule denies fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse: onRequestedName(refusal("Pod",
+				field.Invalid(field.NewPath("spec", "nodeName"), "node-b", apivalidation.FieldImmutableErrorMsg))),
+			denyCreate:  admissionDenial,
+			wantPatches: 1,
+			wantError:   apivalidation.FieldImmutableErrorMsg,
+		},
+		{
+			name:        "an update refusal whose create a field rule on the name denies fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			denyCreate: refusal("Pod",
+				field.Invalid(field.NewPath("metadata", "name"), "foo", "the name foo is reserved")),
+			wantPatches: 1,
+			wantError:   "pod updates may not change fields other than",
+		},
+		{
+			name:        "an update refusal whose dry-run create is not allowed fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			denyCreate: func(name string) error {
+				return apierrors.NewForbidden(schema.GroupResource{Resource: "pods"}, name,
+					errors.New(`User "preview" cannot create resource "pods"`))
+			},
+			wantPatches: 1,
+			wantError:   "pod updates may not change fields other than",
+		},
+		{
 			name:        "an update refusal with no object of the name fails without a retry",
 			exists:      false,
 			replacement: true,
@@ -2382,6 +2430,25 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 					return true, obj, nil
 				},
 			)
+			// Each create is the dry-run create under the requested name that decides the retry.
+			var created []string
+			clientset.PrependReactor("create", "*",
+				func(action kubetesting.Action) (bool, runtime.Object, error) {
+					createAction := action.(kubetesting.CreateAction)
+					obj, err := meta.Accessor(createAction.GetObject())
+					require.NoError(t, err)
+					created = append(created, obj.GetName())
+					if options, ok := action.(interface{ GetCreateOptions() metav1.CreateOptions }); ok {
+						assert.Equal(t, []string{metav1.DryRunAll}, options.GetCreateOptions().DryRun, "create options")
+					} else {
+						t.Errorf("create action %T has no options", action)
+					}
+					if tt.denyCreate != nil {
+						return true, nil, tt.denyCreate(obj.GetName())
+					}
+					return false, nil, nil
+				},
+			)
 
 			urn := resource.NewURN(tokens.QName("teststack"), tokens.PackageName("testproj"), tokens.Type(""),
 				tokens.Type("kubernetes:core/v1:Pod"), "testresource")
@@ -2419,6 +2486,9 @@ func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
 					}
 				}
 				assert.Contains(t, infos, retryText+fmt.Sprintf("%q", patched[1]))
+			}
+			if len(patched) == 2 || tt.denyCreate != nil {
+				assert.Equal(t, []string{original}, created, "dry-run creates")
 			}
 			if tt.wantError != "" {
 				require.Error(t, err)
