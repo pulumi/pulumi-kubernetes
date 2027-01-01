@@ -158,6 +158,32 @@ func objectExists(ctx context.Context, client dynamic.ResourceInterface, name st
 	return err == nil
 }
 
+// restoreName returns value with each string in it, at any depth, that equals generated replaced by
+// requested. After a dry run under a generated name, the server's answer holds that name wherever the
+// server copied the object's name: metadata.name, and for a Job the job-name and
+// batch.kubernetes.io/job-name labels that it adds to its pod template. The apply under the requested
+// name puts the requested name there. No value that the program set can equal the generated name,
+// which was made after the inputs and ends in random characters, so no change that the apply makes is
+// hidden. A value that the server derives from the name in another form, such as a longer name or a
+// hash, keeps what the server returned.
+func restoreName(value any, generated, requested string) any {
+	switch v := value.(type) {
+	case string:
+		if v == generated {
+			return requested
+		}
+	case map[string]any:
+		for key, item := range v {
+			v[key] = restoreName(item, generated, requested)
+		}
+	case []any:
+		for i, item := range v {
+			v[i] = restoreName(item, generated, requested)
+		}
+	}
+	return value
+}
+
 // updateOnlyRefusal reports whether err is the server's refusal of an update that a create of the
 // same object does not meet. Each cause must be a field error, with a field path and the type
 // "FieldValueForbidden" or "FieldValueInvalid", that says the update is forbidden or the field is
@@ -289,8 +315,8 @@ func Creation(c CreateConfig) (*unstructured.Unstructured, error) {
 						),
 					)
 					// Only the dry run uses the generated name. The inputs keep the requested name, and the
-					// outputs report it with the rest of the server's answer, so a resource that reads the
-					// name sees the name the apply uses.
+					// outputs report it in each field where the server copied the generated name, with the rest
+					// of the server's answer, so a resource that reads the name sees the name the apply uses.
 					renamed := c.Inputs.DeepCopy()
 					renamed.SetName(previewName)
 
@@ -303,7 +329,7 @@ func Creation(c CreateConfig) (*unstructured.Unstructured, error) {
 						c.Context, previewName, types.ApplyPatchType, objYAML, options,
 					)
 					if err == nil {
-						outputs.SetName(c.Inputs.GetName())
+						restoreName(outputs.Object, previewName, c.Inputs.GetName())
 					}
 				}
 
