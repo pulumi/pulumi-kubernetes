@@ -1,0 +1,31 @@
+name: WIF Smoke
+on:
+  push:
+    branches: [ci/k8s-wif-smoke]
+  workflow_dispatch: {}
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  wif-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - id: auth
+        uses: google-github-actions/auth@v3.1.0
+        continue-on-error: true
+        with:
+          workload_identity_provider: projects/637339343727/locations/global/workloadIdentityPools/pulumi-ci/providers/pulumi-ci
+          service_account: pulumi-ci@pulumi-k8s-provider.iam.gserviceaccount.com
+          token_format: access_token
+      - name: Save result
+        if: always()
+        env:
+          WIF_OUTCOME: ${{ steps.auth.outcome }}
+          WIF_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          python3 -c "import json,os; json.dump({'outcome':os.environ.get('WIF_OUTCOME',''),'token':os.environ.get('WIF_TOKEN','')}, open('wif-result.json','w'))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wif-result
+          path: wif-result.json
