@@ -183,6 +183,12 @@ type kubeProvider struct {
 	crdSchemas parameterizedPackageMap // In memory cache of CRD types from Parameterize calls.
 
 	factories *informers.Factories
+
+	// priorState holds the URN of each resource that Check saw with old inputs. The engine holds state
+	// for such a resource, so a Create for it replaces that resource. A Create for any other URN makes
+	// a new resource, which with upsertExistingObjects takes over an existing object of its name.
+	// Create takes the URN out, so one Check serves one Create.
+	priorState sync.Map
 }
 
 var _ pulumirpc.ResourceProviderServer = (*kubeProvider)(nil)
@@ -1170,6 +1176,9 @@ func (k *kubeProvider) Check(ctx context.Context, req *pulumirpc.CheckRequest) (
 	//
 
 	urn := resource.URN(req.GetUrn())
+	if len(req.GetOlds().GetFields()) > 0 {
+		k.priorState.Store(urn, true)
+	}
 
 	if k.clusterUnreachable {
 		if k.skipUpdateUnreachable {
@@ -1776,6 +1785,7 @@ func (k *kubeProvider) Create(
 		//nolint:staticcheck // Capitalized since this is expected to be user-facing.
 		return nil, fmt.Errorf("Failed to fetch OpenAPI schema from the API server: %w", err)
 	}
+	_, replacement := k.priorState.LoadAndDelete(urn)
 	config := await.CreateConfig{
 		ProviderConfig: await.ProviderConfig{
 			Context:               k.canceler.context,
@@ -1792,9 +1802,10 @@ func (k *kubeProvider) Create(
 			UpsertExistingObjects: k.upsertExistingObjects,
 			Factories:             k.factories,
 		},
-		Inputs:  newInputs,
-		Timeout: req.Timeout,
-		Preview: req.GetPreview(),
+		Inputs:      newInputs,
+		Timeout:     req.Timeout,
+		Preview:     req.GetPreview(),
+		Replacement: replacement,
 	}
 	initialized, awaitErr := await.Creation(config)
 	if awaitErr != nil {

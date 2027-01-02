@@ -32,6 +32,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/apimachinery/pkg/util/validation/field"
 	"k8s.io/apimachinery/pkg/watch"
 	"k8s.io/apiserver/pkg/storage/names"
 	"k8s.io/client-go/dynamic"
@@ -106,6 +107,9 @@ type CreateConfig struct {
 	Inputs  *unstructured.Unstructured
 	Timeout float64
 	Preview bool
+	// Replacement reports that the engine holds state for this resource, so the create replaces it. A
+	// create that is not a replacement and finds an object of its name takes that object over.
+	Replacement bool
 }
 
 type ReadConfig struct {
@@ -145,6 +149,91 @@ func skipRetry(gvk schema.GroupVersionKind, k8sVersion *cluster.ServerVersion, e
 	}
 
 	return false, nil
+}
+
+// createMeetsOnlyTheExistingObject reports whether the server refuses a dry-run create of obj, under its
+// own name, only because an object of that name exists. The generic store's create runs the kind's
+// create validation (rest.BeforeCreate, with the rules of a CustomResourceDefinition) and validating
+// admission (createValidation, with each ValidatingAdmissionPolicy) before its storage answers
+// AlreadyExists (k8s.io/apiserver v0.37.2 pkg/registry/generic/registry/store.go:569-578 and 594-599).
+// So that answer shows that a create under the name passes every check of a create. Any other answer
+// reports false: an admission denial, a validation error, a refused request or no answer.
+func createMeetsOnlyTheExistingObject(ctx context.Context, client dynamic.ResourceInterface,
+	obj *unstructured.Unstructured, fieldManager string,
+) bool {
+	_, err := client.Create(ctx, obj, metav1.CreateOptions{
+		DryRun:          []string{metav1.DryRunAll},
+		FieldManager:    fieldManager,
+		FieldValidation: metav1.FieldValidationWarn,
+	})
+	return apierrors.IsAlreadyExists(err)
+}
+
+// restoreName returns value with each string in it, at any depth, that equals generated replaced by
+// requested. After a dry run under a generated name, the server's answer holds that name wherever the
+// server copied the object's name: metadata.name, and for a Job the job-name and
+// batch.kubernetes.io/job-name labels that it adds to its pod template. The apply under the requested
+// name puts the requested name there. No value that the program set can equal the generated name,
+// which was made after the inputs and ends in random characters, so no change that the apply makes is
+// hidden. A value that the server derives from the name in another form, such as a longer name or a
+// hash, keeps what the server returned.
+func restoreName(value any, generated, requested string) any {
+	switch v := value.(type) {
+	case string:
+		if v == generated {
+			return requested
+		}
+	case map[string]any:
+		for key, item := range v {
+			v[key] = restoreName(item, generated, requested)
+		}
+	case []any:
+		for i, item := range v {
+			v[i] = restoreName(item, generated, requested)
+		}
+	}
+	return value
+}
+
+// updateOnlyRefusal reports whether err is the server's refusal of an update that a create of the
+// same object does not meet. Each cause must be a field error, with a field path and the type
+// "FieldValueForbidden" or "FieldValueInvalid", that says the update is forbidden or the field is
+// immutable. Kubernetes refuses such updates in its validation of the kind, for example:
+//   - a StatefulSet (1.36 and earlier): spec, "updates to statefulset spec for fields other than
+//     ... are forbidden";
+//   - a PersistentVolumeClaim: spec, "spec is immutable after creation except ...";
+//   - a Pod: spec, "pod updates may not change fields other than ...";
+//   - an immutable field: that field, "field is immutable".
+//
+// Any other refusal can apply to the create too, so it does not count. A ValidatingAdmissionPolicy
+// refuses with the reason Invalid by default, and its cause has a message but no field and no type.
+// An admission rule that the server reports as such a field error, for example a CustomResourceDefinition
+// validation rule on metadata.name, looks the same here; createMeetsOnlyTheExistingObject tells it apart.
+func updateOnlyRefusal(err error) bool {
+	var status apierrors.APIStatus
+	if !errors.As(err, &status) {
+		return false
+	}
+	details := status.Status().Details
+	if details == nil || len(details.Causes) == 0 {
+		return false
+	}
+	for _, cause := range details.Causes {
+		if cause.Field == "" {
+			return false
+		}
+		if cause.Type != metav1.CauseType(field.ErrorTypeForbidden) &&
+			cause.Type != metav1.CauseType(field.ErrorTypeInvalid) {
+			return false
+		}
+		immutable := strings.Contains(cause.Message, "immutable")
+		forbidden := strings.Contains(cause.Message, "updates may not change") ||
+			strings.Contains(cause.Message, "updates to ") && strings.Contains(cause.Message, "forbidden")
+		if !immutable && !forbidden {
+			return false
+		}
+	}
+	return true
 }
 
 // Creation (as the usage, `await.Creation`, implies) will block until one of the following is true:
@@ -207,14 +296,31 @@ func Creation(c CreateConfig) (*unstructured.Unstructured, error) {
 				)
 
 				// Handle the preview scenario where we need to re-create the object due to immutable fields.
-				// To avoid the immutable field error reported by the API server, we append "-preview" to the name
-				// so that the dry-run operation can succeed. This is a workaround for the limitation of the
-				// server-side apply API, which does not support replacement dry-run operations.
+				// To avoid the immutable field error reported by the API server, we retry under a generated
+				// name so that the dry-run operation can succeed. This is a workaround for the limitation of
+				// the server-side apply API, which does not support replacement dry-run operations.
+				//
+				// The server validates an apply to an existing object as an update. Some kinds refuse a
+				// forbidden update without the immutable field message: a StatefulSet's spec ("updates to
+				// statefulset spec for fields other than ... are forbidden") and a PersistentVolumeClaim's
+				// spec ("spec is immutable after creation ..."). So when the create replaces a resource, a
+				// refusal that only an update meets (updateOnlyRefusal) also retries. A create that replaces
+				// nothing takes the existing object over, the apply is an update, and the server's refusal
+				// stands.
+				//
+				// The server checks an update before admission, so an update refusal can hide a refusal of
+				// the create that the apply makes, such as an admission rule that refuses the name. So the
+				// preview retries only when a dry-run create under the requested name is refused because the
+				// object exists, after every check of a create passed (createMeetsOnlyTheExistingObject).
+				// Any other answer keeps the server's refusal. The retry validates the new object as a
+				// create, so an invalid new object still fails.
 				//
 				// Note that the AlreadyExists error does not occur since we always send a PATCH request during
 				// creates with SSA enabled. This means that we currently always upsert the object.
-				if c.Preview &&
-					(apierrors.IsInvalid(err) && strings.Contains(err.Error(), apivalidation.FieldImmutableErrorMsg)) {
+				if c.Preview && apierrors.IsInvalid(err) &&
+					(strings.Contains(err.Error(), apivalidation.FieldImmutableErrorMsg) ||
+						c.Replacement && updateOnlyRefusal(err)) &&
+					createMeetsOnlyTheExistingObject(c.Context, client, c.Inputs, c.FieldManager) {
 					previewName := names.SimpleNameGenerator.GenerateName(c.Inputs.GetName())
 					_ = c.Host.Log(
 						c.Context,
@@ -225,16 +331,23 @@ func Creation(c CreateConfig) (*unstructured.Unstructured, error) {
 							previewName,
 						),
 					)
-					c.Inputs.SetName(previewName)
+					// Only the dry run uses the generated name. The inputs keep the requested name, and the
+					// outputs report it in each field where the server copied the generated name, with the rest
+					// of the server's answer, so a resource that reads the name sees the name the apply uses.
+					renamed := c.Inputs.DeepCopy()
+					renamed.SetName(previewName)
 
-					objYAML, errYaml := yaml.Marshal(c.Inputs.Object)
+					objYAML, errYaml := yaml.Marshal(renamed.Object)
 					if errYaml != nil {
 						return err
 					}
 
 					outputs, err = client.Patch(
-						c.Context, c.Inputs.GetName(), types.ApplyPatchType, objYAML, options,
+						c.Context, previewName, types.ApplyPatchType, objYAML, options,
 					)
+					if err == nil {
+						restoreName(outputs.Object, previewName, c.Inputs.GetName())
+					}
 				}
 
 				err = handleSSAErr(err, c.FieldManager)

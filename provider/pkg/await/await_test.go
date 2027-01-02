@@ -17,7 +17,9 @@ package await
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"net/http"
 	"testing"
 	"time"
 
@@ -26,6 +28,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/meta"
+	apivalidation "k8s.io/apimachinery/pkg/api/validation"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
@@ -33,16 +36,19 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/apimachinery/pkg/util/managedfields"
 	"k8s.io/apimachinery/pkg/util/managedfields/managedfieldstest"
+	"k8s.io/apimachinery/pkg/util/validation/field"
 	"k8s.io/apimachinery/pkg/watch"
 	"k8s.io/client-go/dynamic"
 	kfake "k8s.io/client-go/kubernetes/fake"
 	"k8s.io/client-go/kubernetes/scheme"
+	"k8s.io/client-go/restmapper"
 	kubetesting "k8s.io/client-go/testing"
 	"k8s.io/kube-openapi/pkg/validation/spec"
 	"sigs.k8s.io/yaml"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
+	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
 
 	"github.com/pulumi/pulumi-kubernetes/provider/v4/pkg/await/condition"
 	"github.com/pulumi/pulumi-kubernetes/provider/v4/pkg/await/informers"
@@ -2198,4 +2204,439 @@ func TestUpdateIgnoresStaleEvents(t *testing.T) {
 	// Confirm that we discarded the stale (revision 1) event.
 	actualRevision := result.GetAnnotations()["deployment.kubernetes.io/revision"]
 	assert.Equal(t, "2", actualRevision)
+}
+
+// TestCreationPreviewRetriesARefusedReplacement checks the preview of a create that replaces an
+// existing object of the same name with server-side apply and upsertExistingObjects. The server
+// validates such an apply as an update, so it can refuse a valid new object with an error that does
+// not say "field is immutable". When every cause of the refusal is one that only an update meets, and a
+// dry-run create under the requested name is refused only because the object exists, the preview
+// retries under a generated name, where the new object is validated as a create, and the outputs keep
+// what the server returned under the requested name. Any other refusal stands, such as an admission rule
+// that refuses the requested name, since the apply's create meets it too, also behind an update refusal.
+// A create that replaces nothing takes the existing object over, so the server's refusal of the update
+// stands.
+func TestCreationPreviewRetriesARefusedReplacement(t *testing.T) {
+	t.Parallel()
+
+	// The server's refusals, as Kubernetes makes them: the validation of a kind returns field errors,
+	// and apierrors.NewInvalid gives each one a cause with its field, its type and its message.
+	refusal := func(kind string, errs ...*field.Error) func(string) error {
+		return func(name string) error {
+			return apierrors.NewInvalid(schema.GroupKind{Kind: kind}, name, errs)
+		}
+	}
+	// k8s.io/kubernetes v1.37.2 pkg/apis/core/validation/validation.go:5998 (ValidatePodUpdate), with the
+	// field list and the diff shortened.
+	podUpdate := field.Forbidden(field.NewPath("spec"),
+		"pod updates may not change fields other than `spec.containers[*].image`,`spec.activeDeadlineSeconds`\n"+
+			"  core.PodSpec{\n-\tNodeName: \"node-a\",\n+\tNodeName: \"node-b\",\n  }")
+	// k8s.io/kubernetes v1.36.0 pkg/apis/apps/validation/validation.go:268 (ValidateStatefulSetUpdate). From
+	// 1.37 a StatefulSet refuses such a change with "field is immutable" on the field.
+	statefulSetUpdate := field.Forbidden(field.NewPath("spec"),
+		"updates to statefulset spec for fields other than 'replicas', 'ordinals', 'template', 'updateStrategy', "+
+			"'revisionHistoryLimit', 'persistentVolumeClaimRetentionPolicy' and 'minReadySeconds' are forbidden")
+	// k8s.io/kubernetes v1.37.2 pkg/apis/core/validation/validation.go:2611
+	// (ValidatePersistentVolumeClaimUpdate), with the diff shortened.
+	claimUpdate := field.Forbidden(field.NewPath("spec"),
+		"spec is immutable after creation except resources.requests and volumeAttributesClassName for bound claims\n"+
+			"  core.PersistentVolumeClaimSpec{\n-\tStorageClassName: &\"standard\",\n+\tStorageClassName: &\"fast\",\n  }")
+	invalidImage := field.Invalid(field.NewPath("spec", "containers").Index(0).Child("image"), " ",
+		"must not have leading or trailing whitespace")
+	// k8s.io/apiserver v0.37.2 pkg/admission/plugin/policy/validating/dispatcher.go:301-317: a
+	// ValidatingAdmissionPolicy that denies a request with no reason of its own answers with the reason
+	// Invalid and a cause that has only a message.
+	admissionDenial := func(name string) error {
+		message := "ValidatingAdmissionPolicy 'reserve-foo' with binding 'reserve-foo' denied request: " +
+			"the name foo is reserved"
+		err := apierrors.NewForbidden(schema.GroupResource{Resource: "pods"}, name, errors.New(message))
+		err.ErrStatus.Reason = metav1.StatusReasonInvalid
+		err.ErrStatus.Code = http.StatusUnprocessableEntity
+		err.ErrStatus.Details.Causes = append(err.ErrStatus.Details.Causes, metav1.StatusCause{Message: message})
+		return err
+	}
+	// onRequestedName refuses an apply under the requested name and accepts one under any other name.
+	onRequestedName := func(refuse func(string) error) func(original, name string) error {
+		return func(original, name string) error {
+			if name == original {
+				return refuse(name)
+			}
+			return nil
+		}
+	}
+
+	tests := []struct {
+		name string
+		// exists puts an object of the input's name on the server before the create.
+		exists bool
+		// replacement marks the create as a replacement of a resource the engine holds state for.
+		replacement bool
+		// refuse returns the server's answer to an apply of an object of this name, or nil to accept it.
+		refuse func(original, name string) error
+		// denyCreate returns the server's answer to a dry-run create under the requested name. Without it
+		// the fake server answers AlreadyExists when an object of the name exists.
+		denyCreate  func(name string) error
+		wantPatches int
+		wantError   string
+	}{
+		{
+			name:        "a replacement refused as a Pod update retries and passes",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			wantPatches: 2,
+		},
+		{
+			name:        "a replacement refused as a StatefulSet update retries and passes",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("StatefulSet", statefulSetUpdate)),
+			wantPatches: 2,
+		},
+		{
+			name:        "a replacement refused as a PersistentVolumeClaim update retries and passes",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("PersistentVolumeClaim", claimUpdate)),
+			wantPatches: 2,
+		},
+		{
+			name:        "an invalid new object fails after the retry",
+			exists:      true,
+			replacement: true,
+			refuse: func(original, name string) error {
+				if name == original {
+					return refusal("Pod", podUpdate)(name)
+				}
+				return refusal("Pod", invalidImage)(name)
+			},
+			wantPatches: 2,
+			wantError:   "must not have leading or trailing whitespace",
+		},
+		{
+			name:        "an update refusal with a cause that a create meets too fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("Pod", podUpdate, invalidImage)),
+			wantPatches: 1,
+			wantError:   "must not have leading or trailing whitespace",
+		},
+		{
+			name:        "an admission rule that refuses the requested name fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(admissionDenial),
+			wantPatches: 1,
+			wantError:   "the name foo is reserved",
+		},
+		{
+			name:        "a field rule that refuses the requested name fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse: onRequestedName(refusal("Widget",
+				field.Invalid(field.NewPath("metadata", "name"), "foo", "the name foo is reserved"))),
+			wantPatches: 1,
+			wantError:   "the name foo is reserved",
+		},
+		{
+			// The server checks the update before admission, so the update refusal hides the admission
+			// rule; the dry-run create meets it.
+			name:        "an update refusal whose create an admission rule denies fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			denyCreate:  admissionDenial,
+			wantPatches: 1,
+			wantError:   "pod updates may not change fields other than",
+		},
+		{
+			name:        "an immutable field whose create an admission rule denies fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse: onRequestedName(refusal("Pod",
+				field.Invalid(field.NewPath("spec", "nodeName"), "node-b", apivalidation.FieldImmutableErrorMsg))),
+			denyCreate:  admissionDenial,
+			wantPatches: 1,
+			wantError:   apivalidation.FieldImmutableErrorMsg,
+		},
+		{
+			name:        "an update refusal whose create a field rule on the name denies fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			denyCreate: refusal("Pod",
+				field.Invalid(field.NewPath("metadata", "name"), "foo", "the name foo is reserved")),
+			wantPatches: 1,
+			wantError:   "pod updates may not change fields other than",
+		},
+		{
+			name:        "an update refusal whose dry-run create is not allowed fails without a retry",
+			exists:      true,
+			replacement: true,
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			denyCreate: func(name string) error {
+				return apierrors.NewForbidden(schema.GroupResource{Resource: "pods"}, name,
+					errors.New(`User "preview" cannot create resource "pods"`))
+			},
+			wantPatches: 1,
+			wantError:   "pod updates may not change fields other than",
+		},
+		{
+			name:        "an update refusal with no object of the name fails without a retry",
+			exists:      false,
+			replacement: true,
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			wantPatches: 1,
+			wantError:   "pod updates may not change fields other than",
+		},
+		{
+			name:        "a takeover refused as an update fails without a retry",
+			exists:      true,
+			replacement: false,
+			refuse:      onRequestedName(refusal("Pod", podUpdate)),
+			wantPatches: 1,
+			wantError:   "pod updates may not change fields other than",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			inputs := withSkipAwait(validPodUnstructured)
+			original := inputs.GetName()
+			var objects []runtime.Object
+			if tt.exists {
+				objects = append(objects, validPodUnstructured.DeepCopy())
+			}
+			engine := fakehost.NewEngineServer(t)
+			host := &fakehost.HostClient{Engine: engine}
+			client, disco, _, clientset := fake.NewSimpleDynamicClient(fake.WithObjects(objects...))
+			resources, err := openapi.GetResourceSchemasForClient(disco)
+			require.NoError(t, err)
+
+			var patched []string
+			clientset.PrependReactor("patch", "*",
+				func(action kubetesting.Action) (bool, runtime.Object, error) {
+					patchAction := action.(kubetesting.PatchAction)
+					patched = append(patched, patchAction.GetName())
+					if err := tt.refuse(original, patchAction.GetName()); err != nil {
+						return true, nil, err
+					}
+					obj := &unstructured.Unstructured{}
+					if err := yaml.Unmarshal(patchAction.GetPatch(), &obj.Object); err != nil {
+						return true, nil, err
+					}
+					obj.SetResourceVersion("7")
+					return true, obj, nil
+				},
+			)
+			// Each create is the dry-run create under the requested name that decides the retry.
+			var created []string
+			clientset.PrependReactor("create", "*",
+				func(action kubetesting.Action) (bool, runtime.Object, error) {
+					createAction := action.(kubetesting.CreateAction)
+					obj, err := meta.Accessor(createAction.GetObject())
+					require.NoError(t, err)
+					created = append(created, obj.GetName())
+					if options, ok := action.(interface{ GetCreateOptions() metav1.CreateOptions }); ok {
+						assert.Equal(t, []string{metav1.DryRunAll}, options.GetCreateOptions().DryRun, "create options")
+					} else {
+						t.Errorf("create action %T has no options", action)
+					}
+					if tt.denyCreate != nil {
+						return true, nil, tt.denyCreate(obj.GetName())
+					}
+					return false, nil, nil
+				},
+			)
+
+			urn := resource.NewURN(tokens.QName("teststack"), tokens.PackageName("testproj"), tokens.Type(""),
+				tokens.Type("kubernetes:core/v1:Pod"), "testresource")
+			outputs, err := Creation(CreateConfig{
+				ProviderConfig: ProviderConfig{
+					Context:               context.Background(),
+					Host:                  host,
+					URN:                   urn,
+					FieldManager:          "test",
+					ClusterVersion:        testServerVersion,
+					ClientSet:             client,
+					DedupLogger:           logging.NewLogger(context.Background(), host, urn),
+					Resources:             resources,
+					ServerSideApply:       true,
+					UpsertExistingObjects: true,
+					awaiters:              map[string]awaitSpec{},
+					Factories:             informers.NewFactories(t.Context()),
+				},
+				Inputs:      inputs,
+				Preview:     true,
+				Replacement: tt.replacement,
+			})
+
+			assert.Len(t, patched, tt.wantPatches, "patches: %v", patched)
+			if len(patched) == 2 {
+				assert.Equal(t, original, patched[0])
+				assert.NotEqual(t, original, patched[1])
+				// Tools that read preview logs find a repeated create by this Info text, so a change to it
+				// must be deliberate.
+				const retryText = "Preview creation failed due to immutable fields; retrying with name "
+				var infos []string
+				for _, l := range engine.Logs() {
+					if l.GetSeverity() == pulumirpc.LogSeverity_INFO {
+						infos = append(infos, l.GetMessage())
+					}
+				}
+				assert.Contains(t, infos, retryText+fmt.Sprintf("%q", patched[1]))
+			}
+			if len(patched) == 2 || tt.denyCreate != nil {
+				assert.Equal(t, []string{original}, created, "dry-run creates")
+			}
+			if tt.wantError != "" {
+				require.Error(t, err)
+				assert.Contains(t, err.Error(), tt.wantError)
+			} else {
+				require.NoError(t, err)
+				assert.Equal(t, original, outputs.GetName(), "outputs")
+				assert.Equal(t, "7", outputs.GetResourceVersion(), "outputs")
+				assert.Equal(t, original, inputs.GetName(), "inputs")
+			}
+		})
+	}
+}
+
+// TestCreationPreviewRetryReportsTheRequestedNameOfAJob previews the replacement of a Job whose pod
+// template the server refuses to change ("field is immutable"), so the preview retries under a
+// generated name. The server copies a Job's name into the job-name labels of its pod template
+// (k8s.io/kubernetes v1.37.2 pkg/registry/batch/job/strategy.go:216-225). The apply under the requested
+// name puts the requested name there, so the preview's outputs must hold it too, with the rest of the
+// server's answer.
+func TestCreationPreviewRetryReportsTheRequestedNameOfAJob(t *testing.T) {
+	t.Parallel()
+
+	job := func(image string) *unstructured.Unstructured {
+		return &unstructured.Unstructured{Object: map[string]any{
+			"apiVersion": "batch/v1",
+			"kind":       "Job",
+			"metadata": map[string]any{
+				"name":        "migrate",
+				"namespace":   "default",
+				"annotations": map[string]any{"pulumi.com/skipAwait": "true"},
+			},
+			"spec": map[string]any{
+				"template": map[string]any{
+					"spec": map[string]any{
+						"restartPolicy": "Never",
+						"containers":    []any{map[string]any{"name": "migrate", "image": image}},
+					},
+				},
+			},
+		}}
+	}
+	inputs := job("busybox:2")
+	client, disco, _, clientset := fake.NewSimpleDynamicClient(fake.WithObjects(job("busybox:1")))
+	// The fake server's discovery has no batch group, so add jobs to it.
+	disco.Resources = append(disco.Resources, &metav1.APIResourceList{
+		GroupVersion: "batch/v1",
+		APIResources: []metav1.APIResource{{
+			Name: "jobs", SingularName: "job", Namespaced: true, Kind: "Job",
+			Verbs: metav1.Verbs{"create", "delete", "get", "list", "patch", "update", "watch"},
+		}},
+	})
+	groupResources, err := restmapper.GetAPIGroupResources(disco)
+	require.NoError(t, err)
+	client.RESTMapper = fake.NewSimpleRESTMapper(groupResources)
+	resources, err := openapi.GetResourceSchemasForClient(disco)
+	require.NoError(t, err)
+
+	var patched []string
+	clientset.PrependReactor("patch", "*",
+		func(action kubetesting.Action) (bool, runtime.Object, error) {
+			patchAction := action.(kubetesting.PatchAction)
+			patched = append(patched, patchAction.GetName())
+			if patchAction.GetName() == inputs.GetName() {
+				return true, nil, apierrors.NewInvalid(schema.GroupKind{Group: "batch", Kind: "Job"},
+					patchAction.GetName(), field.ErrorList{field.Invalid(field.NewPath("spec", "template"), "",
+						apivalidation.FieldImmutableErrorMsg)})
+			}
+			obj := &unstructured.Unstructured{}
+			if err := yaml.Unmarshal(patchAction.GetPatch(), &obj.Object); err != nil {
+				return true, nil, err
+			}
+			// What the server adds to a new Job (strategy.go generateSelector).
+			obj.SetUID("uid-1")
+			obj.SetResourceVersion("7")
+			labels := map[string]string{
+				"job-name":                           obj.GetName(),
+				"batch.kubernetes.io/job-name":       obj.GetName(),
+				"controller-uid":                     "uid-1",
+				"batch.kubernetes.io/controller-uid": "uid-1",
+			}
+			require.NoError(t, unstructured.SetNestedStringMap(obj.Object, labels, "spec", "template", "metadata",
+				"labels"))
+			require.NoError(t, unstructured.SetNestedStringMap(obj.Object,
+				map[string]string{"batch.kubernetes.io/controller-uid": "uid-1"}, "spec", "selector", "matchLabels"))
+			return true, obj, nil
+		},
+	)
+
+	host := &fakehost.HostClient{Engine: fakehost.NewEngineServer(t)}
+	urn := resource.NewURN(tokens.QName("teststack"), tokens.PackageName("testproj"), tokens.Type(""),
+		tokens.Type("kubernetes:batch/v1:Job"), "migrate")
+	outputs, err := Creation(CreateConfig{
+		ProviderConfig: ProviderConfig{
+			Context:               context.Background(),
+			Host:                  host,
+			URN:                   urn,
+			FieldManager:          "test",
+			ClusterVersion:        testServerVersion,
+			ClientSet:             client,
+			DedupLogger:           logging.NewLogger(context.Background(), host, urn),
+			Resources:             resources,
+			ServerSideApply:       true,
+			UpsertExistingObjects: true,
+			awaiters:              map[string]awaitSpec{},
+			Factories:             informers.NewFactories(t.Context()),
+		},
+		Inputs:      inputs,
+		Preview:     true,
+		Replacement: true,
+	})
+	require.NoError(t, err)
+	require.Len(t, patched, 2, "patches: %v", patched)
+	assert.NotEqual(t, "migrate", patched[1])
+
+	assert.Equal(t, "migrate", outputs.GetName(), "metadata.name")
+	labels, _, err := unstructured.NestedStringMap(outputs.Object, "spec", "template", "metadata", "labels")
+	require.NoError(t, err)
+	assert.Equal(t, map[string]string{
+		"job-name":                           "migrate",
+		"batch.kubernetes.io/job-name":       "migrate",
+		"controller-uid":                     "uid-1",
+		"batch.kubernetes.io/controller-uid": "uid-1",
+	}, labels, "pod template labels")
+	selector, _, err := unstructured.NestedStringMap(outputs.Object, "spec", "selector", "matchLabels")
+	require.NoError(t, err)
+	assert.Equal(t, map[string]string{"batch.kubernetes.io/controller-uid": "uid-1"}, selector, "selector")
+	assert.Equal(t, "7", outputs.GetResourceVersion(), "a field only the server sets")
+	assert.Equal(t, "migrate", inputs.GetName(), "inputs")
+}
+
+// TestRestoreName checks that only values equal to the generated name change, at any depth.
+func TestRestoreName(t *testing.T) {
+	t.Parallel()
+
+	obj := map[string]any{
+		"metadata": map[string]any{"name": "webx2k9z", "labels": map[string]any{"app": "web"}},
+		"spec": map[string]any{
+			"selector": map[string]any{"matchLabels": map[string]any{"job-name": "webx2k9z"}},
+			"args":     []any{"webx2k9z", "webx2k9z-0", "web", int64(3)},
+		},
+	}
+	restoreName(obj, "webx2k9z", "web")
+	assert.Equal(t, map[string]any{
+		"metadata": map[string]any{"name": "web", "labels": map[string]any{"app": "web"}},
+		"spec": map[string]any{
+			"selector": map[string]any{"matchLabels": map[string]any{"job-name": "web"}},
+			"args":     []any{"web", "webx2k9z-0", "web", int64(3)},
+		},
+	}, obj)
 }
